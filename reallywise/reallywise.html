@@ -568,7 +568,7 @@
     .hp-h1 { margin:0; letter-spacing:-.02em; }
     .hp-hero .hero-copy { max-width:none; }
     .hero h1.hp-h1 { font-size:clamp(27px,4.2vw,60px); line-height:1.08; }
-    @media (min-width:701px) and (max-width:999px){ .hero.hp-hero { align-items:flex-start; padding-top:118px; } .hp-hero .hero-sub { max-width:38ch; } }
+    @media (min-width:701px) and (max-width:999px){ .hero.hp-hero { align-items:flex-start; padding-top:96px; } .hp-hero .hero-sub { max-width:38ch; } }
     @media (max-width:700px){
       .hero.hp-hero { align-items:flex-start; padding-top:84px; padding-bottom:24px; }
       .hero.hp-hero > .container { align-self:stretch; display:flex; }
@@ -876,11 +876,11 @@
       <div class="hero-scrim"></div>
       <div class="container">
         <div class="hero-copy">
-          <h1 class="hp-h1"><span class="hp-l1">You're the expert.</span><span class="hp-l2">AI is your edge<span class="hp-dot" aria-hidden="true"></span></span></h1>
+          <h1 class="hp-h1"><span class="hp-l1">Empower Real Estate agents</span><span class="hp-l2">to close more deals with less busy work<span class="hp-dot" aria-hidden="true"></span></span></h1>
           <p class="hero-sub">ReallyWise gives you a team of AI agents that work under your name, answer your buyers day and night, and bring every serious conversation back to you.</p>
           <div class="hp-btns">
-            <a class="hp-btn hp-btn-light" href="#team">Meet your AI team</a>
-            <a class="hp-btn hp-btn-ghost" href="#mission">See how it works</a>
+            <a class="hp-btn hp-btn-light" href="#mission">See how it works</a>
+            <a class="hp-btn hp-btn-ghost" href="#team">Meet your AI team</a>
           </div>
           <div class="hp-ai" id="hp-ai" data-ax="0.745" data-ay="0.40" data-hx="0.73" data-hy="0.41"><span class="tail" aria-hidden="true"></span><svg viewBox="0 0 120 120" role="img" aria-label="ReallyWise AI assistant"><rect width="120" height="120" rx="27" fill="#fff"/><g transform="translate(12 15.5) scale(.1317)"><path d="M315.724 25.1445C349.383 0.51079 395.249 1.00362 428.371 26.3545L694.545 230.078C711.85 243.323 722 263.873 722 285.665V479.592C722 532.611 679.019 575.592 626 575.592H307.944L140.286 687.991C131.649 693.781 120 687.624 120 677.226V575.592H103C49.9808 575.592 7.00014 532.611 7 479.592V286.605C7 264.284 17.6455 243.3 35.6582 230.117L315.724 25.1445Z" fill="#012976"/><circle class="d d1" cx="199" cy="338" r="56"/><circle class="d d2" cx="365" cy="338" r="56"/><circle class="d d3" cx="531" cy="338" r="56"/></g></svg></div>
         </div>
@@ -949,7 +949,7 @@
   <div class="hp-art-src a3">Source: Austin MLS</div>
   <div class="hp-art-msg me a4">Yes, please.</div>
   <div class="hp-art-msg ai a5"><span class="hp-art-av"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(12 15.5) scale(.1317)"><path d="M315.724 25.1445C349.383 0.51079 395.249 1.00362 428.371 26.3545L694.545 230.078C711.85 243.323 722 263.873 722 285.665V479.592C722 532.611 679.019 575.592 626 575.592H307.944L140.286 687.991C131.649 693.781 120 687.624 120 677.226V575.592H103C49.9808 575.592 7.00014 532.611 7 479.592V286.605C7 264.284 17.6455 243.3 35.6582 230.117L315.724 25.1445Z" fill="#fff"/><circle cx="199" cy="338" r="56" fill="#012976"/><circle cx="365" cy="338" r="56" fill="#012976"/><circle cx="531" cy="338" r="56" fill="#012976"/></g></svg></span><span>Done. Alex will confirm Saturday at 10:00.</span></div>
-</div><a class="hp-card-link" href="#listing-agent">Meet Property Expert <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div>
+</div></div>
           <div class="hp-card" data-side="l" data-i="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><div class="hp-card-top"><h3>Home Concierge</h3><div class="hp-tags"><span class="hp-card-tag">For buyer agents</span><span class="hp-card-tag soon">Coming soon</span></div></div><p>Learns what each buyer cares about, helps them weigh every home and books tours, with you in the conversation.</p><div class="hp-art hp-art-cmp" aria-hidden="true">
   <div class="hp-art-ttl">Maya's shortlist</div>
   <div class="hp-cmp">
@@ -1003,7 +1003,7 @@
           <div class="hp-kicker">win the AI era</div>
           <h2 class="big"><span>The agents who win with AI will be the ones who use it first.</span> Make that you.</h2>
         </div>
-        <a class="hp-btn hp-btn-navy" href="#hero-create-qr">Create Property Expert <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <a class="hp-btn hp-btn-navy" href="#mission">See how it works <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         <p class="hp-close-note">Your first AI agent is ready in under a minute.</p>
       </div>
     </section>
@@ -2639,7 +2639,7 @@
           if (nav) {
             nav.querySelectorAll('a[data-slide]').forEach(function(a){ a.classList.remove('is-active'); });
             var cta = nav.querySelector('.nav-cta'), mcta = nav.querySelector('.nav-mobile-cta');
-            [cta, mcta].forEach(function(c){ if (c) { c.textContent = 'Create Property Expert \u2192'; c.setAttribute('href', '#hero-create-qr'); } });
+            [cta, mcta].forEach(function(c){ if (c) { c.textContent = 'See how it works \u2192'; c.setAttribute('href', '#mission'); } });
           }
           document.title = 'Empower real estate agents with AI | ReallyWise';
           if (r.anchor === '#home' && history.replaceState) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
