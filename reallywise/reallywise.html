@@ -865,7 +865,7 @@
 <body>
   <script>(function(){var h=(location.hash||"").toLowerCase();if(!/^#(listing|buyer|hero-create|hero-slider|see-it-work|faq)/.test(h))document.body.classList.add("is-home");})();</script>
 
-  <rw-nav cta-text="Create Property Expert →" cta-href="#hero-create-qr" transparent-until-scroll transparent-until="#home-hero, #hero-slider" logo-href="#home" links='[{"text":"For listing agents","href":"#listing-agent","slide":1},{"text":"For buyer agents","href":"#buyer-agent","slide":0}]'></rw-nav>
+  <rw-nav cta-text="Create Property Expert →" cta-href="#hero-create-qr" transparent-until-scroll transparent-until="#home-hero, #hero-slider" logo-href="#home" links='[]'></rw-nav>
 
 
   <!-- ===== Homepage view ===== -->
@@ -879,7 +879,7 @@
           <h1 class="hp-h1"><span class="hp-l1">Empower Real Estate agents</span><span class="hp-l2">to close more deals with less busy work<span class="hp-dot" aria-hidden="true"></span></span></h1>
           <p class="hero-sub">ReallyWise gives you a team of AI agents that work under your name, answer your buyers day and night, and bring every serious conversation back to you.</p>
           <div class="hp-btns">
-            <a class="hp-btn hp-btn-light" href="#mission">See how it works</a>
+            <a class="hp-btn hp-btn-light" href="property-expert-demo-tour.html">See how it works</a>
             <a class="hp-btn hp-btn-ghost" href="#team">Meet your AI team</a>
           </div>
           <div class="hp-ai" id="hp-ai" data-ax="0.745" data-ay="0.40" data-hx="0.73" data-hy="0.41"><span class="tail" aria-hidden="true"></span><svg viewBox="0 0 120 120" role="img" aria-label="ReallyWise AI assistant"><rect width="120" height="120" rx="27" fill="#fff"/><g transform="translate(12 15.5) scale(.1317)"><path d="M315.724 25.1445C349.383 0.51079 395.249 1.00362 428.371 26.3545L694.545 230.078C711.85 243.323 722 263.873 722 285.665V479.592C722 532.611 679.019 575.592 626 575.592H307.944L140.286 687.991C131.649 693.781 120 687.624 120 677.226V575.592H103C49.9808 575.592 7.00014 532.611 7 479.592V286.605C7 264.284 17.6455 243.3 35.6582 230.117L315.724 25.1445Z" fill="#012976"/><circle class="d d1" cx="199" cy="338" r="56"/><circle class="d d2" cx="365" cy="338" r="56"/><circle class="d d3" cx="531" cy="338" r="56"/></g></svg></div>
@@ -1003,7 +1003,7 @@
           <div class="hp-kicker">win the AI era</div>
           <h2 class="big"><span>The agents who win with AI will be the ones who use it first.</span> Make that you.</h2>
         </div>
-        <a class="hp-btn hp-btn-navy" href="#mission">See how it works <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <a class="hp-btn hp-btn-navy" href="property-expert-demo-tour.html">See how it works <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         <p class="hp-close-note">Your first AI agent is ready in under a minute.</p>
       </div>
     </section>
@@ -2639,7 +2639,7 @@
           if (nav) {
             nav.querySelectorAll('a[data-slide]').forEach(function(a){ a.classList.remove('is-active'); });
             var cta = nav.querySelector('.nav-cta'), mcta = nav.querySelector('.nav-mobile-cta');
-            [cta, mcta].forEach(function(c){ if (c) { c.textContent = 'See how it works \u2192'; c.setAttribute('href', '#mission'); } });
+            [cta, mcta].forEach(function(c){ if (c) { c.textContent = 'See how it works \u2192'; c.setAttribute('href', 'property-expert-demo-tour.html'); } });
           }
           document.title = 'Empower real estate agents with AI | ReallyWise';
           if (r.anchor === '#home' && history.replaceState) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
