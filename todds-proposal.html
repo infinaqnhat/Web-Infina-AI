@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Infina AI × Todd’s Realty: Real estate AI solutions</title>
+<meta name="description" content="Real estate AI solutions Infina AI can offer Todd’s Realty today.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root {
+  --color-blue-900: #002699;
+  --color-blue-700: #0041CC;
+  --color-blue-500: #0055FF;
+  --color-blue-300: #6699FF;
+  --color-blue-100: #CCDAFF;
+  --color-blue-50: #E6EEFF;
+  --color-blue-bg: #E2EDFF;
+  --color-blue-tint: #EDF2FF;
+  --color-navy: #2A344F;
+  --color-grey-900: #1A1A1A;
+  --color-grey-700: #555555;
+  --color-grey-200: #E0E0E0;
+  --color-grey-100: #F1F3F5;
+  --color-grey-50: #F5F6F8;
+  --color-white: #FFFFFF;
+  --color-green: #2ECC71;
+  --color-orange: #FF9800;
+  --live-bg: #E3F7EC;
+  --live-ink: #1A7A45;
+  --soon-ink: #0041CC;
+  --scope-bg: #FFF1DC;
+  --scope-ink: #8A4B00;
+  --font-primary: 'Be Vietnam Pro', Arial, sans-serif;
+  --font-secondary: 'Manrope', Arial, sans-serif;
+  --font-accent: 'Inter Tight', Arial, sans-serif;
+}
+
+body { font-family: var(--font-primary); color: var(--color-grey-900); }
+
+section {
+  counter-increment: page;
+  padding: 128px 128px 160px;
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  font-family: var(--font-primary);
+  color: var(--color-grey-900);
+}
+section.grey { background: var(--color-grey-50); }
+section.tint { background: var(--color-blue-tint); }
+section.blue { background: var(--color-blue-900); color: var(--color-white); }
+
+/* type scale: 88 / 60 / 36 / 28 / 24 */
+.eyebrow { font-family: var(--font-secondary); font-weight: 800; font-size: 24px; letter-spacing: 2px; color: var(--color-blue-500); margin: 0; }
+section.blue .eyebrow { color: var(--color-blue-100); }
+h1 { font-family: var(--font-primary); font-weight: 700; font-size: 88px; line-height: 1.08; letter-spacing: -2.5px; margin: 0; color: var(--color-grey-900); }
+h2 { font-family: var(--font-primary); font-weight: 700; font-size: 60px; line-height: 1.12; letter-spacing: -1.5px; margin: 0; color: var(--color-grey-900); }
+h3 { font-family: var(--font-primary); font-weight: 700; font-size: 36px; line-height: 1.2; letter-spacing: -0.5px; margin: 0; color: var(--color-grey-900); }
+section.blue h1, section.blue h2, section.blue h3 { color: var(--color-white); }
+p { font-size: 28px; line-height: 1.5; margin: 0; }
+.lead { font-size: 28px; line-height: 1.5; color: var(--color-grey-700); max-width: 1400px; }
+section.blue .lead { color: var(--color-blue-100); }
+.small { font-size: 24px; line-height: 1.45; color: var(--color-grey-700); }
+section.blue .small { color: var(--color-blue-100); }
+.head { display: flex; flex-direction: column; gap: 16px; }
+.blue-text { color: var(--color-blue-500); }
+
+/* footer */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; height: 32px; display: flex; justify-content: space-between; align-items: center; }
+.foot p { font-family: var(--font-secondary); font-weight: 600; font-size: 24px; color: var(--color-grey-700); }
+section.blue .foot p { color: var(--color-blue-100); }
+.pnum::after { content: counter(page, decimal-leading-zero); }
+
+/* layout */
+.row { display: flex; gap: 32px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; }
+.split { display: flex; gap: 64px; align-items: center; flex: 1; }
+.split .text { flex: 1; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+/* cards */
+.card { background: var(--color-white); border: 2px solid var(--color-grey-100); border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0px 0px 16px rgba(0,0,0,0.06); }
+section.blue .card { background: var(--color-blue-700); border-color: var(--color-blue-700); box-shadow: none; }
+.card.feature { background: var(--color-blue-tint); border-color: var(--color-blue-tint); box-shadow: none; }
+.num { font-family: var(--font-accent); font-weight: 700; font-size: 24px; color: var(--color-blue-500); margin: 0; }
+section.blue .num { color: var(--color-blue-100); }
+.big { font-family: var(--font-accent); font-weight: 700; font-size: 72px; line-height: 1; letter-spacing: -2px; color: var(--color-blue-500); margin: 0; }
+
+/* status pills */
+.pill { font-family: var(--font-secondary); font-weight: 700; font-size: 24px; line-height: 1; padding: 10px 20px; border-radius: 999px; align-self: flex-start; }
+.pill.live { background: var(--live-bg); color: var(--live-ink); }
+.pill.soon { background: var(--color-blue-50); color: var(--soon-ink); }
+.pill.scope { background: var(--scope-bg); color: var(--scope-ink); }
+
+/* ticks */
+.ticks { display: flex; flex-direction: column; gap: 18px; }
+.tick { display: flex; gap: 18px; align-items: flex-start; }
+.tick x-icon { width: 36px; height: 36px; color: var(--color-blue-500); flex: none; margin-top: 4px; }
+.tick p { font-size: 26px; line-height: 1.45; }
+
+/* chat mock */
+.chat { background: var(--color-white); border: 3px solid var(--color-blue-100); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px; box-shadow: 0px 4px 16px rgba(0,0,0,0.08); }
+.bubble { font-size: 24px; line-height: 1.45; padding: 16px 22px; border-radius: 20px; max-width: 560px; }
+.bubble.me { background: var(--color-blue-500); color: var(--color-white); align-self: flex-end; }
+.bubble.ai { background: var(--color-grey-50); color: var(--color-grey-900); align-self: flex-start; }
+.chat-label { font-family: var(--font-secondary); font-weight: 700; font-size: 24px; color: var(--color-grey-700); }
+
+/* screenshot */
+.shot { width: 880px; height: 550px; object-fit: contain; border-radius: 20px; border: 2px solid var(--color-grey-100); background: var(--color-white); box-shadow: 0px 4px 16px rgba(0,0,0,0.08); }
+
+/* table */
+table.offer { width: 100%; font-family: var(--font-primary); font-size: 24px; color: var(--color-grey-900); }
+table.offer th { text-align: left; font-weight: 700; color: var(--color-grey-900); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+html,body{margin:0;height:100%;background:#0B1433;overflow:hidden}
+*{box-sizing:border-box}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+#stage>section.active{opacity:1;visibility:visible}
+#stage>section:not(.active) .rise{animation:none}
+.split .text,.split{min-width:0}
+.xi{display:inline-block;width:36px;height:36px} .xi svg{width:100%;height:100%;display:block}
+.tick .xi{color:var(--color-blue-500);flex:none;margin-top:4px}
+.pill{display:inline-block}
+table.offer{border-collapse:collapse}
+table.offer th,table.offer td{padding:12px 16px;border-bottom:1px solid #E0E0E0;vertical-align:top}
+table.offer td:first-child{font-weight:600}
+#nav{position:fixed;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:12px;z-index:5;font-family:'Manrope',Arial,sans-serif}
+#nav button{width:44px;height:44px;border-radius:999px;border:0;background:rgba(11,20,51,.6);color:#fff;font-size:20px;cursor:pointer}
+#nav button:hover{background:rgba(11,20,51,.8)}
+#nav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#count{color:#fff;font-weight:700;font-size:14px;min-width:64px;text-align:center;background:rgba(11,20,51,.6);padding:12px 14px;border-radius:999px}
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  #nav{display:none}
+  #stage{position:static;transform:none!important;width:1920px;height:auto}
+  #stage>section{position:relative;opacity:1;visibility:visible;page-break-after:always;break-after:page}
+  .rise{animation:none!important}
+}
+</style></head>
+<body>
+<main id="stage" aria-live="polite">
+<section id="cover" class="blue" style="justify-content:space-between;">
+<p class="eyebrow">INFINA AI × TODD’S REALTY</p>
+<div style="display:flex; flex-direction:column; gap:36px;">
+<h1 class="rise" style="--i:0; max-width:1500px;">Real estate AI solutions we can offer today</h1>
+<p class="lead rise" style="--i:1; max-width:1300px;">Everything our real estate team has built and runs now, from residential project sales to office leasing, so you can see what fits your current and future business.</p>
+</div>
+<div class="row" style="gap:16px;">
+<p class="pill rise" style="--i:2; background:#0041CC; color:#FFFFFF;">Sales workspace</p>
+<p class="pill rise" style="--i:3; background:#0041CC; color:#FFFFFF;">WhatsApp AI</p>
+<p class="pill rise" style="--i:4; background:#0041CC; color:#FFFFFF;">Office Leasing AI</p>
+<p class="pill rise" style="--i:5; background:#0041CC; color:#FFFFFF;">ReallyWise</p>
+</div>
+<p class="small" style="position:absolute; right:128px; bottom:128px; width:600px; text-align:right;">November 2026</p>
+
+</section>
+<section id="offer">
+<div class="head">
+<p class="eyebrow">THE OFFER AT A GLANCE</p>
+<h2>Every real estate solution we offer today</h2>
+</div>
+<table class="offer">
+<tr><th style="width:25%">Solution</th><th style="width:47%">What it does</th><th style="width:13%">For</th><th style="width:15%">Status</th></tr>
+<tr><td>Deal Room</td><td>A private page per client with its own AI concierge, plus visit insight</td><td>Sales teams</td><td style="color:#1A7A45">Live</td></tr>
+<tr><td>Inventory and data AI</td><td>Stock, prices and project data updated by chat, file or photo, with approval</td><td>Admins</td><td style="color:#1A7A45">Live</td></tr>
+<tr><td>Leader knowledge</td><td>Senior answers captured once, reused by the AI for every client</td><td>Managers</td><td style="color:#1A7A45">Live</td></tr>
+<tr><td>Project drawings</td><td>Site map, floor plate and facade, with each client’s unit marked</td><td>Project sales</td><td style="color:#1A7A45">Live</td></tr>
+<tr><td>WhatsApp AI assistant</td><td>Units, payment plans, brochures, flyers, role-play and price updates in one chat</td><td>Agents</td><td style="color:#1A7A45">Live</td></tr>
+<tr><td>Office Leasing AI</td><td>Client brief to shortlist to proposal page in two sentences, plus CRM</td><td>Brokers</td><td style="color:#0041CC">Pilot-ready</td></tr>
+<tr><td>ReallyWise</td><td>Property Expert on every listing and Realisa, the agent’s AI chief of staff</td><td>Listing agents</td><td style="color:#1A7A45">Live (U.S.)</td></tr>
+</table>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="dealroom">
+<div class="head">
+<p class="eyebrow">SALES WORKSPACE · 01</p>
+<h2>Deal Room: a private page for every client</h2>
+</div>
+<div class="split">
+<div class="text">
+<p class="pill live">Live</p>
+<div class="ticks">
+<div class="tick"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p>One page per client: the consultant, chosen projects or units, map, documents and contact.</p></div>
+<div class="tick"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p>A private price or offer only that client sees.</p></div>
+<div class="tick"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p>The client switches between Vietnamese and English and books viewings from the page.</p></div>
+<div class="tick"><span class="xi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><p>The AI builds and publishes the page in one step.</p></div>
+</div>
+</div>
+<div class="chat rise" style="--i:1; width:760px;">
+<p class="chat-label">AI concierge inside the client’s page</p>
+<p class="bubble me">Show me this unit’s floor plan, then book a visit on Saturday.</p>
+<p class="bubble ai">Here is the floor plan for this unit. I have pre-filled a viewing for Saturday. Shall I send it to your consultant?</p>
+<p class="small">The concierge answers from the page and catalog, opens plans, fills the booking and hands off to the consultant when needed.</p>
+</div>
+</div>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="insight" class="grey">
+<div class="head">
+<p class="eyebrow">SALES WORKSPACE · 02</p>
+<h2>Know every client. Reuse every senior answer.</h2>
+</div>
+<div class="grid2" style="flex:1;">
+<div class="card rise" style="--i:0">
+<p class="pill live">Live</p>
+<h3>Client insight</h3>
+<p class="small">Every visit to a client page becomes a readable story: what they viewed and asked, an AI summary, their interest level and a suggested next step.</p>
+<p class="small">Managers see link opens, viewers, leads, bookings, top units and drop-off, by period, project, salesperson or link.</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="pill live">Live</p>
+<h3>Leader knowledge</h3>
+<p class="small">When the AI cannot answer, the question goes to one owner, not the whole team. One answer closes it for everyone.</p>
+<p class="small">Facts carry a review date, so the knowledge base stays true. The next client gets the senior answer instantly.</p>
+</div>
+</div>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="inventory">
+<div class="head">
+<p class="eyebrow">SALES WORKSPACE · 03</p>
+<h2>Inventory that stays current, without retyping</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:0"><p class="num">Stock</p><h3>One sentence</h3><p class="small">“Unit A.21.01 is reserved.” The AI shows a confirmation card, then every client page updates.</p></div>
+<div class="card rise" style="--i:1"><p class="num">Prices</p><h3>A file, a photo or a sheet</h3><p class="small">The AI reads the price list, shows only what changed and saves on approval. Watched Google Sheets too.</p></div>
+<div class="card rise" style="--i:2"><p class="num">Project data</p><h3>Hand over a brochure</h3><p class="small">Drive folders, PDFs, web pages or photos become structured data, each field linked to its source.</p></div>
+</div>
+<div class="card feature rise" style="--i:3; flex-direction:row; align-items:center; gap:28px;">
+<span class="xi" style="width:56px; height:56px; color:#0055FF; flex:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+<p style="font-size:26px;">Every change previews first. A salesperson’s edit waits for an admin to approve, approvers are notified on WhatsApp, and a change log records who changed what.</p>
+</div>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="drawings" class="tint">
+<div class="head">
+<p class="eyebrow">SALES WORKSPACE · 04</p>
+<h2>Draw the project once. Show every client their own unit.</h2>
+</div>
+<div class="grid4" style="flex:1;">
+<div class="card rise" style="--i:0"><p class="num">B1</p><h3>Site map</h3><p class="small">Every lot and area outlined on the master plan, linked to project data.</p></div>
+<div class="card rise" style="--i:1"><p class="num">B2</p><h3>Floor plate</h3><p class="small">One typical floor places and numbers every unit in the tower.</p></div>
+<div class="card rise" style="--i:2"><p class="num">B3</p><h3>Facade</h3><p class="small">Floors and sides mapped onto a real photo or render of the building.</p></div>
+<div class="card rise" style="--i:3"><p class="num">B4</p><h3>The client’s unit</h3><p class="small">Marked on the plan and the facade, with nothing to draw per client.</p></div>
+</div>
+<p class="lead" style="color:#1A1A1A;">The AI drafts the outlines and a person approves them. Clients only see approved versions.</p>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="whatsapp">
+<div class="head">
+<p class="eyebrow">WHATSAPP AI</p>
+<h2>An agent’s assistant, right in WhatsApp</h2>
+</div>
+<div class="split">
+<div class="grid2" style="flex:1; gap:24px;">
+<div class="card rise" style="--i:0; padding:28px;"><h3 style="font-size:30px;">Where is the unit?</h3><p class="small">Marked on the floor plan in about 30 seconds.</p></div>
+<div class="card rise" style="--i:1; padding:28px;"><h3 style="font-size:30px;">Payment plans</h3><p class="small">Every installment, from the sales policy.</p></div>
+<div class="card rise" style="--i:2; padding:28px;"><h3 style="font-size:30px;">Brochure</h3><p class="small">A branded PDF with live prices in about 2 minutes.</p></div>
+<div class="card rise" style="--i:3; padding:28px;"><h3 style="font-size:30px;">Social flyer</h3><p class="small">Post and 9:16 story from a short chat.</p></div>
+<div class="card rise" style="--i:4; padding:28px;"><h3 style="font-size:30px;">Role-play</h3><p class="small">Practise on an AI client, by chat or voice, then get scored.</p></div>
+<div class="card rise" style="--i:5; padding:28px;"><h3 style="font-size:30px;">Prices and stock</h3><p class="small">Update by text or photo; changes go to the manager.</p></div>
+</div>
+<div style="width:560px; display:flex; flex-direction:column; gap:24px;">
+<p class="pill live">Live</p>
+<p class="lead" style="color:#1A1A1A;">No new app to learn. Agents get answers, documents and visuals from live data in the chat they already use.</p>
+<p class="small">Also: units within budget, side-by-side comparisons, client pages and meeting prep.</p>
+</div>
+</div>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="leasing" class="grey">
+<div class="head">
+<p class="eyebrow">OFFICE LEASING AI</p>
+<h2>From a client brief to a proposal link in two sentences</h2>
+</div>
+<div class="split" style="align-items:stretch;">
+<div class="chat rise" style="--i:0; width:720px;">
+<p class="chat-label">Broker and AI assistant</p>
+<p class="bubble me">Company S needs about 300 m² in District 1, moving in April.</p>
+<p class="bubble ai">Here are the best-matching spaces, compared on size, total cost and move-in date.</p>
+<p class="bubble me">OK, make the page.</p>
+<p class="bubble ai">Done. Proposal page with pros, cons and our recommendation. Link and password are ready to send.</p>
+</div>
+<div class="grid2" style="flex:1; gap:24px;">
+<div class="card rise" style="--i:1; padding:28px;"><h3 style="font-size:30px;">Client page</h3><p class="small">Password, map, each building’s photos, comparison, full-term cost, viewing booking and an AI for the client.</p></div>
+<div class="card rise" style="--i:2; padding:28px;"><h3 style="font-size:30px;">Buildings and stock</h3><p class="small">Building profiles with source and date. Broker edits become proposals a manager approves.</p></div>
+<div class="card rise" style="--i:3; padding:28px;"><h3 style="font-size:30px;">Insight and CRM</h3><p class="small">When the client opened the page, what they asked, next steps, and a deal board that moves on its own.</p></div>
+<div class="card feature rise" style="--i:4; padding:28px;"><p class="pill soon">Pilot-ready</p><p class="small" style="color:#1A1A1A;">Running on staging today. WhatsApp access is being added. Client pilot from January 2027.</p></div>
+</div>
+</div>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="reallywise">
+<div class="head">
+<p class="eyebrow">REALLYWISE · U.S. RESIDENTIAL</p>
+<h2>An AI team that works under the agent’s name</h2>
+</div>
+<div class="split">
+<div class="text" style="gap:20px;">
+<div class="card rise" style="--i:0; padding:28px;"><p class="pill live">Live</p><h3 style="font-size:30px;">Property Expert</h3><p class="small">An AI expert on every listing. Clients scan a QR code or open a link, get answers with sources 24/7 and book viewings.</p></div>
+<div class="card rise" style="--i:1; padding:28px;"><p class="pill live">Live</p><h3 style="font-size:30px;">Realisa</h3><p class="small">The agent’s AI chief of staff: plans the day, flags who is ready and drafts replies.</p></div>
+<p class="small"><b>Coming soon:</b> Home Concierge, which learns each buyer’s needs, compares homes and books tours.</p>
+</div>
+<img class="shot" src="reallywise/uploads/pp-pdf-buyer.jpg" alt="Property Expert page for a listing, answering a question about known issues with cited documents" style="width:860px; height:538px;">
+</div>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="fit" class="grey">
+<div class="head">
+<p class="eyebrow">WHERE IT FITS TODD’S REALTY</p>
+<h2>Your needs, matched to what exists today</h2>
+</div>
+<table class="offer">
+<tr><th style="width:36%">Todd’s need</th><th style="width:46%">Solution</th><th style="width:18%">Status</th></tr>
+<tr><td>Proposals in minutes, not half a day</td><td>Office Leasing AI: shortlist, comparison and client page</td><td style="color:#0041CC">Pilot-ready</td></tr>
+<tr><td>A verified inventory, kept current</td><td>Inventory AI with approvals, from files, sheets and photos</td><td style="color:#1A7A45">Live</td></tr>
+<tr><td>Fewer manual vacancy calls each week</td><td>Add-on: scheduled landlord check-ins by message</td><td style="color:#8A4B00">To scope</td></tr>
+<tr><td>Know if clients open and engage</td><td>Client insight on every proposal page</td><td style="color:#1A7A45">Live</td></tr>
+<tr><td>Simple, mobile tools for brokers</td><td>WhatsApp AI with leasing commands</td><td style="color:#0041CC">Being added</td></tr>
+<tr><td>Protect Todd’s commission</td><td>Landlord details revealed by deal stage, admin approvals</td><td style="color:#0041CC">Customize</td></tr>
+<tr><td>Tenants find spaces themselves</td><td>Tenant-led platform with landlord KYC</td><td style="color:#8A4B00">New build</td></tr>
+</table>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="options">
+<div class="head">
+<p class="eyebrow">HOW WE WORK TOGETHER</p>
+<h2>Pick what fits. We tailor it to Todd’s.</h2>
+<p class="lead">You choose from what already runs today; we adapt it to your workflow, data and brand.</p>
+</div>
+<div class="grid3" style="flex:1;">
+<div class="card rise" style="--i:0">
+<p class="num">Step 1</p>
+<h3>Pick</h3>
+<p class="small">Choose the solutions from the offer table that fit your current business, and any you want later.</p>
+</div>
+<div class="card feature rise" style="--i:1">
+<p class="num">Step 2</p>
+<h3>Customize</h3>
+<p class="small" style="color:#1A1A1A;">Your buildings and inventory loaded, your roles and approvals, Todd’s branding, and workflow rules such as landlord details shown by deal stage.</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="num">Step 3</p>
+<h3>Launch and support</h3>
+<p class="small">Onboarding and training for your admins and brokers, then a named team that keeps it running.</p>
+</div>
+</div>
+<div class="grid2">
+<div class="card" style="padding:28px;"><p class="pill live">Ready to tailor</p><p class="small"><b>Broker-led:</b> Todd’s admin owns the inventory; brokers search, build proposals and track clients.</p></div>
+<div class="card" style="padding:28px;"><p class="pill scope">New build · longer timeline</p><p class="small"><b>Tenant-led:</b> landlords list and verify their own spaces, tenants search and book. Needs a new landlord module with identity and ownership checks (KYC).</p></div>
+</div>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="tenantled" class="grey">
+<div class="head">
+<p class="eyebrow">TENANT-LED · WHAT A NEW BUILD INVOLVES</p>
+<h2>Six new pieces before the first landlord can list</h2>
+</div>
+<div class="grid3">
+<div class="card rise" style="--i:0; padding:28px;"><p class="num">01</p><h3 style="font-size:30px;">Landlord accounts</h3><p class="small">A new outside user type: sign-up, login and a self-service mobile app.</p></div>
+<div class="card rise" style="--i:1; padding:28px;"><p class="num">02</p><h3 style="font-size:30px;">Identity check (eKYC)</h3><p class="small">ID scan, liveness selfie and face match through a third-party vendor.</p></div>
+<div class="card rise" style="--i:2; padding:28px;"><p class="num">03</p><h3 style="font-size:30px;">Proof of ownership</h3><p class="small">No system can verify it automatically: documents reviewed by people.</p></div>
+<div class="card rise" style="--i:3; padding:28px;"><p class="num">04</p><h3 style="font-size:30px;">Listing quality</h3><p class="small">Duplicate buildings, moderation queue and expiry of stale listings.</p></div>
+<div class="card rise" style="--i:4; padding:28px;"><p class="num">05</p><h3 style="font-size:30px;">Public tenant site</h3><p class="small">Open search, spam and scraping protection, landlord contacts hidden.</p></div>
+<div class="card rise" style="--i:5; padding:28px;"><p class="num">06</p><h3 style="font-size:30px;">Legal and data</h3><p class="small">Landlord terms and personal data compliance (Decree 13/2023).</p></div>
+</div>
+<div class="grid2">
+<div class="card" style="padding:28px; flex-direction:row; align-items:center; gap:20px;"><p class="pill live" style="flex:none;">Broker-led</p><p class="small">Configure what already runs: data, roles, branding.</p></div>
+<div class="card feature" style="padding:28px; flex-direction:row; align-items:center; gap:20px;"><p class="pill scope" style="flex:none;">Tenant-led</p><p class="small" style="color:#1A1A1A;">A new product, plus vendor, legal and review work.</p></div>
+</div>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="trust" class="tint">
+<div class="head">
+<p class="eyebrow">CONTROL AND TRUST</p>
+<h2>Your data, your clients, your approval</h2>
+</div>
+<div class="grid3" style="flex:1;">
+<div class="card rise" style="--i:0"><h3 style="font-size:32px;">Approvals first</h3><p class="small">Every stock, price or listing change previews first and waits for the right person to approve.</p></div>
+<div class="card rise" style="--i:1"><h3 style="font-size:32px;">Answers with sources</h3><p class="small">Building and project facts link back to the document and date they came from.</p></div>
+<div class="card rise" style="--i:2"><h3 style="font-size:32px;">Private client pages</h3><p class="small">Each proposal page is opened with its own password or access code.</p></div>
+<div class="card rise" style="--i:3"><h3 style="font-size:32px;">Roles and permissions</h3><p class="small">Admins, managers and brokers each see and change only what their role allows.</p></div>
+<div class="card rise" style="--i:4"><h3 style="font-size:32px;">Full change log</h3><p class="small">Who changed what, and when, for every record.</p></div>
+<div class="card rise" style="--i:5"><h3 style="font-size:32px;">Your brand</h3><p class="small">Interface adapted to Todd’s guidelines, in Vietnamese and English.</p></div>
+</div>
+<div class="foot"><p>Infina AI · Prepared for Todd’s Realty</p><p class="pnum"></p></div>
+
+</section>
+<section id="thanks" class="blue" style="justify-content:space-between;">
+<p class="eyebrow">NEXT STEPS</p>
+<div style="display:flex; flex-direction:column; gap:32px;">
+<h1 style="max-width:1500px;">Let’s pick what fits, then try it on your inventory.</h1>
+<div class="row" style="gap:24px;">
+<div class="card" style="flex:1; padding:28px;"><p class="num">01</p><p style="font-size:26px; color:#FFFFFF;">Todd’s picks the solutions that fit</p></div>
+<div class="card" style="flex:1; padding:28px;"><p class="num">02</p><p style="font-size:26px; color:#FFFFFF;">Hands-on demo with Todd’s own buildings</p></div>
+<div class="card" style="flex:1; padding:28px;"><p class="num">03</p><p style="font-size:26px; color:#FFFFFF;">Agree the customization, timeline and terms</p></div>
+</div>
+</div>
+<div class="row" style="gap:96px;">
+<div><p class="small">Contact</p><p style="font-size:28px; color:#FFFFFF;"><b>Việt Tú</b>, Infina AI</p></div>
+<div><p class="small">Email</p><p style="font-size:28px; color:#FFFFFF;">tu.nguyen@infina.vn</p></div>
+</div>
+
+</section>
+</main>
+<nav id="nav" aria-label="Slide navigation"><button id="prev" aria-label="Previous slide">&#8592;</button><span id="count"></span><button id="next" aria-label="Next slide">&#8594;</button></nav>
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('#stage>section')),i=0,stage=document.getElementById('stage');
+  function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')';}
+  function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(e,j){e.classList.toggle('active',j===i);e.setAttribute('aria-hidden',j!==i);});
+    document.getElementById('count').textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));}
+  addEventListener('resize',fit);fit();
+  addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(i+1)} if(['ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(i-1)} if(e.key==='Home')go(0); if(e.key==='End')go(s.length-1);});
+  document.getElementById('prev').onclick=function(){go(i-1)};document.getElementById('next').onclick=function(){go(i+1)};
+  var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+  var h=parseInt(location.hash.slice(1),10);go(h>0?h-1:0);
+})();
+</script>
+</body></html>
