@@ -1,0 +1,112 @@
+{
+ "duration": 70,
+ "gemini": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Laomedeia",
+  "style": "### DIRECTOR'S NOTES\nVoice: a young woman from the San Francisco Bay Area, natural Northern California accent.\nStyle: SaaS product intro video. Warm, excited and confident, with a smile in the voice and clear emphasis on the key words.\nPace: moderate and unhurried. Articulate every word clearly, with short natural pauses at commas. Excited, but never rushed.\n\n### TRANSCRIPT (read only this)",
+  "check_model": "gemini-3.5-flash",
+  "fallback_model": "gemini-2.5-pro-preview-tts"
+ },
+ "kokoro": {
+  "voice": "af_heart",
+  "speed": 1.0
+ },
+ "cues": [
+  [
+   0.4,
+   "What if every listing could answer buyers, day or night, and hand you the viewing appointment?"
+  ],
+  [
+   5.3,
+   "With ReallyWise Property Expert, one click creates a QR code and a smart link for your listing."
+  ],
+  [
+   11.7,
+   "Now put it everywhere buyers already are."
+  ],
+  [
+   14.95,
+   "On the yard sign.",
+   {
+    "rate": 1.3
+   }
+  ],
+  [
+   16.2,
+   "At the open house.",
+   {
+    "rate": 1.3
+   }
+  ],
+  [
+   18.5,
+   "In social posts and stories.",
+   {
+    "rate": 1.3
+   }
+  ],
+  [
+   20.95,
+   "In texts and emails to your sphere.",
+   {
+    "rate": 1.3
+   }
+  ],
+  [
+   23.8,
+   "On Just Listed postcards.",
+   {
+    "rate": 1.3
+   }
+  ],
+  [
+   26.1,
+   "And on your website."
+  ],
+  [
+   28.0,
+   "Every channel is tracked."
+  ],
+  [
+   30.1,
+   "A buyer scans the code. No app, no sign-up."
+  ],
+  [
+   33.8,
+   "The scan opens Property Expert, right on their phone."
+  ],
+  [
+   37.3,
+   "The HOA? Answered from the HOA documents."
+  ],
+  [
+   40.85,
+   "The roof? Answered from the inspection report."
+  ],
+  [
+   44.5,
+   "When they're ready to see it, Property Expert books the viewing and takes their contact details."
+  ],
+  [
+   50.7,
+   "Seconds later, the lead lands in your dashboard."
+  ],
+  [
+   54.1,
+   "With the source, every question they asked, and an AI summary, so you know exactly what the buyer wants."
+  ],
+  [
+   60.2,
+   "A scan starts the conversation."
+  ],
+  [
+   62.6,
+   "ReallyWise turns it into a booked viewing."
+  ],
+  [
+   66.0,
+   "Try it free at ReallyWise.ai."
+  ]
+ ],
+ "gap": 0.4
+}
