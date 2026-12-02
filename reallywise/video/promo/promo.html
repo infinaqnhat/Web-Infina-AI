@@ -41,6 +41,36 @@ h1,h2{font-family:var(--f-head);letter-spacing:-.025em}
 .phone{position:absolute;width:420px;height:860px;border-radius:64px;background:#0c1222;padding:14px;box-shadow:0 40px 80px rgba(1,41,118,.3)}
 .phone .scr{width:100%;height:100%;border-radius:50px;overflow:hidden;background:#fff center top/100% auto no-repeat}
 
+/* share (from the lead capture video) */
+#sShare .head{left:0;right:0;top:78px;text-align:center}
+#sShare .head .num{justify-content:center}
+#sShare .head .h2{font-size:56px;margin-top:10px}
+#sShare .tile{width:540px;height:350px;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(1,41,118,.07)}
+#sShare .tile .mock{position:relative;height:236px;overflow:hidden}
+#sShare .tile .cap{padding:14px 22px 0}
+#sShare .tile .cap b{display:flex;align-items:center;justify-content:space-between;font-family:var(--f-head);font-size:23px;color:var(--navy-900);font-weight:700}
+#sShare .tile .cap p{font-size:17.5px;line-height:1.4;color:var(--ink-2);margin-top:6px}
+#sShare .tag{font-family:var(--f-body);font-size:13px;font-weight:700;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:var(--navy-100);color:var(--navy-700)}
+#sShare .ring{inset:0;border:3px solid var(--green-500);border-radius:22px;pointer-events:none}
+#sShare .plus{right:16px;top:16px;background:var(--green-500);color:#fff;font-weight:700;font-size:17px;padding:7px 14px;border-radius:999px;box-shadow:0 6px 16px rgba(11,181,99,.4);z-index:3}
+#sShare .photo{position:absolute;inset:0;background-size:cover;background-position:center}
+#sShare .mono{font-family:'DM Mono',monospace}
+#sShare .qr{background:#fff;display:block;color:var(--navy-900)}
+#sShare .qr svg{display:block;width:100%;height:100%}
+#sShare .sign{position:absolute}
+#sShare .sign .post{position:absolute;left:0;top:0;width:10px;height:100%;background:#8a5a32;border-radius:2px}
+#sShare .sign .arm{position:absolute;left:0;top:10px;height:9px;width:100%;background:#8a5a32;border-radius:2px}
+#sShare .sign .panel{position:absolute;left:22%;top:30px;width:74%;background:#fff;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.3);overflow:hidden;text-align:center}
+#sShare .sign .panel .fs{background:var(--navy-900);color:#fff;font-family:var(--f-head);font-weight:800}
+#sShare .sign .panel .ad{color:var(--navy-900);font-weight:700}
+#sShare .sign .rider{position:absolute;left:22%;width:74%;background:#fff;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;flex-direction:column}
+#sShare .sign .rider .t{color:var(--navy-900);font-weight:800;font-family:var(--f-head);text-align:center;line-height:1.1}
+#sShare .scanDim{inset:0;background:rgba(7,26,69,.45);z-index:30}
+#sShare .scanCard{left:560px;top:380px;width:800px;height:260px;z-index:31;display:flex;align-items:center;gap:40px;padding:0 50px;background:#fff;border-radius:28px;box-shadow:0 40px 90px rgba(1,26,77,.45),0 0 0 5px var(--green-500)}
+#sShare .scanCard .qr{width:170px;height:170px;flex-shrink:0}
+#sShare .scanCard b{display:block;font-family:var(--f-head);font-weight:900;font-size:64px;line-height:1.05;color:var(--navy-900);letter-spacing:-.025em}
+#sShare .scanCard span{display:block;font-family:var(--f-head);font-weight:800;font-size:44px;color:var(--green-500);margin-top:10px;letter-spacing:-.02em}
+
 /* benefit scenes */
 .copy{position:absolute;left:96px;top:236px;width:540px}
 .num{font-family:var(--f-head);font-weight:800;font-size:22px;color:var(--green-700);display:flex;align-items:center;gap:12px}
@@ -91,7 +121,7 @@ h1,h2{font-family:var(--f-head);letter-spacing:-.025em}
 
   <!-- 0 hook -->
   <section class="scene" id="s0" data-in="0" data-out="10.4" data-d="0.01">
-    <div class="photo" data-kb2="0,10.8,1.0,1.1"></div>
+    <div class="photo" data-kb2="0,10.8,1,1.1"></div>
     <div class="abs day" data-in="0.3" data-fx="up">Saturday</div>
     <div class="abs clock" data-in="0.5" data-fx="pop" data-d="0.7">10:40 AM</div>
     <div class="abs l1" data-in="1.8" data-fx="up">A buyer stops at your yard sign with a question.<br>You're showing another home across town.</div>
@@ -101,145 +131,258 @@ h1,h2{font-family:var(--f-head);letter-spacing:-.025em}
   <!-- 1 reveal -->
   <section class="scene" id="s1" data-in="10.4" data-out="17.8">
     <img class="abs logo" src="../../brand/Really_Wise_Logo_balanced.svg" alt="ReallyWise" data-in="10.7" data-fx="up">
-    <div class="abs kicker" data-in="11.0" data-fx="up">Meet Realisa</div>
+    <div class="abs kicker" data-in="11" data-fx="up">Meet Realisa</div>
     <h1 class="abs" data-in="11.3" data-fx="up" data-d="0.7">An AI expert on every listing. <em>Working 24/7.</em></h1>
     <div class="abs chips">
-      <span class="chip" data-in="14.0" data-fx="pop"><i>●</i>Instant answers</span>
+      <span class="chip" data-in="14" data-fx="pop"><i>●</i>Instant answers</span>
       <span class="chip" data-in="14.3" data-fx="pop"><i>●</i>Booked viewings</span>
       <span class="chip" data-in="14.6" data-fx="pop"><i>●</i>Qualified leads</span>
     </div>
-    <div class="phone" style="left:1330px;top:110px" data-in="11.0" data-fx="tilt" data-d="0.9"><div class="scr" style="background-image:url(shots/phone-start.jpg)"></div></div>
+    <div class="phone" style="left:1330px;top:110px" data-in="11" data-fx="tilt" data-d="0.9"><div class="scr" style="background-image:url(shots/phone-start.jpg)"></div></div>
+  </section>
+
+  <!-- 1b share: how buyers reach Realisa (adapted from the lead capture video) -->
+  <section class="scene" id="sShare" data-in="17.8" data-out="29.8">
+    <div class="abs head">
+      <div class="num" data-in="18.0" data-fx="up">Everywhere buyers look</div>
+      <h2 class="h2" data-words="18.3">Put Realisa <em>everywhere buyers already are.</em></h2>
+    </div>
+
+    <!-- 1 yard sign -->
+    <div class="abs tile" style="left:110px;top:222px" data-in="20.4" data-fx="zoom" data-d="0.6">
+      <div class="mock">
+        <div class="photo" style="background-image:url(../../uploads/property-123-main.jpg);background-position:30% 60%"></div>
+        <div class="sign" style="left:330px;top:22px;width:180px;height:228px">
+          <div class="post"></div><div class="arm"></div>
+          <div class="panel"><div class="fs" style="font-size:17px;padding:5px 0">FOR SALE</div><div class="ad" style="font-size:11.5px;padding:5px 4px">123 Main Street<br><span style="font-weight:500">3 bd · 2.5 ba</span></div></div>
+          <div class="rider" style="top:106px;height:104px;padding:6px"><div class="qr" style="width:62px;height:62px"></div><div class="t" style="font-size:11px;margin-top:5px">Scan to ask AI<br>about this home</div></div>
+        </div>
+        <div class="abs plus" data-in="21" data-fx="pop">+ Lead</div>
+      </div>
+      <div class="cap"><b>Yard sign rider <span class="tag">QR</span></b><p>Drive-by buyers scan at the curb, even at 9 PM on a Sunday.</p></div>
+      <div class="abs ring" data-in="20.4" data-out="21.4"></div>
+    </div>
+
+    <!-- 2 open house -->
+    <div class="abs tile" style="left:690px;top:222px" data-in="21.35" data-fx="zoom" data-d="0.6">
+      <div class="mock">
+        <div class="photo" style="background-image:url(../../uploads/property-123-main-living.jpg);filter:brightness(.8)"></div>
+        <div class="abs" style="left:170px;top:22px;width:200px;height:216px;background:#fff;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.35);text-align:center;padding:12px 12px 0">
+          <div style="font-family:var(--f-head);font-weight:800;font-size:19px;color:var(--navy-900)">OPEN HOUSE</div>
+          <div style="font-size:13px;color:var(--ink-2);font-weight:700">Sat, 1–4 PM</div>
+          <div class="qr" style="width:96px;height:96px;margin:10px auto 8px"></div>
+          <div style="font-size:12.5px;line-height:1.25;color:var(--navy-900);font-weight:700">Scan to sign in<br>and ask anything</div>
+        </div>
+        <div class="abs plus" data-in="21.95" data-fx="pop">+ Lead</div>
+      </div>
+      <div class="cap"><b>Open house <span class="tag">QR</span></b><p>Replace the paper sign-in sheet. Every visitor leaves a real contact.</p></div>
+      <div class="abs ring" data-in="21.35" data-out="22.35"></div>
+    </div>
+
+    <!-- 3 social -->
+    <div class="abs tile" style="left:1270px;top:222px" data-in="22.3" data-fx="zoom" data-d="0.6">
+      <div class="mock" style="background:linear-gradient(135deg,#e4e9f3,#f6f2ea)">
+        <div class="abs" style="left:150px;top:12px;width:240px;height:212px;background:#fff;border-radius:16px;box-shadow:0 12px 30px rgba(1,41,118,.18);overflow:hidden">
+          <div style="display:flex;align-items:center;gap:8px;padding:9px 11px;font-size:12.5px;font-weight:700"><span style="width:24px;height:24px;border-radius:50%;background:var(--navy-900);display:inline-block"></span>yourname.realty</div>
+          <div style="position:relative;height:118px;background:url(../../uploads/property-123-main-kitchen.jpg) center/cover">
+            <div class="abs" style="left:50%;bottom:12px;transform:translateX(-50%);background:#fff;color:var(--navy-700);font-weight:800;font-size:12px;padding:6px 11px;border-radius:9px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.25)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="vertical-align:-1px"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>
+              ASK AI ABOUT 123 MAIN</div>
+          </div>
+          <div style="padding:8px 11px;font-size:12px;line-height:1.35;color:var(--ink-2)"><b style="color:var(--ink)">Just listed in Austin.</b> Ask our AI anything, link in bio.</div>
+        </div>
+        <div class="abs plus" data-in="22.9" data-fx="pop">+ Lead</div>
+      </div>
+      <div class="cap"><b>Social posts and stories <span class="tag">LINK</span></b><p>A link in bio or a story sticker turns scrollers into conversations.</p></div>
+      <div class="abs ring" data-in="22.3" data-out="23.3"></div>
+    </div>
+
+    <!-- 4 sms / email -->
+    <div class="abs tile" style="left:110px;top:598px" data-in="23.25" data-fx="zoom" data-d="0.6">
+      <div class="mock" style="background:var(--navy-100)">
+        <div class="abs" style="left:120px;top:14px;width:300px">
+          <div style="margin-left:auto;width:250px;background:var(--navy-900);color:#fff;font-size:13px;line-height:1.4;padding:10px 12px;border-radius:16px 16px 5px 16px">Hi Sam! New listing you might love. Ask the AI anything, day or night:</div>
+          <div style="margin:6px 0 0 auto;width:250px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(1,41,118,.12)">
+            <div style="height:60px;background:url(../../uploads/property-123-main.jpg) center/cover"></div>
+            <div style="padding:7px 10px;font-size:12.5px"><b style="display:block;color:var(--ink)">123 Main Street · $895,000</b><span class="mono" style="color:var(--muted);font-size:11.5px">reallywise.ai/l/123-main</span></div>
+          </div>
+          <div style="margin-top:8px;width:180px;background:#fff;font-size:13px;padding:9px 12px;border-radius:16px 16px 16px 5px;color:var(--ink)">Ooh, opening it now!</div>
+        </div>
+        <div class="abs plus" data-in="23.85" data-fx="pop">+ Lead</div>
+      </div>
+      <div class="cap"><b>Text and email blasts <span class="tag">LINK</span></b><p>Send one link to your sphere. Every click is tracked back to you.</p></div>
+      <div class="abs ring" data-in="23.25" data-out="24.25"></div>
+    </div>
+
+    <!-- 5 postcard -->
+    <div class="abs tile" style="left:690px;top:598px" data-in="24.2" data-fx="zoom" data-d="0.6">
+      <div class="mock" style="background:var(--sand-100)">
+        <div class="abs" style="left:60px;top:34px;width:420px;height:190px;background:#fff;border-radius:8px;box-shadow:0 14px 30px rgba(60,40,10,.2);transform:rotate(-3deg);display:flex;overflow:hidden">
+          <div style="width:52%;background:url(../../uploads/property-123-main-backyard.jpg) center/cover"></div>
+          <div style="flex:1;padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+            <div><div style="font-family:var(--f-head);font-weight:800;font-size:20px;color:var(--navy-900)">JUST LISTED</div><div style="font-size:12.5px;color:var(--ink-2)">123 Main Street · $895,000</div></div>
+            <div style="display:flex;gap:10px;align-items:center"><div class="qr" style="width:66px;height:66px"></div><div style="font-size:11.5px;font-weight:700;color:var(--navy-900);line-height:1.25">Scan for a 24/7<br>AI home expert</div></div>
+          </div>
+        </div>
+        <div class="abs plus" data-in="24.8" data-fx="pop">+ Lead</div>
+      </div>
+      <div class="cap"><b>Just Listed postcards <span class="tag">QR</span></b><p>Direct mail that finally shows you who responded.</p></div>
+      <div class="abs ring" data-in="24.2" data-out="25.2"></div>
+    </div>
+
+    <!-- 6 website -->
+    <div class="abs tile" style="left:1270px;top:598px" data-in="25.15" data-fx="zoom" data-d="0.6">
+      <div class="mock" style="background:linear-gradient(135deg,#f4f6fb,#e4e9f3)">
+        <div class="abs" style="left:40px;top:22px;width:460px;height:210px;background:#fff;border-radius:12px;box-shadow:0 12px 28px rgba(1,41,118,.14);overflow:hidden">
+          <div style="height:30px;background:#eef1f8;display:flex;align-items:center;gap:6px;padding:0 10px"><i style="width:9px;height:9px;border-radius:50%;background:#f26b5b"></i><i style="width:9px;height:9px;border-radius:50%;background:#f5bf4f"></i><i style="width:9px;height:9px;border-radius:50%;background:#61c554"></i><span class="mono" style="margin-left:10px;font-size:11px;color:var(--muted);background:#fff;padding:2px 10px;border-radius:6px">yourbrokerage.com/listings/123-main</span></div>
+          <div style="display:flex;gap:14px;padding:14px">
+            <div style="width:200px;height:140px;border-radius:8px;background:url(../../uploads/property-123-main.jpg) center/cover"></div>
+            <div style="flex:1"><div style="font-family:var(--f-head);font-weight:800;font-size:17px;color:var(--navy-900)">123 Main Street</div><div class="mono" style="font-size:14px;margin-top:2px">$895,000</div><div style="font-size:12px;color:var(--muted);margin-top:4px">3 bd · 2.5 ba · 2,104 sq ft</div>
+              <div style="margin-top:14px;background:var(--navy-900);color:#fff;font-size:12.5px;font-weight:700;padding:9px 10px;border-radius:9px;display:flex;gap:7px;align-items:center"><img src="../../brand/reallywise-app-icon.svg" style="width:18px;height:18px;border-radius:5px" alt="">Ask AI about this home</div>
+            </div>
+          </div>
+        </div>
+        <div class="abs plus" data-in="25.75" data-fx="pop">+ Lead</div>
+      </div>
+      <div class="cap"><b>Your website and listing pages <span class="tag">LINK</span></b><p>Add an "Ask AI" button anywhere the listing lives.</p></div>
+      <div class="abs ring" data-in="25.15" data-out="26.15"></div>
+    </div>
+    <div class="abs scanDim" data-in="27.0" data-fx="fade" data-d="0.4"></div>
+    <div class="abs scanCard" data-in="27.2" data-fx="pop" data-d="0.6">
+      <div class="qr"></div>
+      <div><b>Buyers scan.</b><span>No app, no sign-up.</span></div>
+    </div>
   </section>
 
   <!-- 2 instant answers -->
-  <section class="scene" id="s2" data-in="17.8" data-out="27.8">
-    <div class="copy"><div class="num" data-in="18.1" data-fx="left">Answers every buyer</div>
-      <h2 class="h2" data-words="18.3">Instant answers. <em>Day or night.</em></h2>
-      <p class="lead" data-in="19.2" data-fx="up">Accurate answers, grounded in your disclosures, inspection report and HOA docs. No guessing.</p></div>
-    <div class="frame" data-in="18.0" data-fx="tilt" data-d="0.9">
+  <section class="scene" id="s2" data-in="29.8" data-out="39.8">
+    <div class="copy"><div class="num" data-in="30.1" data-fx="left">Answers every buyer</div>
+      <h2 class="h2" data-words="30.3">Instant answers. <em>Day or night.</em></h2>
+      <p class="lead" data-in="31.2" data-fx="up">Accurate answers, grounded in your disclosures, inspection report and HOA docs. No guessing.</p></div>
+    <div class="frame" data-in="30" data-fx="tilt" data-d="0.9">
       <div class="bar"><i></i><i></i><i></i><span>reallywise.ai/l/123-main</span></div>
-      <div class="vp"><div class="shot" data-shot="buyer-issues" data-cam='[[18.0,0,0,1440,900]]'></div><div class="dim"></div></div>
+      <div class="vp"><div class="shot" data-shot="buyer-issues" data-cam='[[30.0,0,0,1440,900]]'></div><div class="dim"></div></div>
     </div>
-    <div class="lift" data-crop="buyer-issues|405,350,600,72" data-w="760" data-at="1300,720" data-in="22.6" data-fx="lift" data-d="0.6"></div>
-    <div class="callout" style="left:610px;top:830px" data-in="20.0" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div>Online, replies instantly<small>Every buyer gets a private chat</small></div></div>
-    <div class="callout" style="left:1360px;top:118px" data-in="23.2" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div>Grounded in the listing documents<small>Accurate answers, never guesses</small></div></div>
+    <div class="lift" data-crop="buyer-issues|405,350,600,72" data-w="760" data-at="1300,720" data-in="34.6" data-fx="lift" data-d="0.6"></div>
+    <div class="callout" style="left:610px;top:830px" data-in="32" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div>Online, replies instantly<small>Every buyer gets a private chat</small></div></div>
+    <div class="callout" style="left:1360px;top:118px" data-in="35.2" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div>Grounded in the listing documents<small>Accurate answers, never guesses</small></div></div>
   </section>
 
   <!-- 3 booked viewings -->
-  <section class="scene" id="s3" data-in="27.8" data-out="37.0">
-    <div class="copy"><div class="num" data-in="28.1" data-fx="left">Books the viewing</div>
-      <h2 class="h2" data-words="28.3">Questions become <em>booked viewings.</em></h2>
-      <p class="lead" data-in="29.2" data-fx="up">When a buyer is ready, it books a private showing and sends you the lead on the spot.</p></div>
-    <div class="frame" data-in="28.0" data-fx="tilt" data-d="0.9">
+  <section class="scene" id="s3" data-in="39.8" data-out="49">
+    <div class="copy"><div class="num" data-in="40.1" data-fx="left">Books the viewing</div>
+      <h2 class="h2" data-words="40.3">Questions become <em>booked viewings.</em></h2>
+      <p class="lead" data-in="41.2" data-fx="up">When a buyer is ready, it books a private showing and sends you the lead on the spot.</p></div>
+    <div class="frame" data-in="40" data-fx="tilt" data-d="0.9">
       <div class="bar"><i></i><i></i><i></i><span>reallywise.ai/l/123-main</span></div>
       <div class="vp">
-        <div class="shot" data-shot="buyer-booked" data-cam='[[28.0,0,0,1440,900]]' data-out="32.6" data-od="0.3"></div>
-        <div class="shot" data-shot="buyer-lead-toast" data-in="32.6" data-fx="fade" data-d="0.3" data-cam='[[32.6,0,0,1440,900]]'></div>
+        <div class="shot" data-shot="buyer-booked" data-cam='[[40.0,0,0,1440,900]]' data-out="44.6" data-od="0.3"></div>
+        <div class="shot" data-shot="buyer-lead-toast" data-in="44.6" data-fx="fade" data-d="0.3" data-cam='[[44.6,0,0,1440,900]]'></div>
         <div class="dim"></div>
       </div>
     </div>
-    <div class="lift" data-crop="buyer-booked|380,280,445,120" data-w="640" data-at="1200,690" data-in="30.4" data-out="32.4" data-fx="lift" data-d="0.6"></div>
-    <div class="lift" data-crop="buyer-lead-toast|1128,40,300,108" data-w="620" data-at="1300,520" data-in="33.4" data-fx="lift" data-d="0.6"></div>
-    <div class="callout" style="left:610px;top:830px" data-in="34.2" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span><div>The lead lands on your phone<small>"New lead: ready to tour"</small></div></div>
+    <div class="lift" data-crop="buyer-booked|380,280,445,120" data-w="640" data-at="1200,690" data-in="42.4" data-out="44.4" data-fx="lift" data-d="0.6"></div>
+    <div class="lift" data-crop="buyer-lead-toast|1128,40,300,108" data-w="620" data-at="1300,520" data-in="45.4" data-fx="lift" data-d="0.6"></div>
+    <div class="callout" style="left:610px;top:830px" data-in="46.2" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></span><div>The lead lands on your phone<small>"New lead: ready to tour"</small></div></div>
   </section>
 
   <!-- 4 inbox -->
-  <section class="scene" id="s4" data-in="37.0" data-out="46.0">
-    <div class="copy"><div class="num" data-in="37.3" data-fx="left">Qualifies every lead</div>
-      <h2 class="h2" data-words="37.5">Know who's <em>serious.</em></h2>
-      <p class="lead" data-in="38.3" data-fx="up">Every chat lands in one inbox, with how close each buyer is and what they want.</p></div>
-    <div class="frame" data-in="37.2" data-fx="tilt" data-d="0.9">
+  <section class="scene" id="s4" data-in="49" data-out="58">
+    <div class="copy"><div class="num" data-in="49.3" data-fx="left">Qualifies every lead</div>
+      <h2 class="h2" data-words="49.5">Know who's <em>serious.</em></h2>
+      <p class="lead" data-in="50.3" data-fx="up">Every chat lands in one inbox, with how close each buyer is and what they want.</p></div>
+    <div class="frame" data-in="49.2" data-fx="tilt" data-d="0.9">
       <div class="bar"><i></i><i></i><i></i><span>app.reallywise.ai/chats</span></div>
-      <div class="vp"><div class="shot" data-shot="admin-chat" data-cam='[[37.2,0,0,1440,900]]'></div><div class="dim"></div></div>
+      <div class="vp"><div class="shot" data-shot="admin-chat" data-cam='[[49.2,0,0,1440,900]]'></div><div class="dim"></div></div>
     </div>
-    <div class="lift" data-crop="admin-chat|244,212,316,72" data-w="600" data-at="1250,560" data-in="39.0" data-fx="lift" data-d="0.6"></div>
-    <div class="lift" data-crop="admin-chat|1146,458,290,170" data-w="440" data-at="1340,820" data-in="40.8" data-fx="lift" data-d="0.6"></div>
-    <div class="callout" style="left:610px;top:830px" data-in="42.0" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg></span><div>Ready to tour · Wants to talk · Exploring<small>The ones who need you come first</small></div></div>
+    <div class="lift" data-crop="admin-chat|244,212,316,72" data-w="600" data-at="1250,560" data-in="51" data-fx="lift" data-d="0.6"></div>
+    <div class="lift" data-crop="admin-chat|1146,458,290,170" data-w="440" data-at="1340,820" data-in="52.8" data-fx="lift" data-d="0.6"></div>
+    <div class="callout" style="left:610px;top:830px" data-in="54" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg></span><div>Ready to tour · Wants to talk · Exploring<small>The ones who need you come first</small></div></div>
   </section>
 
   <!-- 5 Realisa -->
-  <section class="scene" id="s5" data-in="46.0" data-out="55.6">
-    <div class="copy"><div class="num" data-in="46.3" data-fx="left">Your AI assistant</div>
-      <h2 class="h2" data-words="46.5">Realisa works <em>for you, too.</em></h2>
-      <p class="lead" data-in="47.2" data-fx="up">It tells you which buyers need you, plans your day, and drafts your replies to buyers.</p></div>
-    <div class="frame" data-in="46.2" data-fx="tilt" data-d="0.9">
+  <section class="scene" id="s5" data-in="58" data-out="67.6">
+    <div class="copy"><div class="num" data-in="58.3" data-fx="left">Your AI assistant</div>
+      <h2 class="h2" data-words="58.5">Realisa works <em>for you, too.</em></h2>
+      <p class="lead" data-in="59.2" data-fx="up">It tells you which buyers need you, plans your day, and drafts your replies to buyers.</p></div>
+    <div class="frame" data-in="58.2" data-fx="tilt" data-d="0.9">
       <div class="bar"><i></i><i></i><i></i><span>app.reallywise.ai/assistant</span></div>
-      <div class="vp"><div class="shot" data-shot="dash-realisa" data-cam='[[46.2,0,0,1440,900]]'></div><div class="dim"></div></div>
+      <div class="vp"><div class="shot" data-shot="dash-realisa" data-cam='[[58.2,0,0,1440,900]]'></div><div class="dim"></div></div>
     </div>
-    <div class="lift" data-crop="dash-realisa|300,132,700,62" data-w="820" data-at="1258,520" data-in="48.0" data-fx="lift" data-d="0.6"></div>
-    <div class="lift" data-crop="dash-realisa|305,215,730,140" data-w="760" data-at="1258,640" data-in="50.6" data-fx="lift" data-d="0.6"></div>
+    <div class="lift" data-crop="dash-realisa|300,132,700,62" data-w="820" data-at="1258,520" data-in="60" data-fx="lift" data-d="0.6"></div>
+    <div class="lift" data-crop="dash-realisa|305,215,730,140" data-w="760" data-at="1258,640" data-in="62.6" data-fx="lift" data-d="0.6"></div>
   </section>
 
   <!-- 6 live in a minute -->
-  <section class="scene" id="s6" data-in="55.6" data-out="66.6">
-    <div class="copy"><div class="num" data-in="55.9" data-fx="left">Set up in a minute</div>
-      <h2 class="h2" data-words="56.1">Paste a link. <em>You're live.</em></h2>
-      <p class="lead" data-in="57.0" data-fx="up">No setup, no upload. Get a QR code for your yard sign, flyers and open house.</p></div>
-    <div class="frame" data-in="55.8" data-fx="tilt" data-d="0.9">
+  <section class="scene" id="s6" data-in="67.6" data-out="78.6">
+    <div class="copy"><div class="num" data-in="67.9" data-fx="left">Set up in a minute</div>
+      <h2 class="h2" data-words="68.1">Paste a link. <em>You're live.</em></h2>
+      <p class="lead" data-in="69" data-fx="up">No setup, no upload. Get a QR code for your yard sign, flyers and open house.</p></div>
+    <div class="frame" data-in="67.8" data-fx="tilt" data-d="0.9">
       <div class="bar"><i></i><i></i><i></i><span>reallywise.ai</span></div>
       <div class="vp">
-        <div class="shot" data-shot="landing-paste" data-cam='[[55.8,0,0,1440,900]]' data-out="60.4" data-od="0.3"></div>
-        <div class="shot" data-shot="landing-live" data-in="60.4" data-fx="fade" data-d="0.3" data-cam='[[60.4,0,0,1440,900]]'></div>
+        <div class="shot" data-shot="landing-paste" data-cam='[[67.8,0,0,1440,900]]' data-out="72.4" data-od="0.3"></div>
+        <div class="shot" data-shot="landing-live" data-in="72.4" data-fx="fade" data-d="0.3" data-cam='[[72.4,0,0,1440,900]]'></div>
         <div class="dim"></div>
       </div>
     </div>
-    <div class="lift" data-crop="landing-live|186,618,580,190" data-w="760" data-at="1440,470" data-in="61.4" data-fx="lift" data-d="0.6"></div>
-    <div class="callout" style="left:610px;top:830px" data-in="58.4" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><div>Under a minute<small>From listing link to live page</small></div></div>
+    <div class="lift" data-crop="landing-live|186,618,580,190" data-w="760" data-at="1440,470" data-in="73.4" data-fx="lift" data-d="0.6"></div>
+    <div class="callout" style="left:610px;top:830px" data-in="70.4" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><div>Under a minute<small>From listing link to live page</small></div></div>
   </section>
 
   <!-- 7 insights -->
-  <section class="scene" id="s7" data-in="66.6" data-out="74.6">
-    <div class="copy"><div class="num" data-in="66.9" data-fx="left">Measures every channel</div>
-      <h2 class="h2" data-words="67.1">See what <em>brings buyers.</em></h2>
-      <p class="lead" data-in="67.9" data-fx="up">Every scan and click is tracked, from yard sign to Instagram.</p></div>
-    <div class="frame" data-in="66.8" data-fx="tilt" data-d="0.9">
+  <section class="scene" id="s7" data-in="78.6" data-out="86.6">
+    <div class="copy"><div class="num" data-in="78.9" data-fx="left">Measures every channel</div>
+      <h2 class="h2" data-words="79.1">See what <em>brings buyers.</em></h2>
+      <p class="lead" data-in="79.9" data-fx="up">Every scan and click is tracked, from yard sign to Instagram.</p></div>
+    <div class="frame" data-in="78.8" data-fx="tilt" data-d="0.9">
       <div class="bar"><i></i><i></i><i></i><span>app.reallywise.ai/insights</span></div>
-      <div class="vp"><div class="shot" data-shot="dash-insights" data-cam='[[66.8,0,0,1440,900]]'></div><div class="dim"></div></div>
+      <div class="vp"><div class="shot" data-shot="dash-insights" data-cam='[[78.8,0,0,1440,900]]'></div><div class="dim"></div></div>
       <span class="demo">Demo account</span>
     </div>
-    <div class="lift" data-crop="dash-insights|300,320,960,90" data-w="900" data-at="1258,640" data-in="68.6" data-fx="lift" data-d="0.6"></div>
-    <div class="lift" data-crop="dash-insights|290,430,1100,125" data-w="940" data-at="1258,790" data-in="70.0" data-fx="lift" data-d="0.6"></div>
+    <div class="lift" data-crop="dash-insights|300,320,960,90" data-w="900" data-at="1258,640" data-in="80.6" data-fx="lift" data-d="0.6"></div>
+    <div class="lift" data-crop="dash-insights|290,430,1100,125" data-w="940" data-at="1258,790" data-in="82" data-fx="lift" data-d="0.6"></div>
   </section>
 
   <!-- 8 sellers -->
-  <section class="scene" id="s8" data-in="74.6" data-out="83.6">
-    <div class="copy"><div class="num" data-in="74.9" data-fx="left">Wins listings</div>
-      <h2 class="h2" data-words="75.1">Win your <em>next listing.</em></h2>
-      <p class="lead" data-in="75.9" data-fx="up">Weekly seller reports show real buyer interest. Counts only, never buyer names.</p></div>
-    <div class="frame" data-in="74.8" data-fx="tilt" data-d="0.9">
+  <section class="scene" id="s8" data-in="86.6" data-out="95.6">
+    <div class="copy"><div class="num" data-in="86.9" data-fx="left">Wins listings</div>
+      <h2 class="h2" data-words="87.1">Win your <em>next listing.</em></h2>
+      <p class="lead" data-in="87.9" data-fx="up">Weekly seller reports show real buyer interest. Counts only, never buyer names.</p></div>
+    <div class="frame" data-in="86.8" data-fx="tilt" data-d="0.9">
       <div class="bar"><i></i><i></i><i></i><span>app.reallywise.ai/listings/1482-elm-ct/report</span></div>
-      <div class="vp"><div class="shot" data-shot="dash-seller-report" data-cam='[[74.8,0,0,1440,900]]'></div><div class="dim"></div></div>
+      <div class="vp"><div class="shot" data-shot="dash-seller-report" data-cam='[[86.8,0,0,1440,900]]'></div><div class="dim"></div></div>
       <span class="demo">Demo account</span>
     </div>
-    <div class="lift" data-crop="dash-seller-report|510,360,646,244" data-w="600" data-at="1350,330" data-in="78.0" data-fx="lift" data-d="0.6"></div>
-    <div class="callout" style="left:610px;top:830px" data-in="80.0" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div>Counts only<small>No buyer names, contacts or questions</small></div></div>
+    <div class="lift" data-crop="dash-seller-report|510,360,646,244" data-w="600" data-at="1350,330" data-in="90" data-fx="lift" data-d="0.6"></div>
+    <div class="callout" style="left:610px;top:830px" data-in="92" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div>Counts only<small>No buyer names, contacts or questions</small></div></div>
   </section>
 
   <!-- 9 control -->
-  <section class="scene" id="s9" data-in="83.6" data-out="93.0">
-    <div class="copy"><div class="num" data-in="83.9" data-fx="left">You stay in control</div>
-      <h2 class="h2" data-words="84.1">Your facts. <em>Your call.</em></h2>
-      <p class="lead" data-in="84.9" data-fx="up">It answers only from facts you approve, each linked to its source. Step in any time.</p></div>
-    <div class="frame" data-in="83.8" data-fx="tilt" data-d="0.9">
+  <section class="scene" id="s9" data-in="95.6" data-out="105">
+    <div class="copy"><div class="num" data-in="95.9" data-fx="left">You stay in control</div>
+      <h2 class="h2" data-words="96.1">Your facts. <em>Your call.</em></h2>
+      <p class="lead" data-in="96.9" data-fx="up">It answers only from facts you approve, each linked to its source. Step in any time.</p></div>
+    <div class="frame" data-in="95.8" data-fx="tilt" data-d="0.9">
       <div class="bar"><i></i><i></i><i></i><span>app.reallywise.ai/listings/1482-elm-ct/knowledge</span></div>
-      <div class="vp"><div class="shot" data-shot="dash-knowledge" data-cam='[[83.8,0,0,1440,900]]'></div><div class="dim"></div></div>
+      <div class="vp"><div class="shot" data-shot="dash-knowledge" data-cam='[[95.8,0,0,1440,900]]'></div><div class="dim"></div></div>
     </div>
-    <div class="lift" data-crop="dash-knowledge|490,412,700,190" data-w="820" data-at="1258,330" data-in="87.0" data-fx="lift" data-d="0.6"></div>
-    <div class="callout" style="left:610px;top:830px" data-in="88.2" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div>Approve · Edit · Retract<small>Nothing reaches buyers without you</small></div></div>
+    <div class="lift" data-crop="dash-knowledge|490,412,700,190" data-w="820" data-at="1258,330" data-in="99" data-fx="lift" data-d="0.6"></div>
+    <div class="callout" style="left:610px;top:830px" data-in="100.2" data-fx="pop"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><div>Approve · Edit · Retract<small>Nothing reaches buyers without you</small></div></div>
   </section>
 
   <!-- 10 outro -->
-  <section class="scene" id="s10" data-in="93.0" data-d="0.6">
+  <section class="scene" id="s10" data-in="105" data-d="0.6">
     <div class="abs lines">
-      <h1 data-in="93.4" data-fx="up">A scan starts the conversation.</h1>
-      <h1 data-in="95.8" data-fx="up"><em>Realisa turns it into a booked viewing.</em></h1>
+      <h1 data-in="105.4" data-fx="up">A scan starts the conversation.</h1>
+      <h1 data-in="107.8" data-fx="up"><em>Realisa turns it into a booked viewing.</em></h1>
     </div>
-    <img class="abs logo" src="../../brand/Really_Wise_Logo_balanced.svg" alt="ReallyWise" data-in="97.8" data-fx="up">
-    <div class="abs tagline" data-in="98.2" data-fx="up">Realisa, your 24/7 AI expert on every listing</div>
-    <div class="abs cta" data-in="99.0" data-fx="pop" data-d="0.6"><span>Try ReallyWise free at ReallyWise.ai<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <img class="abs logo" src="../../brand/Really_Wise_Logo_balanced.svg" alt="ReallyWise" data-in="109.8" data-fx="up">
+    <div class="abs tagline" data-in="110.2" data-fx="up">Realisa, your 24/7 AI expert on every listing</div>
+    <div class="abs cta" data-in="111" data-fx="pop" data-d="0.6"><span>Try ReallyWise free at ReallyWise.ai<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
   </section>
 
-  <img id="cornerLogo" src="../../brand/Really_Wise_Logo_balanced.svg" alt="ReallyWise" data-in="17.8" data-out="92.6" data-fx="fade">
+  <img id="cornerLogo" src="../../brand/Really_Wise_Logo_balanced.svg" alt="ReallyWise" data-in="17.8" data-out="104.6" data-fx="fade">
   <div id="prog"></div>
   <div id="subs"><span></span></div>
 </div>
@@ -248,7 +391,10 @@ h1,h2{font-family:var(--f-head);letter-spacing:-.025em}
 <script src="subtitles.js" onerror="void 0"></script>
 <script src="shots/regions.js"></script>
 <script>
-const PAGE_W = 1440, PAGE_H = 900, VW = 1162, VH = 726, K = VW / PAGE_W, TOTAL = 105;
+const QR_D = 'M0 0.5h7m2 0h1m1 0h1m2 0h1m2 0h2m2 0h2m1 0h1m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h1m2 0h7m1 0h2m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m4 0h3m2 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m4 0h7m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m5 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m2 0h1m1 0h1m4 0h5m3 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 7.5h1m4 0h3m1 0h2m1 0h3M2 8.5h1m2 0h6m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h5M3 9.5h2m2 0h5m1 0h1m1 0h4m1 0h4m1 0h3m1 0h1m2 0h1M1 10.5h3m1 0h2m2 0h1m3 0h2m1 0h1m3 0h1m2 0h2m2 0h2m1 0h1m1 0h1M2 11.5h1m2 0h1m4 0h2m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m2 0h1m4 0h1M0 12.5h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h2m4 0h3m4 0h2m1 0h1m1 0h2M0 13.5h1m2 0h1m5 0h1m2 0h1m4 0h1m2 0h2m1 0h2m1 0h2m4 0h1M0 14.5h1m1 0h1m3 0h1m3 0h2m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1m2 0h1m3 0h1M0 15.5h1m1 0h2m4 0h7m5 0h1m1 0h1m2 0h1m1 0h2M0 16.5h4m2 0h2m2 0h2m1 0h1m2 0h2m1 0h1m2 0h1m2 0h3m1 0h1m1 0h2M0 17.5h1m1 0h1m6 0h4m5 0h1m2 0h1m1 0h1m2 0h2m2 0h3M1 18.5h2m2 0h2m2 0h5m3 0h7m1 0h2m1 0h5M0 19.5h1m2 0h1m1 0h1m3 0h2m3 0h2m3 0h1m2 0h2m1 0h1m3 0h1m2 0h1M2 20.5h1m1 0h4m2 0h4m2 0h4m3 0h2m1 0h2m3 0h2M2 21.5h4m1 0h1m2 0h1m1 0h1m2 0h2m1 0h3m1 0h3m1 0h2m1 0h1m2 0h1M0 22.5h4m2 0h2m4 0h1m2 0h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h1m1 0h1M5 23.5h1m1 0h1m1 0h4m1 0h1m5 0h1m1 0h1m6 0h1m1 0h2M0 24.5h2m1 0h2m1 0h1m1 0h2m3 0h2m1 0h1m5 0h1m1 0h6m1 0h2M8 25.5h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m3 0h5M0 26.5h7m1 0h2m1 0h4m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m2 0h1M0 27.5h1m5 0h1m1 0h1m2 0h1m3 0h1m2 0h1m3 0h3m3 0h2m1 0h2M0 28.5h1m1 0h3m1 0h1m5 0h2m1 0h2m4 0h9M0 29.5h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h4m1 0h1m2 0h4m1 0h4m1 0h1M0 30.5h1m1 0h3m1 0h1m1 0h2m1 0h1m5 0h1m3 0h1m6 0h1m1 0h3M0 31.5h1m5 0h1m2 0h1m1 0h1m3 0h5m2 0h5m2 0h1M0 32.5h7m2 0h1m4 0h2m3 0h4m1 0h3m1 0h2m2 0h1';
+const qrSvg = '<svg viewBox="-2 -2 37 37" shape-rendering="crispEdges"><path stroke="currentColor" d="' + QR_D + '"/></svg>';
+document.querySelectorAll('.qr').forEach(q => q.innerHTML = qrSvg);
+const PAGE_W = 1440, PAGE_H = 900, VW = 1162, VH = 726, K = VW / PAGE_W, TOTAL = 117;
 document.querySelectorAll('.shot').forEach(s => { s.style.backgroundImage = `url(shots/${s.dataset.shot}.jpg)`; });
 
 // headlines appear word by word
@@ -320,7 +466,7 @@ const cl = v => Math.min(1, Math.max(0, v));
 const SCENES = [...document.querySelectorAll('section.scene')];
 window.VIDEO = {
   duration: TOTAL,
-  hideSubsAfter: 93.0,
+  hideSubsAfter: 105.0,
   onSeek(t) {
     for (const c of CAMS) {
       const ks = c.keys; let i = 0; while (i < ks.length - 1 && t >= ks[i + 1][0]) i++;

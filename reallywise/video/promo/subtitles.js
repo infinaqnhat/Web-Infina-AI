@@ -18,64 +18,79 @@ window.SUBTITLES = [
  ],
  [
   17.94,
-  25.12,
+  21.33,
+  "Put Realisa everywhere buyers already are."
+ ],
+ [
+  21.48,
+  28.59,
+  "On the yard sign, at the open house, in social posts, texts and emails, postcards, and on your website."
+ ],
+ [
+  28.74,
+  32.67,
+  "Buyers scan. No app, no sign-up."
+ ],
+ [
+  32.82,
+  40.0,
   "It answers every buyer instantly, day or night, straight from your disclosures, inspection report, and HOA docs."
  ],
  [
-  25.27,
-  29.17,
+  40.15,
+  44.05,
   "So every answer is accurate, never a guess."
  ],
  [
-  29.32,
-  34.55,
+  44.2,
+  49.43,
   "When a buyer is ready, Realisa books the viewing, and sends you the lead on the spot."
  ],
  [
-  34.7,
-  40.57,
+  49.58,
+  55.45,
   "Every chat lands in one inbox, so you know exactly who's serious, and what they want."
  ],
  [
-  40.72,
-  47.81,
+  55.6,
+  62.69,
   "And Realisa works for you, too. It tells you which buyers need you, plans your day, and drafts your replies to buyers."
  ],
  [
-  47.96,
-  56.08,
+  62.84,
+  70.96,
   "Getting started? Just paste your listing link. You're live in under a minute, with a QR code for your yard sign, flyers, and open house."
  ],
  [
-  56.23,
-  59.89,
+  71.11,
+  74.77,
   "Every scan and click is tracked, so you see what brings buyers."
  ],
  [
-  60.04,
-  65.49,
+  74.92,
+  80.37,
   "Weekly seller reports show real buyer interest. That's how you win your next listing."
  ],
  [
-  65.64,
-  72.91,
+  80.52,
+  87.79,
   "And you stay in control. It answers only from facts you approve, and you can step in any time."
  ],
  [
-  73.06,
-  75.81,
+  87.94,
+  90.69,
   "A scan starts the conversation."
  ],
  [
-  75.96,
-  79.19,
+  90.84,
+  94.07,
   "Realisa turns it into a booked viewing."
  ],
  [
-  79.34,
-  83.07,
+  94.22,
+  97.95,
   "Try ReallyWise free at ReallyWise.ai."
  ]
 ];
-window.TIMEWARP = [[0, 0], [0.4, 0.45], [6.6, 7.97], [10.8, 10.62], [18.2, 17.941], [22.8, 25.271], [28.2, 29.321], [37.4, 34.701], [46.4, 40.721], [56.0, 47.961], [67.0, 56.231], [75.0, 60.041], [84.0, 65.641], [93.4, 73.061], [95.8, 75.961], [99.0, 79.341], [105, 85.97]];
-window.VO_DURATION = 85.97;
+window.TIMEWARP = [[0, 0], [0.4, 0.45], [6.6, 7.97], [10.8, 10.62], [18.0, 17.941], [20.4, 21.481], [27.0, 28.741], [30.2, 32.821], [34.8, 40.151], [40.2, 44.201], [49.4, 49.581], [58.4, 55.601], [68.0, 62.841], [79.0, 71.111], [87.0, 74.921], [96.0, 80.521], [105.4, 87.941], [107.8, 90.841], [111.0, 94.221], [117.0, 100.85]];
+window.VO_DURATION = 100.85;

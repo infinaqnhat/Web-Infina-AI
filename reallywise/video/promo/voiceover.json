@@ -1,5 +1,5 @@
 {
- "duration": 105,
+ "duration": 117.0,
  "gemini": {
   "model": "gemini-3.8-flash-tts",
   "voice": "Laomedeia",
@@ -26,51 +26,63 @@
    "Meet Realisa from ReallyWise: an AI expert on every listing, working 24/7."
   ],
   [
-   18.2,
+   18.0,
+   "Put Realisa everywhere buyers already are."
+  ],
+  [
+   20.4,
+   "On the yard sign, at the open house, in social posts, texts and emails, postcards, and on your website."
+  ],
+  [
+   27.0,
+   "Buyers scan. No app, no sign-up."
+  ],
+  [
+   30.2,
    "It answers every buyer instantly, day or night, straight from your disclosures, inspection report, and HOA docs."
   ],
   [
-   22.8,
+   34.8,
    "So every answer is accurate, never a guess."
   ],
   [
-   28.2,
+   40.2,
    "When a buyer is ready, Realisa books the viewing, and sends you the lead on the spot."
   ],
   [
-   37.4,
+   49.4,
    "Every chat lands in one inbox, so you know exactly who's serious, and what they want."
   ],
   [
-   46.4,
+   58.4,
    "And Realisa works for you, too. It tells you which buyers need you, plans your day, and drafts your replies to buyers."
   ],
   [
-   56.0,
+   68.0,
    "Getting started? Just paste your listing link. You're live in under a minute, with a QR code for your yard sign, flyers, and open house."
   ],
   [
-   67.0,
+   79.0,
    "Every scan and click is tracked, so you see what brings buyers."
   ],
   [
-   75.0,
+   87.0,
    "Weekly seller reports show real buyer interest. That's how you win your next listing."
   ],
   [
-   84.0,
+   96.0,
    "And you stay in control. It answers only from facts you approve, and you can step in any time."
   ],
   [
-   93.4,
+   105.4,
    "A scan starts the conversation."
   ],
   [
-   95.8,
+   107.8,
    "Realisa turns it into a booked viewing."
   ],
   [
-   99.0,
+   111.0,
    "Try ReallyWise free at ReallyWise.ai."
   ]
  ],
