@@ -1,72 +1,92 @@
 1
-00:00:00,450 --> 00:00:07,820
+00:00:00,450 --> 00:00:08,100
 It's Saturday, 10:40 AM. A buyer stops at your yard sign with a question, and you're showing another home across town.
 
 2
-00:00:07,970 --> 00:00:10,470
+00:00:08,250 --> 00:00:11,040
 By the time you call back, they've moved on.
 
 3
-00:00:10,620 --> 00:00:17,790
+00:00:11,190 --> 00:00:17,920
 Meet Realisa from ReallyWise: an AI expert on every listing, working 24/7.
 
 4
-00:00:17,940 --> 00:00:21,330
+00:00:18,070 --> 00:00:21,260
 Put Realisa everywhere buyers already are.
 
 5
-00:00:21,480 --> 00:00:28,590
-On the yard sign, at the open house, in social posts, texts and emails, postcards, and on your website.
+00:00:21,410 --> 00:00:22,970
+On the yard sign,
 
 6
-00:00:28,740 --> 00:00:32,670
-Buyers scan. No app, no sign-up.
+00:00:23,020 --> 00:00:24,230
+at the open house,
 
 7
-00:00:32,820 --> 00:00:40,000
-It answers every buyer instantly, day or night, straight from your disclosures, inspection report, and HOA docs.
+00:00:24,280 --> 00:00:25,980
+in social posts,
 
 8
-00:00:40,150 --> 00:00:44,050
-So every answer is accurate, never a guess.
+00:00:26,030 --> 00:00:27,710
+texts and emails,
 
 9
-00:00:44,200 --> 00:00:49,430
-When a buyer is ready, Realisa books the viewing, and sends you the lead on the spot.
+00:00:27,760 --> 00:00:29,180
+postcards,
 
 10
-00:00:49,580 --> 00:00:55,450
-Every chat lands in one inbox, so you know exactly who's serious, and what they want.
+00:00:29,230 --> 00:00:30,860
+and on your website.
 
 11
-00:00:55,600 --> 00:01:02,690
-And Realisa works for you, too. It tells you which buyers need you, plans your day, and drafts your replies to buyers.
+00:00:31,010 --> 00:00:34,660
+Buyers scan. No app, no sign-up.
 
 12
-00:01:02,840 --> 00:01:10,960
-Getting started? Just paste your listing link. You're live in under a minute, with a QR code for your yard sign, flyers, and open house.
+00:00:34,810 --> 00:00:42,620
+It answers every buyer instantly, day or night, straight from your disclosures, inspection report, and HOA docs.
 
 13
-00:01:11,110 --> 00:01:14,770
-Every scan and click is tracked, so you see what brings buyers.
+00:00:42,770 --> 00:00:46,720
+So every answer is accurate, never a guess.
 
 14
-00:01:14,920 --> 00:01:20,370
-Weekly seller reports show real buyer interest. That's how you win your next listing.
+00:00:46,870 --> 00:00:52,220
+When a buyer is ready, Realisa books the viewing, and sends you the lead on the spot.
 
 15
-00:01:20,520 --> 00:01:27,790
-And you stay in control. It answers only from facts you approve, and you can step in any time.
+00:00:52,370 --> 00:00:57,930
+Every chat lands in one inbox, so you know exactly who's serious, and what they want.
 
 16
-00:01:27,940 --> 00:01:30,690
-A scan starts the conversation.
+00:00:58,080 --> 00:01:05,140
+And Realisa works for you, too. It tells you which buyers need you, plans your day, and drafts your replies to buyers.
 
 17
-00:01:30,840 --> 00:01:34,070
-Realisa turns it into a booked viewing.
+00:01:05,290 --> 00:01:10,240
+Getting started? Just paste your listing link. You're live in under a minute.
 
 18
-00:01:34,220 --> 00:01:37,950
+00:01:10,390 --> 00:01:14,610
+Every scan and click is tracked, so you see what brings buyers.
+
+19
+00:01:14,760 --> 00:01:20,670
+Weekly seller reports show real buyer interest. That's how you win your next listing.
+
+20
+00:01:20,820 --> 00:01:27,810
+And you stay in control. It answers only from facts you approve, and you can step in any time.
+
+21
+00:01:27,960 --> 00:01:30,350
+A scan starts the conversation.
+
+22
+00:01:30,500 --> 00:01:33,850
+Realisa turns it into a booked viewing.
+
+23
+00:01:34,000 --> 00:01:37,550
 Try ReallyWise free at ReallyWise.ai.
 

@@ -3,94 +3,119 @@
 window.SUBTITLES = [
  [
   0.45,
-  7.82,
+  8.1,
   "It's Saturday, 10:40 AM. A buyer stops at your yard sign with a question, and you're showing another home across town."
  ],
  [
-  7.97,
-  10.47,
+  8.25,
+  11.04,
   "By the time you call back, they've moved on."
  ],
  [
-  10.62,
-  17.79,
+  11.19,
+  17.92,
   "Meet Realisa from ReallyWise: an AI expert on every listing, working 24/7."
  ],
  [
-  17.94,
-  21.33,
+  18.07,
+  21.26,
   "Put Realisa everywhere buyers already are."
  ],
  [
-  21.48,
-  28.59,
-  "On the yard sign, at the open house, in social posts, texts and emails, postcards, and on your website."
+  21.41,
+  22.97,
+  "On the yard sign,"
  ],
  [
-  28.74,
-  32.67,
+  23.02,
+  24.23,
+  "at the open house,"
+ ],
+ [
+  24.28,
+  25.98,
+  "in social posts,"
+ ],
+ [
+  26.03,
+  27.71,
+  "texts and emails,"
+ ],
+ [
+  27.76,
+  29.18,
+  "postcards,"
+ ],
+ [
+  29.23,
+  30.86,
+  "and on your website."
+ ],
+ [
+  31.01,
+  34.66,
   "Buyers scan. No app, no sign-up."
  ],
  [
-  32.82,
-  40.0,
+  34.81,
+  42.62,
   "It answers every buyer instantly, day or night, straight from your disclosures, inspection report, and HOA docs."
  ],
  [
-  40.15,
-  44.05,
+  42.77,
+  46.72,
   "So every answer is accurate, never a guess."
  ],
  [
-  44.2,
-  49.43,
+  46.87,
+  52.22,
   "When a buyer is ready, Realisa books the viewing, and sends you the lead on the spot."
  ],
  [
-  49.58,
-  55.45,
+  52.37,
+  57.93,
   "Every chat lands in one inbox, so you know exactly who's serious, and what they want."
  ],
  [
-  55.6,
-  62.69,
+  58.08,
+  65.14,
   "And Realisa works for you, too. It tells you which buyers need you, plans your day, and drafts your replies to buyers."
  ],
  [
-  62.84,
-  70.96,
-  "Getting started? Just paste your listing link. You're live in under a minute, with a QR code for your yard sign, flyers, and open house."
+  65.29,
+  70.24,
+  "Getting started? Just paste your listing link. You're live in under a minute."
  ],
  [
-  71.11,
-  74.77,
+  70.39,
+  74.61,
   "Every scan and click is tracked, so you see what brings buyers."
  ],
  [
-  74.92,
-  80.37,
+  74.76,
+  80.67,
   "Weekly seller reports show real buyer interest. That's how you win your next listing."
  ],
  [
-  80.52,
-  87.79,
+  80.82,
+  87.81,
   "And you stay in control. It answers only from facts you approve, and you can step in any time."
  ],
  [
-  87.94,
-  90.69,
+  87.96,
+  90.35,
   "A scan starts the conversation."
  ],
  [
-  90.84,
-  94.07,
+  90.5,
+  93.85,
   "Realisa turns it into a booked viewing."
  ],
  [
-  94.22,
-  97.95,
+  94.0,
+  97.55,
   "Try ReallyWise free at ReallyWise.ai."
  ]
 ];
-window.TIMEWARP = [[0, 0], [0.4, 0.45], [6.6, 7.97], [10.8, 10.62], [18.0, 17.941], [20.4, 21.481], [27.0, 28.741], [30.2, 32.821], [34.8, 40.151], [40.2, 44.201], [49.4, 49.581], [58.4, 55.601], [68.0, 62.841], [79.0, 71.111], [87.0, 74.921], [96.0, 80.521], [105.4, 87.941], [107.8, 90.841], [111.0, 94.221], [117.0, 100.85]];
-window.VO_DURATION = 100.85;
+window.TIMEWARP = [[0, 0], [0.4, 0.45], [6.6, 8.25], [10.8, 11.19], [18.0, 18.07], [20.4, 21.41], [21.35, 23.02], [22.3, 24.28], [23.25, 26.03], [24.2, 27.76], [25.15, 29.23], [27.0, 31.01], [30.2, 34.81], [34.8, 42.77], [40.2, 46.87], [49.4, 52.37], [58.4, 58.08], [68.0, 65.29], [79.0, 70.39], [87.0, 74.76], [96.0, 80.82], [105.4, 87.96], [107.8, 90.5], [111.0, 94.0], [117.0, 100.45]];
+window.VO_DURATION = 100.45;

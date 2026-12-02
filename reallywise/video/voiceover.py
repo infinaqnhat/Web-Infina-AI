@@ -59,7 +59,7 @@ def synth_gemini():
         t = re.sub(r"[^a-z0-9 ]", ' ', t.lower().replace('-', ' '))
         t = re.sub(r"\breally\s+wise\b", 'reallywise', t)
         t = re.sub(r'\b([ap]) m\b', r'\1m', t)   # p.m. / PM
-        t = re.sub(r'\b(re[a-z]?|ri[a-z]?|ra[a-z]?)\s?lisa\b', 'realisa', t)   # the assistant's name, however it is spelled back
+        t = re.sub(r'\b(real|re[a-z]?|ri[a-z]?|ra[a-z]?)\s?(lisa|leesa)\b', 'realisa', t)   # the assistant's name, however it is spelled back
         # the checker often spells the name back as realia, realise, reelasa, relister...: count those as the name too
         t = re.sub(r'\b(?!really\b)r[aei]{1,3}l[a-z]{0,2}(?:sa|se|ia|ster|lisa|asa)\b', 'realisa', t)
         for x, y in (('any time', 'anytime'), ('open house', 'openhouse'), ('sign ins', 'signins'), ('sign up', 'signup'), ('24 7', '247')):
@@ -88,7 +88,7 @@ def synth_gemini():
         return audio[:best[0] * w + int(SR * 0.1)] if best else audio
     def run(text):
         # the camel-case brand trips the voice up, and the domain is read out
-        spoken = text.replace('ReallyWise.ai', 'Really Wise dot A I').replace('ReallyWise', 'Really Wise').replace('Realisa', 'Rea Lisa')
+        spoken = text.replace('ReallyWise.ai', 'Really Wise dot A I').replace('ReallyWise', 'Really Wise').replace('Realisa', 'Real Lisa')
         want = words(text)
         models = [g['model']] * 3 + [g.get('fallback_model', g['model'])] * 3
         for attempt, model in enumerate(models):
@@ -160,11 +160,12 @@ GAP = cfg.get('gap', 0.4)
 clips, prev_end, prev_d, prev_t = [], 0.0, 0.0, 0.0
 for i, (d, text, *opt) in enumerate(cfg['cues']):
     rate = (opt[0] if opt else {}).get('rate', 1.0)   # rate > 1 plays this line, and the picture leading to it, faster
+    gap = (opt[0] if opt else {}).get('gap', GAP)     # a shorter gap keeps the parts of one sentence together
     audio = clean(synth(text))
     if rate != 1.0: audio = tempo(audio, rate)
     # real start: the picture runs at `rate` since the previous line, and waits if that line is still being read
-    t = max(prev_t + (d - prev_d) / rate, prev_end + GAP / rate)
-    if cfg.get('tight') and i > 0: t = prev_end + GAP / rate   # no silence between lines: the picture is shortened to match
+    t = max(prev_t + (d - prev_d) / rate, prev_end + gap / rate)
+    if cfg.get('tight') and i > 0: t = prev_end + gap / rate   # no silence between lines: the picture is shortened to match
     prev_end, prev_d, prev_t = t + len(audio) / SR, d, t
     clips.append((d, t, audio, text))
     print(f'{d:5.2f} -> {t:5.2f}s  {len(audio) / SR:4.2f}s' + (f'  x{rate}' if rate != 1 else '') + f'  {text[:60]}')
