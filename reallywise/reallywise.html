@@ -859,6 +859,10 @@
     /* ===== Two audiences: shared hp-* sections inside the tabs, doors, savings calculator ===== */
     .hp-scope { --tint:#AEB9D6; --on-navy:#E4E9F3; font-family:var(--font-body); color:var(--accent); }
     .hp-scope section, section.hp-scope { scroll-margin-top:72px; }
+    .hp-scope a { color:inherit; }
+    /* listing tab AI team: Property Expert is the only client-facing card, so it sits centred instead of filling the column */
+    .hp-scope .hp-col-l { justify-content:center; }
+    .hp-scope .hp-col-l > .hp-card { flex:0 0 auto; grid-template-rows:auto auto auto; }
     .hp-values.hp-scope .hp-h2 { color:#fff; }
     .nw { white-space:nowrap; }
     .hp-conn { display:grid; grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr) 32px minmax(0,1fr); align-items:stretch; gap:12px; }
@@ -984,7 +988,7 @@
 </style>
 </head>
 <body>
-  <script>(function(){var h=(location.hash||"").toLowerCase();if(!/^#(listing|buyer|hero-create|hero-slider|see-it-work|faq|pipeline|savings)/.test(h))document.body.classList.add("is-home");})();</script>
+  <script>(function(){var h=(location.hash||"").toLowerCase();if(!/^#(listing|buyer|hero-create|hero-slider|see-it-work|faq|pipeline|fight|team|savings)/.test(h))document.body.classList.add("is-home");})();</script>
 
   <rw-nav cta-text="See how it works →" cta-href="property-expert-demo-tour.html" transparent-until-scroll transparent-until="#home-hero, #hero-slider" logo-href="#home" links='[{"text":"For listing agents","href":"#listing-agent","slide":1},{"text":"For home buyers","href":"#buyers","slide":0}]'></rw-nav>
 
@@ -1229,6 +1233,37 @@
     </div>
   </section>
 
+  <!-- ===== Why we built ReallyWise (listing agents only, from the live homepage) ===== -->
+    <section class="hp-fight hp-scope tab-copy" data-tab="listing" hidden id="fight">
+      <div class="hp-wrap hp-pad">
+        <div class="hp-intro hp-rv">
+          <div class="hp-kicker">why we built ReallyWise</div>
+          <h2 class="hp-h2">We're in this fight with you.</h2>
+          <p class="hp-lead">Portals and chatbots are building AI to answer your buyers without you. We think that gets real estate wrong. The agent is the most valuable person in the deal. So we built AI that puts that power in your hands.</p>
+        </div>
+        <div class="hp-vs" id="hp-vs">
+          <article class="hp-vs-card hp-vs-them">
+            <div class="hp-vs-tag">their AI</div>
+            <h3>Built to go around you.</h3>
+            <p>It answers your buyer, guesses, and sends the lead to whoever pays for it.</p>
+            <div class="hp-flow" aria-hidden="true">
+              <span class="hp-chip" style="--i:0">Buyer</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="hp-chip" style="--i:1">Chatbot</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="hp-chip" style="--i:2">Lead sold</span><span class="hp-dash"></span><span class="hp-chip hp-chip-off" style="--i:3">You</span>
+            </div>
+          </article>
+          <span class="hp-vs-mid" aria-hidden="true">vs</span>
+          <article class="hp-vs-card hp-vs-us">
+            <div class="hp-vs-tag">your AI, with ReallyWise</div>
+            <h3>Built to work for you.</h3>
+            <p>It answers under your name, shows its sources, and hands the buyer back to you.</p>
+            <div class="hp-flow" aria-hidden="true">
+              <span class="hp-chip" style="--i:0">Buyer</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="hp-chip" style="--i:1">Your AI</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="hp-chip hp-chip-you" style="--i:2"><i></i>You</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
   <!-- ===== Today vs With Realisa / With Property Expert ===== -->
   <section class="section">
     <div class="container">
@@ -1284,6 +1319,22 @@
         </div>
         <p class="pull-quote reveal" style="margin-top:clamp(40px,5vw,64px);">Every listing works for you even when you're not available.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== Our mission: lead gen to close (listing agents only) ===== -->
+  <section class="hp-values hp-scope tab-copy" data-tab="listing" id="pipeline" hidden>
+    <div class="hp-wrap hp-pad">
+      <div class="hp-intro hp-rv">
+        <div class="hp-kicker">our mission</div>
+        <h2 class="hp-h2">More time for the conversations that matter.</h2>
+      </div>
+      <ul class="hp-vals hp-rv">
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg><h3>Generate more leads</h3><p>Every yard sign, flyer and listing link becomes a direct line to you.</p></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><h3>Capture every lead</h3><p>Every buyer question gets an answer, even when you're busy.</p></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Nurture every buyer</h3><p>You step in with the full context, not a cold call.</p></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg><h3>Close more deals</h3><p>You see who is ready and what worried them, so you know when to call.</p></li>
+      </ul>
     </div>
   </section>
 
@@ -1419,6 +1470,47 @@
       </div>
     </div>
   </section>
+
+  <!-- ===== Your AI team (listing agents only, from the live homepage) ===== -->
+    <section class="hp-mission hp-scope tab-copy" data-tab="listing" hidden id="team">
+      <div class="hp-wrap hp-pad">
+        <div class="hp-intro hp-rv">
+          <div class="hp-kicker">your AI team</div>
+          <h2 class="hp-h2">Arm every agent with a team of AI<span class="hp-dot" aria-hidden="true" style="animation:none"></span></h2>
+          <p class="hp-lead">Realisa is your chief of staff. It manages your AI team and reports back to you.</p>
+        </div>
+        <div class="hp-orbit hp-rv" id="hp-orbit">
+          <svg class="hp-wires" id="hp-wires" aria-hidden="true"></svg>
+          <div class="hp-col hp-col-l">
+          <div class="hp-col-lab">Talks to your clients</div>
+          <div class="hp-card" data-side="l" data-i="0"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></svg><div class="hp-card-top"><h3>Property Expert</h3><div class="hp-tags"><span class="hp-card-tag">For listing agents</span></div></div><p>Answers every buyer question about a listing, day or night, and shows you who is ready to act.</p><div class="hp-art hp-art-chat" aria-hidden="true">
+  <div class="hp-art-head"><span class="hp-art-dot"></span><b>New lead</b><time>11:42 PM</time></div>
+  <div class="hp-art-msg me a1">Is 1428 Maple Ave still available?</div>
+  <div class="hp-art-msg ai a2"><span class="hp-art-av"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(12 15.5) scale(.1317)"><path d="M315.724 25.1445C349.383 0.51079 395.249 1.00362 428.371 26.3545L694.545 230.078C711.85 243.323 722 263.873 722 285.665V479.592C722 532.611 679.019 575.592 626 575.592H307.944L140.286 687.991C131.649 693.781 120 687.624 120 677.226V575.592H103C49.9808 575.592 7.00014 532.611 7 479.592V286.605C7 264.284 17.6455 243.3 35.6582 230.117L315.724 25.1445Z" fill="#fff"/><circle cx="199" cy="338" r="56" fill="#012976"/><circle cx="365" cy="338" r="56" fill="#012976"/><circle cx="531" cy="338" r="56" fill="#012976"/></g></svg></span><span>Yes, it is. Want to schedule a showing?</span></div>
+  <div class="hp-art-src a3">Source: Austin MLS</div>
+  <div class="hp-art-msg me a4">Yes, please.</div>
+  <div class="hp-art-msg ai a5"><span class="hp-art-av"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(12 15.5) scale(.1317)"><path d="M315.724 25.1445C349.383 0.51079 395.249 1.00362 428.371 26.3545L694.545 230.078C711.85 243.323 722 263.873 722 285.665V479.592C722 532.611 679.019 575.592 626 575.592H307.944L140.286 687.991C131.649 693.781 120 687.624 120 677.226V575.592H103C49.9808 575.592 7.00014 532.611 7 479.592V286.605C7 264.284 17.6455 243.3 35.6582 230.117L315.724 25.1445Z" fill="#fff"/><circle cx="199" cy="338" r="56" fill="#012976"/><circle cx="365" cy="338" r="56" fill="#012976"/><circle cx="531" cy="338" r="56" fill="#012976"/></g></svg></span><span>Done. Alex will confirm Saturday at 10:00.</span></div>
+</div></div>
+          </div>
+          <div class="hp-hubs">
+            <div class="hp-you"><img class="hp-you-img" src="uploads/home-realtor.jpg" alt="A realtor, the person at the center of every conversation" width="800" height="800" loading="lazy"><span class="hp-you-cap">You</span></div>
+            <div class="hp-handoff" aria-hidden="true">
+              <span class="t l">You set the goals</span>
+              <svg viewBox="0 0 40 56"><path d="M12 4v46M6 44l6 7 6-7"/><path d="M28 52V6M22 12l6-7 6 7"/></svg>
+              <span class="t r">Realisa reports back</span>
+            </div>
+            <div class="hp-hub" id="hp-hub" role="img" aria-label="Realisa, your chief of staff"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(12 15.5) scale(.1317)"><path d="M315.724 25.1445C349.383 0.51079 395.249 1.00362 428.371 26.3545L694.545 230.078C711.85 243.323 722 263.873 722 285.665V479.592C722 532.611 679.019 575.592 626 575.592H307.944L140.286 687.991C131.649 693.781 120 687.624 120 677.226V575.592H103C49.9808 575.592 7.00014 532.611 7 479.592V286.605C7 264.284 17.6455 243.3 35.6582 230.117L315.724 25.1445Z" fill="#012976"/><circle class="d d1" cx="199" cy="338" r="56"/><circle class="d d2" cx="365" cy="338" r="56"/><circle class="d d3" cx="531" cy="338" r="56"/></g></svg><span class="hp-hub-cap">Realisa <em>chief of staff</em></span></div>
+          </div>
+          <div class="hp-col hp-col-r">
+          <div class="hp-col-lab">Runs your office</div>
+          <div class="hp-card" data-side="r" data-i="1"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="m9 14 2 2 4-4"/></svg><div class="hp-card-top"><h3>Transaction coordinator</h3><span class="hp-card-tag soon">Coming soon</span></div><p>Manages the paperwork, deadlines and messages between agents, lenders and title companies, from contract to closing.</p><div class="hp-art" aria-hidden="true"><div class="hp-tl k1"><span class="done"><i></i>Contract</span><span class="done"><i></i>Inspection</span><span class="now"><i></i>Appraisal</span><span><i></i>Closing</span></div><div class="hp-due k2"><span class="hp-art-ck pend"></span><span>Appraisal report due</span><time>Nov 24</time></div></div></div>
+          <div class="hp-card" data-side="r" data-i="2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg><div class="hp-card-top"><h3>Marketing coordinator</h3><span class="hp-card-tag soon">Coming soon</span></div><p>Builds your listings, ads, social posts and branding for the brokerage and its agents.</p><div class="hp-art" aria-hidden="true"><div class="hp-set"><div class="k1"><div class="ph"><img src="uploads/property-148-maple-main.jpg" alt="" loading="lazy"></div><div class="cap"><div class="ln d"></div><div class="ln s"></div></div><b>Social post</b></div><div class="k2"><div class="fl"><span class="t">JUST LISTED</span><div class="blk"></div><div class="ln"></div><div class="ln s"></div></div><b>Flyer</b></div><div class="k3"><div class="em"><span class="sub">1428 Maple Ave</span><div class="ln d"></div><div class="ln"></div><div class="ln s"></div></div><b>Email</b></div></div></div></div>
+          <div class="hp-card" data-side="r" data-i="3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><div class="hp-card-top"><h3>Administrative assistant</h3><span class="hp-card-tag soon">Coming soon</span></div><p>Runs the front desk: scheduling, client intake and day-to-day office support.</p><div class="hp-art" aria-hidden="true"><div class="hp-front"><div class="k1"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>New client intake: Maya R.</span><em>Form received</em></div><div class="k2"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span>Showing request: 1428 Maple Ave</span><em>Sat 10:00</em></div><div class="k3"><span class="ic pend"></span><span>Call back Daniel</span><em>4:30 PM</em></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
 
   <!-- ===== Three reasons (listing agent only) ===== -->
   <section class="section tab-copy" data-tab="listing" hidden>
@@ -1937,21 +2029,27 @@
     </div>
   </section>
 
-  <!-- ===== Lead gen to close (listing agents only) ===== -->
-  <section class="hp-values hp-scope tab-copy" data-tab="listing" id="pipeline" hidden>
-    <div class="hp-wrap hp-pad">
-      <div class="hp-intro hp-rv">
-        <div class="hp-kicker">from first scan to closed deal</div>
-        <h2 class="hp-h2">One pipeline. Every buyer. All yours.</h2>
+  <!-- ===== You stay in control (listing agents only, from the live homepage) ===== -->
+    <section class="hp-control hp-scope tab-copy" data-tab="listing" hidden id="agent-control">
+      <div class="hp-wrap hp-pad">
+        <div class="hp-ctl">
+          <div class="hp-ctl-copy hp-rv">
+            <div class="hp-kicker">you stay in control</div>
+            <h2 class="hp-h2"><span>Your name.</span> <span>Your clients.</span> <span>Your call.</span></h2>
+            <p class="hp-lead">An AI that works for you answers to you. Every ReallyWise agent follows these rules.</p>
+          </div>
+          <div class="hp-rules hp-rv" role="group" aria-label="ReallyWise agent rules">
+            <div class="hp-rules-head"><b>ReallyWise agent rules</b><span class="hp-rules-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Always on</span></div>
+            <ul>
+          <li class="hp-rule" style="--i:0"><span class="hp-rule-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.8-2 3-2s2.5.5 3 2"/><path d="M14 10h4"/><path d="M14 13.5h3"/></svg></span><div><h3>Your name on every answer</h3><p>Buyers see you and your brokerage, never a portal.</p></div><span class="hp-tgl" aria-hidden="true"></span></li>
+          <li class="hp-rule" style="--i:1"><span class="hp-rule-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>You see every question</h3><p>Read any conversation and step in at any time.</p></div><span class="hp-tgl" aria-hidden="true"></span></li>
+          <li class="hp-rule" style="--i:2"><span class="hp-rule-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><div><h3>Your clients stay yours</h3><p>We never sell leads or relationship data.</p></div><span class="hp-tgl" aria-hidden="true"></span></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <ul class="hp-vals hp-rv">
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l8 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M18 9a4 4 0 0 1 0 6"/></svg><h3>Lead gen</h3><p>Every yard sign, flyer and listing link, plus buyers exploring your home with Realisa, comes straight to you.</p></li>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><h3>Lead capture</h3><p>Every question gets an answer, day or night, and every buyer becomes a contact with a timeline.</p></li>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Nurture</h3><p>Property Expert keeps buyers engaged with answers, documents and updates until they're ready to tour.</p></li>
-        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg><h3>Close</h3><p>You see who is ready and what worried them, so you step in at the right moment with the full context.</p></li>
-      </ul>
-    </div>
-  </section>
+    </section>
+
 
   <!-- ===== FAQ (mirrors FAQPage JSON-LD in <head>; keep both in sync) ===== -->
   <section class="section faq-section" id="faq">
@@ -2023,7 +2121,7 @@
         <p class="italic-line">Talk straight to the listing agent. Keep the fee.</p>
       </div>
       <div class="tab-copy" data-tab="listing" hidden>
-        <h2>Your next listing doesn't need<br><span class="accent">another static page.</span></h2>
+        <h2>The agents who win with AI will be the ones who use it first.<br><span class="accent">Make that you.</span></h2>
         <p class="italic-line">Property Expert doesn't replace you. It extends you.</p>
       </div>
       <div class="create-box final-create">
@@ -2775,7 +2873,7 @@
         h = (h || '').toLowerCase();
         if (h === '#listing-agent' || h === '#listing' || h === '#hero-create-qr') return { view:'tab', slide:1, create:h === '#hero-create-qr' };
         if (h === '#buyers' || h === '#buyer-agent' || h === '#buyer' || h === '#hero-create') return { view:'tab', slide:0, create:h === '#hero-create' };
-        if (h === '#pipeline') return { view:'tab', slide:1, anchor:h };
+        if (h === '#pipeline' || h === '#fight' || h === '#team') return { view:'tab', slide:1, anchor:h };
         if (h === '#savings') return { view:'tab', slide:0, anchor:h };
         if (h === '#hero-slider' || h === '#see-it-work' || h === '#faq') return { view:'tab', slide:null, anchor:h };
         return { view:'home', anchor:h };
@@ -2880,7 +2978,7 @@
           card.addEventListener('focusout', function(){ mark(i, false); });
         });
         var raf = 0; function soon(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
-        window.addEventListener('resize', soon); window.addEventListener('rw:route', function(){ setTimeout(draw, 30); });
+        window.addEventListener('resize', soon); window.addEventListener('rw:route', function(){ setTimeout(draw, 30); }); window.addEventListener('rw:tab', function(){ setTimeout(draw, 30); });
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
         window.addEventListener('load', draw);
         draw();
