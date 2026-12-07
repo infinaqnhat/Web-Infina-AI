@@ -1202,6 +1202,22 @@
     #team .tm-office .hp-card { grid-template-rows:auto auto 1fr; align-items:start; }
     #team .tm-office .hp-art { align-self:end; }
     @media (max-width:900px){ .tm-office { grid-template-columns:minmax(0,1fr); } #team .hp-card.tm-pe { grid-template-columns:minmax(0,1fr); } #team .hp-card.tm-pe > .hp-art { grid-column:1; grid-row:auto; } }
+    /* why we build reallyWise (listing tab) */
+    #fight .fx-intro { align-items:flex-start; text-align:left; gap:16px; }
+    #fight .fx-intro .hp-h2 { font-weight:600; letter-spacing:-.03em; }
+    #fight .fx-intro .hp-lead { max-width:760px; color:var(--ink-2); line-height:1.65; }
+    #fight .fx-intro .hp-lead b { display:inline-block; margin-top:4px; color:var(--ink); font-weight:600; }
+    #fight .hp-vs-them { background:var(--mist); border:1px solid var(--line); }
+    #fight .hp-vs-us { background:var(--accent); }
+    #fight .hp-vs-us .hp-vs-tag { color:#7FB2FF; }
+    #fight .hp-vs-them .hp-chip { background:#fff; color:var(--ink); border-color:var(--line); }
+    #fight .hp-vs-them .hp-chip-sold { background:#FDE4E4; border-color:#FDE4E4; color:#B42318; }
+    #fight .hp-vs-them .hp-chip-off { text-decoration:none; opacity:.7; background:transparent; border:1.5px dashed #B8C0D2; color:var(--ink-2); }
+    #fight .hp-vs-us .hp-chip:not(.hp-chip-you) { background:rgba(255,255,255,.12); border-color:transparent; }
+    .hp-x { color:var(--ink-2); font-size:14px; line-height:1; }
+    @media (min-width:1001px){ #fight .hp-vs { grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr); } }
+    @media (max-width:1000px){ #fight .hp-vs { grid-template-rows:auto 40px auto; } }
+    #fight .hp-vs-mid { background:none; border:0; box-shadow:none; color:var(--ink-2); font-weight:600; }
 </style>
 </head>
 <body>
@@ -1451,10 +1467,9 @@
   <!-- ===== Why we built ReallyWise (listing agents only, from the live homepage) ===== -->
     <section class="hp-fight hp-scope tab-copy" data-tab="listing" hidden id="fight">
       <div class="hp-wrap hp-pad">
-        <div class="hp-intro hp-rv">
-          <div class="hp-kicker">why we built ReallyWise</div>
-          <h2 class="hp-h2">We're in this fight with you.</h2>
-          <p class="hp-lead">Portals and chatbots are building AI to answer your buyers without you. We think that gets real estate wrong. The agent is the most valuable person in the deal. So we built AI that puts that power in your hands.</p>
+        <div class="hp-intro hp-rv fx-intro">
+          <h2 class="hp-h2">Why we build reallyWise?</h2>
+          <p class="hp-lead">Big tech companies are building AI to disintermediate you, cut you out of the transactions eventually.<br><b>We build reallyWise to help you fight back with AI!</b></p>
         </div>
         <div class="hp-vs" id="hp-vs">
           <article class="hp-vs-card hp-vs-them">
@@ -1462,7 +1477,7 @@
             <h3>Built to go around you.</h3>
             <p>It answers your buyer, guesses, and sends the lead to whoever pays for it.</p>
             <div class="hp-flow" aria-hidden="true">
-              <span class="hp-chip" style="--i:0">Buyer</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="hp-chip" style="--i:1">Chatbot</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="hp-chip" style="--i:2">Lead sold</span><span class="hp-dash"></span><span class="hp-chip hp-chip-off" style="--i:3">You</span>
+              <span class="hp-chip" style="--i:0">Buyer</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="hp-chip" style="--i:1">Chatbot</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="hp-chip hp-chip-sold" style="--i:2">Lead sold</span><span class="hp-x" aria-hidden="true">&times;</span><span class="hp-chip hp-chip-off" style="--i:3">You</span>
             </div>
           </article>
           <span class="hp-vs-mid" aria-hidden="true">vs</span>
