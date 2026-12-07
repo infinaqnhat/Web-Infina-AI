@@ -1218,6 +1218,45 @@
     @media (min-width:1001px){ #fight .hp-vs { grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr); } }
     @media (max-width:1000px){ #fight .hp-vs { grid-template-rows:auto 40px auto; } }
     #fight .hp-vs-mid { background:none; border:0; box-shadow:none; color:var(--ink-2); font-weight:600; }
+    /* buyers: two routes compare */
+    .cw { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .cw-card { border-radius:24px; padding:clamp(22px,3vw,32px); display:flex; flex-direction:column; gap:18px; }
+    .cw-old { background:var(--mist); border:1px solid var(--line); }
+    .cw-new { background:var(--accent); color:#fff; }
+    .cw-tag { font-size:12.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); }
+    .cw-new .cw-tag { color:#7FB2FF; }
+    .cw-route { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .cw-node { padding:7px 14px; border-radius:999px; font-size:14px; font-weight:600; background:#fff; color:var(--ink); border:1px solid var(--line); white-space:nowrap; }
+    .cw-new .cw-node { background:rgba(255,255,255,.12); color:#fff; border-color:transparent; }
+    .cw-new .cw-node.cw-ai { background:var(--green-500); color:#fff; }
+    .cw-new .cw-node.cw-you { background:#fff; color:var(--accent); }
+    .cw-ar { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; color:var(--ink-2); flex-shrink:0; }
+    .cw-new .cw-ar { color:#AFC4EE; }
+    .cw-time { align-self:flex-start; font-family:var(--font-head); font-weight:500; font-size:clamp(24px,2.6vw,32px); letter-spacing:-.02em; line-height:1.1; }
+    .cw-slow { color:#B42318; }
+    .cw-fast { color:#7FE0AE; }
+    .cw ul { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; border-top:1px solid var(--line); padding-top:18px; }
+    .cw-new ul { border-top-color:rgba(255,255,255,.16); }
+    .cw li { display:flex; gap:12px; align-items:flex-start; font-size:15.5px; line-height:1.5; color:var(--ink-2); }
+    .cw-new li { color:#E4E9F3; }
+    .cw li i { width:24px; height:24px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:#FDE4E4; color:#B42318; }
+    .cw-new li i { background:rgba(11,181,99,.2); color:#7FE0AE; }
+    .cw li svg, .mr-usp i svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+    @media (max-width:860px){ .cw { grid-template-columns:minmax(0,1fr); } }
+    /* buyers: Meet Realisa */
+    .mr { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:clamp(28px,5vw,64px); align-items:center; }
+    .mr-video { border-radius:24px; overflow:hidden; background:var(--ink); aspect-ratio:16/9; box-shadow:0 18px 50px rgba(11,22,51,.14); }
+    .mr-video video { width:100%; height:100%; display:block; object-fit:cover; }
+    .mr-copy h2 { margin:10px 0 0; font-size:clamp(30px,3.4vw,44px); line-height:1.08; }
+    .mr-usp { list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:16px; }
+    .mr-usp li { display:flex; gap:14px; align-items:flex-start; }
+    .mr-usp i { width:26px; height:26px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:var(--green-100); color:var(--green-700); margin-top:1px; }
+    .mr-usp b { display:block; font-family:var(--font-head); font-weight:500; font-size:17.5px; color:var(--ink); letter-spacing:-.01em; }
+    .mr-usp span { display:block; margin-top:2px; font-size:15px; line-height:1.5; color:var(--ink-2); }
+    @media (max-width:900px){ .mr { grid-template-columns:minmax(0,1fr); } }
+    .hero-track { align-items:flex-start; }
+    .hero-slide:not(.is-active) { height:0; overflow:hidden; }
+    .trust-sec h2 { font-weight:500 !important; color:var(--ink) !important; letter-spacing:-.025em !important; }
 </style>
 </head>
 <body>
@@ -1626,90 +1665,40 @@
     </div>
   </section>
 
-  <!-- ===== Ask Realisa: the hard parts of buying (home buyers only) ===== -->
-  <section class="section tab-copy" data-tab="buying" id="ask" hidden>
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Ask Realisa</span>
-        <h2>The hard parts of buying, <span class="accent">answered.</span></h2>
-        <p>Knowing what to offer. A 100-page disclosure due in three days. Insurance. Deadlines with your deposit on the line. Ask Realisa and get facts, with the source behind each one.</p>
-      </div>
-      <div class="ask-grid reveal">
-          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>What to offer</div><p class="ask-q">What have homes like this actually sold for?</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>6 sales within half a mile</b> closed 8–14% over list in the last 90 days.</span></div></article>
-          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>Disclosures</div><p class="ask-q">Summarize the disclosure packet for me.</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>142 pages read.</b> 4 items to ask about: roof age, sewer lateral, ADU permit, foundation note.</span></div></article>
-          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/></svg></span>Insurance</div><p class="ask-q">Can I get homeowners insurance here?</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>Moderate fire zone.</b> Get two quotes before you offer; the FAIR Plan may be needed.</span></div></article>
-          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>Monthly cost</div><p class="ask-q">What would I pay each month, all in?</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>About $9,300</b> with 20% down, including property tax and insurance.</span></div></article>
-          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Deadlines</div><p class="ask-q">When are my contract deadlines?</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>Deposit due Thursday.</b> Inspection by Jun 12, loan by Jun 19. Reminders set.</span></div></article>
-          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg></span>Tours</div><p class="ask-q">Can I see it Saturday morning?</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>Saturday 10:30 requested</b> with Jordan Lee, the listing agent.</span></div></article>
-      </div>
-      <p class="ask-note">Sample answers for a $1.5M Bay Area home. Realisa shares facts and sources, and tells you when an inspector, lender or attorney should weigh in.</p>
-    </div>
-  </section>
-
-  <!-- ===== Bay Area buying is hard (home buyers only) ===== -->
-  <section class="section dk tab-copy" data-tab="buying" id="hard-parts" hidden>
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="hp-kicker">Buying in the Bay Area</span>
-        <h2>It's a hard market. <span class="accent">You can still buy with confidence.</span></h2>
-        <p>Before you win, the pain is money, information and bidding wars. After you win, it is deadlines and cash at risk. Realisa takes on the information work at both ends.</p>
-      </div>
-      <div class="dk-stats reveal">
-        <div class="dk-stat"><b>$1.3M</b><span>median Bay Area home price, Q1 2026</span></div>
-        <div class="dk-stat"><b>100+</b><span>pages in a typical disclosure package</span></div>
-        <div class="dk-stat"><b>+84%</b><span>California home insurance premiums since 2020</span></div>
-        <div class="dk-stat"><b>~3%</b><span>initial deposit at risk, about $45,000 on $1.5M</span></div>
-      </div>
-      <div class="dk-rows">
-        <div class="dk-row reveal">
-          <figure class="dk-pic"><img src="uploads/property-148-maple-main.jpg" alt="A family home for sale on a sunny street" loading="lazy"><div class="dk-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></i><div><b>Comparable sales ready</b><span>6 homes, 0.4 mi, last 90 days</span></div></div></figure>
-          <div class="dk-copy"><span class="hp-kicker">Before you offer</span><h3>Know what a home <span class="accent">really sells for.</span></h3><p>List prices are often set low to start a bidding war, and online estimates miss value that changes street by street. Realisa pulls the recent sales that matter, so the number you choose is yours, and informed.</p></div>
-        </div>
-        <div class="dk-row reveal">
-          <figure class="dk-pic"><img src="uploads/property-148-maple-living.jpg" alt="A bright living room in a home for sale" loading="lazy"><div class="dk-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></i><div><b>Disclosure summarized</b><span>142 pages, 4 items flagged</span></div></div></figure>
-          <div class="dk-copy"><span class="hp-kicker">Judging the house</span><h3>Read 100 pages <span class="accent">in minutes.</span></h3><p>Seller disclosures, inspection reports, permits and HOA documents often land days before offers are due. Realisa reads them all and flags foundations, sewer lines, unpermitted work and retrofits worth a closer look.</p></div>
-        </div>
-        <div class="dk-row reveal">
-          <figure class="dk-pic"><img src="uploads/property-123-main-backyard.jpg" alt="A covered patio and pool behind a home" loading="lazy"><div class="dk-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/></svg></i><div><b>Insurance check</b><span>Fire zone: moderate. Get 2 quotes.</span></div></div></figure>
-          <div class="dk-copy"><span class="hp-kicker">Insurance</span><h3>Check insurability <span class="accent">before you bid.</span></h3><p>Premiums have climbed fast and some homes can only get FAIR Plan coverage. Realisa checks the risk for the address and tells you to get real quotes before your offer, not after.</p></div>
-        </div>
-        <div class="dk-row reveal">
-          <figure class="dk-pic"><img src="uploads/journey-closing.jpg" alt="A home with a Sold sign out front" loading="lazy"><div class="dk-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></i><div><b>Inspection contingency</b><span>Ends in 3 days. Reminder set.</span></div></div></figure>
-          <div class="dk-copy"><span class="hp-kicker">After you win</span><h3>Every deadline, <span class="accent">on your calendar.</span></h3><p>Your deposit is due within days, and inspection, appraisal and loan deadlines follow fast. Realisa tracks each date, explains what it means and reminds you in time.</p></div>
-        </div>
-      </div>
-      <p class="dk-src">Sources: California Association of Realtors (Q1 2026 median); Stanford Woods Institute (insurance premiums since 2020); standard California purchase agreement (initial deposit). Figures are approximate.</p>
-    </div>
-  </section>
-
   <!-- ===== Today vs With Realisa / With Realisa ===== -->
   <section class="section">
     <div class="container">
       <div class="tab-copy" data-tab="buying">
-        <span class="eyebrow" style="text-align:center; display:block;">The same home, two ways to buy it</span>
-        <div class="compare-heads reveal" style="margin-top:8px;">
-          <div class="today"><b>Today</b><span>Figure it out alone, or pay for help</span></div>
-          <div></div>
-          <div class="advisor"><b>With Realisa</b><span>An expert on your side, 24/7</span></div>
+        <div class="section-head reveal">
+          <span class="eyebrow">The same home, two ways to buy it</span>
+          <h2>Skip the <span class="accent">telephone game.</span></h2>
         </div>
-        <div class="compare-table reveal">
-          <div class="compare-row">
-            <div class="compare-cell today"><span class="compare-tag">Today</span>Questions go from buyer agent to listing agent to seller, and answers take days</div>
-            <div class="compare-arrow"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-            <div class="compare-cell advisor"><span class="compare-tag">With Realisa</span>Ask Realisa anything and get an answer with sources in seconds</div>
-          </div>
-          <div class="compare-row">
-            <div class="compare-cell today"><span class="compare-tag">Today</span>You piece it together from Zillow, forums and ChatGPT</div>
-            <div class="compare-arrow"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-            <div class="compare-cell advisor"><span class="compare-tag">With Realisa</span>Comps, disclosures, taxes, schools and flood risk in one place</div>
-          </div>
-          <div class="compare-row">
-            <div class="compare-cell today"><span class="compare-tag">Today</span>Your questions reach the listing agent second-hand, if at all</div>
-            <div class="compare-arrow"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-            <div class="compare-cell advisor"><span class="compare-tag">With Realisa</span>Talk directly with the listing agent, who knows the home best</div>
-          </div>
+        <div class="cw reveal">
+          <article class="cw-card cw-old">
+            <div class="cw-tag">Today</div>
+            <div class="cw-route" aria-label="You, then a buyer agent, then the listing agent, then the seller">
+              <span class="cw-node">You</span><svg class="cw-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="cw-node">Buyer agent</span><svg class="cw-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="cw-node">Listing agent</span><svg class="cw-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="cw-node">Seller</span>
+            </div>
+            <div class="cw-time cw-slow">Answer in 2–3 days</div>
+            <ul>
+              <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></i>Your questions reach the listing agent second-hand, if at all</li>
+              <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></i>You piece it together from Zillow, forums and ChatGPT</li>
+              <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></i>Figure it out alone, or pay for help</li>
+            </ul>
+          </article>
+          <article class="cw-card cw-new">
+            <div class="cw-tag">With Realisa</div>
+            <div class="cw-route" aria-label="You, then Realisa, then the listing agent">
+              <span class="cw-node">You</span><svg class="cw-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="cw-node cw-ai">Realisa</span><svg class="cw-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="cw-node cw-you">Listing agent</span>
+            </div>
+            <div class="cw-time cw-fast">Answer in seconds</div>
+            <ul>
+              <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Talk directly with the listing agent, who knows the home best</li>
+              <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Comps, disclosures, taxes, schools and flood risk in one place</li>
+              <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Every answer shows its source, 24/7</li>
+            </ul>
+          </article>
         </div>
-        <p class="pull-quote reveal" style="margin-top:clamp(40px,5vw,64px);">Expert answers whenever you need them. The right person, one tap away.</p>
       </div>
       <div class="tab-copy" data-tab="listing" hidden>
         <span class="eyebrow" style="text-align:center; display:block;">The same yard sign, two outcomes</span>
@@ -1740,51 +1729,31 @@
     </div>
   </section>
 
-  <!-- ===== What Realisa does (home buyers only) ===== -->
-  <section class="section tab-copy" data-tab="buying" hidden>
+  <!-- ===== Meet Realisa: video and key points (home buyers only) ===== -->
+  <section class="section tab-copy mr-sec" data-tab="buying" id="meet-realisa" hidden>
     <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Meet Realisa</span>
-        <h2>Six ways Realisa <span class="accent">has your back.</span></h2>
-        <p>Your AI home-buying assistant works only for you, from the first question to closing day.</p>
-      </div>
-      <div class="aic-3">
-        <div class="aic reveal">
-          <span class="aic-num">01</span>
-          <h3>Ask anything, any time.</h3>
-          <p>Price history, HOA, taxes, schools, flood zone: answers from the MLS, the disclosure and public records, with sources.</p>
+      <div class="mr reveal">
+        <div class="mr-video">
+          <video controls preload="none" playsinline poster="uploads/realisa-intro-poster.jpg" aria-label="Meet Realisa, a one minute film">
+            <source src="uploads/realisa-intro.mp4" type="video/mp4">
+          </video>
         </div>
-        <div class="aic reveal">
-          <span class="aic-num">02</span>
-          <h3>Know what it's really worth.</h3>
-          <p>Comparable sales, price per square foot, days on market and price cuts, explained in plain English.</p>
-        </div>
-        <div class="aic reveal">
-          <span class="aic-num">03</span>
-          <h3>See the risks first.</h3>
-          <p>Realisa reads the disclosure and inspection reports and flags what to ask about, from the roof to the septic.</p>
-        </div>
-        <div class="aic reveal">
-          <span class="aic-num">04</span>
-          <h3>Book tours in a tap.</h3>
-          <p>Request a showing directly with the listing agent, with a checklist of what to look for when you're there.</p>
-        </div>
-        <div class="aic reveal">
-          <span class="aic-num">05</span>
-          <h3>Offer with leverage.</h3>
-          <p>Realisa builds your case from comps, time on market and inspection findings, and helps you decide what to ask for.</p>
-        </div>
-        <div class="aic reveal">
-          <span class="aic-num">06</span>
-          <h3>Never miss a deadline.</h3>
-          <p>Inspection, appraisal and financing dates stay in view, and Realisa tells you when to bring in a lender, inspector or attorney.</p>
+        <div class="mr-copy">
+          <span class="eyebrow">Meet Realisa</span>
+          <h2>Your AI assistant <span class="accent">for every home.</span></h2>
+          <ul class="mr-usp">
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Answers 24/7, with sources</b><span>Price history, HOA, taxes, schools and flood zone, from the MLS, the disclosure and public records.</span></div></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Reads the disclosure for you</b><span>Flags what to ask about, from the roof to the sewer line.</span></div></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Books tours with the listing agent</b><span>Pick a time, and the agent who knows the home gets your questions too.</span></div></li>
+            <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i><div><b>Helps you offer with confidence</b><span>Comparable sales and the facts in hand. Your budget stays private.</span></div></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== Advisor demo card ===== -->
-  <section class="section demo-section" id="see-it-work">
+  <section class="section demo-section tab-copy" data-tab="listing" id="see-it-work" hidden>
     <div class="container">
       <div class="section-head reveal">
         <div class="tab-copy" data-tab="buying"><h2>Try Realisa on <span class="accent">a real listing</span></h2>
@@ -2475,164 +2444,6 @@
     </div>
   </section>
 
-  <!-- ===== Buyer journey (home buyers only) ===== -->
-  <section class="section tab-copy" data-tab="buying" hidden>
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">Your path to the keys</span>
-        <h2>From first question to <span class="accent">closing day.</span></h2>
-        <p>Realisa stays with you at every step, and brings in the listing agent when it is time to tour or make an offer.</p>
-      </div>
-      <div class="journey-mobile reveal">
-        <div class="journey-m-card">
-          <div class="journey-m-text">
-            <div class="journey-head"><span class="aic-num">01</span><h3>Discovery</h3></div>
-            <p class="journey-sub">Ask anything about a home.</p>
-            <div class="journey-pill-row">
-              <span class="journey-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></span>
-              <span class="journey-pill">Get answers</span>
-            </div>
-            <p>Realisa answers from the listing, the disclosure and public records, and learns what matters to you.</p>
-          </div>
-          <img class="journey-m-photo" src="uploads/journey-discovery.jpg" alt="A buyer relaxing at home, reading messages on her phone">
-        </div>
-        <span class="journey-m-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
-        <div class="journey-m-card">
-          <div class="journey-m-text">
-            <div class="journey-head"><span class="aic-num">02</span><h3>Showing</h3></div>
-            <p class="journey-sub">Tour on your schedule.</p>
-            <div class="journey-pill-row">
-              <span class="journey-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-              <span class="journey-pill">Book a tour</span>
-            </div>
-            <p>Request a showing directly with the listing agent, with a checklist of what to look for.</p>
-          </div>
-          <img class="journey-m-photo" src="uploads/journey-showing.jpg" alt="An agent and a buyer talking during a home showing">
-        </div>
-        <span class="journey-m-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
-        <div class="journey-m-card">
-          <div class="journey-m-text">
-            <div class="journey-head"><span class="aic-num">03</span><h3>Offer</h3></div>
-            <p class="journey-sub">Make a confident offer.</p>
-            <div class="journey-pill-row">
-              <span class="journey-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v5h5"/></svg></span>
-              <span class="journey-pill">Build your case</span>
-            </div>
-            <p>Realisa pulls comps, price history and inspection points, so you know what to offer and what to ask for.</p>
-          </div>
-          <img class="journey-m-photo" src="uploads/journey-offer.jpg" alt="A hand reviewing a printed real estate offer">
-        </div>
-        <span class="journey-m-arrow"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
-        <div class="journey-m-card is-last">
-          <div class="journey-m-text">
-            <div class="journey-head"><span class="aic-num">04</span><h3>Closing</h3></div>
-            <p class="journey-sub">From accepted offer to keys.</p>
-            <div class="journey-pill-row">
-              <span class="journey-icon is-done"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-              <span class="journey-pill">Track deadlines</span>
-            </div>
-            <p>Inspection, appraisal and financing dates stay in view, and Realisa tells you when to call in a pro.</p>
-          </div>
-          <img class="journey-m-photo" src="uploads/journey-closing.jpg" alt="A house with a SOLD sign in the front yard">
-        </div>
-
-        <div class="journey-m-timeline">
-          <div class="journey-m-track">
-            <div class="journey-m-dots">
-              <div class="journey-m-dot-wrap"><span class="journey-m-dot is-filled"></span></div>
-              <div class="journey-m-dot-wrap"><span class="journey-m-dot"></span></div>
-              <div class="journey-m-dot-wrap"><span class="journey-m-dot"></span></div>
-              <div class="journey-m-dot-wrap"><span class="journey-m-dot is-done"></span></div>
-            </div>
-          </div>
-          <div class="journey-m-labels">
-            <span class="journey-m-label">Exploration</span>
-            <span class="journey-m-label">Intent</span>
-            <span class="journey-m-label">Negotiation</span>
-            <span class="journey-m-label">Transaction</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="journey-desktop reveal">
-        <div class="journey-row">
-          <div class="journey-card j-1">
-            <img class="journey-photo" src="uploads/journey-discovery.jpg" alt="A buyer relaxing at home, reading messages on her phone">
-            <div class="journey-mask"></div>
-            <div class="journey-content">
-              <div class="journey-head"><span class="aic-num">01</span><h3>Discovery</h3></div>
-              <p class="journey-sub">Ask anything about a home.</p>
-              <div class="journey-pill-row">
-                <span class="journey-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></span>
-                <span class="journey-pill">Get answers</span>
-              </div>
-              <p>Realisa answers from the listing, the disclosure and public records, and learns what matters to you.</p>
-            </div>
-          </div>
-          <span class="journey-arrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <div class="journey-card j-2">
-            <img class="journey-photo" src="uploads/journey-showing.jpg" alt="An agent and a buyer talking during a home showing">
-            <div class="journey-mask"></div>
-            <div class="journey-content">
-              <div class="journey-head"><span class="aic-num">02</span><h3>Showing</h3></div>
-              <p class="journey-sub">Tour on your schedule.</p>
-              <div class="journey-pill-row">
-                <span class="journey-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
-                <span class="journey-pill">Book a tour</span>
-              </div>
-              <p>Request a showing directly with the listing agent, with a checklist of what to look for.</p>
-            </div>
-          </div>
-          <span class="journey-arrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <div class="journey-card j-3">
-            <img class="journey-photo" src="uploads/journey-offer.jpg" alt="A hand reviewing a printed real estate offer">
-            <div class="journey-mask"></div>
-            <div class="journey-content">
-              <div class="journey-head"><span class="aic-num">03</span><h3>Offer</h3></div>
-              <p class="journey-sub">Make a confident offer.</p>
-              <div class="journey-pill-row">
-                <span class="journey-icon"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v5h5"/></svg></span>
-                <span class="journey-pill">Build your case</span>
-              </div>
-              <p>Realisa pulls comps, price history and inspection points, so you know what to offer and what to ask for.</p>
-            </div>
-          </div>
-          <span class="journey-arrow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          <div class="journey-card j-4">
-            <img class="journey-photo" src="uploads/journey-closing.jpg" alt="A house with a SOLD sign in the front yard">
-            <div class="journey-mask"></div>
-            <div class="journey-content">
-              <div class="journey-head"><span class="aic-num">04</span><h3>Closing</h3></div>
-              <p class="journey-sub">From accepted offer to keys.</p>
-              <div class="journey-pill-row">
-                <span class="journey-icon is-done"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-                <span class="journey-pill">Track deadlines</span>
-              </div>
-              <p>Inspection, appraisal and financing dates stay in view, and Realisa tells you when to call in a pro.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="journey-timeline">
-          <div class="journey-track">
-            <div class="journey-dots">
-              <div class="journey-dot-wrap"><span class="journey-dot is-filled"></span></div>
-              <div class="journey-dot-wrap"><span class="journey-dot"></span></div>
-              <div class="journey-dot-wrap"><span class="journey-dot"></span></div>
-              <div class="journey-dot-wrap"><span class="journey-dot is-done"></span></div>
-            </div>
-          </div>
-          <div class="journey-labels">
-            <div class="journey-label"><b>Questions answered</b><span>Exploration</span></div>
-            <div class="journey-label"><b>Tour booked</b><span>Intent</span></div>
-            <div class="journey-label"><b>Offer made</b><span>Negotiation</span></div>
-            <div class="journey-label"><b>Keys</b><span>Transaction</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== Buyer-intent insights (listing agent only) ===== -->
   <section class="section tab-copy" data-tab="listing" hidden>
     <div class="container">
@@ -2737,29 +2548,6 @@
           <summary>Do buyers need to log in?</summary>
           <p>No. Buyers get answers instantly with no login, and every buyer gets a private conversation.</p>
         </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Getting started (both tabs) ===== -->
-  <section class="section gs-sec tab-copy" data-tab="buying" hidden>
-    <div class="container">
-      <div class="gs-panel reveal">
-        <div class="section-head">
-          <span class="eyebrow">Getting started</span>
-          <h2 class="tab-copy" data-tab="listing" hidden>Live on your listing <span class="accent">in a minute.</span></h2>
-          <h2 class="tab-copy" data-tab="buying" hidden>Your first answer <span class="accent">in seconds.</span></h2>
-        </div>
-        <ol class="gs-steps tab-copy" data-tab="listing" hidden>
-          <li><h3>Paste your listing link</h3><p>Zillow, Redfin or your MLS page. Realisa learns the home from it.</p></li>
-          <li><h3>Print the QR code</h3><p>Put it on your yard sign, flyers and open house sheet, or share the link.</p></li>
-          <li><h3>Buyers ask, you close</h3><p>Every question becomes a lead in your pipeline, with the context to follow up.</p></li>
-        </ol>
-        <ol class="gs-steps tab-copy" data-tab="buying" hidden>
-          <li><h3>Paste a listing or scan a sign</h3><p>Any home you're curious about. No login for your first questions.</p></li>
-          <li><h3>Ask Realisa anything</h3><p>Price history, disclosures, insurance, monthly cost. Every answer shows its source.</p></li>
-          <li><h3>Tour and offer with confidence</h3><p>Book a showing with the listing agent and prepare your offer with the facts in hand.</p></li>
-        </ol>
       </div>
     </div>
   </section>
@@ -3216,6 +3004,8 @@
         setTimeout(function(){ document.getElementById('qr-create-btn').click(); }, 420);
         return;
       }
+      var mr = document.getElementById('meet-realisa');
+      if (mr) { mr.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       document.getElementById('see-it-work').scrollIntoView({ behavior: 'smooth', block: 'start' });
       clearInterval(buildTimer);
       buildStep = 0;
