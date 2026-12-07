@@ -1265,6 +1265,16 @@
     .team-note { margin-top:18px; padding:14px 16px; background:#FFF6C7; border:1.5px dashed #D9A400; border-radius:12px; color:#5A4500; font-size:13.5px; line-height:1.5; }
     .team-note b { display:block; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; color:#8A6A00; }
     .team-note p { margin:0; }
+    .bt-head { max-width:760px; margin-bottom:clamp(28px,4vw,44px); }
+    .bt-head h2 { font-size:clamp(28px,3.6vw,42px); line-height:1.12; }
+    .bt-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+    .bt-card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; display:flex; flex-direction:column; gap:10px; }
+    .bt-card i { width:40px; height:40px; border-radius:12px; background:#E7F6EE; display:grid; place-items:center; margin-bottom:6px; }
+    .bt-card i svg { width:20px; height:20px; fill:none; stroke:#0A7A43; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .bt-card b { font-family:"Inter Tight",Inter,sans-serif; font-weight:500; font-size:18px; color:var(--ink); letter-spacing:-.01em; }
+    .bt-card p { margin:0; font-size:15px; line-height:1.55; color:#4A5568; }
+    @media (max-width:1000px){ .bt-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:560px){ .bt-grid { grid-template-columns:minmax(0,1fr); } }
 </style>
 </head>
 <body>
@@ -2182,21 +2192,17 @@
   <section class="section trust-sec">
     <div class="container">
       <div class="tab-copy" data-tab="buying">
-        <div class="trust-grid">
-          <div class="reveal">
-            <span class="eyebrow">Realisa works for you</span>
-            <h2 style="font-size:clamp(28px,3.6vw,42px); font-weight:800; letter-spacing:-.012em; line-height:1.15; color:var(--accent);">Your questions. Your budget. <span class="accent">Your call.</span></h2>
-            <ul class="trust-list">
-              <li><span class="dot"></span><span class="tx">Realisa shows the source for every answer.</span></li>
-              <li><span class="dot"></span><span class="tx">If the answer isn't in the data, it says so instead of guessing.</span></li>
-              <li><span class="dot"></span><span class="tx">Your budget and max offer stay private unless you choose to share them.</span></li>
-              <li><span class="dot"></span><span class="tx">When you need a licensed pro, such as an inspector, lender or attorney, Realisa tells you.</span></li>
-              <li><span class="dot"></span><span class="tx">Your data is never sold, and you can delete it at any time.</span></li>
-            </ul>
+        <div class="bt reveal">
+          <div class="bt-head">
+            <span class="eyebrow">Straight talk</span>
+            <h2>Realisa is the listing agent's assistant. <span class="accent">Here's what that means for you.</span></h2>
           </div>
-          <figure class="trust-photo reveal" style="margin:0;">
-            <img src="uploads/realsalex-results-band.png" alt="A listing agent sitting with two home buyers in a living room">
-          </figure>
+          <div class="bt-grid">
+            <div class="bt-card"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v5h5"/><path d="M9 13h7M9 17h5"/></svg></i><b>Facts, not a sales pitch</b><p>Every answer shows its source: the MLS, the disclosure or public records. If it isn't in the data, Realisa says so instead of guessing.</p></div>
+            <div class="bt-card"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i><b>Your budget stays yours</b><p>Your max offer and finances stay private unless you choose to share them.</p></div>
+            <div class="bt-card"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i><b>It doesn't replace your pros</b><p>Realisa won't negotiate for you or give legal advice. It tells you when to bring in an inspector, lender, attorney or your own agent.</p></div>
+            <div class="bt-card"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></i><b>Your data, your call</b><p>Never sold. Delete it at any time.</p></div>
+          </div>
         </div>
       </div>
 
