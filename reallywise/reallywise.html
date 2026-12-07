@@ -1262,6 +1262,9 @@
     .mr-ph-play svg { width:28px; height:28px; fill:#fff; margin-left:4px; }
     .mr-ph-t { font-family:"Inter Tight",Inter,sans-serif; font-weight:500; font-size:clamp(20px,2.2vw,28px); letter-spacing:-.02em; }
     .mr-ph-s { font-size:14px; color:rgba(255,255,255,.7); }
+    .team-note { margin-top:18px; padding:14px 16px; background:#FFF6C7; border:1.5px dashed #D9A400; border-radius:12px; color:#5A4500; font-size:13.5px; line-height:1.5; }
+    .team-note b { display:block; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; color:#8A6A00; }
+    .team-note p { margin:0; }
 </style>
 </head>
 <body>
@@ -2165,6 +2168,11 @@
           </div>
           <div class="save-out"><span>You could keep</span><b id="save-out" aria-live="polite">$15,000</b></div>
           <p class="save-note">Illustration only. Commissions are negotiable and vary by market and by deal.</p>
+          <!-- TEAM NOTE: internal, remove before launch -->
+          <aside class="team-note" aria-label="Internal team note">
+            <b>Team note, to discuss</b>
+            <p>This number should show what a buyer saves <em>after</em> paying for Realisa (buyer agent fee minus the Realisa price). Buyer pricing is not decided yet (free, flat fee, or a % of the price?), so for now it shows the full buyer agent fee.</p>
+          </aside>
         </div>
       </div>
     </div>
