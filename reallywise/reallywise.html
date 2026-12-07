@@ -34,7 +34,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an AI assistant for real estate agents?", "acceptedAnswer": {"@type": "Answer", "text": "It is software that answers buyers' questions about a listing at any hour, using the listing's own data such as the MLS record, seller disclosure, inspection report and public records. ReallyWise is built so the agent stays at the center of the relationship: it answers the routine questions and tells you when a buyer is ready for a conversation."}}, {"@type": "Question", "name": "How does ReallyWise work?", "acceptedAnswer": {"@type": "Answer", "text": "Paste a link to your listing and ReallyWise creates a private page with an AI Property Expert for that home. Buyers open it from a link or a QR code on a yard sign or brochure, ask questions, and get answers that show their sources. You see what they asked and where your attention can help."}}, {"@type": "Question", "name": "Does the AI assistant replace the agent?", "acceptedAnswer": {"@type": "Answer", "text": "No. Property Expert does not replace you, it extends you. The agent sees every question and can join the conversation at any point."}}, {"@type": "Question", "name": "Does it make up answers?", "acceptedAnswer": {"@type": "Answer", "text": "It is grounded in your listing data and shows the source for each answer. If the answer is not in the data, it says so."}}, {"@type": "Question", "name": "Do I need a CRM or a long setup?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no CRM connection and no complicated setup. You can start with one listing and create your first advisor in under a minute."}}, {"@type": "Question", "name": "Do buyers need to log in?", "acceptedAnswer": {"@type": "Answer", "text": "No. Buyers get answers instantly with no login, and every buyer gets a private conversation."}}, {"@type": "Question", "name": "Can I buy a home without a buyer agent?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In the US you can work directly with the listing agent or represent yourself. Realisa handles the research, tour booking and offer preparation, and tells you when a licensed professional such as an inspector, lender or real estate attorney should step in. Rules vary by state, and some states require an attorney at closing."}}, {"@type": "Question", "name": "Who does the listing agent work for?", "acceptedAnswer": {"@type": "Answer", "text": "The listing agent represents the seller. That is why Realisa works only for you: it keeps your budget and maximum price private unless you decide to share them, and it helps you prepare your own offer."}}, {"@type": "Question", "name": "How much can I save?", "acceptedAnswer": {"@type": "Answer", "text": "Buyer agent commissions typically run 2–3% of the purchase price, about $15,000 on a $600,000 home. Commissions are negotiable, so the exact amount depends on your market and your deal."}}, {"@type": "Question", "name": "How does Realisa help me negotiate?", "acceptedAnswer": {"@type": "Answer", "text": "Realisa pulls comparable sales, price history, days on market and items from the disclosure, then helps you choose an offer price and the terms to ask for, such as a repair credit or an inspection contingency."}}, {"@type": "Question", "name": "Does Realisa make up answers?", "acceptedAnswer": {"@type": "Answer", "text": "No. It answers from the listing data, the seller disclosure and public records, and shows the source for each answer. If the answer is not there, it says so and can ask the listing agent for you."}}, {"@type": "Question", "name": "Do I need to sign up?", "acceptedAnswer": {"@type": "Answer", "text": "No. Paste a link to any listing and start asking. No login is needed for your first questions."}}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg:#ffffff; --surface:#F4F6FB; --sand:#F6F2EA;
@@ -985,30 +985,219 @@
     .compare-heads b, .center-node span, .answer-card p, .buyer-group-head, .journey-label b, .grounded-badge b { font-family:var(--font-head); }
     .demo-specs b { font-family:var(--font-body); font-weight:600; }
     @media (prefers-reduced-motion:reduce){ .reveal { transition:none; opacity:1; transform:none; } .hero-track, .hero-tab-indicator { transition:none; } .demo-live-tag::before, .demo-thinking span { animation:none; } h2 .accent, .final-cta h2 .accent { animation:none; } html { scroll-behavior:auto; } }
+
+    /* ===== Design layer: calm white pages, framed sections, light headings, pill buttons =====
+       VOICE   quiet and confident, like a well-made product page
+       IDEA    a conversation: every key visual is a real chat or a real answer card from Realisa or Property Expert
+       PICTURE big rounded photos with a chat card laid on top; a phone with Realisa for buyers
+       COLOUR  white and mist grounds, ink text, ReallyWise navy for actions, green for accents and checks
+       TYPE    Inter Tight 500 headings with Instrument Serif italic accents, Inter text
+       LAYOUT  centred hero copy over a wide picture; framed bands with sparkles at each divider */
+    :root { --ink:#0B1633; --ink-2:#4B556F; --mist:#F4F5F7; --mist-2:#EDF0F5; --line:rgba(11,22,51,.08); --sky:#EAF0FF;
+      --font-body:'Inter','Segoe UI',system-ui,sans-serif; --font-head:'Inter Tight','Inter','Helvetica Neue',Arial,sans-serif; --font-serif:'Instrument Serif',Georgia,serif; }
+    body { color:var(--ink); }
+    #home-view { color:var(--ink); }
+    h1, h2, h3, h4, .hp-h2, .section-head h2, .final-cta h2, .save-sec h2 { font-family:var(--font-head); color:var(--ink); font-weight:500; letter-spacing:-.025em; }
+    h3 { font-weight:500; letter-spacing:-.01em; }
+    .section-head h2, .hp-h2, .final-cta h2 { font-size:clamp(32px,4vw,52px); line-height:1.06; text-wrap:balance; }
+    .hp-values .hp-h2, .hp-control .hp-h2 { font-size:clamp(34px,4.4vw,58px); }
+    .section-head p, .hp-lead { color:var(--ink-2); }
+    .section-head { max-width:760px; }
+    .accent, h1 .accent, h2 .accent, .final-cta h2 .accent, .hero h1 .accent, .hero h2.hero-title .accent { font-family:var(--font-serif); font-style:italic; font-weight:400; letter-spacing:-.01em; background:none; -webkit-text-fill-color:currentColor; color:var(--green-700); animation:none; text-shadow:none; }
+    .hp-kicker, .eyebrow { font-family:var(--font-body); font-size:12.5px; line-height:18px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--green-700); }
+    .hp-values .hp-kicker, .save-sec .eyebrow, .dk .hp-kicker { color:#7FE0AE; }
+    .hp-values.hp-scope .hp-h2, .save-sec h2, .dk h2 { color:#fff; }
+    .hp-values .hp-h2 .accent, .save-sec h2 .accent, .dk h2 .accent { color:#9FE8C3; }
+
+    /* buttons: pills */
+    .btn-primary, .hp-btn, .btn-ghost, .btn-secondary, .demo-ask-row button, .create-row .btn-primary { border-radius:999px; }
+    .hp-btn-outline { background:var(--mist); border-color:transparent; color:var(--ink) !important; }
+    body .rw-nav .nav-cta { border-radius:999px; }
+    body .rw-nav .nav-center a { border-radius:999px; font-family:var(--font-body); }
+    body .rw-nav .nav-center a:not(.is-active) { border-color:transparent; background:var(--mist); color:var(--ink); }
+    body .rw-nav { background:rgba(255,255,255,.92); border-bottom-color:var(--line); }
+
+    /* grounds: white and mist, no sand */
+    .hp-fight, .hp-control, .demo-section, .final-cta { background:#fff; }
+    .hp-doors-sec, .hp-mission, #savings-alt { background:#fff; }
+    .demo-section, #home-view .hp-control, .trust-sec { background:var(--mist); }
+
+    /* framed bands: two hairlines at the content edge, a hairline at each divider, a green sparkle where they meet */
+    #home-view > section, #tab-view > section {
+      --fl:max(12px, calc(50% - 650px)); --fc:var(--line);
+      --sp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0C6.4 3.6 8.4 5.6 12 6 8.4 6.4 6.4 8.4 6 12 5.6 8.4 3.6 6.4 0 6 3.6 5.6 5.6 3.6 6 0Z' fill='%230BB563'/%3E%3C/svg%3E");
+      background-image:var(--sp), var(--sp), var(--sp), var(--sp), linear-gradient(var(--fc),var(--fc)), linear-gradient(var(--fc),var(--fc)), linear-gradient(var(--fc),var(--fc));
+      background-repeat:no-repeat;
+      background-size:12px 12px, 12px 12px, 12px 12px, 12px 12px, 1px 100%, 1px 100%, 100% 1px;
+      background-position:left calc(var(--fl) - 5.5px) top -6px, right calc(var(--fl) - 5.5px) top -6px, left calc(var(--fl) - 5.5px) bottom -6px, right calc(var(--fl) - 5.5px) bottom -6px, left var(--fl) top 0, right var(--fl) top 0, left 0 top 0;
+    }
+    #home-view > section.hx { background-image:var(--sp), var(--sp), linear-gradient(var(--fc),var(--fc)), linear-gradient(var(--fc),var(--fc)); background-size:12px 12px, 12px 12px, 1px 100%, 1px 100%; background-position:left calc(var(--fl) - 5.5px) bottom -6px, right calc(var(--fl) - 5.5px) bottom -6px, left var(--fl) top 0, right var(--fl) top 0; }
+    #tab-view > section.hp-values, #tab-view > section.save-sec, #tab-view > section.dk, #tab-view > section.hero-video-section { background-image:none; }
+    @media (max-width:700px){ #home-view > section, #tab-view > section { background-image:none !important; } }
+
+    /* cards: rounder, flatter */
+    .aic, .hp-card, .hp-door, .demo-card, .hp-rules, .buyer-card, .hp-conn-card, .save-card, .journey-card, .answer-card, .grounded-badge, .center-node, .journey-m-card { border-radius:24px; }
+    .aic, .hp-conn-card:not(.is-navy) { background:var(--mist); border-color:transparent; }
+    .demo-card, .hp-rules { box-shadow:0 1px 2px rgba(11,22,51,.04), 0 12px 40px rgba(11,22,51,.06); border-color:var(--line); }
+    .hp-conn-card.is-navy, .hp-door.is-navy { background:var(--ink); }
+    .hp-door:not(.is-navy) { background:var(--mist); border-color:transparent; }
+
+    /* ===== Hero: centred copy, then a big rounded picture with a chat card on it ===== */
+    .hx { position:relative; padding:clamp(112px,13vw,148px) 0 clamp(40px,5vw,72px); background-color:#fff; }
+    .hx-wrap { max-width:1240px; margin:0 auto; padding:0 clamp(20px,4vw,48px); display:flex; flex-direction:column; align-items:center; gap:clamp(36px,4.5vw,56px); width:100%; box-sizing:border-box; }
+    .hx-copy { display:flex; flex-direction:column; align-items:center; text-align:center; max-width:880px; width:100%; }
+    .hx-h1 { margin:14px 0 0; font-family:var(--font-head); font-weight:500; color:var(--ink); font-size:clamp(38px,5.6vw,72px); line-height:1.02; letter-spacing:-.035em; text-wrap:balance; }
+    .hx-h1 .accent { letter-spacing:-.02em; }
+    .hx-sub { margin:22px 0 0; max-width:640px; font-size:clamp(16px,1.35vw,19px); line-height:1.55; color:var(--ink-2); text-wrap:pretty; }
+    .hx-btns { display:flex; flex-direction:column; gap:14px; width:min(100%,520px); margin-top:34px; }
+    .hx-btn { display:flex; align-items:center; justify-content:center; min-height:56px; border-radius:999px; font-size:16px; font-weight:600; transition:background .2s, transform .2s; }
+    .hx-pri { background:var(--accent); color:#fff !important; }
+    .hx-pri:hover { background:var(--navy-700); }
+    .hx-sec { background:var(--mist); color:var(--ink) !important; }
+    .hx-sec:hover { background:var(--mist-2); }
+    .hx-media { position:relative; margin:0; width:100%; height:clamp(380px,48vw,600px); border-radius:28px; overflow:hidden; background:var(--mist); }
+    .hx-media > img { width:100%; height:100%; object-fit:cover; }
+    #home-hero .hx-media > img { object-position:70% 40%; }
+    .hx-listing .hx-media > img { object-position:50% 45%; }
+    .hx-chat { position:absolute; left:clamp(16px,3vw,32px); bottom:clamp(16px,3vw,32px); width:min(360px, calc(100% - 32px)); background:#fff; border-radius:20px; padding:16px 18px; box-shadow:0 18px 50px rgba(0,10,40,.22); text-align:left; animation:hx-up .7s .25s both cubic-bezier(.2,.7,.2,1); }
+    .hx-meta { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--ink-2); }
+    .hx-meta svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; }
+    .hx-q { margin:10px 0 0; background:var(--sky); color:var(--ink); border-radius:16px; padding:10px 14px; font-size:15px; line-height:1.45; width:fit-content; max-width:92%; }
+    .hx-who { margin-top:14px; font-size:11.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); }
+    .hx-a { margin:6px 0 0; font-size:15px; line-height:1.45; color:var(--ink); }
+    .hx-ok { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:14px; color:var(--ink-2); }
+    .hx-ok svg, .ask-res svg { width:20px; height:20px; flex-shrink:0; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    @keyframes hx-up { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+
+    /* tab heroes inside the slider */
+    .hero-slide.hx { align-items:flex-start; padding-top:clamp(104px,11vw,136px); }
+    .hx .create-box { margin:30px auto 0; width:min(100%,640px); background:var(--mist); border:0; -webkit-backdrop-filter:none; backdrop-filter:none; border-radius:24px; padding:16px; text-align:left; }
+    .hx .create-label { color:var(--ink); padding-left:8px; }
+    .hx .create-note { color:var(--ink-2); padding-left:8px; }
+    .hx .create-row input { border-radius:999px; border-color:var(--line); padding:0 20px; }
+    .hx .qr-result { margin:24px auto 0; text-align:left; }
+    .hx-stage { display:flex; align-items:center; justify-content:center; background:radial-gradient(700px 420px at 80% 10%, rgba(51,89,159,.55), rgba(51,89,159,0) 70%), radial-gradient(600px 400px at 10% 100%, rgba(11,181,99,.25), rgba(11,181,99,0) 70%), var(--accent); }
+    .hx-stage .rp-stage { margin:0; transform:scale(.84); }
+    @media (min-width:769px){ .hero-slider .hero-tabs { display:none; } }
+    @media (max-width:768px){
+      .hero-slider .hero-tabs { position:absolute; top:84px; }
+      .hero-slider .hero-tabs-inner { background:var(--mist); border-color:transparent; border-radius:999px; }
+      .hero-slider .hero-tab-indicator { border-radius:999px; background:var(--accent); }
+      .hero-slider .hero-tab { color:var(--ink-2); border-radius:999px; }
+      .hero-slider .hero-tab.is-active { color:#fff; }
+      .hero-slide.hx { padding-top:144px; }
+    }
+    @media (max-width:600px){
+      .hx-media { height:auto; aspect-ratio:4/5; border-radius:22px; }
+      #home-hero .hx-media, .hx-listing .hx-media { aspect-ratio:auto; height:auto; display:flex; flex-direction:column; background:var(--mist); }
+      #home-hero .hx-media > img, .hx-listing .hx-media > img { height:260px; }
+      .hx-chat { position:relative; left:auto; bottom:auto; width:auto; margin:-40px 12px 12px; }
+      .hx-stage { aspect-ratio:auto; height:auto; padding:24px 0 0; }
+      .hx-stage .rp-stage { transform:scale(.82); transform-origin:top center; margin-bottom:-110px; }
+      .hx .create-row .btn-primary { width:100%; justify-content:center; }
+    }
+
+    /* ===== Ask Realisa: prompt cards (buyers) ===== */
+    .ask-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .ask { display:flex; flex-direction:column; gap:14px; background:var(--mist); border-radius:24px; padding:22px; }
+    .ask-top { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:600; color:var(--ink); }
+    .ask-ic { width:36px; height:36px; border-radius:12px; background:#fff; display:flex; align-items:center; justify-content:center; color:var(--accent); }
+    .ask-ic svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .ask-q { margin:0; align-self:flex-end; background:var(--sky); color:var(--ink); border-radius:16px 16px 4px 16px; padding:10px 14px; font-size:15px; line-height:1.45; max-width:94%; }
+    .ask-res { margin-top:auto; display:flex; gap:10px; align-items:flex-start; background:#fff; border-radius:16px; padding:12px 14px; font-size:14.5px; line-height:1.45; color:var(--ink); }
+    .ask-res b { font-weight:600; }
+    .ask-note { margin:22px 0 0; text-align:center; font-size:13.5px; color:var(--ink-2); }
+    @media (max-width:960px){ .ask-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:600px){ .ask-grid { grid-template-columns:minmax(0,1fr); } }
+
+    /* ===== Dark band: the hard parts of buying in the Bay Area ===== */
+    .dk { background:var(--ink); color:#fff; }
+    .dk .section-head p { color:#C9D1E6; }
+    .dk-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:rgba(255,255,255,.12); border-radius:20px; overflow:hidden; margin-bottom:clamp(40px,5vw,64px); }
+    .dk-stat { background:var(--ink); padding:22px 22px 20px; }
+    .dk-stat b { display:block; font-family:var(--font-head); font-weight:500; font-size:clamp(30px,3.2vw,42px); letter-spacing:-.03em; line-height:1.05; color:#fff; white-space:nowrap; }
+    .dk-stat span { display:block; margin-top:8px; font-size:14.5px; line-height:1.45; color:#C9D1E6; }
+    .dk-rows { display:flex; flex-direction:column; gap:clamp(40px,6vw,88px); }
+    .dk-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,5vw,72px); align-items:center; }
+    .dk-row:nth-child(even) .dk-pic { order:2; }
+    .dk-pic { position:relative; margin:0; border-radius:24px; overflow:hidden; aspect-ratio:5/4; background:#1a2547; }
+    .dk-pic img { width:100%; height:100%; object-fit:cover; }
+    .dk-chip { position:absolute; left:16px; right:16px; bottom:16px; display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.96); color:var(--ink); border-radius:16px; padding:12px 14px; box-shadow:0 12px 32px rgba(0,8,30,.3); max-width:360px; }
+    .dk-chip i { font-style:normal; width:34px; height:34px; border-radius:10px; background:var(--green-100); color:var(--green-700); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .dk-chip i svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+    .dk-chip b { display:block; font-size:14px; font-weight:600; }
+    .dk-chip span { display:block; font-size:13px; color:var(--ink-2); }
+    .dk-copy .hp-kicker { color:#7FE0AE; }
+    .dk-copy h3 { margin:12px 0 0; color:#fff; font-size:clamp(26px,2.8vw,38px); line-height:1.1; letter-spacing:-.025em; }
+    .dk-copy h3 .accent { color:#9FE8C3; }
+    .dk-copy p { margin:16px 0 0; font-size:17px; line-height:1.6; color:#C9D1E6; max-width:52ch; }
+    .dk-src { margin:clamp(36px,4vw,56px) 0 0; font-size:13px; line-height:1.6; color:#9AA5C4; }
+    @media (max-width:860px){ .dk-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .dk-row { grid-template-columns:minmax(0,1fr); } .dk-row:nth-child(even) .dk-pic { order:0; } }
+
+    /* ===== Getting started: three numbered steps on a light blue panel ===== */
+    .gs-panel { background:var(--sky); border-radius:28px; padding:clamp(28px,4vw,56px); }
+    .gs-panel .section-head { margin-bottom:clamp(28px,3.5vw,44px); }
+    .gs-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; list-style:none; counter-reset:gs; }
+    .gs-steps li { counter-increment:gs; background:#fff; border-radius:22px; padding:24px; }
+    .gs-steps li::before { content:counter(gs); display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-weight:600; font-size:15px; }
+    .gs-steps h3 { margin:18px 0 0; font-size:20px; line-height:1.25; }
+    .gs-steps p { margin:8px 0 0; font-size:15.5px; line-height:1.55; color:var(--ink-2); }
+    @media (max-width:820px){ .gs-steps { grid-template-columns:minmax(0,1fr); } }
+    @media (prefers-reduced-motion:reduce){ .hx-chat { animation:none; } }
+
+    /* headings everywhere follow the new type; dark grounds get white headings */
+    :root { --font-mono:'Inter','Segoe UI',system-ui,sans-serif; }
+    #home-view :is(h2,h3), #tab-view :is(h2,h3) { font-family:var(--font-head); font-weight:500; color:var(--ink); }
+    #home-view :is(.is-navy,.hp-vs-us) :is(h2,h3), #tab-view :is(.dk,.hp-values,.save-sec,.hp-vs-us,.is-navy,.intent-step.lvl-3,.intent-step.lvl-4) :is(h2,h3) { color:#fff; }
+    .hp-values, .save-sec { background:var(--ink); }
+    .pull-quote { font-weight:500; color:var(--ink); letter-spacing:-.02em; }
+    .compare-heads b { font-family:var(--font-head); font-weight:500; color:var(--ink) !important; }
+    .compare-cell.advisor { font-weight:500; color:var(--ink); }
+    .hp-close h2 span { font-family:var(--font-serif); font-style:italic; font-weight:400; color:var(--green-700); }
+    .faq-item { border:0; background:var(--mist); border-radius:18px; }
+    .faq-item summary { font-weight:500; color:var(--ink); padding:20px 24px; }
+    .faq-item p { padding:0 24px 22px; }
+    .final-create .create-row { border-radius:999px; }
+    .hx .qr-result { width:min(100%,640px); background:var(--mist); border:0; border-radius:24px; padding:20px; color:var(--ink); -webkit-backdrop-filter:none; backdrop-filter:none; }
+    .hx .qr-result :is(h4,b,p,span,li,div) { color:inherit; text-shadow:none; }
+    .hx .qr-result .qr-built-text p { color:var(--ink-2); }
+    .hp-vs-us { background:var(--ink); }
+    .hp-vs-them { background:var(--mist); border:0; }
+    .hp-vs-them, .hp-vs-us { border-radius:24px; }
+    @media (max-width:768px){ .hero-slide.hx { padding-top:156px; } }
+    .hp-door-tag, .hp-vs-tag { text-transform:uppercase; letter-spacing:.1em; font-size:12px; font-weight:600; }
 </style>
 </head>
 <body>
   <script>(function(){var h=(location.hash||"").toLowerCase();if(!/^#(listing|buyer|hero-create|hero-slider|see-it-work|faq|pipeline|fight|team|savings)/.test(h))document.body.classList.add("is-home");})();</script>
 
-  <rw-nav cta-text="See how it works →" cta-href="property-expert-demo-tour.html" transparent-until-scroll transparent-until="#home-hero, #hero-slider" logo-href="#home" links='[{"text":"For listing agents","href":"#listing-agent","slide":1},{"text":"For home buyers","href":"#buyers","slide":0}]'></rw-nav>
+  <rw-nav cta-text="See how it works →" cta-href="property-expert-demo-tour.html" logo-href="#home" links='[{"text":"For listing agents","href":"#listing-agent","slide":1},{"text":"For home buyers","href":"#buyers","slide":0}]'></rw-nav>
 
 
   <!-- ===== Homepage view: the positioning and two doors, one per audience ===== -->
   <div id="home-view">
 
-    <section class="hero hp-hero" id="home-hero" aria-label="ReallyWise">
-      <img class="hero-photo" src="uploads/home-hero.jpg" alt="A listing agent shaking hands with a couple in front of a home" fetchpriority="high">
-      <div class="hero-scrim"></div>
-      <div class="container">
-        <div class="hero-copy">
-          <h1 class="hp-h1"><span class="hp-l1">Listing agents and home buyers,</span><span class="hp-l2">connected directly<span class="hp-dot" aria-hidden="true"></span></span></h1>
-          <p class="hero-sub">ReallyWise brings buyers straight to the agent who knows the home best. Listing agents capture every buyer and close more deals. Buyers get Realisa, an AI assistant that helps them research, tour and negotiate with confidence.</p>
-          <div class="hp-btns">
-            <a class="hp-btn hp-btn-light" href="#listing-agent">I'm a listing agent</a>
-            <a class="hp-btn hp-btn-ghost" href="#buyers">I'm buying a home</a>
+    <section class="hx" id="home-hero" aria-label="ReallyWise">
+      <div class="hx-wrap">
+        <div class="hx-copy">
+          <div class="hp-kicker">For listing agents and home buyers</div>
+          <h1 class="hx-h1">Listing agents and home buyers, <span class="accent">connected directly.</span></h1>
+          <p class="hx-sub">ReallyWise brings buyers straight to the agent who knows the home best. Listing agents capture every buyer and close more deals. Buyers get Realisa, an AI assistant that helps them research, tour and decide with confidence.</p>
+          <div class="hx-btns">
+            <a class="hx-btn hx-pri" href="#listing-agent">I'm a listing agent</a>
+            <a class="hx-btn hx-sec" href="#buyers">I'm buying a home</a>
           </div>
-          <div class="hp-ai" id="hp-ai" data-ax="0.745" data-ay="0.40" data-hx="0.73" data-hy="0.41"><span class="tail" aria-hidden="true"></span><svg viewBox="0 0 120 120" role="img" aria-label="ReallyWise AI assistant"><rect width="120" height="120" rx="27" fill="#fff"/><g transform="translate(12 15.5) scale(.1317)"><path d="M315.724 25.1445C349.383 0.51079 395.249 1.00362 428.371 26.3545L694.545 230.078C711.85 243.323 722 263.873 722 285.665V479.592C722 532.611 679.019 575.592 626 575.592H307.944L140.286 687.991C131.649 693.781 120 687.624 120 677.226V575.592H103C49.9808 575.592 7.00014 532.611 7 479.592V286.605C7 264.284 17.6455 243.3 35.6582 230.117L315.724 25.1445Z" fill="#012976"/><circle class="d d1" cx="199" cy="338" r="56"/><circle class="d d2" cx="365" cy="338" r="56"/><circle class="d d3" cx="531" cy="338" r="56"/></g></svg></div>
         </div>
+        <figure class="hx-media">
+          <img src="uploads/home-hero.jpg" alt="A listing agent shaking hands with a couple in front of a home" fetchpriority="high">
+          <div class="hx-chat" aria-label="Sample conversation">
+            <div class="hx-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Priya, a buyer · 9:14 PM</div>
+            <p class="hx-q">Is 412 Oak still available? Could we see it Saturday?</p>
+            <div class="hx-who">Realisa, for Priya</div>
+            <p class="hx-a">It is. Jordan, the listing agent, can show it Saturday at 11. I sent along your questions about the roof.</p>
+            <div class="hx-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg>Tour booked with the listing agent.</div>
+          </div>
+        </figure>
       </div>
     </section>
 
@@ -1129,13 +1318,12 @@
     </div>
 
     <div class="hero-track" id="hero-track">
-    <div class="hero-slide hero hero-seller is-active" data-slide-panel="1">
-      <img class="hero-photo" src="uploads/hero-listing-new.jpg" alt="A For Sale yard sign with a QR code that opens an AI assistant for the listing" fetchpriority="high">
-      <div class="hero-scrim"></div>
-      <div class="container">
-        <div class="hero-copy">
-          <h1>Turn every brochure and yard sign into a <span class="accent">24/7<br class="mobile-break"> Property Expert.</span></h1>
-          <p class="hero-sub">Scan the QR code to get an AI expert that knows everything about the property. It helps buyers instantly with details, disclosures, pricing and next steps, 24/7.</p>
+    <div class="hero-slide hx hx-listing is-active" data-slide-panel="1">
+      <div class="hx-wrap">
+        <div class="hx-copy">
+          <div class="hp-kicker">Property Expert for listing agents</div>
+          <h1 class="hx-h1">Turn every brochure and yard sign into a <span class="accent">24/7 Property Expert.</span></h1>
+          <p class="hx-sub">Scan the QR code to get an AI expert that knows everything about the property. It helps buyers instantly with details, disclosures, pricing and next steps, 24/7.</p>
           <div class="create-box" id="hero-create-qr">
             <span class="create-label">Paste link to your listing</span>
             <div class="create-row">
@@ -1165,15 +1353,25 @@
             </div>
           </div>
         </div>
+        <figure class="hx-media">
+          <img src="uploads/hero-listing-new.jpg" alt="A For Sale yard sign with a QR code that opens an AI assistant for the listing" fetchpriority="high">
+          <div class="hx-chat" aria-label="Sample lead">
+            <div class="hx-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>New buyer from your yard sign · 8:02 PM</div>
+            <p class="hx-q">What are the HOA fees, and how old is the roof?</p>
+            <div class="hx-who">Property Expert, 148 Maple</div>
+            <p class="hx-a">HOA is $310 a month. The roof was replaced in 2019, per the seller disclosure. Want a private showing?</p>
+            <div class="hx-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg>Contact captured and sent to you.</div>
+          </div>
+        </figure>
       </div>
     </div>
 
-    <div class="hero-slide hero hero-buyer" data-slide-panel="0">
-      <div class="container">
-        <div class="hb-grid">
-        <div class="hero-copy">
-          <h2 class="hero-title">Buy your next home direct,<br class="mobile-break"> with <span class="accent">Realisa</span> on your side.</h2>
-          <p class="hero-sub">Realisa is your AI home-buying assistant. It answers every question about a home, books your tours with the listing agent and helps you negotiate a strong offer. Buy with confidence and keep the <span class="nw">2–3%</span> buyer agent fee.</p>
+    <div class="hero-slide hx hx-buyer" data-slide-panel="0">
+      <div class="hx-wrap">
+        <div class="hx-copy">
+          <div class="hp-kicker">Realisa for home buyers</div>
+          <h2 class="hx-h1">Buy your next home with <span class="accent">Realisa on your side.</span></h2>
+          <p class="hx-sub">Realisa is your AI home-buying assistant. It answers every question about a home with sources, reads the disclosure for you, books tours with the listing agent and helps you prepare a confident offer.</p>
           <div class="create-box" id="hero-create">
             <span class="create-label">Paste any home listing</span>
             <div class="create-row">
@@ -1183,6 +1381,7 @@
             <p class="create-note">No login. Ask your first question in seconds.</p>
           </div>
         </div>
+        <div class="hx-media hx-stage">
         <div class="rp-stage" aria-hidden="true">
           <div class="rp-phone">
             <div class="rp-scr">
@@ -1206,7 +1405,7 @@
               <div class="rp-input"><span>Ask Realisa about this home…</span><i>→</i></div>
             </div>
           </div>
-          <div class="rp-float rp-float-save"><span>Buyer agent fee you keep</span><b>$21,125</b><em>2.5% of $845,000</em></div>
+          <div class="rp-float rp-float-save"><span>Disclosure read</span><b>3 items</b><em>flagged for your inspector</em></div>
           <div class="rp-float rp-float-src"><span class="rp-ic ok">✓</span>Every answer cites its source</div>
         </div>
         </div>
@@ -1264,6 +1463,62 @@
     </section>
 
 
+  <!-- ===== Ask Realisa: the hard parts of buying (home buyers only) ===== -->
+  <section class="section tab-copy" data-tab="buying" id="ask" hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Ask Realisa</span>
+        <h2>The hard parts of buying, <span class="accent">answered.</span></h2>
+        <p>Knowing what to offer. A 100-page disclosure due in three days. Insurance. Deadlines with your deposit on the line. Ask Realisa and get facts, with the source behind each one.</p>
+      </div>
+      <div class="ask-grid reveal">
+          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>What to offer</div><p class="ask-q">What have homes like this actually sold for?</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>6 sales within half a mile</b> closed 8–14% over list in the last 90 days.</span></div></article>
+          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>Disclosures</div><p class="ask-q">Summarize the disclosure packet for me.</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>142 pages read.</b> 4 items to ask about: roof age, sewer lateral, ADU permit, foundation note.</span></div></article>
+          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/></svg></span>Insurance</div><p class="ask-q">Can I get homeowners insurance here?</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>Moderate fire zone.</b> Get two quotes before you offer; the FAIR Plan may be needed.</span></div></article>
+          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span>Monthly cost</div><p class="ask-q">What would I pay each month, all in?</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>About $9,300</b> with 20% down, including property tax and insurance.</span></div></article>
+          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Deadlines</div><p class="ask-q">When are my contract deadlines?</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>Deposit due Thursday.</b> Inspection by Jun 12, loan by Jun 19. Reminders set.</span></div></article>
+          <article class="ask"><div class="ask-top"><span class="ask-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg></span>Tours</div><p class="ask-q">Can I see it Saturday morning?</p><div class="ask-res"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0BB563" stroke="none"/><path d="m7.5 12.3 3 3 6-6.3" stroke="#fff"/></svg><span><b>Saturday 10:30 requested</b> with Jordan Lee, the listing agent.</span></div></article>
+      </div>
+      <p class="ask-note">Sample answers for a $1.5M Bay Area home. Realisa shares facts and sources, and tells you when an inspector, lender or attorney should weigh in.</p>
+    </div>
+  </section>
+
+  <!-- ===== Bay Area buying is hard (home buyers only) ===== -->
+  <section class="section dk tab-copy" data-tab="buying" id="hard-parts" hidden>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="hp-kicker">Buying in the Bay Area</span>
+        <h2>It's a hard market. <span class="accent">You can still buy with confidence.</span></h2>
+        <p>Before you win, the pain is money, information and bidding wars. After you win, it is deadlines and cash at risk. Realisa takes on the information work at both ends.</p>
+      </div>
+      <div class="dk-stats reveal">
+        <div class="dk-stat"><b>$1.3M</b><span>median Bay Area home price, Q1 2026</span></div>
+        <div class="dk-stat"><b>100+</b><span>pages in a typical disclosure package</span></div>
+        <div class="dk-stat"><b>+84%</b><span>California home insurance premiums since 2020</span></div>
+        <div class="dk-stat"><b>~3%</b><span>initial deposit at risk, about $45,000 on $1.5M</span></div>
+      </div>
+      <div class="dk-rows">
+        <div class="dk-row reveal">
+          <figure class="dk-pic"><img src="uploads/property-148-maple-main.jpg" alt="A family home for sale on a sunny street" loading="lazy"><div class="dk-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></i><div><b>Comparable sales ready</b><span>6 homes, 0.4 mi, last 90 days</span></div></div></figure>
+          <div class="dk-copy"><span class="hp-kicker">Before you offer</span><h3>Know what a home <span class="accent">really sells for.</span></h3><p>List prices are often set low to start a bidding war, and online estimates miss value that changes street by street. Realisa pulls the recent sales that matter, so the number you choose is yours, and informed.</p></div>
+        </div>
+        <div class="dk-row reveal">
+          <figure class="dk-pic"><img src="uploads/property-148-maple-living.jpg" alt="A bright living room in a home for sale" loading="lazy"><div class="dk-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></i><div><b>Disclosure summarized</b><span>142 pages, 4 items flagged</span></div></div></figure>
+          <div class="dk-copy"><span class="hp-kicker">Judging the house</span><h3>Read 100 pages <span class="accent">in minutes.</span></h3><p>Seller disclosures, inspection reports, permits and HOA documents often land days before offers are due. Realisa reads them all and flags foundations, sewer lines, unpermitted work and retrofits worth a closer look.</p></div>
+        </div>
+        <div class="dk-row reveal">
+          <figure class="dk-pic"><img src="uploads/property-123-main-backyard.jpg" alt="A covered patio and pool behind a home" loading="lazy"><div class="dk-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/></svg></i><div><b>Insurance check</b><span>Fire zone: moderate. Get 2 quotes.</span></div></div></figure>
+          <div class="dk-copy"><span class="hp-kicker">Insurance</span><h3>Check insurability <span class="accent">before you bid.</span></h3><p>Premiums have climbed fast and some homes can only get FAIR Plan coverage. Realisa checks the risk for the address and tells you to get real quotes before your offer, not after.</p></div>
+        </div>
+        <div class="dk-row reveal">
+          <figure class="dk-pic"><img src="uploads/journey-closing.jpg" alt="A home with a Sold sign out front" loading="lazy"><div class="dk-chip"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></i><div><b>Inspection contingency</b><span>Ends in 3 days. Reminder set.</span></div></div></figure>
+          <div class="dk-copy"><span class="hp-kicker">After you win</span><h3>Every deadline, <span class="accent">on your calendar.</span></h3><p>Your deposit is due within days, and inspection, appraisal and loan deadlines follow fast. Realisa tracks each date, explains what it means and reminds you in time.</p></div>
+        </div>
+      </div>
+      <p class="dk-src">Sources: California Association of Realtors (Q1 2026 median); Stanford Woods Institute (insurance premiums since 2020); standard California purchase agreement (initial deposit). Figures are approximate.</p>
+    </div>
+  </section>
+
   <!-- ===== Today vs With Realisa / With Property Expert ===== -->
   <section class="section">
     <div class="container">
@@ -1286,12 +1541,12 @@
             <div class="compare-cell advisor"><span class="compare-tag">With Realisa</span>Comps, disclosures, taxes, schools and flood risk in one place</div>
           </div>
           <div class="compare-row">
-            <div class="compare-cell today"><span class="compare-tag">Today</span>A buyer agent fee of <span class="nw">2–3%</span> is part of the deal</div>
+            <div class="compare-cell today"><span class="compare-tag">Today</span>Your questions reach the listing agent second-hand, if at all</div>
             <div class="compare-arrow"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-            <div class="compare-cell advisor"><span class="compare-tag">With Realisa</span>Deal directly with the listing agent and keep that money</div>
+            <div class="compare-cell advisor"><span class="compare-tag">With Realisa</span>Talk directly with the listing agent, who knows the home best</div>
           </div>
         </div>
-        <p class="pull-quote reveal" style="margin-top:clamp(40px,5vw,64px);">Expert answers whenever you need them. Savings you keep.</p>
+        <p class="pull-quote reveal" style="margin-top:clamp(40px,5vw,64px);">Expert answers whenever you need them. The right person, one tap away.</p>
       </div>
       <div class="tab-copy" data-tab="listing" hidden>
         <span class="eyebrow" style="text-align:center; display:block;">The same yard sign, two outcomes</span>
@@ -1543,9 +1798,9 @@
     <div class="container">
       <div class="save-grid">
         <div class="save-copy reveal">
-          <span class="eyebrow">The math</span>
-          <h2>Keep the buyer agent fee.</h2>
-          <p>Buyer agent commissions typically run <span class="nw">2–3%</span> of the purchase price. When you buy directly from the listing agent with Realisa, that money can stay with you: in your down payment, your closing costs or a stronger offer.</p>
+          <span class="eyebrow">A bonus at closing</span>
+          <h2>And often, <span class="accent">real savings.</span></h2>
+          <p>Buyer agent commissions typically run <span class="nw">2–3%</span> of the purchase price. If you buy directly from the listing agent with Realisa, some of that can stay with you: in your down payment, your closing costs or a stronger offer.</p>
         </div>
         <div class="save-card reveal" id="save-calc">
           <label class="save-row" for="save-price"><span>Home price</span><output id="save-price-out">$600,000</output></label>
@@ -1564,7 +1819,7 @@
   </section>
 
   <!-- ===== Data trust ===== -->
-  <section class="section" style="background:var(--surface);">
+  <section class="section trust-sec">
     <div class="container">
       <div class="tab-copy" data-tab="buying">
         <div class="trust-grid">
@@ -2055,7 +2310,7 @@
   <section class="section faq-section" id="faq">
     <div class="container">
       <div class="section-head reveal">
-        <h2 class="tab-copy" data-tab="buying">Buying without a buyer agent: <span class="accent">common questions</span></h2>
+        <h2 class="tab-copy" data-tab="buying">Buying with Realisa: <span class="accent">common questions</span></h2>
         <h2 class="tab-copy" data-tab="listing" hidden>AI assistant for real estate agents: <span class="accent">common questions</span></h2>
       </div>
       <div class="faq-list tab-copy" data-tab="buying">
@@ -2113,12 +2368,35 @@
     </div>
   </section>
 
+  <!-- ===== Getting started (both tabs) ===== -->
+  <section class="section gs-sec">
+    <div class="container">
+      <div class="gs-panel reveal">
+        <div class="section-head">
+          <span class="eyebrow">Getting started</span>
+          <h2 class="tab-copy" data-tab="listing" hidden>Live on your listing <span class="accent">in a minute.</span></h2>
+          <h2 class="tab-copy" data-tab="buying" hidden>Your first answer <span class="accent">in seconds.</span></h2>
+        </div>
+        <ol class="gs-steps tab-copy" data-tab="listing" hidden>
+          <li><h3>Paste your listing link</h3><p>Zillow, Redfin or your MLS page. Property Expert learns the home from it.</p></li>
+          <li><h3>Print the QR code</h3><p>Put it on your yard sign, flyers and open house sheet, or share the link.</p></li>
+          <li><h3>Buyers ask, you close</h3><p>Every question becomes a lead in your pipeline, with the context to follow up.</p></li>
+        </ol>
+        <ol class="gs-steps tab-copy" data-tab="buying" hidden>
+          <li><h3>Paste a listing or scan a sign</h3><p>Any home you're curious about. No login for your first questions.</p></li>
+          <li><h3>Ask Realisa anything</h3><p>Price history, disclosures, insurance, monthly cost. Every answer shows its source.</p></li>
+          <li><h3>Tour and offer with confidence</h3><p>Book a showing with the listing agent and prepare your offer with the facts in hand.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== Final CTA ===== -->
   <section class="section final-cta">
     <div class="container">
       <div class="tab-copy" data-tab="buying">
         <h2>Your next home is one question away.<br><span class="accent">Ask Realisa.</span></h2>
-        <p class="italic-line">Talk straight to the listing agent. Keep the fee.</p>
+        <p class="italic-line">Talk straight to the listing agent, with the facts in hand.</p>
       </div>
       <div class="tab-copy" data-tab="listing" hidden>
         <h2>The agents who win with AI will be the ones who use it first.<br><span class="accent">Make that you.</span></h2>
