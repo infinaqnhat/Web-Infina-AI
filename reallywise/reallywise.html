@@ -1257,12 +1257,17 @@
     .hero-track { align-items:flex-start; }
     .hero-slide:not(.is-active) { height:0; overflow:hidden; }
     .trust-sec h2 { font-weight:500 !important; color:var(--ink) !important; letter-spacing:-.025em !important; }
+    .mr-ph { aspect-ratio:16/9; width:100%; border-radius:inherit; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:radial-gradient(120% 90% at 30% 20%, #1d3a8a 0%, #0B1633 70%); color:#fff; text-align:center; }
+    .mr-ph-play { width:72px; height:72px; border-radius:50%; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); display:grid; place-items:center; }
+    .mr-ph-play svg { width:28px; height:28px; fill:#fff; margin-left:4px; }
+    .mr-ph-t { font-family:"Inter Tight",Inter,sans-serif; font-weight:500; font-size:clamp(20px,2.2vw,28px); letter-spacing:-.02em; }
+    .mr-ph-s { font-size:14px; color:rgba(255,255,255,.7); }
 </style>
 </head>
 <body>
-  <script>(function(){var h=(location.hash||"").toLowerCase();if(!/^#(listing|buyer|hero-create|hero-slider|see-it-work|faq|pipeline|fight|team|property-expert|agent-control|savings)/.test(h))document.body.classList.add("is-home");})();</script>
+  <script>(function(){var h=(location.hash||"").toLowerCase();if(!/^#(listing|buyer|hero-create|hero-slider|see-it-work|faq|pipeline|fight|team|set-up-realisa|agent-control|savings)/.test(h))document.body.classList.add("is-home");})();</script>
 
-  <rw-nav cta-text="See how it works →" cta-href="property-expert-demo-tour.html" logo-href="#home" links='[{"text":"For listing agents","href":"#listing-agent","slide":1},{"text":"For home buyers","href":"#buyers","slide":0}]'></rw-nav>
+  <rw-nav cta-text="See how it works →" cta-href="realisa-demo-tour.html" logo-href="#home" links='[{"text":"For listing agents","href":"#listing-agent","slide":1},{"text":"For home buyers","href":"#buyers","slide":0}]'></rw-nav>
 
 
   <!-- ===== Homepage view: the positioning and two doors, one per audience ===== -->
@@ -1420,7 +1425,7 @@
             <li><span class="hx-pt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></span><div><b>Your own AI team</b><p>Equipping you with a dedicated team of AI employees to handle transaction coordination, marketing, and day-to-day administrative work, while you retain full control and final approval on key decisions.</p></div></li>
           </ul>
           <div class="hx-btns">
-            <a class="hx-btn hx-pri" href="property-expert-demo-tour.html">See how it works</a>
+            <a class="hx-btn hx-pri" href="realisa-demo-tour.html">See how it works</a>
             <a class="hx-btn hx-sec" href="#team">Meet your AI team</a>
           </div>
         </div>
@@ -1611,13 +1616,13 @@
         <div class="hp-kicker">win the AI era</div>
         <h2 class="big"><span>The agents who win with AI will be the ones who use it first.</span> Make that you.</h2>
       </div>
-      <a class="hp-btn hp-btn-navy" href="property-expert-demo-tour.html">See how it works <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      <a class="hp-btn hp-btn-navy" href="realisa-demo-tour.html">See how it works <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <p class="hp-close-note">Your first AI agent is ready in under a minute.</p>
     </div>
   </section>
 
   <!-- ===== Realisa (listing agents only): the yard sign QR flow ===== -->
-  <section class="hx hx-pe tab-copy" data-tab="listing" id="property-expert" hidden>
+  <section class="hx hx-pe tab-copy" data-tab="listing" id="set-up-realisa" hidden>
     <div class="hx-wrap">
       <div class="hx-copy">
         <div class="hp-kicker">Realisa on every listing</div>
@@ -1638,14 +1643,14 @@
               <div class="qr-steps" id="qr-steps"></div>
             </div>
             <div class="qr-built" id="qr-built" hidden>
-              <a href="property-expert-demo-tour.html" target="_blank" rel="noopener" aria-label="Open the Realisa page this QR code points to in a new tab">
+              <a href="realisa-demo-tour.html" target="_blank" rel="noopener" aria-label="Open the Realisa page this QR code points to in a new tab">
                 <img src="uploads/qr-sample.png" alt="Sample QR code for the listing">
               </a>
               <div class="qr-built-text">
                 <b>Realisa is live on your listing.</b>
                 <p>Print the QR code on your yard sign or open house flyer. Visitors scan it to ask about this property, day or night.</p>
                 <div class="qr-built-actions">
-                  <a class="btn-primary" href="property-expert-demo-tour.html" target="_blank" rel="noopener">Open the listing page →</a>
+                  <a class="btn-primary" href="realisa-demo-tour.html" target="_blank" rel="noopener">Open the listing page →</a>
                   <button type="button" class="btn-secondary" id="qr-download-btn">Download QR code</button>
                 </div>
               </div>
@@ -1734,9 +1739,11 @@
     <div class="container">
       <div class="mr reveal">
         <div class="mr-video">
-          <video controls preload="none" playsinline poster="uploads/realisa-intro-poster.jpg" aria-label="Meet Realisa, a one minute film">
-            <source src="uploads/realisa-intro.mp4" type="video/mp4">
-          </video>
+          <div class="mr-ph" role="img" aria-label="Meet Realisa video, coming soon">
+            <span class="mr-ph-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="mr-ph-t">Meet Realisa</span>
+            <span class="mr-ph-s">Video coming soon</span>
+          </div>
         </div>
         <div class="mr-copy">
           <span class="eyebrow">Meet Realisa</span>
@@ -3314,7 +3321,7 @@
         h = (h || '').toLowerCase();
         if (h === '#listing-agent' || h === '#listing' || h === '#hero-create-qr') return { view:'tab', slide:1, create:h === '#hero-create-qr' };
         if (h === '#buyers' || h === '#buyer-agent' || h === '#buyer' || h === '#hero-create') return { view:'tab', slide:0, create:h === '#hero-create' };
-        if (h === '#pipeline' || h === '#fight' || h === '#team' || h === '#property-expert' || h === '#agent-control') return { view:'tab', slide:1, anchor:h };
+        if (h === '#pipeline' || h === '#fight' || h === '#team' || h === '#set-up-realisa' || h === '#agent-control') return { view:'tab', slide:1, anchor:h };
         if (h === '#savings') return { view:'tab', slide:0, anchor:h };
         if (h === '#hero-slider' || h === '#see-it-work' || h === '#faq') return { view:'tab', slide:null, anchor:h };
         return { view:'home', anchor:h };
@@ -3332,7 +3339,7 @@
           if (nav) {
             nav.querySelectorAll('a[data-slide]').forEach(function(a){ a.classList.remove('is-active'); });
             var cta = nav.querySelector('.nav-cta'), mcta = nav.querySelector('.nav-mobile-cta');
-            [cta, mcta].forEach(function(c){ if (c) { c.textContent = 'See how it works \u2192'; c.setAttribute('href', 'property-expert-demo-tour.html'); } });
+            [cta, mcta].forEach(function(c){ if (c) { c.textContent = 'See how it works \u2192'; c.setAttribute('href', 'realisa-demo-tour.html'); } });
           }
           document.title = 'Listing agents and home buyers, connected directly | ReallyWise';
           if (r.anchor === '#home' && history.replaceState) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }

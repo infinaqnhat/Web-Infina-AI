@@ -12,7 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="brand/reallywise-favicon.svg">
   <link rel="apple-touch-icon" href="brand/reallywise-app-icon.svg">
   <title>ReallyWise: inbox demo</title>
-  <meta name="description" content="A demo of the ReallyWise agent inbox: see how a buyer's chat with your Property Expert shows up, and where you step in.">
+  <meta name="description" content="A demo of the ReallyWise agent inbox: see how a buyer's chat with Realisa shows up, and where you step in.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -380,7 +380,7 @@
         <span id="d-banner-text">Assistant answers in this chat.</span>
         <button class="btn-outline" type="button" id="d-toggle">Turn off</button>
       </div>
-      <div class="d-note" id="d-note" hidden>Sample conversation. Chat as a buyer on the Property Expert demo, then open the notification to see your own here.</div>
+      <div class="d-note" id="d-note" hidden>Sample conversation. Chat as a buyer on the Realisa demo, then open the notification to see your own here.</div>
       <div class="d-body" id="d-body"></div>
       <div class="d-foot">
         <p>You can read this chat. Join to write in it.</p>
@@ -418,7 +418,7 @@
       </button>
 
       <h3>How they got here</h3>
-      <p>Opened your Property Expert page</p>
+      <p>Opened Realisa page</p>
       <p class="muted">Just now</p>
     </aside>
   </div>
@@ -1032,8 +1032,8 @@
           before: function(){ if (phoneLayout.matches) document.body.classList.add('view-list'); },
           title: 'Every buyer chat lands here',
           text: lead.sample
-            ? 'Each buyer who talks to your Property Expert shows up in <b>Chats</b>. This one is a sample. Chat on the demo and your own will appear here.'
-            : 'Each buyer who talks to your Property Expert shows up in <b>Chats</b>. The top one is the chat you just had.' },
+            ? 'Each buyer who talks to Realisa shows up in <b>Chats</b>. This one is a sample. Chat on the demo and your own will appear here.'
+            : 'Each buyer who talks to Realisa shows up in <b>Chats</b>. The top one is the chat you just had.' },
         { kind: 'info', target: lastAssistantRow,
           before: function(){ document.body.classList.remove('view-list'); },
           title: 'Read every answer',
