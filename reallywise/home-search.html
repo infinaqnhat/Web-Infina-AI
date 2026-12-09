@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="brand/reallywise-favicon.svg">
   <link rel="apple-touch-icon" href="brand/reallywise-app-icon.svg">
   <title>ReallyWise: find your home with AI, tour it with the listing agent</title>
+  <meta name="claude:search" content="A home search prototype: homes for sale ranked by area, with an AI assistant that matches homes to what a buyer describes. Opening a home shows its details beside an AI chat about it, and a form to book a tour with the listing agent. Looks like a real estate listing site such as a property marketplace.">
   <meta name="description" content="Homes for sale near you, matched by an AI assistant to what you need. Ask the AI anything about a home and book a tour directly with the listing agent.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1023,7 +1024,7 @@
 
   // ================= ROUTING =================
   function route(){
-    var m = location.hash.match(/^#home\/(.+)$/);
+    var m = location.hash.match(/^#home-(.+)$/);
     var l = m && BY_ID[decodeURIComponent(m[1])];
     if (l){
       state.listing = l;
@@ -1037,7 +1038,7 @@
       document.title = 'ReallyWise: find your home with AI, tour it with the listing agent';
     }
   }
-  function openListing(id){ location.hash = 'home/' + id; }
+  function openListing(id){ location.hash = 'home-' + id; }
   function openChatSheet(){ $('d-chat').classList.add('is-open'); setTimeout(function(){ $('home-input').focus(); }, 300); }
   function closeChatSheet(){ $('d-chat').classList.remove('is-open'); }
 
