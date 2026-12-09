@@ -172,27 +172,83 @@
     .g-card .g-by { margin-top:auto; padding-top:6px; }
     .g-empty { padding:28px; text-align:center; color:var(--muted); background:#fff; border:1px dashed var(--border); border-radius:16px; }
 
-    /* ===== Buyer's guide ===== */
-    .bg-hero { background:var(--navy-900); color:#fff; padding:34px 24px 30px; }
-    .bg-hero-in { max-width:1240px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:start; }
-    .bg-kicker { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:#8FE3B8; }
-    .bg-hero h1 { color:#fff; font-size:clamp(28px,3.4vw,44px); font-weight:800; letter-spacing:-.02em; line-height:1.08; margin-top:8px; text-wrap:balance; }
-    .bg-hero p.lead { color:rgba(255,255,255,.8); font-size:16.5px; margin-top:10px; max-width:620px; }
-    .bg-search { position:relative; margin-top:20px; max-width:520px; }
-    .bg-search input { width:100%; border:0; border-radius:12px; padding:14px 14px 14px 42px; font-size:16px; outline:none; color:var(--fg); }
-    .bg-search input:focus { box-shadow:0 0 0 3px rgba(143,227,184,.6); }
-    .bg-search > svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); }
-    .bg-search-list { position:absolute; top:calc(100% + 6px); left:0; right:0; background:#fff; color:var(--fg); border-radius:14px; box-shadow:var(--shadow); padding:6px; z-index:40; }
-    .bg-search-list button { display:flex; width:100%; justify-content:space-between; align-items:center; padding:10px; border-radius:9px; font-size:14px; font-weight:600; text-align:left; }
-    .bg-search-list button:hover, .bg-search-list button.is-hi { background:var(--surface); }
-    .bg-search-list button span { font-size:12px; font-weight:500; color:var(--muted); }
-    .bg-search-list .area-zip { font-family:var(--font-mono); font-size:13px; color:var(--accent); margin-right:6px; }
-    .bg-search-list .area-group, .bg-search-list .area-none { font-size:12.5px; color:var(--muted); padding:8px 10px; }
-    .bg-area-now { font-size:13.5px; color:rgba(255,255,255,.75); margin-top:10px; }
-    .bg-area-now b { color:#fff; }
-    .tailor { background:#fff; color:var(--fg); border-radius:18px; padding:18px 20px; box-shadow:0 10px 30px rgba(0,0,0,.18); }
-    .tailor h2 { font-size:16px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
-    .tailor h2 small { font-family:var(--font-body); font-size:12.5px; font-weight:500; color:var(--muted); }
+    /* ===== Buyer's guide: chat ===== */
+    .gchat { display:grid; grid-template-columns:310px minmax(0,1fr); height:calc(100vh - var(--top)); }
+    .gj { background:#fff; border-right:1px solid var(--border-light); overflow-y:auto; padding:18px 14px 24px; }
+    .gj h2 { font-size:15px; padding:0 6px; }
+    .gj > p { font-size:12.5px; color:var(--muted); padding:2px 6px 12px; }
+    .gj-step { border-radius:12px; margin-bottom:4px; }
+    .gj-step > button { display:flex; align-items:center; gap:10px; width:100%; padding:10px 8px; border-radius:12px; text-align:left; }
+    .gj-step > button:hover { background:var(--surface); }
+    .gj-step.is-open > button { background:var(--navy-100); }
+    .gj-n { width:26px; height:26px; border-radius:50%; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; }
+    .gj-step.is-done .gj-n { background:var(--green-700); border-color:var(--green-700); color:#fff; }
+    .gj-step.is-here .gj-n { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .gj-t { flex:1; min-width:0; }
+    .gj-t b { display:block; font-family:var(--font-head); font-size:14px; }
+    .gj-t small { font-size:12px; color:var(--muted); }
+    .gj-here { font-size:10.5px; font-weight:700; color:var(--green-700); white-space:nowrap; }
+    .gj-qs { display:flex; flex-direction:column; gap:2px; padding:4px 0 8px 44px; }
+    .gj-qs button { text-align:left; font-size:13.5px; color:var(--fg-secondary); padding:6px 8px; border-radius:8px; }
+    .gj-qs button:hover { background:var(--surface); color:var(--accent); }
+    .gj-qs button.is-asked { color:var(--muted); }
+    .gj-qs button.is-asked::after { content:' ✓'; color:var(--green-700); }
+    .gj-about { margin-top:16px; padding:14px 8px 0; border-top:1px solid var(--border-light); }
+    .gj-about h3 { font-size:13.5px; margin-bottom:2px; }
+    .gj-about > p { font-size:12px; color:var(--muted); margin-bottom:4px; }
+    .t-row { margin-top:10px; }
+    .t-row > span { display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:5px; }
+    .t-opts { display:flex; flex-wrap:wrap; gap:5px; }
+    .t-opts button { font-size:12.5px; font-weight:600; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#fff; }
+    .t-opts button:hover { border-color:var(--accent); }
+    .t-opts button.is-on { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .t-from { font-size:12px; color:var(--fg-secondary); margin-top:12px; }
+    .t-from b { color:var(--fg); }
+
+    .gc { display:flex; flex-direction:column; min-height:0; background:var(--surface); }
+    .gc-head { display:flex; align-items:center; gap:10px; padding:12px 24px; border-bottom:1px solid var(--border-light); background:#fff; }
+    .gc-head b { font-family:var(--font-head); font-size:15px; }
+    .gc-head small { font-size:12.5px; color:var(--muted); }
+    .gc-head .as-reset { margin-left:auto; }
+    .gc-scroll { flex:1; overflow-y:auto; }
+    .gc-thread { max-width:800px; margin:0 auto; padding:24px 24px 12px; display:flex; flex-direction:column; gap:18px; }
+    .gc-thread .msg { max-width:100%; }
+    .gc-thread .msg-user { max-width:80%; }
+    .gc-thread .msg-bot { display:flex; gap:12px; align-items:flex-start; width:100%; font-size:15.5px; }
+    .gc-thread .msg-bot > .ai-mark { width:32px; height:32px; border-radius:10px; }
+    .gc-thread .msg-bot > div { flex:1; min-width:0; }
+    .gc-thread .msg-bot h4 { font-family:var(--font-head); font-size:15px; color:var(--fg); margin:12px 0 4px; }
+    .gc-thread .msg-bot ol, .gc-thread .msg-bot ul { margin:6px 0 6px 20px; }
+    .gc-thread .msg-bot li { margin:3px 0; }
+    .gc-thread .msg-bot .cmp { font-size:13.5px; }
+    .gc-empty { text-align:center; padding:28px 0 8px; }
+    .gc-empty .ai-mark { width:52px; height:52px; border-radius:16px; margin:0 auto 14px; }
+    .gc-empty h1 { font-size:clamp(24px,3vw,34px); font-weight:800; letter-spacing:-.02em; line-height:1.15; text-wrap:balance; }
+    .gc-empty > p { color:var(--fg-secondary); margin:10px auto 0; max-width:560px; }
+    .gc-cats { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-top:24px; text-align:left; }
+    .gc-cat { background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:14px 14px 10px; }
+    .gc-cat .pn { font-size:12px; font-weight:700; color:var(--green-700); }
+    .gc-cat h3 { font-size:15px; margin:2px 0 6px; }
+    .gc-cat button { display:block; width:100%; text-align:left; font-size:13.5px; color:var(--fg-secondary); padding:6px 8px; margin:0 -8px; border-radius:8px; }
+    .gc-cat button:hover { background:var(--surface); color:var(--accent); }
+    .gc-bottom { padding:8px 24px 14px; }
+    .gc-bottom-in { max-width:800px; margin:0 auto; }
+    .gc-bottom .chips { padding:0 0 10px; }
+    .gc-compose { display:flex; gap:8px; align-items:center; background:#fff; border:1px solid var(--border); border-radius:18px; padding:8px 8px 8px 18px; box-shadow:var(--shadow); }
+    .gc-compose:focus-within { border-color:var(--accent); }
+    .gc-compose input { flex:1; min-width:0; border:0; outline:none; font-size:16px; padding:8px 0; background:none; }
+    .gc-bottom .ai-note { text-align:center; padding:8px 0 0; }
+    .src-art { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--accent); background:#fff; border:1px solid var(--border-light); padding:5px 10px; border-radius:9px; margin:8px 6px 0 0; }
+    .src-art:hover { border-color:var(--accent); }
+    .ans-card { background:#fff; border:1px solid var(--border-light); border-radius:14px; padding:14px 16px; margin-top:10px; }
+    .ans-step { font-size:12px; font-weight:700; color:var(--green-700); }
+    .mini-score { display:grid; grid-template-columns:130px minmax(0,1fr) 28px; gap:10px; align-items:center; font-size:13.5px; padding:3px 0; }
+    .mini-score .s-bar { height:7px; border-radius:99px; background:var(--navy-100); overflow:hidden; }
+    .mini-score .s-bar i { display:block; height:100%; background:var(--green-700); }
+    .mini-score b { text-align:right; font-family:var(--font-accent); }
+    .gj-mobile { display:none; }
+
+
     .t-row { margin-top:12px; }
     .t-row > span { display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin-bottom:6px; }
     .t-opts { display:flex; flex-wrap:wrap; gap:6px; }
@@ -202,36 +258,7 @@
     .t-from { font-size:12.5px; color:var(--fg-secondary); margin-top:12px; padding-top:10px; border-top:1px solid var(--border-light); }
     .t-from b { color:var(--fg); }
 
-    .steps-bar { background:#fff; border-bottom:1px solid var(--border-light); position:sticky; top:var(--top); z-index:30; }
-    .steps-in { max-width:1240px; margin:0 auto; display:flex; gap:6px; overflow-x:auto; padding:10px 24px; scrollbar-width:none; }
-    .steps-in::-webkit-scrollbar { display:none; }
-    .step-btn { flex:1 0 150px; display:flex; flex-direction:column; align-items:flex-start; gap:3px; padding:10px 12px; border-radius:12px; text-align:left; border:1px solid transparent; position:relative; }
-    .step-btn:hover { background:var(--surface); }
-    .step-btn.is-on { background:var(--navy-100); border-color:var(--navy-100); }
-    .step-btn .sn { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; font-family:var(--font-head); }
-    .step-btn .sn i { width:24px; height:24px; border-radius:50%; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:12px; }
-    .step-btn.is-done .sn i { background:var(--green-700); border-color:var(--green-700); color:#fff; }
-    .step-btn.is-here .sn i { background:var(--accent); border-color:var(--accent); color:#fff; }
-    .step-btn small { font-size:12px; color:var(--muted); }
-    .step-btn .here { position:absolute; top:-2px; right:8px; font-size:10.5px; font-weight:700; color:var(--green-700); }
-    .step-prog { width:100%; height:3px; background:var(--border-light); border-radius:99px; overflow:hidden; margin-top:4px; }
-    .step-prog b { display:block; height:100%; background:var(--green-700); }
 
-    .bg-main { max-width:1240px; margin:0 auto; padding:28px 24px 70px; display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:26px; align-items:start; }
-    .stage-head h2 { font-size:clamp(24px,2.6vw,32px); font-weight:800; letter-spacing:-.01em; line-height:1.15; }
-    .stage-head p { color:var(--fg-secondary); font-size:16px; margin-top:8px; max-width:680px; }
-    .stage-num { font-size:13px; font-weight:700; color:var(--green-700); }
-    .tool { background:#fff; border:1px solid var(--border-light); border-radius:18px; padding:22px; margin-top:20px; }
-    .tool h3 { font-size:16px; margin-bottom:4px; }
-    .tool > p.sub { font-size:13.5px; color:var(--muted); margin-bottom:14px; }
-    .calc { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; }
-    .calc label { display:block; font-size:13px; font-weight:600; margin-bottom:12px; }
-    .calc label span { display:flex; justify-content:space-between; margin-bottom:6px; }
-    .calc label output { font-family:var(--font-mono); color:var(--accent); }
-    .calc input[type=range] { width:100%; accent-color:var(--accent); height:24px; }
-    .calc-out { background:var(--surface); border-radius:14px; padding:18px; }
-    .calc-big { font-family:var(--font-accent); font-size:clamp(30px,3.4vw,40px); font-weight:700; line-height:1; }
-    .calc-big small { font-family:var(--font-body); font-size:14px; font-weight:500; color:var(--muted); }
     .calc-rows { margin-top:12px; }
     .calc-rows div { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:6px 0; border-bottom:1px solid var(--border-light); }
     .calc-rows div:last-child { border-bottom:0; }
@@ -239,7 +266,7 @@
     .calc-rows b { font-variant-numeric:tabular-nums; white-space:nowrap; }
     .calc-note { font-size:12px; color:var(--muted); margin-top:10px; }
     .fitlist { display:flex; flex-direction:column; gap:10px; }
-    .fit-area { display:grid; grid-template-columns:minmax(0,1fr) 120px 52px; gap:14px; align-items:center; padding:12px 14px; border:1px solid var(--border-light); border-radius:14px; cursor:pointer; }
+    .fit-area { background:#fff; display:grid; grid-template-columns:minmax(0,1fr) 120px 52px; gap:14px; align-items:center; padding:12px 14px; border:1px solid var(--border-light); border-radius:14px; cursor:pointer; }
     .fit-area:hover { border-color:var(--accent); }
     .fit-area b { display:block; font-size:15px; }
     .fit-area small { font-size:12.5px; color:var(--muted); }
@@ -247,14 +274,14 @@
     .fit-area .s-bar i { display:block; height:100%; background:var(--green-700); }
     .fit-area .pct { font-family:var(--font-accent); font-weight:700; text-align:right; }
     .fit-area.is-top { border-color:var(--green-500); background:#FBFEFC; }
-    .checklist { list-style:none; display:flex; flex-direction:column; gap:2px; }
+    .checklist { background:#fff; border:1px solid var(--border-light); border-radius:14px; padding:4px 12px; margin-top:10px; list-style:none; display:flex; flex-direction:column; gap:2px; }
     .checklist li { display:flex; gap:12px; align-items:flex-start; padding:10px 4px; border-bottom:1px solid var(--border-light); }
     .checklist li:last-child { border-bottom:0; }
     .checklist input { width:20px; height:20px; margin-top:2px; accent-color:var(--green-700); flex-shrink:0; }
     .checklist b { display:block; font-size:14.5px; }
     .checklist span { font-size:13.5px; color:var(--fg-secondary); }
     .checklist li.is-done b { text-decoration:line-through; color:var(--muted); }
-    .timeline { list-style:none; position:relative; padding-left:26px; }
+    .timeline { list-style:none; position:relative; padding-left:26px; margin:12px 0 0 !important; }
     .timeline::before { content:''; position:absolute; left:8px; top:6px; bottom:6px; width:2px; background:var(--navy-100); }
     .timeline li { position:relative; padding:0 0 16px; }
     .timeline li::before { content:''; position:absolute; left:-23px; top:5px; width:12px; height:12px; border-radius:50%; background:#fff; border:3px solid var(--accent); }
@@ -262,28 +289,9 @@
     .timeline .tl-d { font-family:var(--font-mono); font-size:12.5px; color:var(--accent); }
     .timeline b { display:block; font-size:14.5px; }
     .timeline span { font-size:13.5px; color:var(--fg-secondary); }
-    .bg-arts { margin-top:26px; }
-    .bg-arts h3 { font-size:17px; margin-bottom:12px; }
     .why-you { display:flex; flex-wrap:wrap; gap:5px; }
     .why-you span { font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--green-100); color:var(--green-700); }
     .g-type.t-guide { background:#EEF0FF; color:#3A3F9E; }
-    .plan-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:14px; margin-top:20px; }
-    .plan-card { background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:18px; cursor:pointer; display:flex; flex-direction:column; gap:8px; transition:box-shadow .2s; }
-    .plan-card:hover { box-shadow:var(--shadow); }
-    .plan-card.is-here { border-color:var(--accent); box-shadow:0 0 0 3px var(--navy-100); }
-    .plan-card .pn { font-size:12.5px; font-weight:700; color:var(--green-700); }
-    .plan-card h3 { font-size:17px; }
-    .plan-card p { font-size:13.5px; color:var(--fg-secondary); }
-    .plan-card .pc-next { margin-top:auto; padding-top:8px; font-size:13px; font-weight:600; color:var(--accent); }
-    .side-card { background:#fff; border:1px solid var(--border-light); border-radius:18px; padding:18px; position:sticky; top:calc(var(--top) + 90px); }
-    .side-card h3 { font-size:15px; margin-bottom:10px; }
-    .side-stat { padding:10px 0; border-bottom:1px solid var(--border-light); }
-    .side-stat:last-of-type { border-bottom:0; }
-    .side-stat small { display:block; font-size:12px; color:var(--muted); }
-    .side-stat b { font-family:var(--font-accent); font-size:20px; }
-    .side-stat span { display:block; font-size:12.5px; color:var(--fg-secondary); }
-    .side-card .btn { width:100%; margin-top:12px; }
-    .legal { font-size:12px; color:var(--muted); margin-top:28px; }
     .for-you { background:var(--green-100); border-radius:14px; padding:16px 18px; margin:20px 0; }
     .for-you b.t { display:block; font-family:var(--font-head); font-size:14px; color:var(--green-700); margin-bottom:4px; }
     .for-you p { font-size:15px !important; margin:0 !important; color:#1F4A35 !important; }
@@ -577,15 +585,19 @@
       .area-btn { padding:8px 10px; }
       .tabs .t-long { display:none; }
       .guides { padding:24px 14px 60px; }
-      .bg-hero { padding:24px 14px; }
-      .bg-hero-in, .bg-main { grid-template-columns:1fr; }
-      .bg-main { padding:20px 14px 60px; }
-      .steps-in { padding:8px 14px; }
-      .step-btn { flex:0 0 140px; }
-      .calc { grid-template-columns:1fr; }
       .fit-area { grid-template-columns:minmax(0,1fr) 44px; }
+      .gchat { display:flex; flex-direction:column; }
+      .gj { display:none; }
+      .gj-mobile { display:flex; gap:6px; overflow-x:auto; padding:10px 14px; background:#fff; border-bottom:1px solid var(--border-light); scrollbar-width:none; }
+      .gj-mobile::-webkit-scrollbar { display:none; }
+      .gj-mobile button { flex:none; font-size:13px; font-weight:600; padding:7px 12px; border-radius:999px; border:1px solid var(--border); background:#fff; white-space:nowrap; }
+      .gj-mobile button.is-on { background:var(--accent); color:#fff; border-color:var(--accent); }
+      .gc-head { padding:10px 14px; }
+      .gc-thread { padding:16px 14px 8px; }
+      .gc-cats { grid-template-columns:1fr; }
+      .gc-bottom { padding:6px 10px 10px; }
+      .mini-score { grid-template-columns:100px minmax(0,1fr) 24px; }
       .fit-area .s-bar { display:none; }
-      .side-card { position:static; }
       .g-feature { grid-template-columns:1fr; }
       .g-feature .gf-img { min-height:220px; }
       .g-feature .gf-body { padding:20px; }
@@ -728,28 +740,30 @@
 
 <!-- ===================== DETAIL VIEW ===================== -->
 <!-- ===================== GUIDES (CONTENT BLOG) ===================== -->
-<main id="guides-view" hidden>
-  <section class="bg-hero">
-    <div class="bg-hero-in">
-      <div>
-        <span class="bg-kicker"><span class="dot" style="background:#8FE3B8"></span>ReallyWise buyer's guide</span>
-        <h1 id="bg-title">Your plan to buy a home near Central Austin</h1>
-        <p class="lead">Everything you need to buy on your own, in six steps: the decisions, the numbers, the paperwork and honest reviews of every area and home. Tailored to you.</p>
-        <div class="bg-search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="bg-area-input" placeholder="Search guides by area, neighborhood or ZIP code" aria-label="Search guides by area, neighborhood or ZIP code" autocomplete="off">
-          <div class="bg-search-list" id="bg-area-list" hidden></div>
-        </div>
-        <p class="bg-area-now" id="bg-area-now"></p>
-      </div>
-      <div class="tailor" id="tailor"></div>
+<main id="guides-view" class="gchat" hidden>
+  <aside class="gj" aria-label="Your home buying journey">
+    <h2>Your buying journey</h2>
+    <p>Six steps from first look to keys. Tap a question to ask it.</p>
+    <div id="gj-steps"></div>
+    <div class="gj-about" id="gj-about"></div>
+  </aside>
+  <section class="gc" aria-label="Buyer's guide chat">
+    <div class="gc-head">
+      <div class="ai-mark" style="width:34px;height:34px;border-radius:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+      <div><b>Buyer's guide AI</b><br><small id="gc-sub">Answers from our guides and reviews, tailored to you</small></div>
+      <button class="as-reset" id="gc-reset">New chat</button>
     </div>
+    <div class="gj-mobile" id="gj-mobile" aria-label="Buying steps"></div>
+    <div class="gc-scroll" id="gc-scroll"><div class="gc-thread" id="guide-thread" aria-live="polite"></div></div>
+    <div class="gc-bottom"><div class="gc-bottom-in">
+      <div class="chips" id="gq-chips"></div>
+      <form class="gc-compose" id="guide-form" autocomplete="off">
+        <input id="guide-input" placeholder="Ask anything about buying a home, an area or a ZIP code" aria-label="Ask the buyer's guide">
+        <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+      </form>
+      <p class="ai-note">General information for buyers in Texas, not legal, tax or financial advice. Sample content for this prototype.</p>
+    </div></div>
   </section>
-  <nav class="steps-bar" aria-label="Buying steps"><div class="steps-in" id="steps-in"></div></nav>
-  <div class="bg-main">
-    <div id="bg-stage"></div>
-    <aside id="bg-side"></aside>
-  </div>
 </main>
 
 <!-- ===================== ARTICLE ===================== -->
@@ -1392,55 +1406,189 @@
     }).join('') + '</div></div>';
   }
 
-  function renderGuides(){
-    var reg = state.area.name, goal = profile.goal ? GOALS[profile.goal].toLowerCase() : 'home';
-    $('bg-title').textContent = 'Your plan to buy a ' + (profile.goal === 'invest' ? 'rental' : profile.goal === 'first' ? 'first home' : goal === 'home' ? 'home' : 'home') + ' near ' + reg;
-    var nArea = ARTICLES.filter(function(a){ return a.region === regionOfArea(); }).length;
-    $('bg-area-now').innerHTML = 'Showing guides for <b>' + esc(reg) + '</b>: ' + nArea + ' local review' + (nArea === 1 ? '' : 's') + ' plus ' + ARTICLES.filter(function(a){ return a.region === 'all'; }).length + ' step-by-step guides.';
-    var crit = critSummary();
-    $('tailor').innerHTML = '<h2>Tailor this guide <small>Saved in this browser</small></h2>' +
-      optRow('What is your goal?', 'goal', GOALS) + optRow('How will you pay?', 'pay', PAYS) + optRow('When do you want to buy?', 'time', BUY_TIMES) + optRow('Who is helping you?', 'help', AGENTS_OPT) +
-      '<p class="t-from">' + (crit.length ? 'From your search with Realisa: <b>' + esc(crit.join(', ')) + '</b>.' : 'Tell Realisa your budget and must-haves on the Homes tab and this guide will use them.') + '</p>';
-    var here = hereStage();
-    $('steps-in').innerHTML = '<button class="step-btn' + (guideStage === 0 ? ' is-on' : '') + '" data-stage="0"><span class="sn"><i>★</i>Your plan</span><small>All six steps</small></button>' +
-      STAGES.map(function(st){
-        var rd = stageRead(st.key), done = st.n < here;
-        return '<button class="step-btn' + (guideStage === st.n ? ' is-on' : '') + (done ? ' is-done' : '') + (st.n === here ? ' is-here' : '') + '" data-stage="' + st.n + '">' + (st.n === here ? '<span class="here">You are here</span>' : '') +
-          '<span class="sn"><i>' + (done ? '✓' : st.n) + '</i>' + esc(st.name) + '</span><small>' + rd.done + ' of ' + rd.total + ' read</small><span class="step-prog"><b style="width:' + (rd.total ? 100 * rd.done / rd.total : 0) + '%"></b></span></button>';
-      }).join('');
-    $('bg-stage').innerHTML = guideStage ? stageHTML(STAGES[guideStage - 1]) : planHTML();
-    $('bg-side').innerHTML = sideHTML();
-    wireTools();
-  }
-
-  function planHTML(){
-    var here = hereStage(), recs = ranked_articles(ARTICLES).slice(0, 4);
-    var lines = {
-      goal: profile.goal ? GOALS[profile.goal] + (profile.time ? ', ' + BUY_TIMES[profile.time].toLowerCase() : '') + '. See what to decide first.' : 'Pick your goal on the right to tailor every step.',
-      budget: 'About ' + money(monthly({ price:budget(), tax:budget() * 0.02, hoa:0 }).total) + '/month for a ' + short(budget()) + ' home' + (profile.pay === 'cash' ? ' (cash, no loan)' : ' with 20% down') + '.',
-      area: bestAreas()[0] ? 'Best fit for you so far: ' + bestAreas()[0].hood + ' (' + bestAreas()[0].fit + '%).' : 'Compare neighborhoods by what matters to you.',
-      analyze: hasCrit() ? ranked().filter(function(r){ return r.score >= 80; }).length + ' homes match you. Learn to check price and condition.' : 'Learn to check price and condition before you tour.',
-      offer: profile.help === 'self' ? 'Write your own offer with the state contract.' : 'Contract, option period and earnest money.',
-      close: profile.pay === 'cash' ? 'About 2 weeks to close with cash.' : 'About 30 days from accepted offer to keys.'
-    };
-    return '<div class="stage-head"><span class="stage-num">Your plan</span><h2>Six steps from "just looking" to keys in hand</h2><p>Every step has the numbers worked out for you and guides written by local agents. Start with step ' + here + ', or jump to any step.</p></div>' +
-      '<div class="plan-grid">' + STAGES.map(function(st){
-        var top = ranked_articles(stageArticles(st.key))[0];
-        return '<div class="plan-card' + (st.n === here ? ' is-here' : '') + '" data-stage="' + st.n + '" tabindex="0"><span class="pn">Step ' + st.n + (st.n === here ? ' · You are here' : '') + '</span><h3>' + esc(st.name) + '</h3><p>' + esc(lines[st.key]) + '</p>' +
-          (top ? '<span class="pc-next">Read: ' + esc(top.a.title) + '</span>' : '') + '</div>';
-      }).join('') + '</div>' +
-      '<div class="bg-arts"><h3>Recommended for you</h3><div class="g-grid">' + recs.map(artCard).join('') + '</div></div>' +
-      '<p class="legal">General information for buyers in Texas, not legal, tax or financial advice. Sample content for this prototype.</p>';
-  }
-
-  var STAGE_INTRO = {
-    goal:['Start with why','Your goal decides everything after it: the budget, the area and how fast you need to move.'],
-    budget:['Know your numbers','Set your own limit before a lender sets it for you. Move the sliders, everything updates.'],
-    area:['Pick the area that fits your life','We scored each neighborhood on what you told us matters. Search any area or ZIP above.'],
-    analyze:['Check price and condition like a pro','Texas does not publish sale prices, so use these signals to judge each home.'],
-    offer:['Write and negotiate your offer','Texas uses standard state contract forms, so you can make an offer without a buyer\'s agent.'],
-    close:['From accepted offer to keys','Your personal timeline. Every date is counted from an offer accepted today.']
+  // Suggested questions for each step of the journey
+  var QUESTIONS = {
+    goal:['Where do I start as a first-time buyer?','Should I buy first or sell first?','Is buying a rental worth it here?','Can I buy a home without an agent?'],
+    budget:['How much house can I afford?','What would my monthly payment be?','What are closing costs in Texas?','How much cash do I need to close?'],
+    area:['Which area fits me best?','Tell me about Crestview','Tell me about Hyde Park','North Austin or Round Rock?'],
+    analyze:['How do I know if a home is priced fairly?','How do I read an inspection report?','Which homes match me?','Review 123 Main Street'],
+    offer:['How do I make an offer on my own?','What is the option period?','How much earnest money do I need?','What goes in my offer checklist?'],
+    close:['What happens after my offer is accepted?','How long does closing take?','What is the homestead exemption?','How do I avoid wire fraud?']
   };
+  if (!progress.asked) progress.asked = {};
+
+  function renderGuides(){
+    var here = hereStage();
+    $('gc-sub').textContent = 'Answers from our guides and reviews, tailored to you · ' + state.area.name;
+    $('gj-steps').innerHTML = STAGES.map(function(st){
+      var qs = QUESTIONS[st.key], asked = qs.filter(function(q){ return progress.asked[q]; }).length, open = guideStage === st.n;
+      return '<div class="gj-step' + (open ? ' is-open' : '') + (st.n < here ? ' is-done' : '') + (st.n === here ? ' is-here' : '') + '">' +
+        '<button data-stage="' + st.n + '" aria-expanded="' + open + '"><span class="gj-n">' + (st.n < here ? '✓' : st.n) + '</span><span class="gj-t"><b>' + esc(st.name) + '</b><small>' + esc(st.short) + ' · ' + asked + ' of ' + qs.length + ' asked</small></span>' + (st.n === here ? '<span class="gj-here">You are here</span>' : '') + '</button>' +
+        (open ? '<div class="gj-qs">' + qs.map(function(q){ return '<button data-gask="' + esc(q) + '" class="' + (progress.asked[q] ? 'is-asked' : '') + '">' + esc(q) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+    }).join('');
+    var crit = critSummary();
+    $('gj-about').innerHTML = '<h3>About you</h3><p>Answers use this. Saved in this browser.</p>' +
+      optRow('Goal', 'goal', GOALS) + optRow('Paying with', 'pay', PAYS) + optRow('Buying', 'help', AGENTS_OPT) +
+      '<p class="t-from">' + (crit.length ? 'From your home search: <b>' + esc(crit.join(', ')) + '</b>' : 'Tell Realisa your budget on the Homes tab, or just say it here.') + '</p>';
+    $('gj-mobile').innerHTML = STAGES.map(function(st){ return '<button data-stage="' + st.n + '" class="' + (guideStage === st.n ? 'is-on' : '') + '">' + st.n + '. ' + esc(st.name) + '</button>'; }).join('');
+    if (!$('guide-thread').children.length) guideEmpty();
+    if (guideStage) setGuideChips(QUESTIONS[STAGES[guideStage - 1].key]);
+  }
+
+  function guideEmpty(){
+    var who = profile.goal ? GOALS[profile.goal].toLowerCase() + ' buyer' : 'buyer';
+    $('guide-thread').innerHTML = '<div class="gc-empty"><div class="ai-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>' +
+      '<h1>Ask anything about buying a home near ' + esc(state.area.name) + '</h1><p>I answer from ReallyWise guides and local agents\' reviews, with the numbers worked out for you as a ' + esc(who) + '. Pick a step below or type your own question, an area or a ZIP code.</p>' +
+      '<div class="gc-cats">' + STAGES.map(function(st){ return '<div class="gc-cat"><span class="pn">Step ' + st.n + '</span><h3>' + esc(st.name) + '</h3>' + QUESTIONS[st.key].slice(0, 2).map(function(q){ return '<button data-gask="' + esc(q) + '">' + esc(q) + '</button>'; }).join('') + '</div>'; }).join('') + '</div></div>';
+    setGuideChips([]);
+  }
+  function setGuideChips(list){
+    $('gq-chips').innerHTML = list.map(function(c){ return '<button class="chip" data-gask="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  }
+  function gScroll(){ var sc = $('gc-scroll'); sc.scrollTop = sc.scrollHeight; }
+  function gUser(text){
+    var e = $('guide-thread').querySelector('.gc-empty'); if (e) e.remove();
+    var d = document.createElement('div'); d.className = 'msg msg-user'; d.textContent = text; $('guide-thread').appendChild(d); gScroll();
+  }
+  function gBot(html){
+    var d = document.createElement('div'); d.className = 'msg msg-bot';
+    d.innerHTML = '<span class="ai-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><div>' + html + '</div>';
+    $('guide-thread').appendChild(d); gScroll(); return d;
+  }
+
+  // --- answer building blocks, all from the content in ARTICLES
+  function srcArt(slug){ var a = ART_BY[slug]; return '<a class="src-art" href="#guide-' + slug + '">' + ICON.doc + 'Read the full guide: ' + esc(a.title) + '</a>'; }
+  function forYou(key){ var t = personalNote(key); return t ? '<div class="for-you" style="margin:10px 0"><b class="t">For you</b><p>' + esc(t) + '</p></div>' : ''; }
+  function stepsOf(a){ var out = ''; a.body.forEach(function(b){ if (b[0] === 'steps') out += '<ol>' + b[1].map(function(x){ return '<li><b>' + esc(x[0]) + '.</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ol>'; if (b[0] === 'p') out += '<p>' + esc(b[1]) + '</p>'; if (b[0] === 'tip') out += '<p>' + b[1] + '</p>'; }); return out; }
+  function prosCons(a){ return '<div class="pc" style="margin-top:10px"><div class="pros"><h3>' + (a.type === 'guide' ? 'Good to know' : 'What we like') + '</h3><ul>' + a.pros.map(function(x){ return '<li>' + ICON.check + esc(x) + '</li>'; }).join('') + '</ul></div><div class="cons"><h3>' + (a.type === 'guide' ? 'Watch out for' : 'What to know') + '</h3><ul>' + a.cons.map(function(x){ return '<li>' + ICON.alert + esc(x) + '</li>'; }).join('') + '</ul></div></div>'; }
+  function guideAnswer(slug, lead){ var a = ART_BY[slug]; return (lead ? '<p>' + lead + '</p>' : '<p>' + esc(a.dek) + '</p>') + forYou(a.stage) + stepsOf(a) + srcArt(slug); }
+  function areaAnswer(slug){
+    var a = ART_BY[slug], avg = a.scores.reduce(function(t, x){ return t + x[1]; }, 0) / a.scores.length, fit = bestAreas().filter(function(x){ return x.slug === slug; })[0];
+    var homes = LISTINGS.filter(function(l){ return l.hood === a.hood || (a.listings || []).indexOf(l.id) >= 0; });
+    return '<p><b>' + esc(a.hood) + '</b>: ' + esc(a.dek) + '</p>' +
+      '<div class="ans-card"><span class="ans-step">Scorecard ' + avg.toFixed(1) + '/10' + (fit ? ' · ' + fit.fit + '% fit for you' : '') + '</span>' + a.scores.map(function(x){ return '<div class="mini-score"><span>' + esc(x[0]) + '</span><span class="s-bar"><i style="width:' + x[1] * 10 + '%"></i></span><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
+      prosCons(a) + (homes.length ? '<h4>Homes for sale there</h4><div class="mini-list">' + homes.map(function(l){ return miniHTML({ l:l, d:dist(l), score:hasCrit() ? evaluate(l).score : null }); }).join('') + '</div>' : '') + srcArt(slug);
+  }
+  function budgetAnswer(focus){
+    var b = budget(), m = monthly({ price:b, tax:b * 0.02, hoa:0 }), cash = profile.pay === 'cash';
+    var rows = cash ? [['Property tax (about 2%/year)', m.tax], ['Home insurance', m.ins]] : [['Principal and interest (20% down, 6.5%)', m.pi], ['Property tax (about 2%/year)', m.tax], ['Home insurance', m.ins]];
+    var total = cash ? m.tax + m.ins : m.total, toClose = cash ? b * 1.015 : b * 0.225;
+    var lead = focus === 'cash' ? 'For a ' + short(b) + ' home you need about <b>' + money(toClose) + '</b> in cash at closing.' :
+      'For a ' + short(b) + ' home' + (cash ? ' paid in cash' : '') + ', plan on about <b>' + money(total) + '/month</b> all in.';
+    return '<p>' + lead + ' ' + (state.crit.maxPrice ? 'That uses the budget from your home search.' : 'I used a typical budget for your goal. Tell me yours, for example "my budget is $650k".') + '</p>' +
+      '<div class="ans-card"><div class="calc-rows">' + rows.map(function(x){ return '<div><span>' + x[0] + '</span><b>' + money(x[1]) + '</b></div>'; }).join('') +
+      '<div><span><b>Monthly total</b></span><b>' + money(total) + '</b></div><div><span><b>Cash to close</b> (' + (cash ? 'price plus about 1.5% costs' : '20% down plus about 2.5% costs') + ')</span><b>' + money(toClose) + '</b></div></div>' +
+      (cash ? '' : '<p class="calc-note">To keep this under 28% of gross pay you would earn about ' + money(total / 0.28 * 12) + ' a year. With 5% down the monthly cost rises and mortgage insurance is added.</p>') + '</div>';
+  }
+  function areasAnswer(){
+    var list = bestAreas();
+    return '<p>' + esc(areaWeightsText()) + '</p><div class="fitlist" style="margin-top:10px">' + list.map(function(x, i){
+      return '<div class="fit-area' + (i === 0 ? ' is-top' : '') + '" data-gask="Tell me about ' + esc(x.hood) + '" tabindex="0"><div><b>' + esc(x.hood) + (i === 0 ? ' · Best fit' : '') + '</b><small>' + esc(x.note) + '</small></div><span class="s-bar"><i style="width:' + x.fit + '%"></i></span><span class="pct">' + x.fit + '%</span></div>';
+    }).join('') + '</div><p style="margin-top:8px">Tap an area to see its full review.</p>';
+  }
+  var ckN = 0;
+  function listCheck(key, items){
+    return '<ul class="checklist">' + items.map(function(it, i){ var id = key + '-' + i, on = !!progress.checks[id], uid = 'ck' + (++ckN);
+      return '<li class="' + (on ? 'is-done' : '') + '"><input type="checkbox" id="' + uid + '" data-check="' + id + '"' + (on ? ' checked' : '') + '><label for="' + uid + '"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></label></li>'; }).join('') + '</ul>';
+  }
+
+  // --- the router: question in, answer out
+  function learnFromText(t){
+    var changed = false;
+    function set(k, v){ if (profile[k] !== v){ profile[k] = v; changed = true; } }
+    if (/first[- ]time|first home/.test(t)) set('goal', 'first');
+    if (/rental|invest/.test(t)) set('goal', 'invest');
+    if (/downsiz|smaller home/.test(t)) set('goal', 'down');
+    if (/move up|moving up|bigger home|upsiz/.test(t)) set('goal', 'move');
+    if (/relocat|moving to austin/.test(t)) set('goal', 'relo');
+    if (/(pay|paying|buy) (in |with )?cash|all cash/.test(t)) set('pay', 'cash');
+    if (/mortgage|loan/.test(t) && /\bmy\b|\bi\b|i'm|i am/.test(t) && !/what|how/.test(t)) set('pay', 'loan');
+    if (/(on my own|without (an |a )?(buyer'?s )?agent|by myself)/.test(t) && /\bi\b|i'm|i am|\bmy\b/.test(t)) set('help', 'self');
+    var m = t.match(/budget[^\d$]*\$?\s?(\d[\d,.]*)\s*(k|m|million)?/) || t.match(/(?:afford|spend)[^\d$]*\$\s?(\d[\d,.]*)\s*(k|m|million)?/);
+    if (m){ state.crit.maxPrice = parseMoney(m[1], m[2]); changed = true; }
+    if (changed) saveProfile();
+    return changed;
+  }
+
+  function route_q(text){
+    var t = text.toLowerCase(), r = { html:'', stage:null, next:null };
+    var zm = text.match(/\b(\d{5})\b/);
+    if (zm){
+      var z = findZip(zm[1]);
+      if (!z) return { html:'<p>ReallyWise is not in ZIP ' + esc(zm[1]) + ' yet. Our guides cover the Austin area: try a ZIP starting with 786 or 787, or an area name like Crestview.</p>', stage:'area' };
+      setArea('zip-' + z[0], true);
+      var hood = z[1].split(',')[0], art = ARTICLES.filter(function(a){ return a.type === 'area' && (a.hood === hood || hood.indexOf(a.hood) >= 0 || a.hood.indexOf(hood) >= 0); })[0];
+      if (art) return { html:'<p>Switched your area to <b>' + esc(state.area.name) + '</b>.</p>' + areaAnswer(art.slug), stage:'area' };
+      return { html:'<p>Switched your area to <b>' + esc(state.area.name) + '</b>. We do not have a full review of ' + esc(hood) + ' yet. Here is how the areas we cover rank for you:</p>' + areasAnswer(), stage:'area' };
+    }
+    var HOODMAP = [['crestview','crestview-neighborhood-review'],['hyde park','hyde-park-neighborhood-review'],['forest creek','round-rock-forest-creek-review'],['lakeway','lakeway-neighborhood-review'],['lake travis','lakeway-neighborhood-review']];
+    if (/north austin/.test(t) && /round rock/.test(t) || /\bvs\.?\b|versus|compare/.test(t) && /round rock|north austin/.test(t)) return { html:guideAnswer('north-austin-vs-round-rock', 'Short answer: Round Rock gives you much more space for the money, North Austin keeps you closer to the city and the rail.') + '<div class="scroll" style="margin-top:10px">' + cmpTable(['148-maple','27-willow','42-oak']) + '</div>', stage:'area' };
+    for (var i = 0; i < HOODMAP.length; i++) if (t.indexOf(HOODMAP[i][0]) >= 0) return { html:areaAnswer(HOODMAP[i][1]), stage:'area' };
+    if (/round rock/.test(t)) return { html:areaAnswer('round-rock-forest-creek-review'), stage:'area' };
+    if (/123 main|tarrytown/.test(t)) return { html:homeReview('review-123-main-street'), stage:'analyze' };
+    if (/148 maple/.test(t)) return { html:homeReview('review-148-maple-avenue'), stage:'analyze' };
+    for (var j = 0; j < LISTINGS.length; j++){ var L = LISTINGS[j]; if (t.indexOf(L.addr.toLowerCase().split(' ').slice(0, 2).join(' ')) >= 0) return { html:'<p>We have not written a full review of <b>' + esc(L.addr) + '</b> yet. Its own AI knows every detail: price history, disclosures, schools and monthly cost.</p><div class="mini-list">' + miniHTML({ l:L, d:dist(L), score:hasCrit() ? evaluate(L).score : null }) + '</div>', stage:'analyze' }; }
+    if (/which area|best area|where should i|which neighborhood|best neighborhood|areas? (fit|for me)/.test(t)) return { html:areasAnswer(), stage:'area' };
+    if (/closing cost/.test(t)) return { html:guideAnswer('closing-costs-texas', 'Buyers in Texas usually pay about 2 to 3% of the price in closing costs, on top of the down payment.'), stage:'budget' };
+    if (/cash (do i need|to close|needed)|down payment|how much cash/.test(t)) return { html:budgetAnswer('cash') + srcArt('how-much-house-can-i-afford'), stage:'budget' };
+    if (/afford|how much house|budget/.test(t)) return { html:budgetAnswer() + guideAnswer('how-much-house-can-i-afford', 'How to set your own limit:'), stage:'budget' };
+    if (/monthly|payment|mortgage|interest rate/.test(t)) return { html:budgetAnswer() + srcArt('how-much-house-can-i-afford'), stage:'budget' };
+    if (/without (an |a )?(buyer'?s )?agent|on my own|by myself|make an offer|write (an |my )?offer|\btrec\b|contract/.test(t)) return { html:guideAnswer('buy-without-agent-texas', 'Yes. Texas uses standard contract forms, so you can write and negotiate your own offer. Here is how:'), stage:'offer' };
+    if (/option period|option fee/.test(t)) return { html:guideAnswer('option-period-earnest-money'), stage:'offer' };
+    if (/earnest/.test(t)) return { html:'<p>Earnest money is usually about 1% of the price. On a ' + short(budget()) + ' offer that is about <b>' + money(budget() * 0.01) + '</b>, sent to the title company within 3 business days. It counts toward your closing costs, and you get it back if you terminate on time during the option period.</p>' + srcArt('option-period-earnest-money'), stage:'offer' };
+    if (/checklist|what goes in|documents|paperwork/.test(t)) return { html:'<p>Here is your offer checklist, based on how you are paying and buying. Tick items off as you go.</p>' + listCheck('offer', offerItems()) + srcArt('buy-without-agent-texas'), stage:'offer' };
+    if (/fair|priced|comps|comparable|worth|overpriced|price check|negotiat/.test(t)) return { html:guideAnswer('texas-non-disclosure-pricing', 'Texas does not publish sale prices, so you judge price with other signals. Here is a price check of ' + (hasCrit() ? 'the homes that match you' : 'homes near ' + esc(state.area.name)) + ':') + priceCheckHTML().replace('<div class="tool">', '<div class="ans-card">'), stage:'analyze' };
+    if (/inspection|disclosure|report|red flag/.test(t)) return { html:guideAnswer('read-disclosure-and-inspection'), stage:'analyze' };
+    if (/match me|for me|which homes|homes that match|show me homes/.test(t)){
+      var rows = ranked().slice(0, 4);
+      return { html:'<p>' + (hasCrit() ? 'These homes fit what you told Realisa best, closest first when the fit is similar:' : 'Tell Realisa your budget and must-haves on the Homes tab for a real match. For now, the closest homes:') + '</p><div class="mini-list">' + rows.map(function(r){ return miniHTML({ l:r.l, d:r.d, score:hasCrit() ? r.score : null }); }).join('') + '</div>', stage:'analyze' };
+    }
+    if (/wire|fraud|scam/.test(t)) return { html:'<p><b>Never wire money based on an email alone.</b> Scammers copy title company emails with new wiring instructions. Call the title company at a phone number you found yourself, confirm the account, and only then send the wire.</p>' + srcArt('closing-timeline'), stage:'close' };
+    if (/homestead|property tax/.test(t)) return { html:'<p>Once the home is your main residence, apply for the <b>homestead exemption</b> with your county appraisal district. It lowers your school property tax and limits how fast your taxable value can rise each year. You apply from January 1 of the year after you buy.</p>' + (profile.goal === 'invest' ? '<p>On a rental there is no homestead exemption, so budget for the full tax.</p>' : '') + srcArt('closing-timeline'), stage:'close' };
+    if (/accepted|after (my |the )?offer|how long|timeline|closing take|close on|closing day/.test(t)) return { html:'<p>' + (profile.pay === 'cash' ? 'Paying cash, you can close in about 2 weeks.' : 'With a mortgage, plan on about 30 days.') + ' Your dates, counted from an offer accepted today:</p>' + timelineHTML() + srcArt('closing-timeline'), stage:'close' };
+    if (/sell first|buy first|move up|downsiz|bigger|smaller/.test(t)) return { html:guideAnswer('move-up-or-downsize'), stage:'goal' };
+    if (/rental|invest|landlord|rent it/.test(t)) return { html:guideAnswer('investment-property-basics'), stage:'goal' };
+    if (/first[- ]time|first home|where do i start|start|begin|new to/.test(t)){
+      var g = profile.goal || 'first';
+      return { html:guideAnswer('first-home-austin', 'Start with these decisions. Tick them off as you go:') .replace('<p>Start with these decisions. Tick them off as you go:</p>', '<p>Start with these decisions. Tick them off as you go:</p>' + listCheck('goal-' + g, GOAL_CHECK[g])), stage:'goal' };
+    }
+    if (/agent/.test(t)) return { html:guideAnswer('buy-without-agent-texas', 'You do not need a buyer\'s agent in Texas. The listing agent and the title company keep the deal moving, and you use the state contract forms. Here is how:'), stage:'offer' };
+    return null;
+  }
+  function homeReview(slug){
+    var a = ART_BY[slug], l = BY_ID[a.listings[0]], avg = a.scores.reduce(function(t, x){ return t + x[1]; }, 0) / a.scores.length;
+    return '<p>' + esc(a.dek) + '</p><div class="ans-card"><span class="ans-step">Our verdict ' + avg.toFixed(1) + '/10</span>' + a.scores.map(function(x){ return '<div class="mini-score"><span>' + esc(x[0]) + '</span><span class="s-bar"><i style="width:' + x[1] * 10 + '%"></i></span><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
+      prosCons(a) + '<div class="mini-list" style="margin-top:10px">' + miniHTML({ l:l, d:dist(l), score:hasCrit() ? evaluate(l).score : null }) + '</div>' + srcArt(slug);
+  }
+  function cmpTable(ids){
+    return '<table class="cmp"><thead><tr><th>Home</th><th>Area</th><th class="n">Price</th><th class="n">Beds</th><th class="n">$/sqft</th><th class="n">HOA</th></tr></thead><tbody>' +
+      ids.map(function(id){ var l = BY_ID[id]; return '<tr><td><a href="#home-' + l.id + '"><b>' + esc(l.addr) + '</b></a></td><td>' + esc(l.hood) + '</td><td class="n">' + money(l.price) + '</td><td class="n">' + l.beds + '</td><td class="n">' + money(l.price / l.sqft) + '</td><td class="n">' + (l.hoa ? money(l.hoa) + '/mo' : 'None') + '</td></tr>'; }).join('') + '</tbody></table>';
+  }
+
+  function askGuide(text){
+    text = text.trim(); if (!text) return;
+    progress.asked[text] = 1; saveProfile();
+    gUser(text); setGuideChips([]);
+    var learned = learnFromText(text.toLowerCase());
+    var wait = gBot('<span class="typing"><i></i><i></i><i></i></span>');
+    setTimeout(function(){
+      wait.remove();
+      var r = route_q(text);
+      if (!r){
+        gBot('<p>I can help with every step of buying a home: your goal, budget and loan, choosing an area, checking price and condition, making an offer and closing. Try one of these, or name an area or ZIP code.</p>');
+        setGuideChips(['How much house can I afford?','Which area fits me best?','How do I make an offer on my own?']);
+      } else {
+        var st = stageOf(r.stage);
+        gBot('<span class="ans-step">Step ' + st.n + ' · ' + esc(st.name) + '</span>' + (learned ? '<p style="font-size:13px;color:var(--green-700);margin:4px 0">Noted. I updated what I know about you.</p>' : '') + r.html);
+        guideStage = st.n;
+        var qs = QUESTIONS[st.key].filter(function(q){ return !progress.asked[q]; });
+        var nxt = STAGES[st.n] ? QUESTIONS[STAGES[st.n].key][0] : null;
+        setGuideChips(qs.slice(0, 2).concat(nxt && !progress.asked[nxt] ? [nxt] : []));
+      }
+      renderGuides(); gScroll();
+    }, 650);
+  }
+
   var GOAL_CHECK = {
     first:[['Get pre-approved','Know your real budget and show sellers you are ready.'],['Pick 3 must-haves','Everything else is a trade-off.'],['Check first-time buyer programs','Texas and some cities offer down payment help.'],['Plan to stay 5+ years','Buying costs need time to pay off.']],
     move:[['Get a value for your current home','Ask an agent or check the appraisal district value.'],['Decide: buy first or sell first','Read the guide below.'],['Talk to your lender about a bridge loan','If you want to buy first.'],['List what your current home lacks','That is your must-have list.']],
@@ -1448,26 +1596,6 @@
     invest:[['Set a cash flow target','Rent minus every cost.'],['Check HOA rental rules','Some ban or limit rentals.'],['Budget for higher tax','No homestead exemption on a rental.'],['Line up a property manager or plan to self-manage','About 8 to 10% of rent.']],
     relo:[['Do a video tour first','Book one from any home page.'],['Learn the areas from far away','Read the neighborhood reviews below.'],['Check the commute to your new job','At rush hour.'],['Plan a short trip to see your top 3 homes','Book the tours on the same day.']]
   };
-
-  function stageHTML(st){
-    var intro = STAGE_INTRO[st.key], tool = '';
-    if (st.key === 'goal'){
-      var g = profile.goal || 'first';
-      tool = '<div class="tool"><h3>What to decide first' + (profile.goal ? ' for a ' + esc(GOALS[g].toLowerCase()) : '') + '</h3><p class="sub">' + (profile.goal ? 'Check items off as you go. Saved in this browser.' : 'Showing first-home items. Pick your goal on the right to change this list.') + '</p>' + checklistHTML('goal-' + g, GOAL_CHECK[g]) + '</div>';
-    }
-    if (st.key === 'budget') tool = calcHTML();
-    if (st.key === 'area') tool = '<div class="tool"><h3>Neighborhoods ranked for you</h3><p class="sub">' + esc(areaWeightsText()) + '</p><div class="fitlist">' + bestAreas().map(function(x, i){
-        return '<div class="fit-area' + (i === 0 ? ' is-top' : '') + '" data-guide="' + x.slug + '" tabindex="0"><div><b>' + esc(x.hood) + (i === 0 ? ' · Best fit' : '') + '</b><small>' + esc(x.note) + '</small></div><span class="s-bar"><i style="width:' + x.fit + '%"></i></span><span class="pct">' + x.fit + '%</span></div>';
-      }).join('') + '</div></div>';
-    if (st.key === 'analyze') tool = priceCheckHTML();
-    if (st.key === 'offer') tool = '<div class="tool"><h3>Your offer checklist</h3><p class="sub">Amounts use your budget of ' + short(budget()) + '. Saved in this browser.</p>' + checklistHTML('offer', offerItems()) + '</div>';
-    if (st.key === 'close') tool = '<div class="tool"><h3>Your closing timeline</h3><p class="sub">' + (profile.pay === 'cash' ? 'Paying cash: no appraisal or loan approval, so it is faster.' : 'With a mortgage. Choose Cash on the right to see the faster version.') + '</p>' + timelineHTML() + '</div>';
-    var arts = ranked_articles(stageArticles(st.key));
-    var next = STAGES[st.n] ? '<button class="btn btn-primary" data-stage="' + (st.n + 1) + '" style="margin-top:24px">Next: step ' + (st.n + 1) + ', ' + esc(STAGES[st.n].name) + '</button>' : '';
-    return '<div class="stage-head"><span class="stage-num">Step ' + st.n + ' of 6</span><h2>' + esc(intro[0]) + '</h2><p>' + esc(intro[1]) + '</p></div>' + tool +
-      '<div class="bg-arts"><h3>Guides and reviews for this step</h3><div class="g-grid">' + arts.map(artCard).join('') + '</div></div>' + next +
-      '<p class="legal">General information for buyers in Texas, not legal, tax or financial advice. Sample content for this prototype.</p>';
-  }
 
   function checklistHTML(key, items){
     return '<ul class="checklist">' + items.map(function(it, i){ var id = key + '-' + i, on = !!progress.checks[id];
@@ -1495,30 +1623,6 @@
     var next = new Date(d0.getFullYear() + 1, 0, 1);
     return '<ol class="timeline">' + steps.map(function(x){ return '<li class="' + (x[3] ? 'k' : '') + '"><span class="tl-d">Day ' + x[0] + ' · ' + at(x[0]) + '</span><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></li>'; }).join('') +
       '<li class="k"><span class="tl-d">From Jan 1, ' + next.getFullYear() + '</span><b>Apply for the homestead exemption</b><span>With your county appraisal district, once it is your main home.</span></li></ol>';
-  }
-
-  function calcHTML(){
-    var b = budget(), down = profile.pay === 'cash' ? 100 : 20;
-    return '<div class="tool"><h3>What ' + short(b) + ' really costs you</h3><p class="sub">' + (state.crit.maxPrice ? 'Starting from the budget you gave Realisa.' : 'Starting from a typical budget for your goal. Tell Realisa your budget to use yours.') + '</p>' +
-      '<div class="calc"><div>' +
-      '<label><span>Home price <output id="c-price-o"></output></span><input type="range" id="c-price" min="300000" max="1500000" step="5000" value="' + b + '"></label>' +
-      '<label><span>Down payment <output id="c-down-o"></output></span><input type="range" id="c-down" min="3" max="100" step="1" value="' + down + '"></label>' +
-      '<label><span>Interest rate <output id="c-rate-o"></output></span><input type="range" id="c-rate" min="4" max="9" step="0.125" value="6.5"></label>' +
-      '<label><span>Monthly HOA <output id="c-hoa-o"></output></span><input type="range" id="c-hoa" min="0" max="300" step="5" value="0"></label>' +
-      '</div><div class="calc-out"><div class="calc-big" id="c-month"></div><div class="calc-rows" id="c-rows"></div><p class="calc-note" id="c-note"></p></div></div></div>';
-  }
-  function updateCalc(){
-    if (!$('c-price')) return;
-    var price = +$('c-price').value, dp = +$('c-down').value, rate = +$('c-rate').value, hoa = +$('c-hoa').value;
-    var loan = price * (1 - dp / 100), r = rate / 1200, pi = loan > 0 ? loan * r / (1 - Math.pow(1 + r, -360)) : 0;
-    var tax = price * 0.02 / 12, ins = price * 0.0045 / 12, pmi = dp < 20 && loan > 0 ? loan * 0.006 / 12 : 0, total = pi + tax + ins + hoa + pmi;
-    var closing = price * (loan > 0 ? 0.025 : 0.015), cashNeed = price * dp / 100 + closing;
-    $('c-price-o').textContent = money(price); $('c-down-o').textContent = dp >= 100 ? 'Cash' : dp + '% (' + short(price * dp / 100) + ')'; $('c-rate-o').textContent = rate.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + '%'; $('c-hoa-o').textContent = money(hoa);
-    $('c-month').innerHTML = money(total) + '<small> /month</small>';
-    $('c-rows').innerHTML = [['Principal and interest', pi], ['Property tax (about 2%/year)', tax], ['Home insurance', ins], ['Mortgage insurance', pmi], ['HOA', hoa]].filter(function(x){ return x[1] > 0 || x[0] === 'Principal and interest'; }).map(function(x){ return '<div><span>' + x[0] + '</span><b>' + money(x[1]) + '</b></div>'; }).join('') +
-      '<div><span><b>Cash to close</b> (down payment + about ' + (loan > 0 ? '2.5' : '1.5') + '% costs)</span><b>' + money(cashNeed) + '</b></div>';
-    var within = LISTINGS.filter(function(l){ return l.price <= price; }).length;
-    $('c-note').innerHTML = 'Income to keep this under 28% of gross pay: about <b>' + money(total / 0.28 * 12) + '/year</b>. ' + within + ' of ' + LISTINGS.length + ' homes on ReallyWise are at or under this price. Estimates only.';
   }
 
   var AREA_KEY = { school:'Schools', walk:'Walkability', quiet:'Quiet', yard:'Parks and outdoors', lake:'Parks and outdoors', pool:'Parks and outdoors' };
@@ -1552,22 +1656,6 @@
         var sig = cut ? 'Price already cut' : l.dom > 14 ? 'Room to negotiate' : l.dom <= 5 ? 'Fresh, expect competition' : 'Normal';
         return '<tr><td><a href="#home-' + l.id + '"><b>' + esc(l.addr) + '</b></a><br><small style="color:var(--muted)">' + esc(l.hood) + '</small></td>' + (hasCrit() ? '<td class="n">' + r.score + '%</td>' : '') + '<td class="n">' + money(pp) + '</td><td style="color:' + (diff > 0 ? 'var(--warning)' : 'var(--green-700)') + ';font-weight:600">' + (diff > 0 ? '+' : '') + diff + '%</td><td class="n">' + l.dom + '</td><td>' + sig + '</td></tr>';
       }).join('') + '</tbody></table></div><p class="calc-note">Price per sq ft depends on age, lot and location. Compare homes of similar age in the same area.</p></div>';
-  }
-
-  function sideHTML(){
-    var m = monthly({ price:budget(), tax:budget() * 0.02, hoa:0 }), matches = ranked().filter(function(r){ return r.score >= 80; }), ba = bestAreas()[0];
-    return '<div class="side-card"><h3>Your numbers</h3>' +
-      '<div class="side-stat"><small>Budget</small><b>' + short(budget()) + '</b><span>' + (state.crit.maxPrice ? 'From your search' : 'Typical for your goal, tell Realisa yours') + '</span></div>' +
-      '<div class="side-stat"><small>Monthly cost</small><b>' + money(profile.pay === 'cash' ? m.tax + m.ins : m.total) + '</b><span>' + (profile.pay === 'cash' ? 'Tax and insurance only, paying cash' : '20% down at 6.5%, with tax and insurance') + '</span></div>' +
-      '<div class="side-stat"><small>Cash to close</small><b>' + money(profile.pay === 'cash' ? budget() * 1.015 : budget() * 0.225) + '</b><span>' + (profile.pay === 'cash' ? 'Price plus about 1.5% costs' : '20% down plus about 2.5% costs') + '</span></div>' +
-      (ba ? '<div class="side-stat"><small>Best area for you</small><b>' + esc(ba.hood) + '</b><span>' + ba.fit + '% fit</span></div>' : '') +
-      '<div class="side-stat"><small>Homes that match you</small><b>' + (hasCrit() ? matches.length : LISTINGS.length) + '</b><span>' + (hasCrit() ? 'Strong matches near ' + esc(state.area.name) : 'Tell Realisa what you need to rank them') + '</span></div>' +
-      '<a class="btn btn-primary" href="#">See matching homes</a></div>';
-  }
-
-  function wireTools(){
-    ['c-price','c-down','c-rate','c-hoa'].forEach(function(id){ var el = $(id); if (el) el.addEventListener('input', updateCalc); });
-    updateCalc();
   }
 
   function personalNote(stageKey){
@@ -2015,10 +2103,10 @@
     var el;
     if ((el = e.target.closest('[data-open-tour]'))){ e.preventDefault(); openListing(el.getAttribute('data-open-tour')); setTimeout(function(){ openTour(); }, 60); return; }
     if ((el = e.target.closest('[data-guide]'))){ location.hash = 'guide-' + el.getAttribute('data-guide'); return; }
-    if ((el = e.target.closest('[data-prof]'))){ var pv = el.getAttribute('data-prof').split(':'); profile[pv[0]] = profile[pv[0]] === pv[1] ? null : pv[1]; saveProfile(); renderGuides(); return; }
-    if ((el = e.target.closest('[data-stage]'))){ guideStage = +el.getAttribute('data-stage'); renderGuides(); var sb = document.querySelector('.steps-bar'); if (sb && window.scrollY > sb.offsetTop) window.scrollTo({ top:sb.offsetTop - 64, behavior:'smooth' }); var on = document.querySelector('.step-btn.is-on'); if (on) on.scrollIntoView({ block:'nearest', inline:'center' }); return; }
+    if ((el = e.target.closest('[data-prof]'))){ var pv = el.getAttribute('data-prof').split(':'); profile[pv[0]] = profile[pv[0]] === pv[1] ? null : pv[1]; saveProfile(); renderGuides(); if ($('guide-thread').querySelector('.gc-empty')) guideEmpty(); return; }
+    if ((el = e.target.closest('[data-gask]'))){ askGuide(el.getAttribute('data-gask')); return; }
+    if ((el = e.target.closest('[data-stage]'))){ var sn = +el.getAttribute('data-stage'); guideStage = guideStage === sn && el.closest('.gj') ? 0 : sn; renderGuides(); if (!guideStage) setGuideChips([]); return; }
     if ((el = e.target.closest('[data-gostage]'))){ guideStage = +el.getAttribute('data-gostage'); if (location.hash === '#guides') route(); else location.hash = 'guides'; return; }
-    if (!e.target.closest('.bg-search')){ var bl = $('bg-area-list'); if (bl) bl.hidden = true; }
     if ((el = e.target.closest('[data-hero]'))){ heroSel = +el.getAttribute('data-hero'); renderHero(); var hv = $('hero-video'); if (hv) hv.muted = true; return; }
     if ((el = e.target.closest('[data-vid]'))){
       var vv = $('hero-video');
@@ -2071,7 +2159,7 @@
     if (/^zip-/.test(id)){ var z = findZip(id.slice(4)); if (z) state.area = zipArea(z); }
     else for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) state.area = AREAS[i];
     $('area-menu').hidden = true; $('area-btn').setAttribute('aria-expanded', 'false'); renderAreaMenu();
-    if (!$('guides-view').hidden){ renderGuides(); return; }
+    if (!$('guides-view').hidden){ renderGuides(); if ($('guide-thread').querySelector('.gc-empty')) guideEmpty(); return; }
     if (!$('article-view').hidden) return;
     if (quiet){ if (!state.listing) renderList(); return; }
     if (state.listing) renderDetail(state.listing); else renderList();
@@ -2086,18 +2174,8 @@
   }
 
   $('area-input').addEventListener('input', function(){ renderAreaMenu(this.value); });
-  // Guide area search reuses the area suggestions
-  $('bg-area-input').addEventListener('input', function(){
-    renderAreaMenu(this.value); var l = $('bg-area-list');
-    l.innerHTML = $('area-list').innerHTML; l.hidden = !this.value.trim();
-  });
-  $('bg-area-input').addEventListener('focus', function(){ renderAreaMenu(''); var l = $('bg-area-list'); l.innerHTML = $('area-list').innerHTML; l.hidden = false; });
-  $('bg-area-input').addEventListener('keydown', function(e){
-    if (e.key === 'Escape'){ $('bg-area-list').hidden = true; return; }
-    if (e.key !== 'Enter') return; e.preventDefault();
-    if (areaHits.length){ var h = areaHits[0]; this.value = ''; $('bg-area-list').hidden = true; setArea(h[0] === 'zip' ? 'zip-' + h[1] : h[1]); }
-  });
-  document.addEventListener('click', function(e){ if (e.target.closest('#bg-area-list [data-area], #bg-area-list [data-zip]')){ $('bg-area-input').value = ''; $('bg-area-list').hidden = true; } }, true);
+  $('guide-form').addEventListener('submit', function(e){ e.preventDefault(); var v = $('guide-input').value; $('guide-input').value = ''; askGuide(v); });
+  $('gc-reset').addEventListener('click', function(){ $('guide-thread').innerHTML = ''; guideStage = 0; renderGuides(); });
   document.addEventListener('change', function(e){
     var c = e.target.getAttribute && e.target.getAttribute('data-check'); if (!c) return;
     if (e.target.checked) progress.checks[c] = 1; else delete progress.checks[c];
