@@ -49,6 +49,16 @@
     .area-wrap { position:relative; }
     .area-menu { position:absolute; top:calc(100% + 6px); left:0; width:280px; background:#fff; border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:8px; z-index:60; }
     .area-menu p { font-size:12px; color:var(--muted); padding:6px 10px 8px; }
+    .area-menu { width:320px; }
+    .area-search { position:relative; margin:2px 2px 6px; }
+    .area-search svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+    .area-search input { width:100%; border:1px solid var(--border); border-radius:10px; padding:11px 12px 11px 36px; font-size:16px; outline:none; }
+    .area-search input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--navy-100); }
+    .area-group { font-size:12px; font-weight:600; color:var(--muted); padding:8px 10px 4px; }
+    .area-menu .area-zip { font-family:var(--font-mono); font-size:13px; font-weight:500; color:var(--accent); margin-right:6px; }
+    .area-menu button.is-hi { background:var(--surface); }
+    .area-none { font-size:13px; color:var(--fg-secondary); padding:10px; line-height:1.5; }
+    @media (max-width:520px){ .area-menu { position:fixed; top:calc(var(--top) + 4px); left:10px; right:10px; width:auto; } }
     .area-menu button { display:flex; width:100%; justify-content:space-between; align-items:center; padding:10px; border-radius:9px; font-size:14px; font-weight:600; text-align:left; }
     .area-menu button:hover { background:var(--surface); }
     .area-menu button.is-active { background:var(--navy-100); }
@@ -372,8 +382,12 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="area-menu" id="area-menu" hidden>
+        <div class="area-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="area-input" type="text" inputmode="search" placeholder="ZIP code, city or neighborhood" aria-label="ZIP code, city or neighborhood" autocomplete="postal-code">
+        </div>
+        <div id="area-list" role="listbox"></div>
         <p>Homes in your area come first. Agents who work your area reply fastest.</p>
-        <div id="area-list"></div>
         <button class="locate" id="locate-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
           Use my location
@@ -492,10 +506,21 @@
 
   // ================= DATA =================
   var AREAS = [
-    { id:'central', name:'Central Austin', note:'Tarrytown, Hyde Park, Downtown', x:0, y:0 },
-    { id:'north', name:'North Austin', note:'Crestview, Wells Branch', x:1.5, y:8 },
-    { id:'roundrock', name:'Round Rock', note:'Forest Creek, Brushy Creek', x:3.5, y:18 },
-    { id:'lakeway', name:'Lakeway', note:'Lake Travis', x:-14, y:1.5 }
+    { id:'central', name:'Central Austin', note:'Tarrytown, Hyde Park, Downtown, 78701 to 78705', x:0, y:0 },
+    { id:'north', name:'North Austin', note:'Crestview, Wells Branch, 78757, 78728', x:1.5, y:8 },
+    { id:'roundrock', name:'Round Rock', note:'Forest Creek, Brushy Creek, 78664, 78681', x:3.5, y:18 },
+    { id:'lakeway', name:'Lakeway', note:'Lake Travis, 78734, 78738', x:-14, y:1.5 }
+  ];
+
+  // ZIP codes ReallyWise covers, with an approximate center in miles from downtown Austin (x east, y north)
+  var ZIPS = [
+    ['78701','Downtown, Austin',0,0],['78702','East Austin',1.5,0.5],['78703','Tarrytown, Austin',-2,1],['78704','Zilker, South Austin',-0.5,-2.5],
+    ['78705','West Campus, Austin',0,1.8],['78722','Cherrywood, Austin',1.5,2.5],['78723','Windsor Park, Austin',3.5,4],['78731','Northwest Hills, Austin',-3,6],
+    ['78741','East Riverside, Austin',2,-1.5],['78745','South Austin',-1.5,-6],['78746','West Lake Hills',-5,0],['78748','Slaughter Lane, Austin',-2,-9],
+    ['78751','Hyde Park, Austin',0.6,3],['78756','Brentwood, Austin',-0.3,5],['78757','Crestview, Austin',0.8,6],['78758','North Lamar, Austin',2,9],
+    ['78759','Arboretum, Austin',-2,10],['78753','North Austin',4,9],['78727','Scofield, Austin',2,12.5],['78728','Wells Branch, Austin',2.4,11],
+    ['78729','Anderson Mill, Austin',-1,13.5],['78734','Lakeway',-14,1.5],['78738','Bee Cave',-12,-2],['78613','Cedar Park',-5,16],
+    ['78664','Round Rock East',3.6,18],['78665','Round Rock Northeast',5,20],['78681','Round Rock West',0,18.5]
   ];
 
   var AGENTS = {
@@ -646,7 +671,11 @@
   function dist(l){ var dx = l.x - state.area.x, dy = l.y - state.area.y; return Math.sqrt(dx*dx + dy*dy); }
   function mi(d){ return d < 0.95 ? d.toFixed(1) + ' mi' : (Math.round(d*10)/10) + ' mi'; }
   function areaName(id){ for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) return AREAS[i].name; return ''; }
-  function isLocalAgent(a){ return a.areas.indexOf(state.area.id) >= 0; }
+  function regionOf(x, y){ var best = AREAS[0], bd = 1e9; AREAS.forEach(function(a){ var d = Math.hypot(a.x - x, a.y - y); if (d < bd){ bd = d; best = a; } }); return best.id; }
+  function isLocalAgent(a){ return a.areas.indexOf(state.area.region || state.area.id) >= 0; }
+  function zipArea(z){ return { id:'zip-' + z[0], zip:z[0], name:z[0] + ' ' + z[1].split(',')[0], x:z[2], y:z[3], region:regionOf(z[2], z[3]) }; }
+  function findZip(code){ for (var i = 0; i < ZIPS.length; i++) if (ZIPS[i][0] === code) return ZIPS[i]; return null; }
+  function homesNear(x, y){ return LISTINGS.filter(function(l){ return Math.hypot(l.x - x, l.y - y) <= 8; }).length; }
   var ICON = {
     check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
     alert:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>',
@@ -692,12 +721,34 @@
   }
 
   // ================= LIST RENDER =================
-  function renderAreaMenu(){
+  var areaHits = [];
+  function areaItem(kind, key, label, sub, x, y, zip){
+    var n = homesNear(x, y), active = state.area.id === (kind === 'zip' ? 'zip-' + key : key);
+    return '<button role="option" data-' + kind + '="' + key + '" class="' + (active ? 'is-active' : '') + '"><div>' + (zip ? '<span class="area-zip">' + zip + '</span>' : '') + esc(label) + (sub ? '<br><span>' + esc(sub) + '</span>' : '') + '</div><span>' + n + ' home' + (n === 1 ? '' : 's') + ' nearby</span></button>';
+  }
+  function renderAreaMenu(q){
     $('area-name').textContent = state.area.name;
-    $('area-list').innerHTML = AREAS.map(function(a){
-      var n = LISTINGS.filter(function(l){ return l.areaId === a.id; }).length;
-      return '<button data-area="' + a.id + '" class="' + (a.id === state.area.id ? 'is-active' : '') + '"><div>' + esc(a.name) + '<br><span>' + esc(a.note) + '</span></div><span>' + n + ' home' + (n === 1 ? '' : 's') + '</span></button>';
-    }).join('');
+    q = (q || '').trim().toLowerCase();
+    var html = '';
+    areaHits = [];
+    if (!q){
+      html = '<div class="area-group">Popular areas</div>' + AREAS.map(function(a){ areaHits.push(['area', a.id]); return areaItem('area', a.id, a.name, a.note, a.x, a.y); }).join('');
+    } else {
+      var digits = /^\d+$/.test(q);
+      var zs = ZIPS.filter(function(z){ return digits ? z[0].indexOf(q) === 0 : z[1].toLowerCase().indexOf(q) >= 0; });
+      var as = digits ? [] : AREAS.filter(function(a){ return a.name.toLowerCase().indexOf(q) >= 0; });
+      as.forEach(function(a){ areaHits.push(['area', a.id]); html += areaItem('area', a.id, a.name, a.note, a.x, a.y); });
+      zs.slice(0, 7 - as.length).forEach(function(z){ areaHits.push(['zip', z[0]]); html += areaItem('zip', z[0], z[1], '', z[2], z[3], z[0]); });
+      if (!areaHits.length){
+        html = '<div class="area-none">' + (digits && q.length === 5 ? 'ReallyWise is not in <b>' + esc(q) + '</b> yet.' : 'No match for <b>' + esc(q) + '</b>.') + ' We are live around Austin: try a ZIP code starting with 786 or 787, or a name like Crestview or Round Rock.</div>';
+      }
+    }
+    $('area-list').innerHTML = html;
+    var first = $('area-list').querySelector('button'); if (first && q) first.classList.add('is-hi');
+  }
+  function openAreaMenu(open){
+    var m = $('area-menu'); m.hidden = !open; $('area-btn').setAttribute('aria-expanded', String(open));
+    if (open){ $('area-input').value = ''; renderAreaMenu(''); $('area-input').focus(); }
   }
 
   function cardHTML(r){
@@ -867,8 +918,16 @@
     var t = text.toLowerCase();
     if (/newest|just listed|new listings/.test(t)){ state.sort = 'new'; $('sort-select').value = 'new'; }
     if (/(\d+)\s*min.*downtown|downtown.*(\d+)\s*min|commute/.test(t) && state.crit.tags.indexOf('walk') < 0){ state.area = AREAS[0]; renderAreaMenu(); }
-    var res = parse(text);
+    var zipNote = '', zm = text.match(/\b(\d{5})\b/);
+    if (zm){
+      var zz = findZip(zm[1]);
+      if (zz){ setArea('zip-' + zz[0], true); zipNote = '<p>Searching around <b>' + esc(state.area.name) + '</b>, homes there come first.</p>'; }
+      else zipNote = '<p>ReallyWise is not in ZIP ' + esc(zm[1]) + ' yet, so I kept your area as ' + esc(state.area.name) + '.</p>';
+    }
+    var res = parse(text.replace(/\b\d{5}\b/g, ' '));
     typing('search-thread', function(){
+      if (zipNote && !res.changed.length && !critSummary().length){ renderList(); addMsg('search-thread', zipNote + '<p>What else matters to you? Budget, bedrooms, must-haves?</p>'); setSearchChips(nextQuestion().chips); return; }
+      if (zipNote) addMsg('search-thread', zipNote);
       if (res.reset){ resetSearch(true); return; }
       renderList();
       var rows = ranked(), parts = critSummary();
@@ -908,7 +967,7 @@
 
   function greetSearch(){
     addMsg('search-thread', '<p>Hi, I am Realisa. Tell me what you are looking for in your own words, like you would tell a friend. I will match homes to it and show you why each one fits.</p><p>You are browsing near <b>' + esc(state.area.name) + '</b>, so homes there come first.</p>');
-    setSearchChips(['3 beds under $800k with a yard','Good schools, quiet street','Walkable, home office, newer build','Lake view, budget $1.2M']);
+    setSearchChips(['3 beds under $800k with a yard','Good schools, quiet street','Homes near 78757','Lake view, budget $1.2M']);
   }
 
   // ================= DETAIL =================
@@ -1156,6 +1215,7 @@
       renderList(); return;
     }
     if ((el = e.target.closest('[data-area]'))){ setArea(el.getAttribute('data-area')); return; }
+    if ((el = e.target.closest('[data-zip]'))){ setArea('zip-' + el.getAttribute('data-zip')); return; }
     if ((el = e.target.closest('[data-src]'))){
       var s = $('sec-' + el.getAttribute('data-src'));
       if (s){ closeChatSheet(); s.scrollIntoView({ behavior:'smooth', block:'start' }); s.classList.add('is-flash'); setTimeout(function(){ s.classList.remove('is-flash'); }, 1600); }
@@ -1176,7 +1236,7 @@
     if ((el = e.target.closest('[data-day]'))){ tour.day = +el.getAttribute('data-day'); tour.time = null; renderTour(); return; }
     if ((el = e.target.closest('[data-time]'))){ tour.time = +el.getAttribute('data-time'); var n = $('t-name').value, p = $('t-phone').value, no = $('t-note').value; renderTour(); $('t-name').value = n; $('t-phone').value = p; $('t-note').value = no; return; }
     if (e.target.closest('#t-submit')){ submitTour(); return; }
-    if (e.target.closest('#area-btn')){ var mnu = $('area-menu'); mnu.hidden = !mnu.hidden; $('area-btn').setAttribute('aria-expanded', String(!mnu.hidden)); return; }
+    if (e.target.closest('#area-btn')){ openAreaMenu($('area-menu').hidden); return; }
     if (e.target.closest('#locate-btn')){ setArea('central'); toast('Using your approximate location: Central Austin'); return; }
     if (!e.target.closest('#area-menu')) $('area-menu').hidden = true;
   });
@@ -1185,9 +1245,11 @@
     if (e.key === 'Enter' && e.target.matches && e.target.matches('.card')) openListing(e.target.getAttribute('data-open'));
   });
 
-  function setArea(id){
-    for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) state.area = AREAS[i];
-    $('area-menu').hidden = true; renderAreaMenu();
+  function setArea(id, quiet){
+    if (/^zip-/.test(id)){ var z = findZip(id.slice(4)); if (z) state.area = zipArea(z); }
+    else for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) state.area = AREAS[i];
+    $('area-menu').hidden = true; $('area-btn').setAttribute('aria-expanded', 'false'); renderAreaMenu();
+    if (quiet){ if (!state.listing) renderList(); return; }
     if (state.listing) renderDetail(state.listing); else renderList();
     if (!state.listing) addMsg('search-thread', '<p>Switched to <b>' + esc(state.area.name) + '</b>. Homes there now come first, and local agents are marked.</p>');
   }
@@ -1199,6 +1261,12 @@
     document.querySelectorAll('[data-thumb]').forEach(function(b, j){ b.classList.toggle('is-active', j === state.photo); });
   }
 
+  $('area-input').addEventListener('input', function(){ renderAreaMenu(this.value); });
+  $('area-input').addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (areaHits.length){ var h = areaHits[0]; setArea(h[0] === 'zip' ? 'zip-' + h[1] : h[1]); }
+  });
   $('search-form').addEventListener('submit', function(e){ e.preventDefault(); var v = $('search-input').value; $('search-input').value = ''; handleSearch(v); });
   $('home-form').addEventListener('submit', function(e){ e.preventDefault(); var v = $('home-input').value; $('home-input').value = ''; handleHome(v); });
   $('reset-btn').addEventListener('click', function(){ resetSearch(false); });
