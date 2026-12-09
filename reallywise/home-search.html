@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#012976">
+  <link rel="icon" type="image/svg+xml" href="brand/reallywise-favicon.svg">
+  <link rel="apple-touch-icon" href="brand/reallywise-app-icon.svg">
+  <title>ReallyWise: find your home with AI, tour it with the listing agent</title>
+  <meta name="description" content="Homes for sale near you, matched by an AI assistant to what you need. Ask the AI anything about a home and book a tour directly with the listing agent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Montserrat:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#ffffff; --surface:#F4F6FB; --fg:#012976; --fg-secondary:#4E5878; --muted:#6B7592;
+      --border:#DBE1EE; --border-light:#E4E9F3;
+      --navy-900:#012976; --navy-700:#013A9E; --navy-500:#33599F; --navy-100:#E4E9F3;
+      --green-500:#0BB563; --green-700:#067A43; --green-100:#E2F6EC;
+      --warning:#A85F00; --warning-light:rgba(168,95,0,.12); --danger:#C23A2E;
+      --accent:#012976; --accent-dark:#011F59;
+      --font-body:'DM Sans','Segoe UI',system-ui,sans-serif;
+      --font-head:'Inter','Helvetica Neue',Arial,sans-serif;
+      --font-accent:'Montserrat','Avenir Next',Arial,sans-serif;
+      --font-mono:'DM Mono',ui-monospace,Menlo,monospace;
+      --shadow:0 1px 2px rgba(1,41,118,.06), 0 6px 20px rgba(1,41,118,.08);
+      --top:64px;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { height:100%; }
+    body { font-family:var(--font-body); background:var(--surface); color:var(--fg); line-height:1.55; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; display:block; }
+    button, input, select, textarea { font-family:inherit; font-size:inherit; color:inherit; }
+    button { cursor:pointer; background:none; border:0; }
+    h1, h2, h3, h4 { font-family:var(--font-head); color:var(--fg); line-height:1.25; }
+    .num { font-family:var(--font-accent); }
+    .mono { font-family:var(--font-mono); }
+    [hidden] { display:none !important; }
+
+    /* ===== Top bar ===== */
+    .topbar { position:sticky; top:0; z-index:50; height:var(--top); background:#fff; border-bottom:1px solid var(--border-light); }
+    .topbar-inner { height:100%; display:flex; align-items:center; gap:16px; padding:0 24px; }
+    .logo img { height:30px; width:auto; }
+    .area-btn { white-space:nowrap; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--border); border-radius:10px; background:var(--surface); font-weight:600; font-size:14px; }
+    .area-btn svg { color:var(--green-700); }
+    .area-btn:hover { border-color:var(--accent); }
+    .area-wrap { position:relative; }
+    .area-menu { position:absolute; top:calc(100% + 6px); left:0; width:280px; background:#fff; border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:8px; z-index:60; }
+    .area-menu p { font-size:12px; color:var(--muted); padding:6px 10px 8px; }
+    .area-menu button { display:flex; width:100%; justify-content:space-between; align-items:center; padding:10px; border-radius:9px; font-size:14px; font-weight:600; text-align:left; }
+    .area-menu button:hover { background:var(--surface); }
+    .area-menu button.is-active { background:var(--navy-100); }
+    .area-menu button span { font-size:12px; font-weight:500; color:var(--muted); }
+    .area-menu .locate { color:var(--green-700); border-top:1px solid var(--border-light); border-radius:0 0 9px 9px; margin-top:4px; justify-content:flex-start; gap:8px; }
+    .topbar-spacer { flex:1; }
+    .top-link { font-size:14px; font-weight:600; color:var(--fg-secondary); padding:8px 10px; }
+    .top-link:hover { color:var(--accent); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border-radius:10px; font-weight:600; font-size:14px; transition:background .15s, border-color .15s; white-space:nowrap; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:var(--accent-dark); }
+    .btn-ghost { border:1px solid var(--border); background:#fff; }
+    .btn-ghost:hover { border-color:var(--accent); }
+    .btn-green { background:var(--green-700); color:#fff; }
+    .btn-green:hover { background:#05683a; }
+
+    /* ===== List view ===== */
+    .list-view { display:grid; grid-template-columns:400px minmax(0,1fr); gap:24px; max-width:1480px; margin:0 auto; padding:24px; }
+    .assistant { position:sticky; top:calc(var(--top) + 24px); height:calc(100vh - var(--top) - 48px); min-height:520px; display:flex; flex-direction:column; background:#fff; border:1px solid var(--border-light); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); }
+    .as-head { display:flex; align-items:center; gap:12px; padding:16px 18px; border-bottom:1px solid var(--border-light); }
+    .ai-mark { width:40px; height:40px; border-radius:12px; background:var(--green-100); color:var(--green-700); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .as-head b { display:block; font-family:var(--font-head); font-size:15.5px; }
+    .as-head small { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--green-500); }
+    .as-reset { margin-left:auto; font-size:12.5px; font-weight:600; color:var(--muted); padding:6px 8px; border-radius:8px; }
+    .as-reset:hover { background:var(--surface); color:var(--accent); }
+
+    .thread { flex:1; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:14px; scroll-behavior:smooth; }
+    .msg { max-width:92%; font-size:14.5px; line-height:1.6; }
+    .msg-user { align-self:flex-end; background:var(--accent); color:#fff; padding:10px 14px; border-radius:16px 16px 4px 16px; }
+    .msg-bot { align-self:flex-start; color:var(--fg-secondary); }
+    .msg-bot b { color:var(--fg); }
+    .msg-bot p + p { margin-top:8px; }
+    .msg-bot ul { margin:6px 0 0 18px; }
+    .typing { display:inline-flex; gap:4px; padding:8px 0; }
+    .typing i { width:7px; height:7px; border-radius:50%; background:var(--navy-500); opacity:.35; animation:blink 1s infinite; }
+    .typing i:nth-child(2){ animation-delay:.15s } .typing i:nth-child(3){ animation-delay:.3s }
+    @keyframes blink { 50% { opacity:1; } }
+    .crit-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .crit { font-size:12px; font-weight:600; padding:4px 9px; border-radius:999px; background:var(--navy-100); color:var(--accent); }
+    .mini-list { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+    .mini { display:flex; gap:10px; align-items:center; padding:8px; border:1px solid var(--border-light); border-radius:12px; background:#fff; text-align:left; width:100%; }
+    .mini:hover { border-color:var(--accent); }
+    .mini img { width:64px; height:48px; border-radius:8px; object-fit:cover; flex-shrink:0; }
+    .mini b { display:block; font-size:13.5px; }
+    .mini span { font-size:12px; color:var(--muted); }
+    .mini .pct { margin-left:auto; font-size:12px; font-weight:700; color:var(--green-700); background:var(--green-100); padding:3px 8px; border-radius:999px; flex-shrink:0; }
+
+    .chips { display:flex; flex-wrap:wrap; gap:6px; padding:0 18px 12px; }
+    .chip { font-size:13px; font-weight:600; padding:7px 12px; border-radius:999px; border:1px solid var(--border); background:#fff; color:var(--fg); text-align:left; }
+    .chip:hover { border-color:var(--accent); background:var(--surface); }
+    .composer { display:flex; gap:8px; padding:12px 14px 14px; border-top:1px solid var(--border-light); }
+    .composer input { flex:1; min-width:0; border:1px solid var(--border); border-radius:12px; padding:11px 14px; outline:none; font-size:14.5px; }
+    .composer input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--navy-100); }
+    .send { width:44px; height:44px; border-radius:12px; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .send:hover { background:var(--accent-dark); }
+    .ai-note { font-size:11.5px; color:var(--muted); padding:0 16px 12px; }
+
+    .results-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .results-head h1 { font-size:26px; font-weight:800; letter-spacing:-.01em; }
+    .results-head p { color:var(--fg-secondary); font-size:14.5px; margin-top:4px; }
+    .sort { display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--muted); }
+    .sort select { border:1px solid var(--border); border-radius:10px; padding:8px 10px; background:#fff; font-weight:600; color:var(--fg); }
+    .active-crit { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; align-items:center; }
+    .active-crit .crit { display:inline-flex; align-items:center; gap:6px; font-size:13px; padding:6px 10px; }
+    .active-crit .crit button { color:var(--accent); opacity:.6; line-height:1; font-size:15px; }
+    .active-crit .crit button:hover { opacity:1; }
+    .active-crit small { font-size:12.5px; color:var(--muted); }
+
+    .band { margin-top:26px; }
+    .band-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .band-head h2 { font-size:16px; font-weight:700; }
+    .band-head span { font-size:13px; color:var(--muted); }
+    .band-pin { width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; background:var(--green-100); color:var(--green-700); }
+    .band.is-far .band-pin { background:var(--navy-100); color:var(--navy-500); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:18px; }
+
+    .card { background:#fff; border:1px solid var(--border-light); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:box-shadow .2s, transform .2s, opacity .2s; cursor:pointer; }
+    .card:hover { box-shadow:var(--shadow); transform:translateY(-2px); }
+    .card.is-weak { opacity:.72; }
+    .card-photo { position:relative; aspect-ratio:16/10; background:var(--navy-100); }
+    .card-photo img { width:100%; height:100%; object-fit:cover; }
+    .badge { position:absolute; top:12px; left:12px; font-size:12px; font-weight:700; padding:5px 10px; border-radius:999px; background:#fff; color:var(--accent); box-shadow:0 2px 8px rgba(0,0,0,.12); }
+    .badge.is-match { background:var(--green-700); color:#fff; }
+    .badge-r { left:auto; right:12px; background:rgba(1,41,118,.78); color:#fff; }
+    .card-body { padding:16px 18px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
+    .card-price { font-family:var(--font-accent); font-size:22px; font-weight:700; }
+    .card-specs { font-size:13.5px; color:var(--fg-secondary); }
+    .card-specs b { color:var(--fg); }
+    .card-addr { font-size:14px; font-weight:600; }
+    .card-loc { font-size:12.5px; color:var(--muted); }
+    .why { list-style:none; display:flex; flex-direction:column; gap:4px; margin-top:6px; padding-top:10px; border-top:1px dashed var(--border); }
+    .why li { display:flex; gap:7px; font-size:12.5px; color:var(--fg-secondary); }
+    .why li svg { flex-shrink:0; margin-top:3px; }
+    .why li.ok svg { color:var(--green-700); }
+    .why li.miss svg { color:var(--warning); }
+    .card-agent { display:flex; align-items:center; gap:10px; padding:12px 18px; border-top:1px solid var(--border-light); background:#FBFCFE; }
+    .card-agent img { width:32px; height:32px; border-radius:50%; object-fit:cover; }
+    .card-agent div { font-size:12.5px; line-height:1.35; min-width:0; }
+    .card-agent b { display:block; font-size:13px; }
+    .card-agent span { color:var(--muted); }
+    .card-agent .ask { margin-left:auto; font-size:12.5px; font-weight:700; color:var(--green-700); display:inline-flex; gap:5px; align-items:center; white-space:nowrap; }
+    .empty { padding:30px; text-align:center; color:var(--muted); background:#fff; border:1px dashed var(--border); border-radius:16px; }
+
+    /* ===== Detail view (split screen) ===== */
+    .detail { display:grid; grid-template-columns:minmax(0,1fr) 460px; height:calc(100vh - var(--top)); }
+    .d-info { overflow-y:auto; scroll-behavior:smooth; }
+    .d-inner { max-width:860px; margin:0 auto; padding:20px 32px 60px; }
+    .back { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:var(--fg-secondary); margin-bottom:14px; }
+    .back:hover { color:var(--accent); }
+    .gallery { display:grid; grid-template-columns:1fr; gap:8px; }
+    .gallery-main { position:relative; aspect-ratio:16/9; border-radius:16px; overflow:hidden; background:#000; }
+    .gallery-main img { width:100%; height:100%; object-fit:cover; }
+    .g-nav { position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); }
+    .g-prev { left:12px; } .g-next { right:12px; }
+    .g-count { position:absolute; right:12px; bottom:12px; font-size:12px; font-weight:700; color:#fff; background:rgba(0,0,0,.55); padding:4px 10px; border-radius:999px; }
+    .thumbs { display:flex; gap:8px; overflow-x:auto; }
+    .thumbs button { width:96px; height:62px; border-radius:10px; overflow:hidden; flex-shrink:0; opacity:.6; border:2px solid transparent; }
+    .thumbs button.is-active { opacity:1; border-color:var(--accent); }
+    .thumbs img { width:100%; height:100%; object-fit:cover; }
+
+    .d-title { display:flex; justify-content:space-between; gap:20px; align-items:flex-start; margin-top:22px; flex-wrap:wrap; }
+    .d-title h1 { font-size:28px; font-weight:800; letter-spacing:-.01em; }
+    .d-title p { color:var(--fg-secondary); }
+    .d-price { font-family:var(--font-accent); font-size:30px; font-weight:700; text-align:right; }
+    .d-price small { display:block; font-family:var(--font-body); font-size:13px; font-weight:500; color:var(--muted); }
+    .status { display:inline-block; font-size:12px; font-weight:700; background:var(--green-100); color:var(--green-700); padding:3px 9px; border-radius:999px; margin-left:8px; vertical-align:middle; }
+    .specs { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:18px; }
+    .spec { background:#fff; border:1px solid var(--border-light); border-radius:12px; padding:12px 14px; }
+    .spec b { display:block; font-family:var(--font-accent); font-size:19px; }
+    .spec span { font-size:12.5px; color:var(--muted); }
+
+    .fit { margin-top:18px; background:#fff; border:1px solid var(--green-500); border-radius:14px; padding:16px 18px; }
+    .fit h3 { font-size:15px; display:flex; align-items:center; gap:8px; }
+    .fit h3 .pct { font-size:12px; color:#fff; background:var(--green-700); padding:3px 9px; border-radius:999px; }
+    .fit .why { border-top:0; padding-top:4px; display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; }
+
+    .sec { margin-top:28px; background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:22px 24px; scroll-margin-top:16px; transition:box-shadow .3s, border-color .3s; }
+    .sec.is-flash { border-color:var(--green-500); box-shadow:0 0 0 4px var(--green-100); }
+    .sec h2 { font-size:18px; font-weight:700; margin-bottom:12px; }
+    .sec p { color:var(--fg-secondary); font-size:15px; }
+    .facts { display:grid; grid-template-columns:1fr 1fr; gap:0 28px; }
+    .facts div { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--border-light); font-size:14px; }
+    .facts span { color:var(--muted); }
+    .facts b { font-weight:600; text-align:right; }
+    .feat { display:grid; grid-template-columns:1fr 1fr; gap:8px 20px; list-style:none; }
+    .feat li { display:flex; gap:8px; font-size:14.5px; color:var(--fg-secondary); }
+    .feat li svg { color:var(--green-700); flex-shrink:0; margin-top:4px; }
+    .rows { display:flex; flex-direction:column; }
+    .row { display:flex; align-items:center; gap:14px; padding:11px 0; border-bottom:1px solid var(--border-light); font-size:14.5px; }
+    .row:last-child { border-bottom:0; }
+    .row .r-main { flex:1; }
+    .row .r-main span { display:block; font-size:12.5px; color:var(--muted); }
+    .rating { font-family:var(--font-accent); font-weight:700; background:var(--green-100); color:var(--green-700); padding:4px 10px; border-radius:8px; font-size:13px; }
+    .disc { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--border-light); }
+    .disc:last-child { border-bottom:0; }
+    .disc i { width:26px; height:26px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:800; font-size:13px; }
+    .disc i.ok { background:var(--green-100); color:var(--green-700); }
+    .disc i.warn { background:var(--warning-light); color:var(--warning); }
+    .disc b { display:block; font-size:14.5px; }
+    .disc p { font-size:13.5px; }
+    .agent-card { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+    .agent-card img { width:64px; height:64px; border-radius:50%; object-fit:cover; }
+    .agent-card .a-info { flex:1; min-width:180px; }
+    .agent-card b { font-size:16px; display:block; }
+    .agent-card span { font-size:13.5px; color:var(--muted); display:block; }
+    .local { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--green-700); background:var(--green-100); padding:3px 9px; border-radius:999px; margin-top:6px; }
+    .disclaimer { font-size:12px; color:var(--muted); margin-top:18px; }
+
+    .d-chat { display:flex; flex-direction:column; background:#fff; border-left:1px solid var(--border-light); min-height:0; }
+    .dc-head { display:flex; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--border-light); }
+    .dc-avatar { position:relative; flex-shrink:0; }
+    .dc-avatar img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
+    .dc-avatar .ai-dot { position:absolute; right:-3px; bottom:-3px; width:20px; height:20px; border-radius:50%; background:var(--green-700); color:#fff; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:8px; font-weight:800; }
+    .dc-head b { display:block; font-family:var(--font-head); font-size:14.5px; }
+    .dc-head small { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
+    .dc-head .btn { margin-left:auto; padding:9px 14px; }
+    .dc-close { display:none; width:36px; height:36px; border-radius:10px; align-items:center; justify-content:center; }
+    .src-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .src { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; color:var(--accent); background:var(--surface); border:1px solid var(--border-light); padding:4px 9px; border-radius:8px; }
+    .src:hover { border-color:var(--accent); }
+    .slots-inline { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    .slots-inline .chip { font-size:12.5px; }
+    .inline-act { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+    .inline-act .btn { padding:8px 13px; font-size:13px; }
+
+    .m-bar { display:none; }
+
+    /* ===== Tour modal ===== */
+    .overlay { position:fixed; inset:0; background:rgba(1,20,60,.45); z-index:100; display:flex; align-items:center; justify-content:center; padding:20px; }
+    .modal { width:100%; max-width:520px; max-height:calc(100vh - 40px); overflow-y:auto; background:#fff; border-radius:20px; box-shadow:0 20px 60px rgba(1,20,60,.3); }
+    .m-head { display:flex; align-items:center; gap:12px; padding:18px 22px; border-bottom:1px solid var(--border-light); }
+    .m-head img { width:44px; height:44px; border-radius:50%; object-fit:cover; }
+    .m-head b { display:block; font-family:var(--font-head); }
+    .m-head span { font-size:13px; color:var(--muted); }
+    .m-x { margin-left:auto; width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--muted); }
+    .m-x:hover { background:var(--surface); }
+    .m-body { padding:18px 22px 22px; display:flex; flex-direction:column; gap:16px; }
+    .m-label { font-size:13px; font-weight:700; margin-bottom:8px; display:block; }
+    .seg { display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--surface); padding:4px; border-radius:12px; }
+    .seg button { padding:9px; border-radius:9px; font-weight:600; font-size:14px; color:var(--fg-secondary); }
+    .seg button.is-active { background:#fff; color:var(--accent); box-shadow:0 1px 3px rgba(1,41,118,.15); }
+    .dates { display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; }
+    .date { flex:0 0 64px; border:1px solid var(--border); border-radius:12px; padding:8px 0; text-align:center; }
+    .date small { display:block; font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase; }
+    .date b { font-family:var(--font-accent); font-size:19px; }
+    .date.is-active { border-color:var(--accent); background:var(--accent); color:#fff; }
+    .date.is-active small { color:rgba(255,255,255,.75); }
+    .times { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .time { padding:9px 0; border:1px solid var(--border); border-radius:10px; font-size:13.5px; font-weight:600; }
+    .time:hover:not(:disabled) { border-color:var(--accent); }
+    .time.is-active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .time:disabled { color:#B5BDD0; text-decoration:line-through; cursor:not-allowed; background:var(--surface); }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .fields input, .fields textarea { width:100%; border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:14px; outline:none; }
+    .fields input:focus, .fields textarea:focus { border-color:var(--accent); }
+    .fields textarea { grid-column:1/-1; resize:vertical; min-height:64px; }
+    .m-foot { font-size:12px; color:var(--muted); }
+    .confirm { text-align:center; padding:30px 26px; }
+    .confirm .ok { width:56px; height:56px; border-radius:50%; background:var(--green-100); color:var(--green-700); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+    .confirm h3 { font-size:20px; }
+    .confirm p { color:var(--fg-secondary); margin-top:8px; }
+    .confirm .when { margin:16px auto; display:inline-block; background:var(--surface); border-radius:12px; padding:12px 18px; font-weight:700; }
+
+    .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--accent); color:#fff; padding:12px 18px; border-radius:12px; font-size:14px; font-weight:600; box-shadow:var(--shadow); z-index:120; max-width:90vw; }
+
+    /* ===== Responsive ===== */
+    @media (max-width:1180px) {
+      .list-view { grid-template-columns:340px minmax(0,1fr); }
+      .detail { grid-template-columns:minmax(0,1fr) 400px; }
+    }
+    @media (max-width:900px) {
+      .top-link { display:none; }
+      .topbar-inner { padding:0 14px; gap:10px; }
+      .list-view { grid-template-columns:1fr; padding:14px; }
+      .assistant { position:relative; top:0; height:440px; min-height:0; }
+      .detail { display:block; height:auto; }
+      .d-info { overflow:visible; }
+      .d-inner { padding:14px 14px 110px; }
+      .d-chat { position:fixed; inset:var(--top) 0 0 0; z-index:80; transform:translateY(100%); transition:transform .3s; border-left:0; }
+      .d-chat.is-open { transform:none; }
+      .dc-close { display:flex; }
+      .dc-head { padding:12px 14px; gap:10px; }
+      .dc-head small { display:none; }
+      .dc-head .btn { padding:9px 12px; font-size:13px; }
+      .m-bar { display:flex; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:70; padding:12px 14px calc(12px + env(safe-area-inset-bottom)); background:#fff; border-top:1px solid var(--border-light); box-shadow:0 -6px 20px rgba(1,41,118,.08); }
+      .m-bar .btn { flex:1; }
+      .specs { grid-template-columns:repeat(2,1fr); }
+      .facts, .feat, .fit .why { grid-template-columns:1fr; }
+      .d-price { text-align:left; }
+    }
+    @media (max-width:520px) {
+      .area-btn .area-label-long { display:none; }
+      .results-head h1 { font-size:22px; }
+      .times { grid-template-columns:repeat(3,1fr); }
+      .fields { grid-template-columns:1fr; }
+      .grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#" aria-label="ReallyWise home search"><img src="brand/Really_Wise_Logo.svg" alt="ReallyWise"></a>
+    <div class="area-wrap">
+      <button class="area-btn" id="area-btn" aria-haspopup="true" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span class="area-label-long">Homes near&nbsp;</span><span id="area-name">Central Austin</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="area-menu" id="area-menu" hidden>
+        <p>Homes in your area come first. Agents who work your area reply fastest.</p>
+        <div id="area-list"></div>
+        <button class="locate" id="locate-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+          Use my location
+        </button>
+      </div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <a class="top-link" href="reallywise.html">For listing agents</a>
+    <a class="btn btn-ghost" href="#" onclick="toast('Sign in is not part of this prototype'); return false;">Sign in</a>
+  </div>
+</header>
+
+<!-- ===================== LIST VIEW ===================== -->
+<main class="list-view" id="list-view">
+  <aside class="assistant" aria-label="AI home search assistant">
+    <div class="as-head">
+      <div class="ai-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path d="M17 3l.6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z" fill="currentColor"/></svg>
+      </div>
+      <div>
+        <b>Realisa, your home match AI</b>
+        <small><span class="dot"></span>Tell me what you need, I will find it</small>
+      </div>
+      <button class="as-reset" id="reset-btn" title="Clear criteria and start over">Start over</button>
+    </div>
+    <div class="thread" id="search-thread" aria-live="polite"></div>
+    <div class="chips" id="search-chips"></div>
+    <form class="composer" id="search-form" autocomplete="off">
+      <input id="search-input" placeholder="e.g. 3 beds under $800k with a yard, good schools" aria-label="Describe the home you want">
+      <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+    </form>
+    <p class="ai-note">AI matches use listing data. Always confirm details with the listing agent.</p>
+  </aside>
+
+  <section aria-label="Homes for sale">
+    <div class="results-head">
+      <div>
+        <h1 id="results-title">Homes for sale near Central Austin</h1>
+        <p id="results-sub">Closest homes first. Tell Realisa what you need to rank them by fit.</p>
+      </div>
+      <label class="sort">Sort
+        <select id="sort-select">
+          <option value="match">Best match in your area</option>
+          <option value="distance">Nearest first</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="new">Newest listings</option>
+        </select>
+      </label>
+    </div>
+    <div class="active-crit" id="active-crit"></div>
+    <div id="bands"></div>
+  </section>
+</main>
+
+<!-- ===================== DETAIL VIEW ===================== -->
+<main class="detail" id="detail-view" hidden>
+  <div class="d-info" id="d-info"><div class="d-inner" id="d-inner"></div></div>
+  <aside class="d-chat" id="d-chat" aria-label="Ask AI about this home">
+    <div class="dc-head">
+      <div class="dc-avatar"><img id="dc-agent-img" src="" alt=""><span class="ai-dot">AI</span></div>
+      <div>
+        <b id="dc-title">Property Expert</b>
+        <small><span class="dot"></span><span id="dc-sub">Answers in seconds, 24/7</span></small>
+      </div>
+      <button class="btn btn-primary" id="dc-tour-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        Book a tour
+      </button>
+      <button class="dc-close" id="dc-close" aria-label="Close chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="thread" id="home-thread" aria-live="polite"></div>
+    <div class="chips" id="home-chips"></div>
+    <form class="composer" id="home-form" autocomplete="off">
+      <input id="home-input" placeholder="Ask anything about this home" aria-label="Ask about this home">
+      <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+    </form>
+    <p class="ai-note">AI answers come from the listing, disclosures and public records. Confirm anything important with the listing agent.</p>
+  </aside>
+  <div class="m-bar">
+    <button class="btn btn-ghost" id="m-ask">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Ask AI
+    </button>
+    <button class="btn btn-primary" id="m-tour">Book a tour</button>
+  </div>
+</main>
+
+<!-- ===================== TOUR MODAL ===================== -->
+<div class="overlay" id="tour-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="tour-title" id="tour-modal"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+  'use strict';
+
+  // ================= DATA =================
+  var AREAS = [
+    { id:'central', name:'Central Austin', note:'Tarrytown, Hyde Park, Downtown', x:0, y:0 },
+    { id:'north', name:'North Austin', note:'Crestview, Wells Branch', x:1.5, y:8 },
+    { id:'roundrock', name:'Round Rock', note:'Forest Creek, Brushy Creek', x:3.5, y:18 },
+    { id:'lakeway', name:'Lakeway', note:'Lake Travis', x:-14, y:1.5 }
+  ];
+
+  var AGENTS = {
+    alex:   { name:'Alex Rivera', first:'Alex', photo:'uploads/avatar-alex-rivera.jpg', brokerage:'Rivera Home Group', areas:['central','north'], reply:'about 10 min', phone:'(512) 555-0142', sold:38 },
+    priya:  { name:'Priya Shah', first:'Priya', photo:'uploads/testi-priya.jpg', brokerage:'Shah Realty', areas:['central'], reply:'about 5 min', phone:'(512) 555-0187', sold:52 },
+    dana:   { name:'Dana Brooks', first:'Dana', photo:'uploads/testi-dana.jpg', brokerage:'Brooks & Co. Realty', areas:['north','roundrock'], reply:'about 15 min', phone:'(512) 555-0119', sold:44 },
+    marcus: { name:'Marcus Hale', first:'Marcus', photo:'uploads/testi-marcus.jpg', brokerage:'Hill Country Homes', areas:['lakeway'], reply:'about 20 min', phone:'(512) 555-0163', sold:29 }
+  };
+
+  var LISTINGS = [
+    {
+      id:'123-main', addr:'123 Main Street', hood:'Tarrytown', areaId:'central', city:'Austin, TX 78703', x:-2.2, y:0.9,
+      price:895000, beds:4, baths:3, sqft:2450, lot:'0.21 acre', year:1998, renovated:2022, type:'Single-family', dom:6, agent:'alex',
+      photos:['uploads/property-123-main.jpg','uploads/property-123-main-living.jpg','uploads/property-123-main-kitchen.jpg','uploads/property-123-main-bedroom.jpg','uploads/property-123-main-backyard.jpg'],
+      tags:['yard','garage','office','school','quiet','updated','pet'],
+      garage:'2-car attached garage with EV charger', hoa:0, tax:15800, pets:'Yes. The backyard is fully fenced and there is no HOA, so there are no pet rules beyond city code.',
+      desc:'Modern single-family home in the heart of Austin with an open floor plan, an updated kitchen and a spacious backyard under a mature live oak. Casis Elementary is 0.4 mi away and rated 9 out of 10. Downtown Austin is about 10 minutes by car.',
+      features:['Open floor plan with 10 ft ceilings','Quartz kitchen with gas range and walk-in pantry','Primary suite on the main floor','Home office with built-in shelving','Fenced backyard with deck and live oak','EV charger in the garage'],
+      schools:[['Casis Elementary','0.4 mi',9],['O. Henry Middle','1.6 mi',8],['Austin High','2.3 mi',8]],
+      disclosures:[['ok','Roof replaced in 2019','Architectural shingles, transferable 30-year manufacturer warranty.','roof'],['ok','HVAC replaced in 2021','Two-zone system, serviced every spring. Receipts are in the document folder.','hvac'],['warn','Minor foundation settling, repaired','Inspection (Nov 2026) noted minor settling at the northeast corner. Repaired in 2020 with 6 piers and a lifetime transferable warranty.','foundation'],['ok','Not in a FEMA flood zone','Zone X (minimal risk). No flood claims on record.','flood']],
+      history:[['Dec 3, 2026','Listed for sale',895000],['Jun 12, 2015','Sold',610000]],
+      commute:'About 10 min to downtown by car, 25 min by bus (Route 19 stop is 300 ft away).',
+      nearby:'Lake Austin Blvd cafes 0.5 mi, H-E-B grocery 1.1 mi, Mayfield Park 0.8 mi, Lady Bird Lake trail 1.4 mi.',
+      noise:'A quiet residential street with low traffic. Main noise source is weekend traffic on Exposition Blvd, two blocks away.',
+      utilities:'Average utilities about $310/month (electric, water, gas). City of Austin trash and recycling.',
+      internet:'AT&T Fiber and Google Fiber are both available at this address.'
+    },
+    {
+      id:'148-maple', addr:'148 Maple Avenue', hood:'Crestview', areaId:'north', city:'Austin, TX 78757', x:0.8, y:6.1,
+      price:749000, beds:3, baths:2.5, sqft:2080, lot:'0.18 acre', year:2021, type:'Single-family', dom:12, agent:'alex',
+      photos:['uploads/property-148-maple-main.jpg','uploads/property-148-maple-living.jpg','uploads/property-148-maple-kitchen.jpg','uploads/property-148-maple-bedroom.jpg','uploads/property-148-maple-backyard.jpg'],
+      tags:['yard','office','new','garage','walk','pet','updated','school'],
+      garage:'1-car garage plus a 2-car driveway', hoa:0, tax:13900, pets:'Yes. No HOA, and the backyard has a 6 ft privacy fence.',
+      desc:'A 2021 modern farmhouse on a tree-lined Crestview street, a short walk from the Brentwood cafes and the Crestview rail station. Vaulted living room with a stone fireplace, a quiet home office and a low-maintenance backyard.',
+      features:['Vaulted living room with stone fireplace','Chef kitchen with island seating for 4','Dedicated home office with a door','Covered patio and turf backyard','Builder warranty through 2031','Solar panels (leased)'],
+      schools:[['Brentwood Elementary','0.5 mi',8],['Lamar Middle','1.1 mi',7],['McCallum High','1.9 mi',8]],
+      disclosures:[['ok','Structural builder warranty through 2031','10-year structural warranty transfers to the buyer.','foundation'],['warn','Leased solar panels','Lease of $95/month runs through 2036 and must be assumed by the buyer. Average electric bill with solar: $48/month.','solar'],['ok','Roof from 2021','Standing seam metal roof, no issues in the inspection.','roof'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
+      history:[['Dec 5, 2026','Price reduced',749000],['Nov 27, 2026','Listed for sale',775000],['Aug 2, 2021','Sold (new build)',612000]],
+      commute:'About 15 min to downtown by car, 18 min on the MetroRail Red Line from Crestview station (0.6 mi).',
+      nearby:'Brentwood cafes and Arlo\'s 0.3 mi, Crestview station 0.6 mi, Brentwood Park 0.4 mi, H-E-B 1.2 mi.',
+      noise:'Mostly quiet. You will hear the MetroRail horn a few times an hour during the day, it is about 0.6 mi away.',
+      utilities:'Electric averages $48/month with solar, plus the $95 solar lease. Water and gas average $110/month.',
+      internet:'Google Fiber and Spectrum are available.'
+    },
+    {
+      id:'2210-pecan', addr:'2210 Pecan Street', hood:'Hyde Park', areaId:'central', city:'Austin, TX 78751', x:0.6, y:2.9,
+      price:825000, beds:3, baths:3, sqft:1960, lot:'0.12 acre', year:2019, type:'Single-family', dom:3, agent:'priya',
+      photos:['uploads/hero-seller-signqr-v3.jpg'],
+      tags:['walk','office','new','school','updated','yard'],
+      garage:'No garage. One covered carport space and free street parking.', hoa:0, tax:14600, pets:'Yes. Small fenced side yard, two blocks from Shipe Park.',
+      desc:'A 2019 build in historic Hyde Park, steps from the Duval Street cafes and the Hyde Park Grill. Three bedrooms each with their own bathroom, a sunny loft office and a small fenced yard. Lee Elementary is 0.3 mi away.',
+      features:['Each bedroom has its own bathroom','Sunny loft office upstairs','Shaker kitchen with gas range','Small fenced side yard','Covered front porch','Tankless water heater'],
+      schools:[['Lee Elementary','0.3 mi',9],['Kealing Middle','1.8 mi',8],['McCallum High','1.4 mi',8]],
+      disclosures:[['ok','Built in 2019, permits closed','All permits closed with the city, final inspection on file.','permits'],['warn','Some weekend noise','The street is 0.8 mi from the UT campus. Expect more foot traffic and some noise on game days.','noise'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
+      history:[['Dec 6, 2026','Listed for sale',825000],['Oct 1, 2019','Sold (new build)',689000]],
+      commute:'About 8 min to downtown by car, 20 min by bike on the Duval bike lane.',
+      nearby:'Duval Street cafes 0.2 mi, Shipe Park 0.2 mi, Fresh Plus grocery 0.3 mi, UT campus 0.8 mi.',
+      noise:'Lively but residential. Busier on UT game days and weekend evenings.',
+      utilities:'Average utilities about $240/month.',
+      internet:'AT&T Fiber and Google Fiber are available.'
+    },
+    {
+      id:'27-willow', addr:'27 Willow Bend', hood:'Wells Branch', areaId:'north', city:'Austin, TX 78728', x:2.4, y:11.2,
+      price:679000, beds:4, baths:3, sqft:2640, lot:'0.24 acre', year:2020, type:'Single-family', dom:9, agent:'dana',
+      photos:['uploads/hero-listing-new.jpg'],
+      tags:['yard','garage','school','quiet','new','pool','pet'],
+      garage:'2-car attached garage', hoa:65, tax:12900, pets:'Yes. The HOA allows up to 3 pets. The backyard is fenced.',
+      desc:'Bright 2020 farmhouse on a quiet cul-de-sac in Wells Branch, with a large flat backyard, a game room upstairs and access to the community pool and trails. Good fit for growing families.',
+      features:['Quiet cul-de-sac lot','Large flat backyard with garden beds','Game room upstairs','Community pool and trails (HOA)','Mudroom off the garage','Smart thermostat and video doorbell'],
+      schools:[['Wells Branch Elementary','0.5 mi',8],['Westview Middle','1.3 mi',7],['Connally High','2.4 mi',7]],
+      disclosures:[['ok','Roof from 2020','Metal accents and composite shingles, no issues found.','roof'],['ok','HVAC from 2020','Serviced in Oct 2026.','hvac'],['warn','HOA rules on exterior changes','Fences, paint colors and sheds need HOA approval (usually 2 weeks).','hoa'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
+      history:[['Nov 30, 2026','Listed for sale',679000],['May 15, 2020','Sold (new build)',455000]],
+      commute:'About 25 min to downtown by car via MoPac, 15 min to the Domain.',
+      nearby:'Community pool 0.2 mi, Wells Branch trails 0.3 mi, H-E-B 1.5 mi, the Domain 4 mi.',
+      noise:'Very quiet. The cul-de-sac only serves 8 homes.',
+      utilities:'Average utilities about $280/month. HOA of $65/month covers the pool and common areas.',
+      internet:'AT&T Fiber and Spectrum are available.'
+    },
+    {
+      id:'42-oak', addr:'42 Oak Lane', hood:'Forest Creek', areaId:'roundrock', city:'Round Rock, TX 78664', x:3.6, y:18.4,
+      price:585000, beds:5, baths:3.5, sqft:3320, lot:'0.28 acre', year:2008, type:'Single-family', dom:21, agent:'dana',
+      photos:['uploads/property-oaklane-42.jpg'],
+      tags:['yard','garage','school','quiet','pet'],
+      garage:'3-car attached garage', hoa:45, tax:11700, pets:'Yes. The HOA allows pets, and the yard is fenced on three sides.',
+      desc:'Spacious brick two-story in Forest Creek with five bedrooms, a big front porch and a 3-car garage. Lots of room for a large family at a lower price per square foot than Austin.',
+      features:['Five bedrooms, two living areas','Covered front porch','3-car garage','Large backyard','Primary suite with garden tub','Walking distance to Forest Creek golf course'],
+      schools:[['Forest Creek Elementary','0.6 mi',8],['Ridgeview Middle','1.4 mi',8],['Round Rock High','2.8 mi',8]],
+      disclosures:[['ok','Roof replaced in 2018','After a hail claim, paid by insurance.','roof'],['warn','Water heater from 2010','Working, but near the end of its usual life. Budget about $1,800 to replace.','water heater'],['warn','HVAC from 2012','Serviced in 2026. Upstairs unit may need replacing in the next few years.','hvac'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
+      history:[['Nov 18, 2026','Listed for sale',585000],['Mar 3, 2014','Sold',318000]],
+      commute:'About 30 min to downtown by car via I-35 or the 45 toll, 12 min to the Dell campus.',
+      nearby:'Forest Creek golf course 0.4 mi, H-E-B 1.3 mi, Round Rock Premium Outlets 4 mi.',
+      noise:'Quiet street inside the neighborhood, no through traffic.',
+      utilities:'Average utilities about $340/month. HOA $45/month.',
+      internet:'AT&T Fiber and Spectrum are available.'
+    },
+    {
+      id:'88-lakeview', addr:'88 Lakeview Drive', hood:'Lakeway', areaId:'lakeway', city:'Lakeway, TX 78734', x:-14.2, y:1.4,
+      price:1150000, beds:4, baths:3.5, sqft:3050, lot:'0.41 acre', year:2016, type:'Single-family', dom:15, agent:'marcus',
+      photos:['uploads/property-lakeview-88.jpg'],
+      tags:['lake','garage','quiet','yard','updated','pet'],
+      garage:'2-car attached garage plus boat parking', hoa:90, tax:21400, pets:'Yes. The HOA allows pets, leashed in common areas.',
+      desc:'Modern home with views of Lake Travis, a big lawn and a shared private dock two lots away. Floor-to-ceiling windows on both floors face the water.',
+      features:['Lake Travis views from both floors','Shared private dock access','Floor-to-ceiling windows','Big lawn and outdoor kitchen','Boat parking pad','Whole-home water softener'],
+      schools:[['Lakeway Elementary','1.2 mi',9],['Hudson Bend Middle','2.1 mi',8],['Lake Travis High','4.3 mi',9]],
+      disclosures:[['warn','Part of the lot is in flood zone AE','The lakeside edge of the lot is in FEMA zone AE. The house pad is not. Flood insurance is optional, quoted at about $1,100/year.','flood'],['ok','Roof from 2016','No issues found in the inspection.','roof'],['ok','HVAC replaced 2023','Two units, both under warranty.','hvac']],
+      history:[['Nov 24, 2026','Listed for sale',1150000],['Jul 9, 2016','Sold (new build)',735000]],
+      commute:'About 35 min to downtown by car via Ranch Road 620 and MoPac.',
+      nearby:'Lakeway Marina 1.1 mi, Lakeway Resort 1.4 mi, H-E-B 2.2 mi, Hill Country Galleria 8 mi.',
+      noise:'Very quiet. Some boat noise on summer weekends.',
+      utilities:'Average utilities about $420/month. HOA $90/month covers the dock and common areas.',
+      internet:'Spectrum and Starlink. No fiber at this address yet.'
+    }
+  ];
+  var BY_ID = {}; LISTINGS.forEach(function(l){ BY_ID[l.id] = l; });
+
+  var TAGS = {
+    yard:    { label:'Yard',              miss:'No private yard', re:/yard|garden|outdoor|lawn|grass/,                ok:function(l){ return pick(l.features, /yard|lawn|patio|garden/i) || 'Has a yard'; } },
+    garage:  { label:'Garage',            miss:'No garage', re:/garage|parking|ev charger/,                    ok:function(l){ return cap(l.garage); } },
+    office:  { label:'Home office',       miss:'No dedicated office', re:/office|work from home|wfh|remote work|study/,   ok:function(l){ return pick(l.features, /office/i) || 'Room for a home office'; } },
+    school:  { label:'Good schools',      miss:'Schools are not a highlight', re:/school|kid|children|family|families/,          ok:function(l){ var s = l.schools[0]; return s[0] + ' ' + s[1] + ', rated ' + s[2] + '/10'; } },
+    quiet:   { label:'Quiet street',      miss:'Busier street', re:/quiet|peaceful|calm|cul-de-sac/,               ok:function(l){ return l.noise.split('.')[0]; } },
+    walk:    { label:'Walkable',          miss:'Car needed for errands', re:/walk|cafe|coffee|restaurant|bar|lively/,       ok:function(l){ return 'Walk to ' + l.nearby.split(',')[0]; } },
+    new:     { label:'Newer build',       miss:'Older home', re:/\bnew\b|newer|modern|move-in|turnkey/,          ok:function(l){ return 'Built in ' + l.year; } },
+    updated: { label:'Updated',           miss:'Not recently updated', re:/updated|renovated|remodel/,                     ok:function(l){ return l.renovated ? 'Renovated in ' + l.renovated : 'Built in ' + l.year + ', updated finishes'; } },
+    pool:    { label:'Pool',              miss:'No pool', re:/pool|swim/,                                     ok:function(){ return 'Community pool'; } },
+    lake:    { label:'Water view',        miss:'No water view', re:/lake|water|view|dock|boat/,                     ok:function(){ return 'Lake Travis views and dock access'; } },
+    pet:     { label:'Pet friendly',      miss:'Check pet rules', re:/\bdogs?\b|\bpets?\b|\bcats?\b|puppy/,           ok:function(){ return 'Pet friendly, fenced yard'; } }
+  };
+
+  // ================= STATE =================
+  var state = {
+    area: AREAS[0],
+    crit: { maxPrice:null, minPrice:null, beds:null, baths:null, tags:[], hood:null, maxCommute:null },
+    sort: 'match',
+    listing: null,
+    photo: 0,
+    chats: {},
+    tours: {}
+  };
+
+  // ================= HELPERS =================
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function pick(arr, re){ for (var i = 0; i < arr.length; i++) if (re.test(arr[i])) return arr[i]; return null; }
+  function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function short(n){ return n >= 1e6 ? '$' + (n/1e6).toFixed(n % 1e6 ? 2 : 0).replace(/0$/, '') + 'M' : '$' + Math.round(n/1000) + 'k'; }
+  function dist(l){ var dx = l.x - state.area.x, dy = l.y - state.area.y; return Math.sqrt(dx*dx + dy*dy); }
+  function mi(d){ return d < 0.95 ? d.toFixed(1) + ' mi' : (Math.round(d*10)/10) + ' mi'; }
+  function areaName(id){ for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) return AREAS[i].name; return ''; }
+  function isLocalAgent(a){ return a.areas.indexOf(state.area.id) >= 0; }
+  var ICON = {
+    check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+    alert:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>',
+    chat:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    pin:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    doc:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>'
+  };
+
+  var toastTimer;
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.hidden = true; }, 2800); }
+  window.toast = toast;
+
+  // ================= MATCHING =================
+  function hasCrit(){ var c = state.crit; return !!(c.maxPrice || c.minPrice || c.beds || c.baths || c.tags.length || c.hood); }
+
+  function evaluate(l){
+    var c = state.crit, ok = [], miss = [], total = 0, got = 0, hard = false;
+    if (c.maxPrice){ total += 2; if (l.price <= c.maxPrice){ got += 2; ok.push('Under your ' + short(c.maxPrice) + ' budget'); } else { var over = l.price - c.maxPrice; hard = true; miss.push(short(over) + ' over your budget'); } }
+    if (c.minPrice){ total += 1; if (l.price >= c.minPrice) got += 1; }
+    if (c.beds){ total += 2; if (l.beds >= c.beds){ got += 2; ok.push(l.beds + ' bedrooms (you asked for ' + c.beds + '+)'); } else { hard = true; miss.push('Only ' + l.beds + ' bedrooms'); } }
+    if (c.baths){ total += 1; if (l.baths >= c.baths){ got += 1; ok.push(l.baths + ' bathrooms'); } else miss.push('Only ' + l.baths + ' bathrooms'); }
+    if (c.hood){ total += 1; if (l.hood.toLowerCase() === c.hood.toLowerCase() || l.areaId === c.hoodArea){ got += 1; ok.push('In ' + l.hood); } else miss.push('Not in ' + c.hood); }
+    c.tags.forEach(function(t){ total += 1; if (l.tags.indexOf(t) >= 0){ got += 1; ok.push(TAGS[t].ok(l)); } else miss.push(TAGS[t].miss); });
+    var score = total ? Math.round(55 + 44 * got / total) : 0;
+    if (hard) score = Math.min(score, 72);
+    return { score:score, ok:ok, miss:miss };
+  }
+
+  function ranked(){
+    var withCrit = hasCrit();
+    var rows = LISTINGS.map(function(l){ var e = evaluate(l); return { l:l, d:dist(l), score:e.score, ok:e.ok, miss:e.miss }; });
+    var s = state.sort;
+    rows.sort(function(a, b){
+      if (s === 'distance') return a.d - b.d;
+      if (s === 'price-asc') return a.l.price - b.l.price;
+      if (s === 'price-desc') return b.l.price - a.l.price;
+      if (s === 'new') return a.l.dom - b.l.dom;
+      // Best match in your area: score first (rounded to bands of 8 points), then distance
+      if (withCrit){ var ba = Math.round(a.score/8), bb = Math.round(b.score/8); if (ba !== bb) return bb - ba; }
+      return a.d - b.d;
+    });
+    return rows;
+  }
+
+  // ================= LIST RENDER =================
+  function renderAreaMenu(){
+    $('area-name').textContent = state.area.name;
+    $('area-list').innerHTML = AREAS.map(function(a){
+      var n = LISTINGS.filter(function(l){ return l.areaId === a.id; }).length;
+      return '<button data-area="' + a.id + '" class="' + (a.id === state.area.id ? 'is-active' : '') + '"><div>' + esc(a.name) + '<br><span>' + esc(a.note) + '</span></div><span>' + n + ' home' + (n === 1 ? '' : 's') + '</span></button>';
+    }).join('');
+  }
+
+  function cardHTML(r){
+    var l = r.l, a = AGENTS[l.agent], withCrit = hasCrit();
+    var badge = withCrit ? '<span class="badge is-match">' + r.score + '% match</span>' : (l.dom <= 7 ? '<span class="badge">New, ' + l.dom + ' days</span>' : '');
+    var why = '';
+    if (withCrit){
+      why = '<ul class="why">' + r.ok.slice(0, 3).map(function(t){ return '<li class="ok">' + ICON.check + esc(t) + '</li>'; }).join('') +
+            r.miss.slice(0, 2).map(function(t){ return '<li class="miss">' + ICON.alert + esc(t) + '</li>'; }).join('') + '</ul>';
+    }
+    return '<article class="card' + (withCrit && r.score < 80 ? ' is-weak' : '') + '" data-open="' + l.id + '" tabindex="0" aria-label="' + esc(l.addr) + '">' +
+      '<div class="card-photo"><img src="' + l.photos[0] + '" alt="' + esc(l.addr) + ' exterior" loading="lazy">' + badge + '<span class="badge badge-r">' + mi(r.d) + ' away</span></div>' +
+      '<div class="card-body"><div class="card-price">' + money(l.price) + '</div>' +
+      '<div class="card-specs"><b>' + l.beds + '</b> bd · <b>' + l.baths + '</b> ba · <b>' + l.sqft.toLocaleString('en-US') + '</b> sqft</div>' +
+      '<div class="card-addr">' + esc(l.addr) + '</div><div class="card-loc">' + esc(l.hood) + ', ' + esc(l.city) + '</div>' + why + '</div>' +
+      '<div class="card-agent"><img src="' + a.photo + '" alt=""><div><b>' + esc(a.name) + '</b><span>' + (isLocalAgent(a) ? 'Local agent, ' : 'Listing agent, ') + 'replies in ' + a.reply + '</span></div>' +
+      '<span class="ask">' + ICON.chat + 'Ask AI</span></div></article>';
+  }
+
+  function renderList(){
+    var rows = ranked(), withCrit = hasCrit();
+    $('results-title').textContent = 'Homes for sale near ' + state.area.name;
+    if (withCrit){
+      var strong = rows.filter(function(r){ return r.score >= 80; }).length;
+      $('results-sub').textContent = strong + ' of ' + rows.length + ' homes are a strong match. Homes in your area are ranked first when the fit is similar.';
+    } else {
+      $('results-sub').textContent = 'Closest homes first. Tell Realisa what you need to rank them by fit.';
+    }
+    // active criteria
+    var c = state.crit, chips = [];
+    if (c.maxPrice) chips.push(['maxPrice', 'Under ' + short(c.maxPrice)]);
+    if (c.minPrice) chips.push(['minPrice', 'Over ' + short(c.minPrice)]);
+    if (c.beds) chips.push(['beds', c.beds + '+ beds']);
+    if (c.baths) chips.push(['baths', c.baths + '+ baths']);
+    if (c.hood) chips.push(['hood', c.hood]);
+    c.tags.forEach(function(t){ chips.push(['tag:' + t, TAGS[t].label]); });
+    $('active-crit').innerHTML = chips.length ? '<small>Realisa is matching on:</small>' + chips.map(function(ch){ return '<span class="crit">' + esc(ch[1]) + '<button data-rm="' + ch[0] + '" aria-label="Remove ' + esc(ch[1]) + '">×</button></span>'; }).join('') : '';
+
+    // bands by area: in your area first, then nearby, then farther
+    var bands = [
+      { title:'In ' + state.area.name, note:'Within 8 mi', test:function(r){ return r.d <= 8; }, far:false },
+      { title:'Nearby areas', note:'8 to 16 mi', test:function(r){ return r.d > 8 && r.d <= 16; }, far:true },
+      { title:'Farther out', note:'More than 16 mi', test:function(r){ return r.d > 16; }, far:true }
+    ];
+    if (state.sort !== 'match' && state.sort !== 'distance') bands = [{ title:'All homes', note:rows.length + ' listings', test:function(){ return true; }, far:false }];
+    $('bands').innerHTML = bands.map(function(b){
+      var rs = rows.filter(b.test);
+      if (!rs.length) return '';
+      return '<div class="band' + (b.far ? ' is-far' : '') + '"><div class="band-head"><span class="band-pin">' + ICON.pin + '</span><h2>' + esc(b.title) + '</h2><span>' + esc(b.note) + ' · ' + rs.length + ' home' + (rs.length === 1 ? '' : 's') + '</span></div>' +
+        '<div class="grid">' + rs.map(cardHTML).join('') + '</div></div>';
+    }).join('') || '<div class="empty">No homes yet in this area.</div>';
+  }
+
+  // ================= SEARCH ASSISTANT =================
+  var WORDNUM = { one:1, two:2, three:3, four:4, five:5, six:6 };
+  var HOODS = [['tarrytown','Tarrytown','central'],['hyde park','Hyde Park','central'],['crestview','Crestview','north'],['wells branch','Wells Branch','north'],['round rock','Round Rock','roundrock'],['forest creek','Forest Creek','roundrock'],['lakeway','Lakeway','lakeway'],['lake travis','Lakeway','lakeway'],['north austin','North Austin','north'],['central austin','Central Austin','central'],['downtown','Central Austin','central']];
+
+  function parseMoney(numStr, unit){
+    var n = parseFloat(numStr.replace(/,/g, ''));
+    if (!unit){ if (n < 20) n *= 1e6; else if (n < 5000) n *= 1000; }
+    else if (/m/i.test(unit)) n *= 1e6; else n *= 1000;
+    return n;
+  }
+
+  function parse(text){
+    var t = text.toLowerCase().replace(/(\d)\s*(tr|triệu)/g, '$1'), c = state.crit, changed = [];
+    if (/start over|reset|clear (all|everything)|làm lại/.test(t)) return { reset:true };
+    // money
+    var m = t.match(/(under|below|max|up to|less than|no more than|budget(?: of| is)?|around|about|over|above|at least|min(?:imum)?|from)?\s*\$\s?(\d[\d,.]*)\s*(k|m|mil|million)?\b|(under|below|max|up to|less than|budget(?: of| is)?|around|about|over|above|at least|from)?\s*(\d[\d,.]*)\s*(k|m|mil|million)\b/);
+    if (m){
+      var word = m[1] || m[4] || '', val = parseMoney(m[2] || m[5], m[3] || m[6]);
+      if (/over|above|at least|min|from/.test(word)){ c.minPrice = val; changed.push('min price'); }
+      else { c.maxPrice = /around|about/.test(word) ? Math.round(val * 1.05) : val; changed.push('budget'); }
+    }
+    var b = t.match(/(\d|one|two|three|four|five|six)\s*\+?\s*(?:-\s*)?(?:bed|beds|bedroom|bedrooms|br|bd|phòng ngủ|pn)\b/);
+    if (b){ c.beds = WORDNUM[b[1]] || parseInt(b[1], 10); changed.push('beds'); }
+    var ba = t.match(/(\d(?:\.5)?)\s*\+?\s*(?:bath|baths|bathroom|bathrooms|ba)\b/);
+    if (ba){ c.baths = parseFloat(ba[1]); changed.push('baths'); }
+    Object.keys(TAGS).forEach(function(k){
+      if (TAGS[k].re.test(t) && c.tags.indexOf(k) < 0){
+        if (k === 'new' && /newest/.test(t)) return;
+        c.tags.push(k); changed.push(k);
+      }
+    });
+    if (/no (hoa|garage)/.test(t)){ /* acknowledged in reply only */ }
+    for (var i = 0; i < HOODS.length; i++){ if (t.indexOf(HOODS[i][0]) >= 0){ c.hood = HOODS[i][1]; c.hoodArea = HOODS[i][2]; changed.push('hood'); break; } }
+    return { changed:changed };
+  }
+
+  function addMsg(threadId, html, who){
+    var th = $(threadId), d = document.createElement('div');
+    d.className = 'msg ' + (who === 'user' ? 'msg-user' : 'msg-bot');
+    if (who === 'user') d.textContent = html; else d.innerHTML = html;
+    th.appendChild(d); th.scrollTop = th.scrollHeight;
+    return d;
+  }
+  function typing(threadId, cb, ms){
+    var d = addMsg(threadId, '<span class="typing"><i></i><i></i><i></i></span>', 'bot');
+    setTimeout(function(){ d.remove(); cb(); }, ms || 650);
+  }
+
+  function critSummary(){
+    var c = state.crit, parts = [];
+    if (c.beds) parts.push(c.beds + '+ bedrooms');
+    if (c.baths) parts.push(c.baths + '+ baths');
+    if (c.maxPrice) parts.push('under ' + short(c.maxPrice));
+    if (c.minPrice) parts.push('over ' + short(c.minPrice));
+    c.tags.forEach(function(t){ parts.push(TAGS[t].label.toLowerCase()); });
+    if (c.hood) parts.push('in ' + c.hood);
+    return parts;
+  }
+
+  function miniHTML(r){
+    return '<button class="mini" data-open="' + r.l.id + '"><img src="' + r.l.photos[0] + '" alt=""><div><b>' + money(r.l.price) + ' · ' + esc(r.l.addr) + '</b><span>' + r.l.beds + ' bd · ' + r.l.baths + ' ba · ' + esc(r.l.hood) + ' · ' + mi(r.d) + '</span></div><span class="pct">' + r.score + '%</span></button>';
+  }
+
+  function nextQuestion(){
+    var c = state.crit;
+    if (!c.maxPrice) return { q:'What is your budget?', chips:['Under $700k','Under $900k','Up to $1.2M'] };
+    if (!c.beds) return { q:'How many bedrooms do you need?', chips:['2+ beds','3+ beds','4+ beds'] };
+    if (!c.tags.length) return { q:'Anything you cannot live without?', chips:['A yard for my dog','Good schools','Home office','Walkable to cafes'] };
+    if (c.tags.indexOf('school') < 0 && c.tags.indexOf('walk') < 0) return { q:'Want me to also weigh schools or walkability?', chips:['Good schools matter','Walkable please'] };
+    return { q:'Open a home to ask its AI anything, or book a tour with the listing agent.', chips:['Show me the newest','Quiet street','Within 15 min of downtown'] };
+  }
+
+  function setSearchChips(list){
+    $('search-chips').innerHTML = list.map(function(c){ return '<button class="chip" data-say="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+    var th = $('search-thread'); th.scrollTop = th.scrollHeight;
+  }
+
+  function handleSearch(text){
+    text = text.trim(); if (!text) return;
+    addMsg('search-thread', text, 'user');
+    setSearchChips([]);
+    var t = text.toLowerCase();
+    if (/newest|just listed|new listings/.test(t)){ state.sort = 'new'; $('sort-select').value = 'new'; }
+    if (/(\d+)\s*min.*downtown|downtown.*(\d+)\s*min|commute/.test(t) && state.crit.tags.indexOf('walk') < 0){ state.area = AREAS[0]; renderAreaMenu(); }
+    var res = parse(text);
+    typing('search-thread', function(){
+      if (res.reset){ resetSearch(true); return; }
+      renderList();
+      var rows = ranked(), parts = critSummary();
+      if (!parts.length && state.sort === 'new'){
+        addMsg('search-thread', '<p>Here are the newest listings first. Tell me your budget and must-haves and I will rank them by fit.</p>');
+        setSearchChips(nextQuestion().chips); return;
+      }
+      if (!res.changed.length && !parts.length){
+        addMsg('search-thread', '<p>I can match on budget, bedrooms, bathrooms, neighborhood and things like a yard, schools, a home office, a quiet street or walkability. What matters most to you?</p>');
+        setSearchChips(['3 beds under $800k','Good schools and a yard','Walkable, newer home']); return;
+      }
+      var top = rows.filter(function(r){ return r.score >= 80; });
+      var html = '<p>Got it. Looking for <b>' + esc(parts.join(', ')) + '</b>, with homes near ' + esc(state.area.name) + ' first.</p>';
+      if (top.length){
+        var best = top[0];
+        html += '<p>' + (top.length === 1 ? '1 home is' : top.length + ' homes are') + ' a strong match. ' + (best.d <= 8 ? 'Closest to you' : 'The best fit') + ' is <b>' + esc(best.l.addr) + '</b> in ' + esc(best.l.hood) + ' (' + mi(best.d) + '): ' + esc(best.ok.slice(0, 2).join(', ').toLowerCase()) + '.</p>';
+        html += '<div class="mini-list">' + top.slice(0, 3).map(miniHTML).join('') + '</div>';
+      } else {
+        var near = rows.slice().sort(function(a, b){ return b.score - a.score; })[0];
+        html += '<p>Nothing matches everything yet. The closest is <b>' + esc(near.l.addr) + '</b> (' + near.score + '%), but: ' + esc(near.miss.slice(0, 2).join(', ').toLowerCase()) + '. Want to relax one of these?</p>';
+        html += '<div class="mini-list">' + miniHTML(near) + '</div>';
+      }
+      var nq = nextQuestion();
+      html += '<p style="margin-top:10px">' + esc(nq.q) + '</p>';
+      addMsg('search-thread', html);
+      setSearchChips(nq.chips);
+    }, 750);
+  }
+
+  function resetSearch(fromChat){
+    state.crit = { maxPrice:null, minPrice:null, beds:null, baths:null, tags:[], hood:null, maxCommute:null };
+    state.sort = 'match'; $('sort-select').value = 'match';
+    renderList();
+    if (!fromChat) $('search-thread').innerHTML = '';
+    greetSearch();
+  }
+
+  function greetSearch(){
+    addMsg('search-thread', '<p>Hi, I am Realisa. Tell me what you are looking for in your own words, like you would tell a friend. I will match homes to it and show you why each one fits.</p><p>You are browsing near <b>' + esc(state.area.name) + '</b>, so homes there come first.</p>');
+    setSearchChips(['3 beds under $800k with a yard','Good schools, quiet street','Walkable, home office, newer build','Lake view, budget $1.2M']);
+  }
+
+  // ================= DETAIL =================
+  function sec(id, title, body){ return '<section class="sec" id="sec-' + id + '"><h2>' + title + '</h2>' + body + '</section>'; }
+
+  function renderDetail(l){
+    var a = AGENTS[l.agent], ev = evaluate(l), d = dist(l);
+    state.photo = 0;
+    var ppsf = Math.round(l.price / l.sqft);
+    var est = monthly(l);
+    var html = '<a class="back" href="#">' + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Back to homes near ' + esc(state.area.name) + '</a>' +
+      '<div class="gallery"><div class="gallery-main"><img id="g-img" src="' + l.photos[0] + '" alt="' + esc(l.addr) + ' photo 1">' +
+      (l.photos.length > 1 ? '<button class="g-nav g-prev" data-g="-1" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="g-nav g-next" data-g="1" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><span class="g-count" id="g-count">1 / ' + l.photos.length + '</span>' : '') +
+      '</div>' + (l.photos.length > 1 ? '<div class="thumbs">' + l.photos.map(function(p, i){ return '<button data-thumb="' + i + '" class="' + (i ? '' : 'is-active') + '" aria-label="Photo ' + (i+1) + '"><img src="' + p + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div class="d-title"><div><h1>' + esc(l.addr) + '<span class="status">For sale</span></h1><p>' + esc(l.hood) + ', ' + esc(l.city) + ' · ' + mi(d) + ' from ' + esc(state.area.name) + '</p></div>' +
+      '<div class="d-price">' + money(l.price) + '<small>Est. ' + money(est.total) + '/mo · ' + money(ppsf) + '/sqft</small></div></div>' +
+      '<div class="specs"><div class="spec"><b>' + l.beds + '</b><span>Bedrooms</span></div><div class="spec"><b>' + l.baths + '</b><span>Bathrooms</span></div><div class="spec"><b>' + l.sqft.toLocaleString('en-US') + '</b><span>Sq ft</span></div><div class="spec"><b>' + l.year + '</b><span>Year built</span></div></div>';
+    if (hasCrit()){
+      html += '<div class="fit"><h3>Why it fits what you told Realisa <span class="pct">' + ev.score + '% match</span></h3><ul class="why">' +
+        ev.ok.map(function(t){ return '<li class="ok">' + ICON.check + esc(t) + '</li>'; }).join('') +
+        ev.miss.map(function(t){ return '<li class="miss">' + ICON.alert + esc(t) + '</li>'; }).join('') + '</ul></div>';
+    }
+    html += sec('overview', 'About this home', '<p>' + esc(l.desc) + '</p>');
+    html += sec('facts', 'Facts', '<div class="facts">' + [
+      ['Type', l.type], ['Lot', l.lot], ['Year built', l.year + (l.renovated ? ', renovated ' + l.renovated : '')], ['Parking', l.garage],
+      ['HOA', l.hoa ? money(l.hoa) + '/month' : 'None'], ['Property tax', money(l.tax) + '/year'], ['Days on ReallyWise', l.dom], ['Price per sq ft', money(ppsf)]
+    ].map(function(f){ return '<div><span>' + f[0] + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>');
+    html += sec('features', 'Features', '<ul class="feat">' + l.features.map(function(f){ return '<li>' + ICON.check + esc(f) + '</li>'; }).join('') + '</ul>');
+    html += sec('schools', 'Schools', '<div class="rows">' + l.schools.map(function(s){ return '<div class="row"><div class="r-main">' + esc(s[0]) + '<span>' + s[1] + ' away</span></div><span class="rating">' + s[2] + '/10</span></div>'; }).join('') + '</div><p class="disclaimer">Ratings from the school district. Check attendance zones with the district.</p>');
+    html += sec('costs', 'Monthly cost estimate', '<div class="facts">' + [
+      ['Principal and interest', money(est.pi)], ['Property tax', money(est.tax)], ['Home insurance', money(est.ins)], ['HOA', l.hoa ? money(l.hoa) : '$0'], ['Total', money(est.total)], ['Assumes', '20% down, 6.5% 30-year fixed']
+    ].map(function(f){ return '<div><span>' + f[0] + '</span><b>' + f[1] + '</b></div>'; }).join('') + '</div><p class="disclaimer">An estimate, not a loan offer. Your lender will give you real numbers.</p>');
+    html += sec('disclosures', 'Disclosures and inspection', l.disclosures.map(function(x){ return '<div class="disc"><i class="' + x[0] + '">' + (x[0] === 'ok' ? '✓' : '!') + '</i><div><b>' + esc(x[1]) + '</b><p>' + esc(x[2]) + '</p></div></div>'; }).join(''));
+    html += sec('neighborhood', 'Neighborhood', '<div class="rows">' +
+      '<div class="row"><div class="r-main">Commute<span>' + esc(l.commute) + '</span></div></div>' +
+      '<div class="row"><div class="r-main">Nearby<span>' + esc(l.nearby) + '</span></div></div>' +
+      '<div class="row"><div class="r-main">Noise<span>' + esc(l.noise) + '</span></div></div>' +
+      '<div class="row"><div class="r-main">Utilities and internet<span>' + esc(l.utilities) + ' ' + esc(l.internet) + '</span></div></div></div>');
+    html += sec('history', 'Price history', '<div class="rows">' + l.history.map(function(h){ return '<div class="row"><div class="r-main">' + esc(h[1]) + '<span>' + esc(h[0]) + '</span></div><b class="num">' + money(h[2]) + '</b></div>'; }).join('') + '</div>');
+    html += sec('agent', 'Listing agent', '<div class="agent-card"><img src="' + a.photo + '" alt="' + esc(a.name) + '"><div class="a-info"><b>' + esc(a.name) + '</b><span>' + esc(a.brokerage) + ' · ' + a.sold + ' homes sold in ' + esc(areaName(a.areas[0])) + '</span><span>Usually replies in ' + a.reply + '</span>' +
+      (isLocalAgent(a) || a.areas.indexOf(l.areaId) >= 0 ? '<span class="local">' + ICON.pin + 'Works in ' + esc(l.hood) + '</span>' : '') + '</div>' +
+      '<button class="btn btn-primary" data-tour="1">Book a tour with ' + esc(a.first) + '</button></div><p class="disclaimer">Tours are booked straight on ' + esc(a.first) + '\'s calendar. No middleman, no call center.</p>');
+    $('d-inner').innerHTML = html;
+    $('d-info').scrollTop = 0; window.scrollTo(0, 0);
+
+    // chat header
+    $('dc-agent-img').src = a.photo; $('dc-agent-img').alt = a.name;
+    $('dc-title').textContent = a.first + '\'s AI Property Expert';
+    $('dc-sub').textContent = 'Knows every detail of ' + l.addr;
+    // chat thread per listing
+    var th = $('home-thread');
+    if (state.chats[l.id]) th.innerHTML = state.chats[l.id];
+    else {
+      th.innerHTML = '';
+      var greet = '<p>Hi! I am the AI Property Expert for <b>' + esc(l.addr) + '</b>, working for ' + esc(a.name) + '. I have read the listing, disclosures, inspection and public records, so you do not have to.</p>';
+      if (hasCrit()) greet += '<p>Based on what you told Realisa, this home is a <b>' + ev.score + '% match</b>' + (ev.miss.length ? '. One thing to know: ' + esc(ev.miss[0].toLowerCase()) + '.' : ', it checks every box.') + '</p>';
+      greet += '<p>Ask me anything. When you want to see it, I can book a tour with ' + esc(a.first) + ' right here.</p>';
+      addMsg('home-thread', greet);
+    }
+    setHomeChips(l);
+  }
+
+  function monthly(l){
+    var loan = l.price * 0.8, r = 0.065 / 12, n = 360;
+    var pi = loan * r / (1 - Math.pow(1 + r, -n));
+    var tax = l.tax / 12, ins = l.price * 0.0045 / 12;
+    return { pi:pi, tax:tax, ins:ins, total:pi + tax + ins + l.hoa };
+  }
+
+  function setHomeChips(l){
+    var asked = state.chats[l.id + ':asked'] || [];
+    var all = ['Any known issues?','How are the schools?','What would I pay per month?','Is it a good fit for me?','How is the commute?','Is it quiet?','Can I see it this week?'];
+    if (!hasCrit()) all.splice(3, 1);
+    var left = all.filter(function(q){ return asked.indexOf(q) < 0; }).slice(0, 4);
+    $('home-chips').innerHTML = left.map(function(c){ return '<button class="chip" data-ask="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+    var th = $('home-thread'); th.scrollTop = th.scrollHeight;
+  }
+
+  function srcBtn(id, label){ return '<button class="src" data-src="' + id + '">' + ICON.doc + esc(label) + '</button>'; }
+
+  function answer(l, text){
+    var t = text.toLowerCase(), a = AGENTS[l.agent], est = monthly(l), out = [], srcs = [];
+    function say(h){ out.push(h); }
+    // Tour intent
+    if (/tour|visit|see it|see the (home|house)|showing|view(ing)? (it|the)|come by|xem nhà|đi xem/.test(t)){
+      var slots = nextSlots(3);
+      return { tour:true, html:'<p>Sure. These are the next open times on <b>' + esc(a.name) + '</b>\'s calendar for an in-person tour:</p><div class="slots-inline">' +
+        slots.map(function(s){ return '<button class="chip" data-slot="' + s.key + '">' + esc(s.label) + '</button>'; }).join('') +
+        '</div><div class="inline-act"><button class="btn btn-ghost" data-tour="1">More times or a video tour</button></div>' };
+    }
+    if (/agent|talk to|call|phone|contact|human|real person/.test(t)){
+      return { html:'<p>' + esc(a.name) + ' (' + esc(a.brokerage) + ') is the listing agent and usually replies in ' + a.reply + '. You can book a tour on their calendar, or I can pass a question to them.</p><div class="inline-act"><button class="btn btn-primary" data-tour="1">Book a tour</button><button class="btn btn-ghost" data-forward="1">Send a question to ' + esc(a.first) + '</button></div>', srcs:[['agent','Listing agent']] };
+    }
+    if (/fit|match|good for (me|us)|right for|my needs/.test(t)){
+      if (!hasCrit()) return { html:'<p>Tell me what you need (budget, bedrooms, must-haves) and I will check this home against it. You can also set it with Realisa on the search page.</p>' };
+      var ev = evaluate(l);
+      return { html:'<p>It is a <b>' + ev.score + '% match</b> for what you told Realisa.</p><ul>' + ev.ok.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + ev.miss.map(function(x){ return '<li><b>Watch out:</b> ' + esc(x) + '</li>'; }).join('') + '</ul>', srcs:[['facts','Facts'],['features','Features']] };
+    }
+    var dkey = null;
+    ['roof','hvac','foundation','flood','solar','water heater','hoa','noise','permits'].forEach(function(k){ if (!dkey && t.indexOf(k) >= 0) dkey = k; });
+    if (!dkey && /\bac\b|air condition|heating|cooling/.test(t)) dkey = 'hvac';
+    if (!dkey && /flood|water damage/.test(t)) dkey = 'flood';
+    if (!dkey && /crack|structur|slab/.test(t)) dkey = 'foundation';
+    if (dkey && dkey !== 'hoa' && dkey !== 'noise'){
+      var hit = l.disclosures.filter(function(x){ return x[3] === dkey; })[0];
+      if (hit) say('<p><b>' + esc(hit[1]) + '.</b> ' + esc(hit[2]) + '</p>');
+      else say('<p>The disclosures and inspection do not mention anything about the ' + esc(dkey) + '. I can ask ' + esc(a.first) + ' to confirm.</p>');
+      srcs.push(['disclosures','Disclosures and inspection']);
+    } else if (/issue|problem|repair|defect|inspection|disclos|wrong|concern|red flag|known/.test(t)){
+      var warns = l.disclosures.filter(function(x){ return x[0] === 'warn'; });
+      say('<p>' + (warns.length ? 'There ' + (warns.length === 1 ? 'is 1 thing' : 'are ' + warns.length + ' things') + ' worth knowing:' : 'Nothing major. The inspection came back clean.') + '</p>' +
+        (warns.length ? '<ul>' + warns.map(function(x){ return '<li><b>' + esc(x[1]) + '.</b> ' + esc(x[2]) + '</li>'; }).join('') + '</ul>' : '') +
+        '<p>Everything else is fine: ' + esc(l.disclosures.filter(function(x){ return x[0] === 'ok'; }).map(function(x){ return x[1].toLowerCase(); }).join('; ')) + '.</p>');
+      srcs.push(['disclosures','Disclosures and inspection']);
+    }
+    if (/school|elementary|kid|children/.test(t)){
+      say('<p>Assigned schools: ' + l.schools.map(function(s){ return '<b>' + esc(s[0]) + '</b> (' + s[1] + ', ' + s[2] + '/10)'; }).join(', ') + '.</p>'); srcs.push(['schools','Schools']);
+    }
+    if (/month|mortgage|payment|afford|cost|pay/.test(t) && !/hoa/.test(t)){
+      say('<p>Roughly <b>' + money(est.total) + '/month</b> with 20% down at 6.5%: ' + money(est.pi) + ' principal and interest, ' + money(est.tax) + ' tax, ' + money(est.ins) + ' insurance' + (l.hoa ? ', ' + money(l.hoa) + ' HOA' : '') + '. Utilities: ' + esc(l.utilities) + '</p>'); srcs.push(['costs','Monthly cost estimate']);
+    }
+    if (/hoa/.test(t)){ say('<p>' + (l.hoa ? 'HOA is <b>' + money(l.hoa) + '/month</b>. ' + esc(l.utilities.split('. ').slice(1).join('. ')) : 'There is <b>no HOA</b> on this home.') + '</p>'); srcs.push(['facts','Facts']); }
+    if (/tax/.test(t)){ say('<p>Property tax was <b>' + money(l.tax) + '</b> last year, about ' + money(l.tax/12) + '/month.</p>'); srcs.push(['facts','Facts']); }
+    if (/price|worth|offer|negotia|overpriced|reduc|history|sold for|paid/.test(t)){
+      var h = l.history;
+      say('<p>Listed at <b>' + money(l.price) + '</b> (' + money(l.price/l.sqft) + '/sqft), ' + l.dom + ' days on the market. History: ' + h.map(function(x){ return esc(x[1].toLowerCase()) + ' ' + money(x[2]) + ' on ' + esc(x[0]); }).join('; ') + '.</p><p>For offer strategy, ' + esc(a.first) + ' can share recent comparable sales on a tour.</p>');
+      srcs.push(['history','Price history']);
+    }
+    if (/commute|downtown|drive|traffic|work|bus|train/.test(t) && !/work from home/.test(t)){ say('<p>' + esc(l.commute) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
+    if (/quiet|noise|noisy|loud|neighbor/.test(t) || dkey === 'noise'){ say('<p>' + esc(l.noise) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
+    if (/walk|cafe|coffee|restaurant|grocery|\bparks?\b|nearby|around/.test(t)){ say('<p>Nearby: ' + esc(l.nearby) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
+    if (/garage|parking|park my|\bcars?\b|\bev\b|charger/.test(t)){ say('<p>Parking: ' + esc(l.garage) + '.</p>'); srcs.push(['facts','Facts']); }
+    if (/yard|backyard|garden|outdoor|lawn/.test(t)){ var y = l.features.filter(function(f){ return /yard|lawn|patio|garden|outdoor/i.test(f); }); say('<p>' + (y.length ? esc(y.join('. ')) + '. Lot size is ' + esc(l.lot) + '.' : 'The lot is ' + esc(l.lot) + '.') + '</p>'); srcs.push(['features','Features']); }
+    if (/\bdogs?\b|\bpets?\b|\bcats?\b/.test(t)){ say('<p>' + esc(l.pets) + '</p>'); srcs.push(['facts','Facts']); }
+    if (/office|work from home|wfh|remote/.test(t)){ var o = pick(l.features, /office/i); say('<p>' + (o ? esc(o) + '.' : 'There is no dedicated office, but one of the bedrooms works well as one.') + ' Internet: ' + esc(l.internet) + '</p>'); srcs.push(['features','Features']); }
+    if (/internet|fiber|wifi/.test(t) && !/office/.test(t)){ say('<p>' + esc(l.internet) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
+    if (/utilit|electric|energy|bill/.test(t) && !/month/.test(t)){ say('<p>' + esc(l.utilities) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
+    if (/bed|bath|size|sqft|square|big|space|room/.test(t)){ say('<p>' + l.beds + ' bedrooms, ' + l.baths + ' bathrooms, ' + l.sqft.toLocaleString('en-US') + ' sq ft on a ' + esc(l.lot) + ' lot.</p>'); srcs.push(['facts','Facts']); }
+    if (/\byear|built|how old|\bage\b|\bnew\b/.test(t)){ say('<p>Built in ' + l.year + (l.renovated ? ' and renovated in ' + l.renovated : '') + '.</p>'); srcs.push(['facts','Facts']); }
+    if (/kitchen|feature|amenit|fireplace|pool/.test(t)){ say('<p>Highlights: ' + esc(l.features.join(', ')) + '.</p>'); srcs.push(['features','Features']); }
+    if (!out.length){
+      return { html:'<p>I do not see that in the listing documents, and I would rather not guess. I can send your question to ' + esc(a.name) + ', who usually replies in ' + a.reply + '.</p><div class="inline-act"><button class="btn btn-ghost" data-forward="1" data-q="' + esc(text) + '">Send to ' + esc(a.first) + '</button></div>' };
+    }
+    var seen = {}, uniq = srcs.filter(function(s){ if (seen[s[0]]) return false; seen[s[0]] = 1; return true; });
+    return { html: out.join('') + '<div class="src-row">' + uniq.map(function(s){ return srcBtn(s[0], s[1]); }).join('') + '</div>' };
+  }
+
+  function handleHome(text){
+    var l = state.listing; text = text.trim(); if (!l || !text) return;
+    addMsg('home-thread', text, 'user');
+    var k = l.id + ':asked'; state.chats[k] = (state.chats[k] || []).concat([text]);
+    $('home-chips').innerHTML = '';
+    typing('home-thread', function(){
+      var r = answer(l, text);
+      addMsg('home-thread', r.html);
+      setHomeChips(l);
+      state.chats[l.id] = $('home-thread').innerHTML;
+    }, 700);
+  }
+
+  // ================= TOUR BOOKING =================
+  var DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var TIMES = ['9:00 AM','10:00 AM','11:00 AM','12:30 PM','2:00 PM','3:30 PM','5:00 PM','6:00 PM'];
+  function dayList(){ var out = [], d = new Date(); d.setHours(0,0,0,0); for (var i = 1; i <= 10; i++){ var x = new Date(d); x.setDate(d.getDate() + i); out.push(x); } return out; }
+  function taken(l, day, ti){ var seed = (l.id.length * 7 + day.getDate() * 3 + ti * 5) % 7; return seed === 0 || seed === 3; }
+  function dayLabel(d){ return DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+  function nextSlots(n){
+    var l = state.listing, out = [], days = dayList();
+    for (var i = 0; i < days.length && out.length < n; i++) for (var j = 1; j < TIMES.length && out.length < n; j += 3){
+      if (!taken(l, days[i], j)) out.push({ key:i + '|' + j, label:dayLabel(days[i]) + ', ' + TIMES[j] });
+    }
+    return out;
+  }
+
+  var tour = { day:0, time:null, mode:'person' };
+  function openTour(slotKey){
+    var l = state.listing; if (!l) return;
+    if (slotKey){ var p = slotKey.split('|'); tour.day = +p[0]; tour.time = +p[1]; } else { tour.time = null; }
+    renderTour();
+    $('tour-overlay').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeTour(){ $('tour-overlay').hidden = true; document.body.style.overflow = ''; }
+
+  function renderTour(){
+    var l = state.listing, a = AGENTS[l.agent], days = dayList(), day = days[tour.day];
+    $('tour-modal').innerHTML =
+      '<div class="m-head"><img src="' + a.photo + '" alt=""><div><b id="tour-title">Tour ' + esc(l.addr) + '</b><span>With ' + esc(a.name) + ', the listing agent</span></div><button class="m-x" data-close="1" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
+      '<div class="m-body">' +
+        '<div><span class="m-label">Tour type</span><div class="seg"><button data-mode="person" class="' + (tour.mode === 'person' ? 'is-active' : '') + '">In person</button><button data-mode="video" class="' + (tour.mode === 'video' ? 'is-active' : '') + '">Video call</button></div></div>' +
+        '<div><span class="m-label">Pick a day</span><div class="dates">' + days.map(function(d, i){ return '<button class="date' + (i === tour.day ? ' is-active' : '') + '" data-day="' + i + '"><small>' + DAYS[d.getDay()] + '</small><b>' + d.getDate() + '</b></button>'; }).join('') + '</div></div>' +
+        '<div><span class="m-label">Open times on ' + esc(a.first) + '\'s calendar, ' + esc(dayLabel(day)) + '</span><div class="times">' + TIMES.map(function(t, i){ var tk = taken(l, day, i); return '<button class="time' + (i === tour.time ? ' is-active' : '') + '" data-time="' + i + '"' + (tk ? ' disabled title="Booked"' : '') + '>' + t + '</button>'; }).join('') + '</div></div>' +
+        '<div><span class="m-label">Your details</span><div class="fields"><input id="t-name" placeholder="Full name" autocomplete="name"><input id="t-phone" placeholder="Phone or email" autocomplete="tel"><textarea id="t-note" placeholder="Anything ' + esc(a.first) + ' should know? (optional)"></textarea></div></div>' +
+        '<button class="btn btn-primary" id="t-submit" style="width:100%;padding:13px">' + (tour.time === null ? 'Pick a time' : 'Book ' + esc(dayLabel(day)) + ', ' + TIMES[tour.time]) + '</button>' +
+        '<p class="m-foot">This goes straight to ' + esc(a.first) + '\'s calendar. Free, no obligation, and you can reschedule any time.</p>' +
+      '</div>';
+  }
+
+  function submitTour(){
+    var l = state.listing, a = AGENTS[l.agent];
+    if (tour.time === null){ toast('Pick a time first'); return; }
+    var name = $('t-name').value.trim(), ph = $('t-phone').value.trim();
+    if (!name || !ph){ toast('Add your name and a phone or email so ' + a.first + ' can confirm'); (name ? $('t-phone') : $('t-name')).focus(); return; }
+    var when = dayLabel(dayList()[tour.day]) + ', ' + TIMES[tour.time];
+    state.tours[l.id] = when;
+    $('tour-modal').innerHTML = '<div class="confirm"><div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+      '<h3>You are booked, ' + esc(name.split(' ')[0]) + '</h3><p>' + (tour.mode === 'video' ? 'Video tour' : 'In-person tour') + ' of ' + esc(l.addr) + ' with ' + esc(a.name) + '.</p>' +
+      '<div class="when">' + esc(when) + '</div><p>' + esc(a.first) + ' will confirm by text or email within ' + a.reply + '. Your chat with the AI is shared with ' + esc(a.first) + ' so you do not have to repeat yourself.</p>' +
+      '<button class="btn btn-primary" data-close="1" style="margin-top:18px">Done</button></div>';
+    addMsg('home-thread', '<p>Your tour is booked for <b>' + esc(when) + '</b> with ' + esc(a.name) + '. I have shared your questions so far with ' + esc(a.first) + '. Keep asking me anything before the tour.</p>');
+    state.chats[l.id] = $('home-thread').innerHTML;
+  }
+
+  // ================= ROUTING =================
+  function route(){
+    var m = location.hash.match(/^#home\/(.+)$/);
+    var l = m && BY_ID[decodeURIComponent(m[1])];
+    if (l){
+      state.listing = l;
+      $('list-view').hidden = true; $('detail-view').hidden = false;
+      renderDetail(l);
+      document.title = 'ReallyWise: ' + l.addr + ', ' + l.hood;
+    } else {
+      state.listing = null; closeChatSheet();
+      $('detail-view').hidden = true; $('list-view').hidden = false;
+      renderList();
+      document.title = 'ReallyWise: find your home with AI, tour it with the listing agent';
+    }
+  }
+  function openListing(id){ location.hash = 'home/' + id; }
+  function openChatSheet(){ $('d-chat').classList.add('is-open'); setTimeout(function(){ $('home-input').focus(); }, 300); }
+  function closeChatSheet(){ $('d-chat').classList.remove('is-open'); }
+
+  // ================= EVENTS =================
+  document.addEventListener('click', function(e){
+    var el;
+    if ((el = e.target.closest('[data-open]'))){ e.preventDefault(); openListing(el.getAttribute('data-open')); return; }
+    if ((el = e.target.closest('[data-say]'))){ handleSearch(el.getAttribute('data-say')); return; }
+    if ((el = e.target.closest('[data-ask]'))){ handleHome(el.getAttribute('data-ask')); return; }
+    if ((el = e.target.closest('[data-rm]'))){
+      var k = el.getAttribute('data-rm');
+      if (k.indexOf('tag:') === 0) state.crit.tags = state.crit.tags.filter(function(t){ return t !== k.slice(4); });
+      else { state.crit[k] = null; if (k === 'hood') state.crit.hoodArea = null; }
+      renderList(); return;
+    }
+    if ((el = e.target.closest('[data-area]'))){ setArea(el.getAttribute('data-area')); return; }
+    if ((el = e.target.closest('[data-src]'))){
+      var s = $('sec-' + el.getAttribute('data-src'));
+      if (s){ closeChatSheet(); s.scrollIntoView({ behavior:'smooth', block:'start' }); s.classList.add('is-flash'); setTimeout(function(){ s.classList.remove('is-flash'); }, 1600); }
+      return;
+    }
+    if ((el = e.target.closest('[data-slot]'))){ openTour(el.getAttribute('data-slot')); return; }
+    if ((el = e.target.closest('[data-tour]'))){ openTour(); return; }
+    if ((el = e.target.closest('[data-forward]'))){
+      var a = AGENTS[state.listing.agent];
+      el.disabled = true; el.textContent = 'Sent to ' + a.first;
+      addMsg('home-thread', '<p>Sent. ' + esc(a.first) + ' usually replies in ' + a.reply + ', and you will get the answer here and by text.</p>');
+      state.chats[state.listing.id] = $('home-thread').innerHTML; return;
+    }
+    if ((el = e.target.closest('[data-g]'))){ showPhoto(state.photo + (+el.getAttribute('data-g'))); return; }
+    if ((el = e.target.closest('[data-thumb]'))){ showPhoto(+el.getAttribute('data-thumb')); return; }
+    if ((el = e.target.closest('[data-close]')) || e.target === $('tour-overlay')){ closeTour(); return; }
+    if ((el = e.target.closest('[data-mode]'))){ tour.mode = el.getAttribute('data-mode'); renderTour(); return; }
+    if ((el = e.target.closest('[data-day]'))){ tour.day = +el.getAttribute('data-day'); tour.time = null; renderTour(); return; }
+    if ((el = e.target.closest('[data-time]'))){ tour.time = +el.getAttribute('data-time'); var n = $('t-name').value, p = $('t-phone').value, no = $('t-note').value; renderTour(); $('t-name').value = n; $('t-phone').value = p; $('t-note').value = no; return; }
+    if (e.target.closest('#t-submit')){ submitTour(); return; }
+    if (e.target.closest('#area-btn')){ var mnu = $('area-menu'); mnu.hidden = !mnu.hidden; $('area-btn').setAttribute('aria-expanded', String(!mnu.hidden)); return; }
+    if (e.target.closest('#locate-btn')){ setArea('central'); toast('Using your approximate location: Central Austin'); return; }
+    if (!e.target.closest('#area-menu')) $('area-menu').hidden = true;
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ closeTour(); $('area-menu').hidden = true; closeChatSheet(); }
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('.card')) openListing(e.target.getAttribute('data-open'));
+  });
+
+  function setArea(id){
+    for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) state.area = AREAS[i];
+    $('area-menu').hidden = true; renderAreaMenu();
+    if (state.listing) renderDetail(state.listing); else renderList();
+    if (!state.listing) addMsg('search-thread', '<p>Switched to <b>' + esc(state.area.name) + '</b>. Homes there now come first, and local agents are marked.</p>');
+  }
+
+  function showPhoto(i){
+    var l = state.listing, n = l.photos.length; state.photo = (i + n) % n;
+    $('g-img').src = l.photos[state.photo]; $('g-img').alt = l.addr + ' photo ' + (state.photo + 1);
+    var c = $('g-count'); if (c) c.textContent = (state.photo + 1) + ' / ' + n;
+    document.querySelectorAll('[data-thumb]').forEach(function(b, j){ b.classList.toggle('is-active', j === state.photo); });
+  }
+
+  $('search-form').addEventListener('submit', function(e){ e.preventDefault(); var v = $('search-input').value; $('search-input').value = ''; handleSearch(v); });
+  $('home-form').addEventListener('submit', function(e){ e.preventDefault(); var v = $('home-input').value; $('home-input').value = ''; handleHome(v); });
+  $('reset-btn').addEventListener('click', function(){ resetSearch(false); });
+  $('sort-select').addEventListener('change', function(){ state.sort = this.value; renderList(); });
+  $('dc-tour-btn').addEventListener('click', function(){ openTour(); });
+  $('m-tour').addEventListener('click', function(){ openTour(); });
+  $('m-ask').addEventListener('click', openChatSheet);
+  $('dc-close').addEventListener('click', closeChatSheet);
+  window.addEventListener('hashchange', route);
+
+  renderAreaMenu();
+  greetSearch();
+  route();
+})();
+</script>
+</body>
+</html>
