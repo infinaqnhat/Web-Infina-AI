@@ -42,7 +42,9 @@
     /* ===== Top bar ===== */
     .topbar { position:sticky; top:0; z-index:50; height:var(--top); background:#fff; border-bottom:1px solid var(--border-light); }
     .topbar-inner { height:100%; display:flex; align-items:center; gap:16px; padding:0 24px; }
+    .logo { flex-shrink:0; }
     .logo img { height:30px; width:auto; }
+    .logo .logo-icon { display:none; height:34px; }
     .area-btn { white-space:nowrap; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--border); border-radius:10px; background:var(--surface); font-weight:600; font-size:14px; }
     .area-btn svg { color:var(--green-700); }
     .area-btn:hover { border-color:var(--accent); }
@@ -114,6 +116,114 @@
     .fr-addr { font-size:14.5px; font-weight:600; }
     .fr-meta { font-size:13px; color:rgba(255,255,255,.75); }
     .fr-ask { margin-top:6px; font-size:13px; font-weight:600; color:#8FE3B8; display:inline-flex; gap:6px; align-items:center; }
+
+    /* ===== Hero video ===== */
+    .feat-big > video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+    .feat-big.has-video > img { opacity:0; }
+    .feat-big.has-video:hover > img { transform:none; }
+    .vid-ctrl { position:absolute; top:16px; right:16px; z-index:2; display:flex; gap:8px; }
+    .vid-ctrl button { width:40px; height:40px; border-radius:50%; background:rgba(1,20,60,.55); color:#fff; display:flex; align-items:center; justify-content:center; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+    .vid-ctrl button:hover { background:rgba(1,20,60,.8); }
+    .vid-bar { position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,.2); z-index:2; }
+    .vid-bar i { display:block; height:100%; width:0; background:var(--green-500); }
+    .no-vid { position:absolute; top:18px; right:18px; z-index:2; font-size:12px; font-weight:600; color:#fff; background:rgba(1,20,60,.55); padding:5px 10px; border-radius:999px; }
+    .feat-row.is-on { background:rgba(255,255,255,.18); border-color:rgba(143,227,184,.6); }
+    .fr-play { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.92); color:var(--accent); display:flex; align-items:center; justify-content:center; }
+    .fr-links { display:flex; gap:14px; margin-top:6px; }
+    .fr-links span { font-size:13px; font-weight:600; color:#8FE3B8; display:inline-flex; gap:6px; align-items:center; }
+
+    /* ===== Tabs ===== */
+    .tabs { display:flex; gap:4px; margin-left:8px; }
+    .tabs a { font-size:14px; font-weight:600; color:var(--fg-secondary); padding:9px 14px; border-radius:10px; }
+    .tabs a:hover { color:var(--accent); background:var(--surface); }
+    .tabs a.is-active { color:var(--accent); background:var(--navy-100); }
+
+    /* ===== Guides (content blog) ===== */
+    .guides { max-width:1240px; margin:0 auto; padding:36px 24px 70px; }
+    .g-head h1 { font-size:clamp(28px,3.4vw,42px); font-weight:800; letter-spacing:-.02em; line-height:1.08; text-wrap:balance; }
+    .g-head p { color:var(--fg-secondary); font-size:16.5px; margin-top:10px; max-width:680px; }
+    .g-filters { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+    .g-filters button { font-size:14px; font-weight:600; padding:9px 15px; border-radius:999px; border:1px solid var(--border); background:#fff; }
+    .g-filters button:hover { border-color:var(--accent); }
+    .g-filters button.is-active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .g-feature { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); background:#fff; border:1px solid var(--border-light); border-radius:20px; overflow:hidden; margin-top:26px; cursor:pointer; transition:box-shadow .2s; }
+    .g-feature:hover { box-shadow:var(--shadow); }
+    .g-feature .gf-img { min-height:360px; position:relative; background:var(--navy-100); }
+    .g-feature .gf-img img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .g-feature .gf-body { padding:32px; display:flex; flex-direction:column; justify-content:center; gap:12px; }
+    .g-feature h2 { font-size:clamp(22px,2.3vw,30px); font-weight:800; line-height:1.15; letter-spacing:-.01em; }
+    .g-feature p { color:var(--fg-secondary); font-size:16px; }
+    .g-type { display:inline-flex; align-self:flex-start; align-items:center; gap:6px; font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--green-100); color:var(--green-700); }
+    .g-type.t-home { background:var(--navy-100); color:var(--accent); }
+    .g-type.t-market { background:var(--warning-light); color:var(--warning); }
+    .g-by { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); }
+    .g-by img { width:32px; height:32px; border-radius:50%; object-fit:cover; }
+    .g-by b { color:var(--fg); font-weight:600; }
+    .g-section { margin-top:34px; }
+    .g-section h2 { font-size:19px; font-weight:700; margin-bottom:14px; }
+    .g-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:18px; }
+    .g-card { background:#fff; border:1px solid var(--border-light); border-radius:16px; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; transition:box-shadow .2s, transform .2s; }
+    .g-card:hover { box-shadow:var(--shadow); transform:translateY(-2px); }
+    .g-card .gc-img { aspect-ratio:16/9; background:var(--navy-100); }
+    .g-card .gc-img img { width:100%; height:100%; object-fit:cover; }
+    .g-card .gc-body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .g-card h3 { font-size:17px; font-weight:700; line-height:1.3; }
+    .g-card p { font-size:14px; color:var(--fg-secondary); }
+    .g-card .g-by { margin-top:auto; padding-top:6px; }
+    .g-empty { padding:28px; text-align:center; color:var(--muted); background:#fff; border:1px dashed var(--border); border-radius:16px; }
+
+    /* ===== Article ===== */
+    .article { max-width:780px; margin:0 auto; padding:28px 24px 80px; }
+    .article h1 { font-size:clamp(28px,3.6vw,42px); font-weight:800; line-height:1.1; letter-spacing:-.02em; margin-top:14px; text-wrap:balance; }
+    .a-dek { font-size:18px; color:var(--fg-secondary); margin-top:12px; }
+    .a-meta { display:flex; align-items:center; gap:12px; margin-top:20px; padding-bottom:20px; border-bottom:1px solid var(--border-light); flex-wrap:wrap; }
+    .a-meta img { width:44px; height:44px; border-radius:50%; object-fit:cover; }
+    .a-meta div { font-size:13.5px; color:var(--muted); line-height:1.4; }
+    .a-meta b { display:block; color:var(--fg); font-size:15px; }
+    .a-meta .btn { margin-left:auto; }
+    .a-cover { margin-top:24px; border-radius:18px; overflow:hidden; aspect-ratio:16/9; background:var(--navy-100); }
+    .a-cover img { width:100%; height:100%; object-fit:cover; }
+    .a-body { margin-top:26px; }
+    .a-body h2 { font-size:22px; font-weight:700; margin:30px 0 10px; }
+    .a-body p { font-size:17px; line-height:1.7; color:#26335A; margin-bottom:14px; }
+    .a-body blockquote { border-left:3px solid var(--green-500); padding:4px 0 4px 18px; margin:20px 0; font-size:18px; font-style:italic; color:var(--fg); }
+    .score { background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:20px 22px; margin-top:24px; }
+    .score-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .score-top h3 { font-size:16px; }
+    .score-top .big { font-family:var(--font-accent); font-size:28px; font-weight:700; }
+    .score-top .big small { font-size:14px; color:var(--muted); font-family:var(--font-body); font-weight:500; }
+    .s-row { display:grid; grid-template-columns:150px minmax(0,1fr) 40px; gap:12px; align-items:center; padding:7px 0; font-size:14px; }
+    .s-row .s-bar { height:8px; border-radius:99px; background:var(--navy-100); overflow:hidden; }
+    .s-row .s-bar i { display:block; height:100%; background:var(--green-700); border-radius:99px; }
+    .s-row b { font-family:var(--font-accent); text-align:right; }
+    .s-row span.note { grid-column:2 / -1; font-size:12.5px; color:var(--muted); margin-top:-6px; }
+    .pc { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+    .pc > div { background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:18px 20px; }
+    .pc h3 { font-size:15px; margin-bottom:8px; }
+    .pc ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
+    .pc li { display:flex; gap:8px; font-size:14.5px; color:var(--fg-secondary); }
+    .pc li svg { flex-shrink:0; margin-top:4px; }
+    .pc .pros svg { color:var(--green-700); }
+    .pc .cons svg { color:var(--warning); }
+    .cmp { width:100%; border-collapse:collapse; margin:10px 0 18px; background:#fff; border:1px solid var(--border-light); border-radius:14px; overflow:hidden; font-size:14.5px; }
+    .cmp th, .cmp td { padding:11px 14px; text-align:left; border-bottom:1px solid var(--border-light); }
+    .cmp th { background:var(--surface); font-size:13px; color:var(--muted); font-weight:600; }
+    .cmp td.n, .cmp th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .a-homes { margin-top:30px; }
+    .a-homes h2 { font-size:20px; margin-bottom:12px; }
+    .a-homes .mini-list { margin-top:0; }
+    .a-author { display:flex; gap:16px; align-items:center; background:var(--navy-900); color:#fff; border-radius:18px; padding:22px; margin-top:34px; flex-wrap:wrap; }
+    .a-author img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,255,255,.5); }
+    .a-author div { flex:1; min-width:200px; }
+    .a-author b { font-size:17px; display:block; }
+    .a-author span { font-size:14px; color:rgba(255,255,255,.78); }
+    .a-note { font-size:12.5px; color:var(--muted); margin-top:18px; }
+    .d-guides { display:flex; flex-direction:column; gap:8px; }
+    .d-guides a { display:flex; gap:12px; align-items:center; padding:8px; border-radius:12px; border:1px solid var(--border-light); }
+    .d-guides a:hover { border-color:var(--accent); }
+    .d-guides img { width:72px; height:48px; border-radius:8px; object-fit:cover; flex-shrink:0; }
+    .d-guides b { display:block; font-size:14px; }
+    .d-guides span { font-size:12.5px; color:var(--muted); }
 
     /* ===== List view ===== */
     .list-view { display:grid; grid-template-columns:400px minmax(0,1fr); gap:24px; max-width:1480px; margin:0 auto; padding:24px; }
@@ -334,6 +444,17 @@
       .top-link { display:none; }
       .topbar-inner { padding:0 14px; gap:10px; }
       .list-view { grid-template-columns:1fr; padding:14px; }
+      .tabs { margin-left:0; }
+      .tabs a { padding:8px 10px; }
+      .tabs .t-long { display:none; }
+      .guides { padding:24px 14px 60px; }
+      .g-feature { grid-template-columns:1fr; }
+      .g-feature .gf-img { min-height:220px; }
+      .g-feature .gf-body { padding:20px; }
+      .article { padding:18px 16px 60px; }
+      .pc { grid-template-columns:1fr; }
+      .s-row { grid-template-columns:110px minmax(0,1fr) 34px; }
+      .a-meta .btn { margin-left:0; width:100%; }
       .hero { padding:24px 14px 28px; }
       .hero-grid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:12px; margin:0 -14px; padding:0 14px; scrollbar-width:none; }
       .hero-grid::-webkit-scrollbar { display:none; }
@@ -361,6 +482,9 @@
     }
     @media (max-width:520px) {
       .area-btn .area-label-long { display:none; }
+      .logo .logo-full { display:none; }
+      .logo .logo-icon { display:block; }
+      .topbar .btn-ghost { display:none; }
       .results-head h2 { font-size:22px; }
       .fb-actions { width:100%; }
       .fb-actions .btn { flex:1; }
@@ -374,7 +498,7 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="logo" href="#" aria-label="ReallyWise home search"><img src="brand/Really_Wise_Logo.svg" alt="ReallyWise"></a>
+    <a class="logo" href="#" aria-label="ReallyWise home search"><img class="logo-full" src="brand/Really_Wise_Logo.svg" alt="ReallyWise"><img class="logo-icon" src="brand/reallywise-app-icon.svg" alt="ReallyWise"></a>
     <div class="area-wrap">
       <button class="area-btn" id="area-btn" aria-haspopup="true" aria-expanded="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -394,6 +518,10 @@
         </button>
       </div>
     </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#" id="tab-homes" class="is-active">Homes</a>
+      <a href="#guides" id="tab-guides">Guides<span class="t-long">&nbsp;and reviews</span></a>
+    </nav>
     <div class="topbar-spacer"></div>
     <a class="top-link" href="reallywise.html">For listing agents</a>
     <a class="btn btn-ghost" href="#" onclick="toast('Sign in is not part of this prototype'); return false;">Sign in</a>
@@ -461,6 +589,19 @@
 </main>
 
 <!-- ===================== DETAIL VIEW ===================== -->
+<!-- ===================== GUIDES (CONTENT BLOG) ===================== -->
+<main class="guides" id="guides-view" hidden>
+  <div class="g-head">
+    <h1 id="g-title">Guides and reviews near Central Austin</h1>
+    <p>Honest home reviews, neighborhood reviews and market breakdowns, written by the agents who list and sell homes here. Pros, cons and the numbers, not just the nice photos.</p>
+  </div>
+  <div class="g-filters" id="g-filters"></div>
+  <div id="g-list"></div>
+</main>
+
+<!-- ===================== ARTICLE ===================== -->
+<main class="article" id="article-view" hidden></main>
+
 <main class="detail" id="detail-view" hidden>
   <div class="d-info" id="d-info"><div class="d-inner" id="d-inner"></div></div>
   <aside class="d-chat" id="d-chat" aria-label="Ask AI about this home">
@@ -588,7 +729,7 @@
       photos:['uploads/hero-listing-new.jpg'],
       tags:['yard','garage','school','quiet','new','pool','pet'],
       garage:'2-car attached garage', hoa:65, tax:12900, pets:'Yes. The HOA allows up to 3 pets. The backyard is fenced.',
-      desc:'Bright 2020 farmhouse on a quiet cul-de-sac in Wells Branch, with a large flat backyard, a game room upstairs and access to the community pool and trails. Good fit for growing families.',
+      desc:'Bright 2020 farmhouse on a quiet cul-de-sac in Wells Branch, with a large flat backyard, a game room upstairs and access to the community pool and trails. Plenty of room to spread out.',
       features:['Quiet cul-de-sac lot','Large flat backyard with garden beds','Game room upstairs','Community pool and trails (HOA)','Mudroom off the garage','Smart thermostat and video doorbell'],
       schools:[['Wells Branch Elementary','0.5 mi',8],['Westview Middle','1.3 mi',7],['Connally High','2.4 mi',7]],
       disclosures:[['ok','Roof from 2020','Metal accents and composite shingles, no issues found.','roof'],['ok','HVAC from 2020','Serviced in Oct 2026.','hvac'],['warn','HOA rules on exterior changes','Fences, paint colors and sheds need HOA approval (usually 2 weeks).','hoa'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
@@ -636,6 +777,92 @@
   ];
   var BY_ID = {}; LISTINGS.forEach(function(l){ BY_ID[l.id] = l; });
 
+  // Videos: drop a file at uploads/videos/<listing id>.mp4 (e.g. uploads/videos/123-main.mp4) and the hero plays it.
+  // A listing can also name its own file with video:'path'. Homes without a video show their photo.
+  function videoOf(l){ return l.video || 'uploads/videos/' + l.id + '.mp4'; }
+
+  // Content blog. type: home (home review), area (neighborhood review), market (market analysis)
+  // body blocks: ['h', text], ['p', text], ['q', quote], ['cmp', [listing ids]] (comparison table from listing data)
+  var ARTICLES = [
+    { slug:'crestview-neighborhood-review', type:'area', region:'north', hood:'Crestview', author:'dana', date:'Dec 7, 2026', read:6,
+      cover:'uploads/property-148-maple-main.jpg',
+      title:'Living in Crestview: an honest neighborhood review',
+      dek:'Tree-lined streets, a rail station and some of the best coffee in North Austin. Here is what it is really like, and what to watch out for.',
+      scores:[['Commute',8,'MetroRail to downtown in 18 min'],['Walkability',8,'Brentwood cafes and shops within 10 min'],['Schools',8,'Elementary rated 8/10 by the district'],['Parks and outdoors',7,'Small parks, no big green space'],['Quiet',6,'Rail horn a few times an hour'],['Value',7,'Around $360/sqft for newer builds']],
+      pros:['Walk or bike to cafes, a brewery and the farmers market','MetroRail Red Line to downtown with no traffic','Mix of 1950s ranch homes and new builds'],
+      cons:['New builds sell fast and rarely below asking','You will hear the train during the day','Small lots, big yards are rare'],
+      body:[['h','Who it suits'],['p','Crestview works best for buyers who want a real neighborhood feel without being in the middle of downtown. Most streets are quiet and shaded, and almost everything you need day to day is a short walk or bike ride away.'],
+            ['h','Getting around'],['p','The Crestview MetroRail station gets you downtown in about 18 minutes, and MoPac and Lamar are both close. Driving to downtown takes about 15 minutes outside rush hour.'],
+            ['q','Buyers fall for Crestview on a Saturday morning walk to Brentwood. Come on a weekday too, so you hear the train and see the traffic on Anderson Lane.'],
+            ['h','What homes cost'],['p','Original 1950s homes on smaller lots still come up, but most listings now are remodels or new builds. Newer homes like 148 Maple Avenue list around $360 per square foot. Expect competition for anything move-in ready.']],
+      listings:['148-maple'] },
+    { slug:'review-123-main-street', type:'home', region:'central', hood:'Tarrytown', author:'alex', date:'Dec 4, 2026', read:5,
+      cover:'uploads/property-123-main-living.jpg',
+      title:'123 Main Street review: a renovated Tarrytown home with a big backyard',
+      dek:'We walked through every room, read the inspection and checked the numbers. The good, the trade-offs and who it suits.',
+      scores:[['Layout',9,'Open plan, primary suite on the main floor'],['Condition',8,'Renovated 2022, foundation repaired with warranty'],['Outdoor space',9,'Fenced yard with deck and live oak'],['Location',9,'Casis Elementary 0.4 mi, downtown 10 min'],['Value',7,'$365/sqft, in line with Tarrytown']],
+      pros:['Primary suite on the main floor','Real home office with built-ins','No HOA, fenced yard, EV charger'],
+      cons:['Property tax is high at about $15,800 a year','Past foundation repair (warranty transfers)','Kitchen opens to the living room, so it is not quiet when cooking'],
+      body:[['h','First impressions'],['p','The 2022 renovation is well done: 10 ft ceilings, wide-plank floors and a kitchen that opens to the backyard. It feels bigger than its 2,450 square feet.'],
+            ['h','What the inspection says'],['p','The roof (2019) and HVAC (2021) are recent. The one item to understand is the 2020 foundation repair at the northeast corner: six piers with a lifetime transferable warranty. Ask for the engineer letter before you make an offer.'],
+            ['h','Is it worth $895,000?'],['p','At about $365 per square foot it sits in the normal range for renovated Tarrytown homes. You pay for the location and the school more than for the finishes.']],
+      listings:['123-main'] },
+    { slug:'hyde-park-neighborhood-review', type:'area', region:'central', hood:'Hyde Park', author:'priya', date:'Dec 2, 2026', read:5,
+      cover:'uploads/hero-seller-signqr-v3.jpg',
+      title:'Hyde Park review: historic streets, front porches and walkable everything',
+      dek:'One of Austin\'s oldest neighborhoods, a short bike ride from UT. Great for walkers, less great on game days.',
+      scores:[['Commute',9,'Downtown in about 8 min by car'],['Walkability',9,'Cafes, grocery and parks within a few blocks'],['Schools',9,'Lee Elementary rated 9/10'],['Parks and outdoors',8,'Shipe Park and its pool'],['Quiet',6,'Busier near campus on game days'],['Value',6,'Small lots at premium prices']],
+      pros:['Walk to Duval Street cafes, grocery and parks','Historic homes and newer infill side by side','Short bike ride to UT and downtown'],
+      cons:['Few garages, lots of street parking','Game days bring traffic and noise','Historic district rules limit exterior changes on some streets'],
+      body:[['h','The feel'],['p','Hyde Park is about front porches and sidewalks. Neighbors know each other, and the Duval Street strip has coffee, a grocery and a classic diner.'],
+            ['h','Homes'],['p','Expect 1920s bungalows next to modern infill. Newer homes like 2210 Pecan Street give you modern systems in the same walkable spot, usually without a garage.'],
+            ['q','If you want a yard and two-car garage, Hyde Park will frustrate you. If you want to walk to dinner, it is hard to beat.']],
+      listings:['2210-pecan'] },
+    { slug:'north-austin-vs-round-rock', type:'market', region:'roundrock', hood:'Round Rock', author:'dana', date:'Nov 30, 2026', read:7,
+      cover:'uploads/home-hero-agent.jpg',
+      title:'North Austin or Round Rock? What your budget buys in each',
+      dek:'We compared homes for sale on ReallyWise right now: price per square foot, space, HOA and commute. The trade-off is real.',
+      pros:['Round Rock gives you much more space for the money','North Austin keeps you close to the city and rail','Both have well-rated schools'],
+      cons:['Round Rock commutes to downtown are 30 min or more','North Austin newer builds cost about twice as much per sqft','HOAs are more common further north'],
+      body:[['h','The short answer'],['p','If space matters most, Round Rock wins clearly. If your commute or walkability matters most, North Austin is worth the higher price per square foot.'],
+            ['h','Homes for sale right now'],['cmp',['148-maple','27-willow','42-oak']],
+            ['p','The gap is mostly land and distance. 42 Oak Lane gives you 5 bedrooms and a 3-car garage for less than a 3-bedroom in Crestview, but adds about 15 minutes each way to downtown.'],
+            ['h','How to decide'],['p','Do the commute at rush hour before you choose. Then ask each home\'s AI about monthly costs: lower prices in Round Rock come with HOA fees, and tax rates differ by district.']],
+      listings:['148-maple','27-willow','42-oak'] },
+    { slug:'review-148-maple-avenue', type:'home', region:'north', hood:'Crestview', author:'alex', date:'Nov 28, 2026', read:4,
+      cover:'uploads/property-148-maple-kitchen.jpg',
+      title:'148 Maple Avenue review: a 2021 farmhouse, and the solar lease to know about',
+      dek:'Modern, low maintenance and walkable. Here is what the listing photos do not tell you.',
+      scores:[['Layout',8,'Vaulted living room, office with a door'],['Condition',9,'Built 2021, warranty through 2031'],['Outdoor space',6,'Turf yard, covered patio'],['Location',8,'Walk to Brentwood and the rail'],['Value',8,'Price cut to $749,000']],
+      pros:['Structural warranty through 2031','Office with a door for remote work','Price already reduced by $26,000'],
+      cons:['Leased solar panels, $95 a month you must take over','1-car garage','Small yard'],
+      body:[['h','The solar lease'],['p','The panels are leased, not owned. The lease is $95 a month through 2036 and transfers to the buyer. Your electric bill drops to about $48 a month, so the math roughly works, but your lender will count the lease as a monthly debt.'],
+            ['h','Living there'],['p','The kitchen and living room are the highlight: bright, open and easy to live in. Upstairs bedrooms are a good size, and the office has a real door.']],
+      listings:['148-maple'] },
+    { slug:'round-rock-forest-creek-review', type:'area', region:'roundrock', hood:'Forest Creek', author:'dana', date:'Nov 25, 2026', read:5,
+      cover:'uploads/property-oaklane-42.jpg',
+      title:'Forest Creek, Round Rock: big homes, golf course views and a longer drive',
+      dek:'Space for the money and quiet streets. The trade-off is the commute.',
+      scores:[['Commute',5,'About 30 min to downtown'],['Walkability',4,'You will drive for most errands'],['Schools',8,'Elementary rated 8/10'],['Parks and outdoors',8,'Golf course and trails'],['Quiet',9,'Little through traffic'],['Value',9,'About $176/sqft']],
+      pros:['Large homes and lots for the price','Quiet streets with little through traffic','Golf course and trails close by'],
+      cons:['Long commute to downtown Austin','Car needed for almost everything','Many homes from the 2000s need system updates'],
+      body:[['h','What you get'],['p','Forest Creek is mostly 2000s two-story homes with 3-car garages and big yards. For the price of a small Austin bungalow you can get 3,000+ square feet.'],
+            ['h','What to check'],['p','Many homes here are on original water heaters and HVAC. 42 Oak Lane, for example, has a 2010 water heater and a 2012 HVAC unit, so budget for updates.']],
+      listings:['42-oak'] },
+    { slug:'lakeway-neighborhood-review', type:'area', region:'lakeway', hood:'Lakeway', author:'marcus', date:'Nov 20, 2026', read:5,
+      cover:'uploads/property-lakeview-88.jpg',
+      title:'Lakeway review: lake life, hill country views and what flood zones mean',
+      dek:'Docks, sunsets and space. Plus the flood map questions every lake buyer should ask.',
+      scores:[['Commute',4,'About 35 min to downtown'],['Walkability',3,'Car needed'],['Schools',9,'Lake Travis schools rated 9/10'],['Parks and outdoors',10,'Lake, marina and trails'],['Quiet',8,'Some boat noise on summer weekends'],['Value',6,'Premium for lake views']],
+      pros:['Lake Travis access and views','Highly rated schools','Quiet, low-density streets'],
+      cons:['Long drive to downtown','Parts of lakefront lots sit in FEMA flood zones','Fiber internet is limited'],
+      body:[['h','Lake life'],['p','Lakeway is built around Lake Travis: marinas, shared docks and hill country views. Most buyers come for weekends on the water.'],
+            ['h','Flood zones, explained'],['p','On many lakefront lots, the edge near the water is in FEMA zone AE while the house pad is not. That usually makes flood insurance optional rather than required, but ask for the elevation certificate and an insurance quote before you offer.']],
+      listings:['88-lakeview'] }
+  ];
+  var ART_BY = {}; ARTICLES.forEach(function(a){ ART_BY[a.slug] = a; });
+  var TYPE_LABEL = { home:'Home review', area:'Neighborhood review', market:'Market analysis' };
+
   var TAGS = {
     yard:    { label:'Yard',              miss:'No private yard', re:/yard|garden|outdoor|lawn|grass/,                ok:function(l){ return pick(l.features, /yard|lawn|patio|garden/i) || 'Has a yard'; } },
     garage:  { label:'Garage',            miss:'No garage', re:/garage|parking|ev charger/,                    ok:function(l){ return cap(l.garage); } },
@@ -681,6 +908,10 @@
     alert:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>',
     chat:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
     pin:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    play:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+    pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    muted:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>',
+    sound:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
     doc:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>'
   };
 
@@ -816,22 +1047,114 @@
     $('hero-kicker').textContent = rows.length + ' just listed in the last 2 weeks';
     if (!rows.length){ $('hero').hidden = true; return; }
     $('hero').hidden = false;
-    var f = rows[0], l = f.l, a = AGENTS[l.agent];
-    var big = '<article class="feat-big" data-open="' + l.id + '" tabindex="0" aria-label="' + esc(l.addr) + '">' +
+    if (heroSel >= rows.length) heroSel = 0;
+    var f = rows[heroSel], l = f.l, a = AGENTS[l.agent];
+    var big = '<article class="feat-big" id="feat-big" data-open="' + l.id + '" tabindex="0" aria-label="' + esc(l.addr) + '">' +
       '<img src="' + l.photos[0] + '" alt="' + esc(l.addr) + ' exterior">' +
+      '<video id="hero-video" muted playsinline preload="auto" poster="' + l.photos[0] + '" src="' + videoOf(l) + '"></video>' +
+      '<div class="vid-ctrl" hidden id="vid-ctrl"><button data-vid="play" aria-label="Pause video">' + ICON.pause + '</button><button data-vid="sound" aria-label="Turn sound on">' + ICON.muted + '</button></div>' +
+      '<span class="no-vid" id="no-vid" hidden>Video coming soon</span><div class="vid-bar" hidden id="vid-bar"><i></i></div>' +
       '<span class="new-tag">New · ' + esc(ago(l.dom)) + '</span>' +
       '<div class="fb-body"><div><div class="fb-price">' + money(l.price) + '</div><div class="fb-addr">' + esc(l.addr) + '</div>' +
       '<div class="fb-meta">' + l.beds + ' bd · ' + l.baths + ' ba · ' + l.sqft.toLocaleString('en-US') + ' sqft · ' + esc(l.hood) + ' · ' + mi(f.d) + ' away</div>' +
       '<div class="fb-agent"><img src="' + a.photo + '" alt="">Listed by ' + esc(a.name) + ', replies in ' + a.reply + '</div></div>' +
       '<div class="fb-actions"><button class="btn btn-line" data-open="' + l.id + '">' + ICON.chat + 'Ask AI</button><button class="btn btn-white" data-open-tour="' + l.id + '">Book a tour</button></div></div></article>';
-    var side = rows.slice(1, 4).map(function(r){
+    var side = rows.slice(0, 4).map(function(r, i){
+      if (i === heroSel) return '';
       var x = r.l;
-      return '<button class="feat-row" data-open="' + x.id + '"><span class="fr-photo"><img src="' + x.photos[0] + '" alt="' + esc(x.addr) + ' exterior" loading="lazy"><span class="new-tag">' + esc(ago(x.dom).replace('Listed ', '')) + '</span></span>' +
+      return '<button class="feat-row" data-hero="' + i + '" aria-label="Play ' + esc(x.addr) + '"><span class="fr-photo"><img src="' + x.photos[0] + '" alt="' + esc(x.addr) + ' exterior" loading="lazy"><span class="new-tag">' + esc(ago(x.dom).replace('Listed ', '')) + '</span><span class="fr-play">' + ICON.play + '</span></span>' +
         '<span class="fr-body"><span class="fr-price">' + money(x.price) + '</span><span class="fr-addr">' + esc(x.addr) + '</span>' +
         '<span class="fr-meta">' + x.beds + ' bd · ' + x.baths + ' ba · ' + esc(x.hood) + ' · ' + mi(r.d) + '</span>' +
-        '<span class="fr-ask">' + ICON.chat + 'Ask its AI</span></span></button>';
+        '<span class="fr-links"><span>' + ICON.play + 'Watch</span></span></span></button>';
     }).join('');
     $('hero-grid').innerHTML = big + (side ? '<div class="feat-side">' + side + '</div>' : '');
+    wireHeroVideo(rows.length);
+  }
+
+  var heroSel = 0;
+  function wireHeroVideo(count){
+    var v = $('hero-video'), card = $('feat-big'); if (!v) return;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    v.addEventListener('loadeddata', function(){
+      card.classList.add('has-video'); $('vid-ctrl').hidden = false; $('vid-bar').hidden = false;
+      if (!reduce){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+      syncVidButtons();
+    });
+    v.addEventListener('error', function(){ v.remove(); $('no-vid').hidden = false; });
+    v.addEventListener('timeupdate', function(){ var b = $('vid-bar'); if (b && v.duration) b.firstChild.style.width = (100 * v.currentTime / v.duration) + '%'; });
+    v.addEventListener('ended', function(){ if (count > 1){ heroSel = (heroSel + 1) % Math.min(count, 4); renderHero(); } else { v.currentTime = 0; v.play(); } });
+    v.addEventListener('play', syncVidButtons); v.addEventListener('pause', syncVidButtons);
+  }
+  function syncVidButtons(){
+    var v = $('hero-video'); if (!v) return;
+    var pb = document.querySelector('[data-vid="play"]'), sb = document.querySelector('[data-vid="sound"]');
+    if (pb){ pb.innerHTML = v.paused ? ICON.play : ICON.pause; pb.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); }
+    if (sb){ sb.innerHTML = v.muted ? ICON.muted : ICON.sound; sb.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Mute'); }
+  }
+
+  // ================= GUIDES (CONTENT BLOG) =================
+  var guideFilter = 'all';
+  function regionOfArea(){ return state.area.region || state.area.id; }
+  function sortedArticles(){
+    var r = regionOfArea();
+    return ARTICLES.filter(function(a){ return guideFilter === 'all' || a.type === guideFilter; })
+      .map(function(a, i){ return { a:a, i:i }; })
+      .sort(function(x, y){ var lx = x.a.region === r ? 0 : 1, ly = y.a.region === r ? 0 : 1; return lx - ly || x.i - y.i; })
+      .map(function(x){ return x.a; });
+  }
+  function byline(a){ var ag = AGENTS[a.author]; return '<div class="g-by"><img src="' + ag.photo + '" alt=""><span><b>' + esc(ag.name) + '</b> · ' + esc(a.date) + ' · ' + a.read + ' min read</span></div>'; }
+  function typeTag(a){ return '<span class="g-type t-' + a.type + '">' + TYPE_LABEL[a.type] + ' · ' + esc(a.hood) + '</span>'; }
+  function renderGuides(){
+    $('g-title').textContent = 'Guides and reviews near ' + state.area.name;
+    var counts = { all:ARTICLES.length };
+    ARTICLES.forEach(function(a){ counts[a.type] = (counts[a.type] || 0) + 1; });
+    $('g-filters').innerHTML = [['all','All'],['area','Neighborhood reviews'],['home','Home reviews'],['market','Market analysis']].map(function(f){
+      return '<button data-gfilter="' + f[0] + '" class="' + (guideFilter === f[0] ? 'is-active' : '') + '">' + f[1] + ' (' + (counts[f[0]] || 0) + ')</button>';
+    }).join('');
+    var list = sortedArticles(), r = regionOfArea();
+    if (!list.length){ $('g-list').innerHTML = '<div class="g-empty" style="margin-top:24px">No articles of this type yet.</div>'; return; }
+    var f = list[0];
+    var html = '<article class="g-feature" data-guide="' + f.slug + '" tabindex="0"><div class="gf-img"><img src="' + f.cover + '" alt=""></div><div class="gf-body">' + typeTag(f) + '<h2>' + esc(f.title) + '</h2><p>' + esc(f.dek) + '</p>' + byline(f) + '</div></article>';
+    var near = list.slice(1).filter(function(a){ return a.region === r; }), rest = list.slice(1).filter(function(a){ return a.region !== r; });
+    function grid(title, arr){ return arr.length ? '<div class="g-section"><h2>' + esc(title) + '</h2><div class="g-grid">' + arr.map(function(a){
+      return '<article class="g-card" data-guide="' + a.slug + '" tabindex="0"><div class="gc-img"><img src="' + a.cover + '" alt="" loading="lazy"></div><div class="gc-body">' + typeTag(a) + '<h3>' + esc(a.title) + '</h3><p>' + esc(a.dek) + '</p>' + byline(a) + '</div></article>';
+    }).join('') + '</div></div>' : ''; }
+    html += grid('More from ' + state.area.name, near) + grid('Other areas', rest);
+    $('g-list').innerHTML = html;
+  }
+
+  function renderArticle(a){
+    var ag = AGENTS[a.author], html = '';
+    html += '<a class="back" href="#guides"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>All guides and reviews</a>';
+    html += '<div>' + typeTag(a) + '</div><h1>' + esc(a.title) + '</h1><p class="a-dek">' + esc(a.dek) + '</p>';
+    html += '<div class="a-meta"><img src="' + ag.photo + '" alt=""><div><b>' + esc(ag.name) + '</b>' + esc(ag.brokerage) + ' · ' + esc(a.date) + ' · ' + a.read + ' min read</div>' +
+      (a.listings.length ? '<button class="btn btn-primary" data-open-tour="' + a.listings[0] + '">Tour ' + esc(BY_ID[a.listings[0]].addr) + '</button>' : '') + '</div>';
+    html += '<div class="a-cover"><img src="' + a.cover + '" alt=""></div>';
+    if (a.scores){
+      var avg = a.scores.reduce(function(t, x){ return t + x[1]; }, 0) / a.scores.length;
+      html += '<div class="score"><div class="score-top"><h3>' + (a.type === 'home' ? 'Our verdict' : 'Neighborhood scorecard') + '</h3><span class="big">' + avg.toFixed(1) + '<small> / 10</small></span></div>' +
+        a.scores.map(function(x){ return '<div class="s-row"><span>' + esc(x[0]) + '</span><span class="s-bar"><i style="width:' + (x[1] * 10) + '%"></i></span><b>' + x[1] + '</b><span class="note">' + esc(x[2]) + '</span></div>'; }).join('') + '</div>';
+    }
+    html += '<div class="pc"><div class="pros"><h3>What we like</h3><ul>' + a.pros.map(function(x){ return '<li>' + ICON.check + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="cons"><h3>What to know</h3><ul>' + a.cons.map(function(x){ return '<li>' + ICON.alert + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
+    html += '<div class="a-body">' + a.body.map(function(b){
+      if (b[0] === 'h') return '<h2>' + esc(b[1]) + '</h2>';
+      if (b[0] === 'q') return '<blockquote>' + esc(b[1]) + '</blockquote>';
+      if (b[0] === 'cmp') return '<div class="scroll"><table class="cmp"><thead><tr><th>Home</th><th>Area</th><th class="n">Price</th><th class="n">Beds</th><th class="n">Sq ft</th><th class="n">$/sqft</th><th class="n">HOA</th></tr></thead><tbody>' +
+        b[1].map(function(id){ var l = BY_ID[id]; return '<tr><td><a href="#home-' + l.id + '"><b>' + esc(l.addr) + '</b></a></td><td>' + esc(l.hood) + '</td><td class="n">' + money(l.price) + '</td><td class="n">' + l.beds + '</td><td class="n">' + l.sqft.toLocaleString('en-US') + '</td><td class="n">' + money(l.price / l.sqft) + '</td><td class="n">' + (l.hoa ? money(l.hoa) + '/mo' : 'None') + '</td></tr>'; }).join('') +
+        '</tbody></table></div>';
+      return '<p>' + esc(b[1]) + '</p>';
+    }).join('') + '</div>';
+    if (a.listings.length){
+      html += '<div class="a-homes"><h2>Homes in this ' + (a.type === 'home' ? 'review' : 'guide') + '</h2><div class="mini-list">' +
+        a.listings.map(function(id){ var l = BY_ID[id]; return miniHTML({ l:l, d:dist(l), score:null }); }).join('') + '</div></div>';
+    }
+    html += '<div class="a-author"><img src="' + ag.photo + '" alt=""><div><b>Written by ' + esc(ag.name) + '</b><span>' + esc(ag.brokerage) + ' · ' + ag.sold + ' homes sold in ' + esc(areaName(ag.areas[0])) + ' · replies in ' + ag.reply + '</span></div>' +
+      (a.listings.length ? '<button class="btn btn-white" data-open-tour="' + a.listings[0] + '">Book a tour with ' + esc(ag.first) + '</button>' : '') + '</div>';
+    var more = ARTICLES.filter(function(x){ return x.slug !== a.slug && (x.region === a.region || x.author === a.author); }).slice(0, 3);
+    if (more.length) html += '<div class="g-section"><h2>Keep reading</h2><div class="g-grid">' + more.map(function(x){ return '<article class="g-card" data-guide="' + x.slug + '" tabindex="0"><div class="gc-img"><img src="' + x.cover + '" alt="" loading="lazy"></div><div class="gc-body">' + typeTag(x) + '<h3>' + esc(x.title) + '</h3>' + byline(x) + '</div></article>'; }).join('') + '</div></div>';
+    html += '<p class="a-note">Sample content for this prototype. Reviews and scores are the author\'s opinion, based on listing data, disclosures and public sources.</p>';
+    $('article-view').innerHTML = html;
   }
 
   // ================= SEARCH ASSISTANT =================
@@ -894,7 +1217,7 @@
   }
 
   function miniHTML(r){
-    return '<button class="mini" data-open="' + r.l.id + '"><img src="' + r.l.photos[0] + '" alt=""><div><b>' + money(r.l.price) + ' · ' + esc(r.l.addr) + '</b><span>' + r.l.beds + ' bd · ' + r.l.baths + ' ba · ' + esc(r.l.hood) + ' · ' + mi(r.d) + '</span></div><span class="pct">' + r.score + '%</span></button>';
+    return '<button class="mini" data-open="' + r.l.id + '"><img src="' + r.l.photos[0] + '" alt=""><div><b>' + money(r.l.price) + ' · ' + esc(r.l.addr) + '</b><span>' + r.l.beds + ' bd · ' + r.l.baths + ' ba · ' + esc(r.l.hood) + ' · ' + mi(r.d) + '</span></div>' + (r.score ? '<span class="pct">' + r.score + '%</span>' : '') + '</button>';
   }
 
   function nextQuestion(){
@@ -1006,6 +1329,8 @@
       '<div class="row"><div class="r-main">Nearby<span>' + esc(l.nearby) + '</span></div></div>' +
       '<div class="row"><div class="r-main">Noise<span>' + esc(l.noise) + '</span></div></div>' +
       '<div class="row"><div class="r-main">Utilities and internet<span>' + esc(l.utilities) + ' ' + esc(l.internet) + '</span></div></div></div>');
+    var guides = ARTICLES.filter(function(g){ return g.listings.indexOf(l.id) >= 0 || g.hood === l.hood; });
+    if (guides.length) html += sec('guides', 'Reviews and guides', '<div class="d-guides">' + guides.map(function(g){ return '<a href="#guide-' + g.slug + '"><img src="' + g.cover + '" alt=""><div><b>' + esc(g.title) + '</b><span>' + TYPE_LABEL[g.type] + ' by ' + esc(AGENTS[g.author].name) + ' · ' + g.read + ' min read</span></div></a>'; }).join('') + '</div>');
     html += sec('history', 'Price history', '<div class="rows">' + l.history.map(function(h){ return '<div class="row"><div class="r-main">' + esc(h[1]) + '<span>' + esc(h[0]) + '</span></div><b class="num">' + money(h[2]) + '</b></div>'; }).join('') + '</div>');
     html += sec('agent', 'Listing agent', '<div class="agent-card"><img src="' + a.photo + '" alt="' + esc(a.name) + '"><div class="a-info"><b>' + esc(a.name) + '</b><span>' + esc(a.brokerage) + ' · ' + a.sold + ' homes sold in ' + esc(areaName(a.areas[0])) + '</span><span>Usually replies in ' + a.reply + '</span>' +
       (isLocalAgent(a) || a.areas.indexOf(l.areaId) >= 0 ? '<span class="local">' + ICON.pin + 'Works in ' + esc(l.hood) + '</span>' : '') + '</div>' +
@@ -1182,17 +1507,32 @@
   }
 
   // ================= ROUTING =================
+  function showView(v){
+    ['list-view','hero','detail-view','guides-view','article-view'].forEach(function(id){ $(id).hidden = true; });
+    var guides = v === 'guides' || v === 'article';
+    $('tab-homes').classList.toggle('is-active', !guides); $('tab-guides').classList.toggle('is-active', guides);
+    if (v !== 'list'){ var hv = $('hero-video'); if (hv) hv.pause(); }
+  }
   function route(){
     var m = location.hash.match(/^#home-(.+)$/);
     var l = m && BY_ID[decodeURIComponent(m[1])];
+    var g = location.hash.match(/^#guide-(.+)$/), art = g && ART_BY[decodeURIComponent(g[1])];
+    if (location.hash === '#guides' || art){
+      state.listing = null; closeChatSheet(); closeTour();
+      showView(art ? 'article' : 'guides');
+      if (art){ $('article-view').hidden = false; renderArticle(art); document.title = 'ReallyWise: ' + art.title; }
+      else { $('guides-view').hidden = false; renderGuides(); document.title = 'ReallyWise: guides and reviews'; }
+      window.scrollTo(0, 0);
+      return;
+    }
     if (l){
       state.listing = l;
-      $('list-view').hidden = true; $('hero').hidden = true; $('detail-view').hidden = false;
+      showView('detail'); $('detail-view').hidden = false;
       renderDetail(l);
       document.title = 'ReallyWise: ' + l.addr + ', ' + l.hood;
     } else {
       state.listing = null; closeChatSheet(); closeTour();
-      $('detail-view').hidden = true; $('list-view').hidden = false;
+      showView('list'); $('list-view').hidden = false;
       renderList();
       document.title = 'ReallyWise: find your home with AI, tour it with the listing agent';
     }
@@ -1205,6 +1545,14 @@
   document.addEventListener('click', function(e){
     var el;
     if ((el = e.target.closest('[data-open-tour]'))){ e.preventDefault(); openListing(el.getAttribute('data-open-tour')); setTimeout(function(){ openTour(); }, 60); return; }
+    if ((el = e.target.closest('[data-guide]'))){ location.hash = 'guide-' + el.getAttribute('data-guide'); return; }
+    if ((el = e.target.closest('[data-gfilter]'))){ guideFilter = el.getAttribute('data-gfilter'); renderGuides(); return; }
+    if ((el = e.target.closest('[data-hero]'))){ heroSel = +el.getAttribute('data-hero'); renderHero(); var hv = $('hero-video'); if (hv) hv.muted = true; return; }
+    if ((el = e.target.closest('[data-vid]'))){
+      var vv = $('hero-video');
+      if (vv){ if (el.getAttribute('data-vid') === 'play'){ if (vv.paused) vv.play(); else vv.pause(); } else { vv.muted = !vv.muted; if (!vv.muted && vv.paused) vv.play(); } syncVidButtons(); }
+      return;
+    }
     if ((el = e.target.closest('[data-open]'))){ e.preventDefault(); openListing(el.getAttribute('data-open')); return; }
     if ((el = e.target.closest('[data-say]'))){ handleSearch(el.getAttribute('data-say')); return; }
     if ((el = e.target.closest('[data-ask]'))){ handleHome(el.getAttribute('data-ask')); return; }
@@ -1243,12 +1591,15 @@
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape'){ closeTour(); $('area-menu').hidden = true; closeChatSheet(); }
     if (e.key === 'Enter' && e.target.matches && e.target.matches('.card')) openListing(e.target.getAttribute('data-open'));
+    if (e.key === 'Enter' && e.target.getAttribute && e.target.getAttribute('data-guide')) location.hash = 'guide-' + e.target.getAttribute('data-guide');
   });
 
   function setArea(id, quiet){
     if (/^zip-/.test(id)){ var z = findZip(id.slice(4)); if (z) state.area = zipArea(z); }
     else for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) state.area = AREAS[i];
     $('area-menu').hidden = true; $('area-btn').setAttribute('aria-expanded', 'false'); renderAreaMenu();
+    if (!$('guides-view').hidden){ renderGuides(); return; }
+    if (!$('article-view').hidden) return;
     if (quiet){ if (!state.listing) renderList(); return; }
     if (state.listing) renderDetail(state.listing); else renderList();
     if (!state.listing) addMsg('search-thread', '<p>Switched to <b>' + esc(state.area.name) + '</b>. Homes there now come first, and local agents are marked.</p>');
