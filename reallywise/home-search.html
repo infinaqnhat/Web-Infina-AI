@@ -652,7 +652,7 @@
     <div class="area-wrap">
       <button class="area-btn" id="area-btn" aria-haspopup="true" aria-expanded="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <span class="area-label-long">Homes near&nbsp;</span><span id="area-name">Central Austin</span>
+        <span class="area-label-long">Homes near&nbsp;</span><span id="area-name">San Francisco</span>
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="area-menu" id="area-menu" hidden>
@@ -684,7 +684,7 @@
     <div class="hero-head">
       <div>
         <span class="hero-kicker"><span class="dot"></span><span id="hero-kicker">Just listed this week</span></span>
-        <h1 id="hero-title">New homes near Central Austin</h1>
+        <h1 id="hero-title">New homes near San Francisco</h1>
         <p>Fresh on the market, closest to you first. Ask each home's AI anything, then tour it directly with the listing agent.</p>
       </div>
       <button class="hero-all" id="hero-all">See all new listings
@@ -711,7 +711,7 @@
     <div class="thread" id="search-thread" aria-live="polite"></div>
     <div class="chips" id="search-chips"></div>
     <form class="composer" id="search-form" autocomplete="off">
-      <input id="search-input" placeholder="e.g. 3 beds under $800k with a yard, good schools" aria-label="Describe the home you want">
+      <input id="search-input" placeholder="e.g. 3 beds under $1.6M with a yard, good schools" aria-label="Describe the home you want">
       <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
     </form>
     <p class="ai-note">AI matches use listing data. Always confirm details with the listing agent.</p>
@@ -720,7 +720,7 @@
   <section aria-label="Homes for sale">
     <div class="results-head">
       <div>
-        <h2 id="results-title">Homes for sale near Central Austin</h2>
+        <h2 id="results-title">Homes for sale near San Francisco</h2>
         <p id="results-sub">Closest homes first. Tell Realisa what you need to rank them by fit.</p>
       </div>
       <label class="sort">Sort
@@ -761,7 +761,7 @@
         <input id="guide-input" placeholder="Ask anything about buying a home, an area or a ZIP code" aria-label="Ask the buyer's guide">
         <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
       </form>
-      <p class="ai-note">General information for buyers in Texas, not legal, tax or financial advice. Sample content for this prototype.</p>
+      <p class="ai-note">General information for buyers in California, not legal, tax or financial advice. Sample content for this prototype.</p>
     </div></div>
   </section>
 </main>
@@ -814,132 +814,135 @@
 
   // ================= DATA =================
   var AREAS = [
-    { id:'central', name:'Central Austin', note:'Tarrytown, Hyde Park, Downtown, 78701 to 78705', x:0, y:0 },
-    { id:'north', name:'North Austin', note:'Crestview, Wells Branch, 78757, 78728', x:1.5, y:8 },
-    { id:'roundrock', name:'Round Rock', note:'Forest Creek, Brushy Creek, 78664, 78681', x:3.5, y:18 },
-    { id:'lakeway', name:'Lakeway', note:'Lake Travis, 78734, 78738', x:-14, y:1.5 }
+    { id:'sf', name:'San Francisco', note:'Noe Valley, Inner Sunset, Mission, 94110 to 94131', x:-2, y:-1.5 },
+    { id:'eastbay', name:'East Bay', note:'Oakland, Berkeley, Walnut Creek, 94618, 94598', x:12, y:4 },
+    { id:'peninsula', name:'Peninsula', note:'San Mateo, Foster City, Palo Alto, 94404, 94301', x:7, y:-20 },
+    { id:'southbay', name:'South Bay', note:'San Jose, Sunnyvale, Mountain View, 95135, 94087', x:22, y:-37 }
   ];
 
-  // ZIP codes ReallyWise covers, with an approximate center in miles from downtown Austin (x east, y north)
+  // ZIP codes ReallyWise covers, with an approximate center in miles from downtown San Francisco (x east, y north)
   var ZIPS = [
-    ['78701','Downtown, Austin',0,0],['78702','East Austin',1.5,0.5],['78703','Tarrytown, Austin',-2,1],['78704','Zilker, South Austin',-0.5,-2.5],
-    ['78705','West Campus, Austin',0,1.8],['78722','Cherrywood, Austin',1.5,2.5],['78723','Windsor Park, Austin',3.5,4],['78731','Northwest Hills, Austin',-3,6],
-    ['78741','East Riverside, Austin',2,-1.5],['78745','South Austin',-1.5,-6],['78746','West Lake Hills',-5,0],['78748','Slaughter Lane, Austin',-2,-9],
-    ['78751','Hyde Park, Austin',0.6,3],['78756','Brentwood, Austin',-0.3,5],['78757','Crestview, Austin',0.8,6],['78758','North Lamar, Austin',2,9],
-    ['78759','Arboretum, Austin',-2,10],['78753','North Austin',4,9],['78727','Scofield, Austin',2,12.5],['78728','Wells Branch, Austin',2.4,11],
-    ['78729','Anderson Mill, Austin',-1,13.5],['78734','Lakeway',-14,1.5],['78738','Bee Cave',-12,-2],['78613','Cedar Park',-5,16],
-    ['78664','Round Rock East',3.6,18],['78665','Round Rock Northeast',5,20],['78681','Round Rock West',0,18.5]
+    ['94102','Civic Center, San Francisco',-1.2,-0.9],['94103','SoMa, San Francisco',-0.6,-0.9],['94107','Potrero Hill, San Francisco',0,-1.9],['94109','Nob Hill, San Francisco',-1,0.2],
+    ['94110','Mission, San Francisco',-1.2,-3.2],['94114','Noe Valley, San Francisco',-2.4,-2.9],['94115','Pacific Heights, San Francisco',-2,0],['94116','Parkside, San Francisco',-5.5,-3],
+    ['94117','Haight, San Francisco',-2.6,-1.4],['94118','Inner Richmond, San Francisco',-4,-0.5],['94121','Outer Richmond, San Francisco',-6,-0.2],['94122','Inner Sunset, San Francisco',-4.9,-1.7],
+    ['94123','Marina, San Francisco',-2.2,1.2],['94131','Glen Park, San Francisco',-2.5,-4.2],
+    ['94618','Rockridge, Oakland',9.1,3.3],['94610','Lakeshore, Oakland',9.2,1.5],['94611','Montclair, Oakland',10.5,2.5],['94705','Elmwood, Berkeley',8.8,4.5],
+    ['94702','West Berkeley',7.8,5.5],['94549','Lafayette',14.5,4.5],['94596','Walnut Creek',18,5],['94598','Northgate, Walnut Creek',19.4,5.6],
+    ['94010','Burlingame',3,-14],['94401','San Mateo',5,-16.5],['94404','Foster City',7.1,-17.6],['94002','Belmont',6,-19.5],
+    ['94061','Redwood City',8.5,-23],['94025','Menlo Park',11,-26],['94301','Palo Alto',13,-29],
+    ['94040','Mountain View',15.5,-32],['94087','Sunnyvale',18.5,-35],['95014','Cupertino',18.5,-38.5],['95129','West San Jose',20.5,-39],
+    ['95125','Willow Glen, San Jose',24,-40],['95135','Evergreen, San Jose',30.2,-41.2]
   ];
 
   var AGENTS = {
-    alex:   { name:'Alex Rivera', first:'Alex', photo:'uploads/avatar-alex-rivera.jpg', brokerage:'Rivera Home Group', areas:['central','north'], phone:'(512) 555-0142', sold:38 },
-    priya:  { name:'Priya Shah', first:'Priya', photo:'uploads/testi-priya.jpg', brokerage:'Shah Realty', areas:['central'], phone:'(512) 555-0187', sold:52 },
-    dana:   { name:'Dana Brooks', first:'Dana', photo:'uploads/testi-dana.jpg', brokerage:'Brooks & Co. Realty', areas:['north','roundrock'], phone:'(512) 555-0119', sold:44 },
-    marcus: { name:'Marcus Hale', first:'Marcus', photo:'uploads/testi-marcus.jpg', brokerage:'Hill Country Homes', areas:['lakeway'], phone:'(512) 555-0163', sold:29 }
+    alex:   { name:'Alex Rivera', first:'Alex', photo:'uploads/avatar-alex-rivera.jpg', brokerage:'Rivera Home Group', areas:['sf','eastbay'], phone:'(415) 555-0142', sold:38 },
+    priya:  { name:'Priya Shah', first:'Priya', photo:'uploads/testi-priya.jpg', brokerage:'Shah Realty', areas:['sf'], phone:'(415) 555-0187', sold:52 },
+    dana:   { name:'Dana Brooks', first:'Dana', photo:'uploads/testi-dana.jpg', brokerage:'Brooks & Co. Realty', areas:['eastbay','southbay'], phone:'(510) 555-0119', sold:44 },
+    marcus: { name:'Marcus Hale', first:'Marcus', photo:'uploads/testi-marcus.jpg', brokerage:'Bayside Homes', areas:['peninsula'], phone:'(650) 555-0163', sold:29 }
   };
 
   var LISTINGS = [
     {
-      id:'123-main', addr:'123 Main Street', hood:'Tarrytown', areaId:'central', city:'Austin, TX 78703', x:-2.2, y:0.9,
-      price:895000, beds:4, baths:3, sqft:2450, lot:'0.21 acre', year:1998, renovated:2022, type:'Single-family', dom:6, agent:'alex',
+      id:'123-main', addr:'123 Main Street', hood:'Noe Valley', areaId:'sf', city:'San Francisco, CA 94114', x:-2.4, y:-2.9,
+      price:2195000, beds:4, baths:3, sqft:2450, lot:'0.07 acre', year:1908, renovated:2022, type:'Single-family', dom:6, agent:'alex',
       photos:['uploads/property-123-main.jpg','uploads/property-123-main-living.jpg','uploads/property-123-main-kitchen.jpg','uploads/property-123-main-bedroom.jpg','uploads/property-123-main-backyard.jpg'],
       tags:['yard','garage','office','school','quiet','updated','pet'],
-      garage:'2-car attached garage with EV charger', hoa:0, tax:15800, pets:'Yes. The backyard is fully fenced and there is no HOA, so there are no pet rules beyond city code.',
-      desc:'Modern single-family home in the heart of Austin with an open floor plan, an updated kitchen and a spacious backyard under a mature live oak. Casis Elementary is 0.4 mi away and rated 9 out of 10. Downtown Austin is about 10 minutes by car.',
-      features:['Open floor plan with 10 ft ceilings','Quartz kitchen with gas range and walk-in pantry','Primary suite on the main floor','Home office with built-in shelving','Fenced backyard with deck and live oak','EV charger in the garage'],
-      schools:[['Casis Elementary','0.4 mi',9],['O. Henry Middle','1.6 mi',8],['Austin High','2.3 mi',8]],
-      disclosures:[['ok','Roof replaced in 2019','Architectural shingles, transferable 30-year manufacturer warranty.','roof'],['ok','HVAC replaced in 2021','Two-zone system, serviced every spring. Receipts are in the document folder.','hvac'],['warn','Minor foundation settling, repaired','Inspection (Nov 2026) noted minor settling at the northeast corner. Repaired in 2020 with 6 piers and a lifetime transferable warranty.','foundation'],['ok','Not in a FEMA flood zone','Zone X (minimal risk). No flood claims on record.','flood']],
-      history:[['Dec 3, 2026','Listed for sale',895000],['Jun 12, 2015','Sold',610000]],
-      commute:'About 10 min to downtown by car, 25 min by bus (Route 19 stop is 300 ft away).',
-      nearby:'Lake Austin Blvd cafes 0.5 mi, H-E-B grocery 1.1 mi, Mayfield Park 0.8 mi, Lady Bird Lake trail 1.4 mi.',
-      noise:'A quiet residential street with low traffic. Main noise source is weekend traffic on Exposition Blvd, two blocks away.',
-      utilities:'Average utilities about $310/month (electric, water, gas). City of Austin trash and recycling.',
-      internet:'AT&T Fiber and Google Fiber are both available at this address.'
+      garage:'1-car garage plus a tandem space, with EV charger', hoa:0, tax:21400, pets:'Yes. The backyard is fully fenced and there is no HOA, so there are no pet rules beyond city code.',
+      desc:'A 1908 Edwardian in Noe Valley, fully renovated in 2022, with an open kitchen and family room, a sunny terraced backyard and a home office. Two blocks to the 24th Street shops and cafes, and about 25 minutes to downtown on Muni or BART.',
+      features:['Open kitchen and family room opening to the yard','Quartz kitchen with gas range and walk-in pantry','Primary suite with a view of Twin Peaks','Home office with built-in shelving','Terraced, fenced backyard with a deck','EV charger in the garage'],
+      schools:[['Alvarado Elementary','0.4 mi',8],['James Lick Middle','0.6 mi',7],['Lowell High (citywide)','3.1 mi',9]],
+      disclosures:[['ok','Seismic retrofit completed in 2019','Foundation bolting and cripple wall bracing, permit finaled. The engineer letter is in the disclosure package.','foundation'],['ok','Roof replaced in 2019','Torch-down roof with a transferable 15-year warranty.','roof'],['warn','Original sewer lateral','The 1908 clay sewer line was scoped in Nov 2026 and has roots at two joints. Budget about $9,000 to replace it.','sewer'],['ok','Not in a FEMA flood zone','Zone X (minimal risk). Not in a mapped liquefaction zone.','flood']],
+      history:[['Dec 3, 2026','Listed for sale',2195000],['Jun 12, 2015','Sold',1550000]],
+      commute:'About 25 min to downtown on the J Church Muni line, or from 24th Street BART (1 mi). Commuter shuttles stop on 24th Street.',
+      nearby:'24th Street cafes and shops 0.2 mi, Noe Valley farmers market 0.2 mi, Douglass Park 0.4 mi, grocery 0.3 mi.',
+      noise:'A quiet residential street. Some weekend foot traffic heading to 24th Street, two blocks away.',
+      utilities:'Average utilities about $290/month (PG&E electric and gas, SFPUC water). Recology trash and recycling.',
+      internet:'Sonic Fiber and AT&T Fiber are both available at this address.'
     },
     {
-      id:'148-maple', addr:'148 Maple Avenue', hood:'Crestview', areaId:'north', city:'Austin, TX 78757', x:0.8, y:6.1,
-      price:749000, beds:3, baths:2.5, sqft:2080, lot:'0.18 acre', year:2021, type:'Single-family', dom:12, agent:'alex',
+      id:'148-maple', addr:'148 Maple Avenue', hood:'Rockridge', areaId:'eastbay', city:'Oakland, CA 94618', x:9.1, y:3.3,
+      price:1495000, beds:3, baths:2.5, sqft:2080, lot:'0.10 acre', year:2021, type:'Single-family', dom:12, agent:'alex',
       photos:['uploads/property-148-maple-main.jpg','uploads/property-148-maple-living.jpg','uploads/property-148-maple-kitchen.jpg','uploads/property-148-maple-bedroom.jpg','uploads/property-148-maple-backyard.jpg'],
       tags:['yard','office','new','garage','walk','pet','updated','school'],
-      garage:'1-car garage plus a 2-car driveway', hoa:0, tax:13900, pets:'Yes. No HOA, and the backyard has a 6 ft privacy fence.',
-      desc:'A 2021 modern farmhouse on a tree-lined Crestview street, a short walk from the Brentwood cafes and the Crestview rail station. Vaulted living room with a stone fireplace, a quiet home office and a low-maintenance backyard.',
-      features:['Vaulted living room with stone fireplace','Chef kitchen with island seating for 4','Dedicated home office with a door','Covered patio and turf backyard','Builder warranty through 2031','Solar panels (leased)'],
-      schools:[['Brentwood Elementary','0.5 mi',8],['Lamar Middle','1.1 mi',7],['McCallum High','1.9 mi',8]],
-      disclosures:[['ok','Structural builder warranty through 2031','10-year structural warranty transfers to the buyer.','foundation'],['warn','Leased solar panels','Lease of $95/month runs through 2036 and must be assumed by the buyer. Average electric bill with solar: $48/month.','solar'],['ok','Roof from 2021','Standing seam metal roof, no issues in the inspection.','roof'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
-      history:[['Dec 5, 2026','Price reduced',749000],['Nov 27, 2026','Listed for sale',775000],['Aug 2, 2021','Sold (new build)',612000]],
-      commute:'About 15 min to downtown by car, 18 min on the MetroRail Red Line from Crestview station (0.6 mi).',
-      nearby:'Brentwood cafes and Arlo\'s 0.3 mi, Crestview station 0.6 mi, Brentwood Park 0.4 mi, H-E-B 1.2 mi.',
-      noise:'Mostly quiet. You will hear the MetroRail horn a few times an hour during the day, it is about 0.6 mi away.',
-      utilities:'Electric averages $48/month with solar, plus the $95 solar lease. Water and gas average $110/month.',
-      internet:'Google Fiber and Spectrum are available.'
+      garage:'1-car garage plus a driveway', hoa:0, tax:17900, pets:'Yes. No HOA, and the backyard has a 6 ft privacy fence.',
+      desc:'A 2021 modern farmhouse on a tree-lined Rockridge street, a short walk from the College Avenue shops and Rockridge BART. Vaulted living room with a gas fireplace, a quiet home office and a low-maintenance backyard.',
+      features:['Vaulted living room with gas fireplace','Chef kitchen with island seating for 4','Dedicated home office with a door','Covered patio and turf backyard','Builder warranty through 2031','Solar panels (leased)'],
+      schools:[['Chabot Elementary','0.5 mi',9],['Claremont Middle','0.8 mi',6],['Oakland Technical High','1.6 mi',7]],
+      disclosures:[['ok','Structural builder warranty through 2031','10-year structural warranty transfers to the buyer.','foundation'],['warn','Leased solar panels','Lease of $110/month runs through 2036 and must be taken over by the buyer. Average PG&E bill with solar: $60/month.','solar'],['ok','Roof from 2021','Standing seam metal roof, no issues in the inspection.','roof'],['ok','Sewer lateral certificate on file','EBMUD compliance certificate issued in 2021, valid for 20 years.','sewer'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
+      history:[['Dec 5, 2026','Price reduced',1495000],['Nov 27, 2026','Listed for sale',1549000],['Aug 2, 2021','Sold (new build)',1380000]],
+      commute:'About 20 min to downtown San Francisco on BART from Rockridge station (0.5 mi). Driving over the Bay Bridge takes 25 to 50 min.',
+      nearby:'College Avenue cafes and market hall 0.4 mi, Rockridge BART 0.5 mi, Frog Park 0.3 mi, grocery 0.6 mi.',
+      noise:'Mostly quiet. You can hear Highway 24 and BART trains faintly in the evening, about 0.5 mi away.',
+      utilities:'PG&E averages $60/month with solar, plus the $110 solar lease. Water (EBMUD) and garbage average $140/month.',
+      internet:'Sonic Fiber and Xfinity are available.'
     },
     {
-      id:'2210-pecan', addr:'2210 Pecan Street', hood:'Hyde Park', areaId:'central', city:'Austin, TX 78751', x:0.6, y:2.9,
-      price:825000, beds:3, baths:3, sqft:1960, lot:'0.12 acre', year:2019, type:'Single-family', dom:3, agent:'priya',
+      id:'2210-pecan', addr:'2210 Pecan Street', hood:'Inner Sunset', areaId:'sf', city:'San Francisco, CA 94122', x:-4.9, y:-1.7,
+      price:1850000, beds:3, baths:3, sqft:1960, lot:'0.06 acre', year:2019, type:'Single-family', dom:3, agent:'priya',
       photos:['uploads/hero-seller-signqr-v3.jpg'],
       tags:['walk','office','new','school','updated','yard'],
-      garage:'No garage. One covered carport space and free street parking.', hoa:0, tax:14600, pets:'Yes. Small fenced side yard, two blocks from Shipe Park.',
-      desc:'A 2019 build in historic Hyde Park, steps from the Duval Street cafes and the Hyde Park Grill. Three bedrooms each with their own bathroom, a sunny loft office and a small fenced yard. Lee Elementary is 0.3 mi away.',
-      features:['Each bedroom has its own bathroom','Sunny loft office upstairs','Shaker kitchen with gas range','Small fenced side yard','Covered front porch','Tankless water heater'],
-      schools:[['Lee Elementary','0.3 mi',9],['Kealing Middle','1.8 mi',8],['McCallum High','1.4 mi',8]],
-      disclosures:[['ok','Built in 2019, permits closed','All permits closed with the city, final inspection on file.','permits'],['warn','Some weekend noise','The street is 0.8 mi from the UT campus. Expect more foot traffic and some noise on game days.','noise'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
-      history:[['Dec 6, 2026','Listed for sale',825000],['Oct 1, 2019','Sold (new build)',689000]],
-      commute:'About 8 min to downtown by car, 20 min by bike on the Duval bike lane.',
-      nearby:'Duval Street cafes 0.2 mi, Shipe Park 0.2 mi, Fresh Plus grocery 0.3 mi, UT campus 0.8 mi.',
-      noise:'Lively but residential. Busier on UT game days and weekend evenings.',
-      utilities:'Average utilities about $240/month.',
-      internet:'AT&T Fiber and Google Fiber are available.'
+      garage:'No garage. One driveway space and residential permit parking.', hoa:0, tax:21000, pets:'Yes. Small fenced yard, two blocks from Golden Gate Park.',
+      desc:'A 2019 build in the Inner Sunset, steps from the Irving Street cafes and the N Judah line, and two blocks from Golden Gate Park. Three bedrooms each with their own bathroom, a sunny top-floor office and a small fenced yard.',
+      features:['Each bedroom has its own bathroom','Sunny top-floor office','Shaker kitchen with gas range','Small fenced yard','Radiant floor heating','Tankless water heater'],
+      schools:[['Jefferson Elementary','0.4 mi',8],['Aptos Middle','2.1 mi',7],['Lincoln High','1.9 mi',7]],
+      disclosures:[['ok','Built in 2019, permits closed','All permits finaled with the city, final inspection on file.','permits'],['warn','Streetcar noise and summer fog','The N Judah runs one block away, and summer fog is common. Expect cooler, grayer days than the east side of the city.','noise'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
+      history:[['Dec 6, 2026','Listed for sale',1850000],['Oct 1, 2019','Sold (new build)',1520000]],
+      commute:'About 35 min to downtown on the N Judah, 25 min by car. The Golden Gate Park bike path leads to the Panhandle.',
+      nearby:'Irving Street cafes 0.2 mi, Golden Gate Park 0.2 mi, grocery 0.3 mi, UCSF Parnassus 0.5 mi.',
+      noise:'Lively but residential. Streetcar bells during the day, quieter at night.',
+      utilities:'Average utilities about $220/month.',
+      internet:'Sonic Fiber and Xfinity are available.'
     },
     {
-      id:'27-willow', addr:'27 Willow Bend', hood:'Wells Branch', areaId:'north', city:'Austin, TX 78728', x:2.4, y:11.2,
-      price:679000, beds:4, baths:3, sqft:2640, lot:'0.24 acre', year:2020, type:'Single-family', dom:9, agent:'dana',
+      id:'27-willow', addr:'27 Willow Bend', hood:'Walnut Creek', areaId:'eastbay', city:'Walnut Creek, CA 94598', x:19.4, y:5.6,
+      price:1425000, beds:4, baths:3, sqft:2640, lot:'0.24 acre', year:2020, type:'Single-family', dom:9, agent:'dana',
       photos:['uploads/hero-listing-new.jpg'],
       tags:['yard','garage','school','quiet','new','pool','pet'],
-      garage:'2-car attached garage', hoa:65, tax:12900, pets:'Yes. The HOA allows up to 3 pets. The backyard is fenced.',
-      desc:'Bright 2020 farmhouse on a quiet cul-de-sac in Wells Branch, with a large flat backyard, a game room upstairs and access to the community pool and trails. Plenty of room to spread out.',
-      features:['Quiet cul-de-sac lot','Large flat backyard with garden beds','Game room upstairs','Community pool and trails (HOA)','Mudroom off the garage','Smart thermostat and video doorbell'],
-      schools:[['Wells Branch Elementary','0.5 mi',8],['Westview Middle','1.3 mi',7],['Connally High','2.4 mi',7]],
-      disclosures:[['ok','Roof from 2020','Metal accents and composite shingles, no issues found.','roof'],['ok','HVAC from 2020','Serviced in Oct 2026.','hvac'],['warn','HOA rules on exterior changes','Fences, paint colors and sheds need HOA approval (usually 2 weeks).','hoa'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
-      history:[['Nov 30, 2026','Listed for sale',679000],['May 15, 2020','Sold (new build)',455000]],
-      commute:'About 25 min to downtown by car via MoPac, 15 min to the Domain.',
-      nearby:'Community pool 0.2 mi, Wells Branch trails 0.3 mi, H-E-B 1.5 mi, the Domain 4 mi.',
+      garage:'2-car attached garage', hoa:95, tax:16500, pets:'Yes. The HOA allows up to 3 pets. The backyard is fenced.',
+      desc:'Bright 2020 farmhouse on a quiet cul-de-sac in north Walnut Creek, with a large flat backyard, a bonus room upstairs, Mount Diablo views and access to the community pool and trails. Plenty of room to spread out.',
+      features:['Quiet cul-de-sac lot','Large flat backyard with garden beds','Bonus room upstairs','Community pool and trails (HOA)','Mount Diablo views','Smart thermostat and video doorbell'],
+      schools:[['Bancroft Elementary','0.5 mi',9],['Foothill Middle','1.2 mi',8],['Northgate High','1.4 mi',9]],
+      disclosures:[['ok','Roof from 2020','Composite shingles, no issues found.','roof'],['ok','HVAC from 2020','Serviced in Oct 2026.','hvac'],['warn','HOA rules on exterior changes','Fences, paint colors and sheds need HOA approval (usually 2 weeks).','hoa'],['warn','Moderate fire hazard zone','The natural hazard report places the lot in a moderate fire hazard severity zone. Insurance quotes are about $3,200/year.','fire'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
+      history:[['Nov 30, 2026','Listed for sale',1425000],['May 15, 2020','Sold (new build)',1090000]],
+      commute:'About 45 min to downtown San Francisco on BART from Walnut Creek station (2.5 mi), or 40 to 70 min by car.',
+      nearby:'Community pool 0.2 mi, Shell Ridge open space trails 0.4 mi, grocery 1.2 mi, downtown Walnut Creek 2.5 mi.',
       noise:'Very quiet. The cul-de-sac only serves 8 homes.',
-      utilities:'Average utilities about $280/month. HOA of $65/month covers the pool and common areas.',
-      internet:'AT&T Fiber and Spectrum are available.'
+      utilities:'Average utilities about $380/month, with more AC in the hot summers. HOA of $95/month covers the pool and common areas.',
+      internet:'AT&T Fiber and Xfinity are available.'
     },
     {
-      id:'42-oak', addr:'42 Oak Lane', hood:'Forest Creek', areaId:'roundrock', city:'Round Rock, TX 78664', x:3.6, y:18.4,
-      price:585000, beds:5, baths:3.5, sqft:3320, lot:'0.28 acre', year:2008, type:'Single-family', dom:21, agent:'dana',
+      id:'42-oak', addr:'42 Oak Lane', hood:'Evergreen', areaId:'southbay', city:'San Jose, CA 95135', x:30.2, y:-41.2,
+      price:1895000, beds:5, baths:3.5, sqft:3320, lot:'0.18 acre', year:2001, type:'Single-family', dom:21, agent:'dana',
       photos:['uploads/property-oaklane-42.jpg'],
       tags:['yard','garage','school','quiet','pet'],
-      garage:'3-car attached garage', hoa:45, tax:11700, pets:'Yes. The HOA allows pets, and the yard is fenced on three sides.',
-      desc:'Spacious brick two-story in Forest Creek with five bedrooms, a big front porch and a 3-car garage. Lots of room for a large family at a lower price per square foot than Austin.',
-      features:['Five bedrooms, two living areas','Covered front porch','3-car garage','Large backyard','Primary suite with garden tub','Walking distance to Forest Creek golf course'],
-      schools:[['Forest Creek Elementary','0.6 mi',8],['Ridgeview Middle','1.4 mi',8],['Round Rock High','2.8 mi',8]],
-      disclosures:[['ok','Roof replaced in 2018','After a hail claim, paid by insurance.','roof'],['warn','Water heater from 2010','Working, but near the end of its usual life. Budget about $1,800 to replace.','water heater'],['warn','HVAC from 2012','Serviced in 2026. Upstairs unit may need replacing in the next few years.','hvac'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
-      history:[['Nov 18, 2026','Listed for sale',585000],['Mar 3, 2014','Sold',318000]],
-      commute:'About 30 min to downtown by car via I-35 or the 45 toll, 12 min to the Dell campus.',
-      nearby:'Forest Creek golf course 0.4 mi, H-E-B 1.3 mi, Round Rock Premium Outlets 4 mi.',
+      garage:'3-car attached garage', hoa:85, tax:19800, pets:'Yes. The HOA allows pets, and the yard is fenced on three sides.',
+      desc:'Spacious two-story in the Evergreen foothills with five bedrooms, a big front porch and a 3-car garage. Lots of room at a lower price per square foot than San Francisco or the Peninsula.',
+      features:['Five bedrooms, two living areas','Covered front porch','3-car garage','Large backyard with hill views','Primary suite with soaking tub','Walking distance to foothill trails'],
+      schools:[['Silver Oak Elementary','0.6 mi',9],['Chaboya Middle','1.4 mi',9],['Evergreen Valley High','1.8 mi',9]],
+      disclosures:[['ok','Roof replaced in 2018','After storm damage, paid by insurance.','roof'],['warn','Water heater from 2010','Working, but near the end of its usual life. Budget about $2,500 to replace.','water heater'],['warn','HVAC from 2012','Serviced in 2026. The upstairs unit may need replacing in the next few years.','hvac'],['ok','Not in a FEMA flood zone','Zone X (minimal risk).','flood']],
+      history:[['Nov 18, 2026','Listed for sale',1895000],['Mar 3, 2014','Sold',1080000]],
+      commute:'About 25 to 40 min to North San Jose and Santa Clara tech campuses by car via 101 or 280. Over an hour to San Francisco.',
+      nearby:'Evergreen Village Square 0.8 mi, grocery 1.1 mi, foothill trails 0.3 mi, Eastridge mall 5 mi.',
       noise:'Quiet street inside the neighborhood, no through traffic.',
-      utilities:'Average utilities about $340/month. HOA $45/month.',
-      internet:'AT&T Fiber and Spectrum are available.'
+      utilities:'Average utilities about $360/month. HOA $85/month.',
+      internet:'AT&T Fiber and Xfinity are available.'
     },
     {
-      id:'88-lakeview', addr:'88 Lakeview Drive', hood:'Lakeway', areaId:'lakeway', city:'Lakeway, TX 78734', x:-14.2, y:1.4,
-      price:1150000, beds:4, baths:3.5, sqft:3050, lot:'0.41 acre', year:2016, type:'Single-family', dom:15, agent:'marcus',
+      id:'88-lakeview', addr:'88 Lakeview Drive', hood:'Foster City', areaId:'peninsula', city:'Foster City, CA 94404', x:7.1, y:-17.6,
+      price:2350000, beds:4, baths:3.5, sqft:3050, lot:'0.16 acre', year:1974, renovated:2021, type:'Single-family', dom:15, agent:'marcus',
       photos:['uploads/property-lakeview-88.jpg'],
       tags:['lake','garage','quiet','yard','updated','pet'],
-      garage:'2-car attached garage plus boat parking', hoa:90, tax:21400, pets:'Yes. The HOA allows pets, leashed in common areas.',
-      desc:'Modern home with views of Lake Travis, a big lawn and a shared private dock two lots away. Floor-to-ceiling windows on both floors face the water.',
-      features:['Lake Travis views from both floors','Shared private dock access','Floor-to-ceiling windows','Big lawn and outdoor kitchen','Boat parking pad','Whole-home water softener'],
-      schools:[['Lakeway Elementary','1.2 mi',9],['Hudson Bend Middle','2.1 mi',8],['Lake Travis High','4.3 mi',9]],
-      disclosures:[['warn','Part of the lot is in flood zone AE','The lakeside edge of the lot is in FEMA zone AE. The house pad is not. Flood insurance is optional, quoted at about $1,100/year.','flood'],['ok','Roof from 2016','No issues found in the inspection.','roof'],['ok','HVAC replaced 2023','Two units, both under warranty.','hvac']],
-      history:[['Nov 24, 2026','Listed for sale',1150000],['Jul 9, 2016','Sold (new build)',735000]],
-      commute:'About 35 min to downtown by car via Ranch Road 620 and MoPac.',
-      nearby:'Lakeway Marina 1.1 mi, Lakeway Resort 1.4 mi, H-E-B 2.2 mi, Hill Country Galleria 8 mi.',
-      noise:'Very quiet. Some boat noise on summer weekends.',
-      utilities:'Average utilities about $420/month. HOA $90/month covers the dock and common areas.',
-      internet:'Spectrum and Starlink. No fiber at this address yet.'
+      garage:'2-car attached garage plus a private dock', hoa:0, tax:25100, pets:'Yes. No HOA, and the yard is fenced on the street side.',
+      desc:'Remodeled waterfront home on the Foster City lagoon, with a private dock, a sunny deck and floor-to-ceiling windows facing the water. Paddleboard from the backyard, and reach San Francisco or Silicon Valley on 101 or 92.',
+      features:['Lagoon views from both floors','Private dock with kayak launch','Floor-to-ceiling windows','Deck and outdoor kitchen','Remodeled kitchen (2021)','Whole-home water filtration'],
+      schools:[['Audubon Elementary','0.5 mi',9],['Bowditch Middle','1.1 mi',8],['San Mateo High','3.4 mi',8]],
+      disclosures:[['warn','Part of the lot is in flood zone AE','The lagoon edge of the lot is in FEMA zone AE. The lender may require flood insurance, quoted at about $1,600/year.','flood'],['warn','Liquefaction zone','Like most of Foster City, the home sits on bay fill in a mapped liquefaction zone. The 2021 remodel added foundation upgrades. Ask for the engineer report.','foundation'],['ok','Roof from 2021','No issues found in the inspection.','roof'],['ok','HVAC replaced in 2021','Heat pump, under warranty.','hvac']],
+      history:[['Nov 24, 2026','Listed for sale',2350000],['Jul 9, 2012','Sold',1150000]],
+      commute:'About 35 min to downtown San Francisco and 25 min to Palo Alto by car. Caltrain from Hillsdale station (3 mi).',
+      nearby:'Lagoon trail at the door, Leo J. Ryan Park 0.8 mi, grocery 0.9 mi, San Mateo Bridge 1.5 mi.',
+      noise:'Very quiet. Some wind off the bay in the afternoon.',
+      utilities:'Average utilities about $320/month.',
+      internet:'Xfinity and AT&T Fiber are available.'
     }
   ];
   var BY_ID = {}; LISTINGS.forEach(function(l){ BY_ID[l.id] = l; });
@@ -951,80 +954,80 @@
   // Content blog. type: home (home review), area (neighborhood review), market (market analysis)
   // body blocks: ['h', text], ['p', text], ['q', quote], ['cmp', [listing ids]] (comparison table from listing data)
   var ARTICLES = [
-    { slug:'crestview-neighborhood-review', type:'area', region:'north', hood:'Crestview', author:'dana', date:'Dec 7, 2026', read:6,
+    { slug:'rockridge-neighborhood-review', type:'area', region:'eastbay', hood:'Rockridge', author:'dana', date:'Dec 7, 2026', read:6,
       cover:'uploads/property-148-maple-main.jpg',
-      title:'Living in Crestview: an honest neighborhood review',
-      dek:'Tree-lined streets, a rail station and some of the best coffee in North Austin. Here is what it is really like, and what to watch out for.',
-      scores:[['Commute',8,'MetroRail to downtown in 18 min'],['Walkability',8,'Brentwood cafes and shops within 10 min'],['Schools',8,'Elementary rated 8/10 by the district'],['Parks and outdoors',7,'Small parks, no big green space'],['Quiet',6,'Rail horn a few times an hour'],['Value',7,'Around $360/sqft for newer builds']],
-      pros:['Walk or bike to cafes, a brewery and the farmers market','MetroRail Red Line to downtown with no traffic','Mix of 1950s ranch homes and new builds'],
-      cons:['New builds sell fast and rarely below asking','You will hear the train during the day','Small lots, big yards are rare'],
-      body:[['h','Who it suits'],['p','Crestview works best for buyers who want a real neighborhood feel without being in the middle of downtown. Most streets are quiet and shaded, and almost everything you need day to day is a short walk or bike ride away.'],
-            ['h','Getting around'],['p','The Crestview MetroRail station gets you downtown in about 18 minutes, and MoPac and Lamar are both close. Driving to downtown takes about 15 minutes outside rush hour.'],
-            ['q','Buyers fall for Crestview on a Saturday morning walk to Brentwood. Come on a weekday too, so you hear the train and see the traffic on Anderson Lane.'],
-            ['h','What homes cost'],['p','Original 1950s homes on smaller lots still come up, but most listings now are remodels or new builds. Newer homes like 148 Maple Avenue list around $360 per square foot. Expect competition for anything move-in ready.']],
+      title:'Living in Rockridge: an honest neighborhood review',
+      dek:'Tree-lined streets, a BART station and some of the best food in Oakland. Here is what it is really like, and what to watch out for.',
+      scores:[['Commute',9,'BART to downtown San Francisco in about 20 min'],['Walkability',9,'College Avenue shops within 10 min'],['Schools',8,'Elementary rated 9/10'],['Parks and outdoors',7,'Small parks, regional parks a short drive away'],['Quiet',6,'Highway 24 and BART nearby'],['Value',6,'About $720/sqft for newer homes']],
+      pros:['Walk to College Avenue cafes, the market hall and the farmers market','BART to San Francisco with no bridge traffic','Mix of 1920s craftsman homes and newer builds'],
+      cons:['Homes often sell over asking with multiple offers','Freeway and BART noise near Highway 24','Small lots, big yards are rare'],
+      body:[['h','Who it suits'],['p','Rockridge works best for buyers who want a real neighborhood feel and an easy commute into San Francisco without city prices. Most streets are quiet and shaded, and almost everything you need day to day is a short walk away.'],
+            ['h','Getting around'],['p','Rockridge BART gets you to downtown San Francisco in about 20 minutes. Highways 24 and 13 are close, and the drive over the Bay Bridge ranges from 25 minutes to an hour.'],
+            ['q','Buyers fall for Rockridge on a Saturday walk down College Avenue. Come on a weekday evening too, so you hear the freeway and see how parking works.'],
+            ['h','What homes cost'],['p','Classic 1920s craftsman homes still come up, but they often need foundation and sewer work. Newer homes like 148 Maple Avenue list around $720 per square foot and often draw several offers.']],
       listings:['148-maple'] },
-    { slug:'review-123-main-street', type:'home', region:'central', hood:'Tarrytown', author:'alex', date:'Dec 4, 2026', read:5,
+    { slug:'review-123-main-street', type:'home', region:'sf', hood:'Noe Valley', author:'alex', date:'Dec 4, 2026', read:5,
       cover:'uploads/property-123-main-living.jpg',
-      title:'123 Main Street review: a renovated Tarrytown home with a big backyard',
-      dek:'We walked through every room, read the inspection and checked the numbers. The good, the trade-offs and who it suits.',
-      scores:[['Layout',9,'Open plan, primary suite on the main floor'],['Condition',8,'Renovated 2022, foundation repaired with warranty'],['Outdoor space',9,'Fenced yard with deck and live oak'],['Location',9,'Casis Elementary 0.4 mi, downtown 10 min'],['Value',7,'$365/sqft, in line with Tarrytown']],
-      pros:['Primary suite on the main floor','Real home office with built-ins','No HOA, fenced yard, EV charger'],
-      cons:['Property tax is high at about $15,800 a year','Past foundation repair (warranty transfers)','Kitchen opens to the living room, so it is not quiet when cooking'],
-      body:[['h','First impressions'],['p','The 2022 renovation is well done: 10 ft ceilings, wide-plank floors and a kitchen that opens to the backyard. It feels bigger than its 2,450 square feet.'],
-            ['h','What the inspection says'],['p','The roof (2019) and HVAC (2021) are recent. The one item to understand is the 2020 foundation repair at the northeast corner: six piers with a lifetime transferable warranty. Ask for the engineer letter before you make an offer.'],
-            ['h','Is it worth $895,000?'],['p','At about $365 per square foot it sits in the normal range for renovated Tarrytown homes. You pay for the location and the school more than for the finishes.']],
+      title:'123 Main Street review: a renovated Noe Valley Edwardian with a real backyard',
+      dek:'We walked through every room, read the disclosures and checked the numbers. The good, the trade-offs and who it suits.',
+      scores:[['Layout',9,'Open kitchen and family room to the yard'],['Condition',8,'Renovated 2022, seismic retrofit done'],['Outdoor space',8,'Terraced, fenced yard with a deck'],['Location',9,'24th Street shops two blocks away'],['Value',7,'$896/sqft, in line with Noe Valley']],
+      pros:['Seismic retrofit already done','Real home office with built-ins','No HOA, fenced yard, EV charger'],
+      cons:['The sewer lateral needs replacing, about $9,000','Property tax resets to about $26,000 a year at this price','San Francisco public schools use a citywide lottery, so the nearby school is not guaranteed'],
+      body:[['h','First impressions'],['p','The 2022 renovation keeps the Edwardian details at the front and opens up the back: a kitchen and family room that step out to the yard. It feels bigger than its 2,450 square feet.'],
+            ['h','What the disclosures say'],['p','The roof (2019) and seismic retrofit (2019) are done, which saves you a common Bay Area expense. The one item to plan for is the original clay sewer lateral: the scope found roots at two joints. Ask for a credit or a quote before you make an offer.'],
+            ['h','Is it worth $2,195,000?'],['p','At about $896 per square foot it sits in the normal range for renovated Noe Valley homes. Homes here are often listed a little low to draw offers, so check recent sales and the offer date before you decide what to bid.']],
       listings:['123-main'] },
-    { slug:'hyde-park-neighborhood-review', type:'area', region:'central', hood:'Hyde Park', author:'priya', date:'Dec 2, 2026', read:5,
+    { slug:'inner-sunset-neighborhood-review', type:'area', region:'sf', hood:'Inner Sunset', author:'priya', date:'Dec 2, 2026', read:5,
       cover:'uploads/hero-seller-signqr-v3.jpg',
-      title:'Hyde Park review: historic streets, front porches and walkable everything',
-      dek:'One of Austin\'s oldest neighborhoods, a short bike ride from UT. Great for walkers, less great on game days.',
-      scores:[['Commute',9,'Downtown in about 8 min by car'],['Walkability',9,'Cafes, grocery and parks within a few blocks'],['Schools',9,'Lee Elementary rated 9/10'],['Parks and outdoors',8,'Shipe Park and its pool'],['Quiet',6,'Busier near campus on game days'],['Value',6,'Small lots at premium prices']],
-      pros:['Walk to Duval Street cafes, grocery and parks','Historic homes and newer infill side by side','Short bike ride to UT and downtown'],
-      cons:['Few garages, lots of street parking','Game days bring traffic and noise','Historic district rules limit exterior changes on some streets'],
-      body:[['h','The feel'],['p','Hyde Park is about front porches and sidewalks. Neighbors know each other, and the Duval Street strip has coffee, a grocery and a classic diner.'],
-            ['h','Homes'],['p','Expect 1920s bungalows next to modern infill. Newer homes like 2210 Pecan Street give you modern systems in the same walkable spot, usually without a garage.'],
-            ['q','If you want a yard and two-car garage, Hyde Park will frustrate you. If you want to walk to dinner, it is hard to beat.']],
+      title:'Inner Sunset review: Golden Gate Park, fog and walkable everything',
+      dek:'One of San Francisco\'s most walkable corners, next to the park and UCSF. Great for walkers, less great if you want sun.',
+      scores:[['Commute',7,'Downtown in about 35 min on the N Judah'],['Walkability',9,'Cafes, grocery and the park within a few blocks'],['Schools',8,'Elementary rated 8/10'],['Parks and outdoors',10,'Golden Gate Park next door'],['Quiet',6,'Streetcar and busy Irving Street'],['Value',6,'Small lots at premium prices']],
+      pros:['Walk to Irving Street cafes, grocery and Golden Gate Park','Older homes and newer infill side by side','The N Judah runs straight downtown'],
+      cons:['Few garages, lots of street parking','Summer fog: cooler and grayer than the east side','Many older homes still need seismic work'],
+      body:[['h','The feel'],['p','The Inner Sunset is about the park and the streetcar. Neighbors know each other, and Irving Street and 9th Avenue have coffee, a grocery and dozens of small restaurants.'],
+            ['h','Homes'],['p','Expect 1920s and 1930s row homes next to modern infill. Newer homes like 2210 Pecan Street give you modern systems in the same walkable spot, usually without a garage.'],
+            ['q','If you want sun and a two-car garage, the Inner Sunset will frustrate you. If you want to walk to dinner and the park, it is hard to beat.']],
       listings:['2210-pecan'] },
-    { slug:'north-austin-vs-round-rock', type:'market', region:'roundrock', hood:'Round Rock', author:'dana', date:'Nov 30, 2026', read:7,
+    { slug:'east-bay-vs-south-bay', type:'market', region:'southbay', hood:'East Bay and South Bay', author:'dana', date:'Nov 30, 2026', read:7,
       cover:'uploads/home-hero-agent.jpg',
-      title:'North Austin or Round Rock? What your budget buys in each',
+      title:'East Bay or South Bay? What your budget buys in each',
       dek:'We compared homes for sale on ReallyWise right now: price per square foot, space, HOA and commute. The trade-off is real.',
-      pros:['Round Rock gives you much more space for the money','North Austin keeps you close to the city and rail','Both have well-rated schools'],
-      cons:['Round Rock commutes to downtown are 30 min or more','North Austin newer builds cost about twice as much per sqft','HOAs are more common further north'],
-      body:[['h','The short answer'],['p','If space matters most, Round Rock wins clearly. If your commute or walkability matters most, North Austin is worth the higher price per square foot.'],
+      pros:['The suburbs give you much more space per dollar','Rockridge keeps you close to San Francisco and BART','Many districts in both have highly rated schools'],
+      cons:['South Bay commutes to San Francisco take an hour or more','Rockridge newer builds cost about 25% more per sqft than Evergreen','HOAs are more common in newer suburban tracts'],
+      body:[['h','The short answer'],['p','If space matters most, the suburbs win: Walnut Creek in the East Bay and Evergreen in San Jose both give you big lots and garages. If your commute to San Francisco or walkability matters most, Rockridge is worth the higher price per square foot.'],
             ['h','Homes for sale right now'],['cmp',['148-maple','27-willow','42-oak']],
-            ['p','The gap is mostly land and distance. 42 Oak Lane gives you 5 bedrooms and a 3-car garage for less than a 3-bedroom in Crestview, but adds about 15 minutes each way to downtown.'],
-            ['h','How to decide'],['p','Do the commute at rush hour before you choose. Then ask each home\'s AI about monthly costs: lower prices in Round Rock come with HOA fees, and tax rates differ by district.']],
+            ['p','The gap is mostly land and distance. 42 Oak Lane gives you 5 bedrooms and a 3-car garage, but you will drive to almost everything. 148 Maple Avenue is smaller, and you can walk to BART.'],
+            ['h','How to decide'],['p','Do the commute at rush hour before you choose. Then ask each home\'s AI about monthly costs: tax rates, HOA fees and insurance differ by city, and fire zones can raise insurance in the hills.']],
       listings:['148-maple','27-willow','42-oak'] },
-    { slug:'review-148-maple-avenue', type:'home', region:'north', hood:'Crestview', author:'alex', date:'Nov 28, 2026', read:4,
+    { slug:'review-148-maple-avenue', type:'home', region:'eastbay', hood:'Rockridge', author:'alex', date:'Nov 28, 2026', read:4,
       cover:'uploads/property-148-maple-kitchen.jpg',
-      title:'148 Maple Avenue review: a 2021 farmhouse, and the solar lease to know about',
+      title:'148 Maple Avenue review: a 2021 Rockridge farmhouse, and the solar lease to know about',
       dek:'Modern, low maintenance and walkable. Here is what the listing photos do not tell you.',
-      scores:[['Layout',8,'Vaulted living room, office with a door'],['Condition',9,'Built 2021, warranty through 2031'],['Outdoor space',6,'Turf yard, covered patio'],['Location',8,'Walk to Brentwood and the rail'],['Value',8,'Price cut to $749,000']],
-      pros:['Structural warranty through 2031','Office with a door for remote work','Price already reduced by $26,000'],
-      cons:['Leased solar panels, $95 a month you must take over','1-car garage','Small yard'],
-      body:[['h','The solar lease'],['p','The panels are leased, not owned. The lease is $95 a month through 2036 and transfers to the buyer. Your electric bill drops to about $48 a month, so the math roughly works, but your lender will count the lease as a monthly debt.'],
+      scores:[['Layout',8,'Vaulted living room, office with a door'],['Condition',9,'Built 2021, warranty through 2031'],['Outdoor space',6,'Turf yard, covered patio'],['Location',9,'Walk to College Avenue and BART'],['Value',8,'Price cut to $1,495,000']],
+      pros:['Structural warranty through 2031','Office with a door for remote work','Price already reduced by $54,000'],
+      cons:['Leased solar panels, $110 a month you must take over','1-car garage','Small yard'],
+      body:[['h','The solar lease'],['p','The panels are leased, not owned. The lease is $110 a month through 2036 and transfers to the buyer. Your PG&E bill drops to about $60 a month, so the math roughly works, but your lender will count the lease as a monthly debt.'],
             ['h','Living there'],['p','The kitchen and living room are the highlight: bright, open and easy to live in. Upstairs bedrooms are a good size, and the office has a real door.']],
       listings:['148-maple'] },
-    { slug:'round-rock-forest-creek-review', type:'area', region:'roundrock', hood:'Forest Creek', author:'dana', date:'Nov 25, 2026', read:5,
+    { slug:'evergreen-san-jose-review', type:'area', region:'southbay', hood:'Evergreen', author:'dana', date:'Nov 25, 2026', read:5,
       cover:'uploads/property-oaklane-42.jpg',
-      title:'Forest Creek, Round Rock: big homes, golf course views and a longer drive',
+      title:'Evergreen, San Jose: big homes, hill views and a longer drive',
       dek:'Space for the money and quiet streets. The trade-off is the commute.',
-      scores:[['Commute',5,'About 30 min to downtown'],['Walkability',4,'You will drive for most errands'],['Schools',8,'Elementary rated 8/10'],['Parks and outdoors',8,'Golf course and trails'],['Quiet',9,'Little through traffic'],['Value',9,'About $176/sqft']],
-      pros:['Large homes and lots for the price','Quiet streets with little through traffic','Golf course and trails close by'],
-      cons:['Long commute to downtown Austin','Car needed for almost everything','Many homes from the 2000s need system updates'],
-      body:[['h','What you get'],['p','Forest Creek is mostly 2000s two-story homes with 3-car garages and big yards. For the price of a small Austin bungalow you can get 3,000+ square feet.'],
+      scores:[['Commute',5,'About 30 min to tech campuses, over an hour to San Francisco'],['Walkability',4,'You will drive for most errands'],['Schools',9,'Elementary rated 9/10'],['Parks and outdoors',8,'Foothill trails and parks'],['Quiet',9,'Little through traffic'],['Value',8,'About $570/sqft']],
+      pros:['Large homes and lots for the price','Quiet streets with little through traffic','Highly rated schools and foothill trails'],
+      cons:['Long commute to San Francisco','Car needed for almost everything','Many homes from the 1990s and 2000s need system updates'],
+      body:[['h','What you get'],['p','Evergreen is mostly 1990s and 2000s two-story homes with 3-car garages and hill views. For the price of a small San Francisco home you can get 3,000+ square feet.'],
             ['h','What to check'],['p','Many homes here are on original water heaters and HVAC. 42 Oak Lane, for example, has a 2010 water heater and a 2012 HVAC unit, so budget for updates.']],
       listings:['42-oak'] },
-    { slug:'lakeway-neighborhood-review', type:'area', region:'lakeway', hood:'Lakeway', author:'marcus', date:'Nov 20, 2026', read:5,
+    { slug:'foster-city-neighborhood-review', type:'area', region:'peninsula', hood:'Foster City', author:'marcus', date:'Nov 20, 2026', read:5,
       cover:'uploads/property-lakeview-88.jpg',
-      title:'Lakeway review: lake life, hill country views and what flood zones mean',
-      dek:'Docks, sunsets and space. Plus the flood map questions every lake buyer should ask.',
-      scores:[['Commute',4,'About 35 min to downtown'],['Walkability',3,'Car needed'],['Schools',9,'Lake Travis schools rated 9/10'],['Parks and outdoors',10,'Lake, marina and trails'],['Quiet',8,'Some boat noise on summer weekends'],['Value',6,'Premium for lake views']],
-      pros:['Lake Travis access and views','Highly rated schools','Quiet, low-density streets'],
-      cons:['Long drive to downtown','Parts of lakefront lots sit in FEMA flood zones','Fiber internet is limited'],
-      body:[['h','Lake life'],['p','Lakeway is built around Lake Travis: marinas, shared docks and hill country views. Most buyers come for weekends on the water.'],
-            ['h','Flood zones, explained'],['p','On many lakefront lots, the edge near the water is in FEMA zone AE while the house pad is not. That usually makes flood insurance optional rather than required, but ask for the elevation certificate and an insurance quote before you offer.']],
+      title:'Foster City review: lagoon life, a central commute and what flood zones mean',
+      dek:'Docks, paddleboards and an easy drive to both San Francisco and Silicon Valley. Plus the flood and fill questions every buyer should ask.',
+      scores:[['Commute',8,'Midway between San Francisco and Palo Alto'],['Walkability',5,'Lagoon trails, but a car for errands'],['Schools',9,'Elementary rated 9/10'],['Parks and outdoors',9,'Lagoons, bay trail and parks'],['Quiet',8,'Some afternoon wind'],['Value',6,'Premium for waterfront']],
+      pros:['Lagoon access and the bay trail at the door','Highly rated schools','Central for both San Francisco and Silicon Valley commutes'],
+      cons:['Built on bay fill, so check the flood and liquefaction maps','Waterfront lots can need flood insurance','Few shops within walking distance'],
+      body:[['h','Lagoon life'],['p','Foster City is built around a network of lagoons: private docks, kayaks and paddleboards, with the bay trail along the edge of town. Many buyers come for weekends on the water and a commute that works in both directions.'],
+            ['h','Flood zones and fill, explained'],['p','On many waterfront lots, the edge near the lagoon is in FEMA zone AE while the house is not. The lender decides whether flood insurance is required, so ask for the elevation certificate and an insurance quote before you offer. The natural hazard report also shows the liquefaction zone.']],
       listings:['88-lakeview'] }
   ];
   var TYPE_LABEL = { home:'Home review', area:'Neighborhood review', market:'Market analysis', guide:'Buyer guide' };
@@ -1045,85 +1048,85 @@
 
   // stage and audience for the reviews above
   var REVIEW_META = {
-    'crestview-neighborhood-review':['area',['all']], 'review-123-main-street':['analyze',['all']], 'hyde-park-neighborhood-review':['area',['all']],
-    'north-austin-vs-round-rock':['area',['first','move','invest']], 'review-148-maple-avenue':['analyze',['all']],
-    'round-rock-forest-creek-review':['area',['all']], 'lakeway-neighborhood-review':['area',['move','down','relo']]
+    'rockridge-neighborhood-review':['area',['all']], 'review-123-main-street':['analyze',['all']], 'inner-sunset-neighborhood-review':['area',['all']],
+    'east-bay-vs-south-bay':['area',['first','move','invest']], 'review-148-maple-avenue':['analyze',['all']],
+    'evergreen-san-jose-review':['area',['all']], 'foster-city-neighborhood-review':['area',['move','down','relo']]
   };
   ARTICLES.forEach(function(a){ var m = REVIEW_META[a.slug]; if (m){ a.stage = m[0]; a.goals = m[1]; } });
 
   // How-to guides. Blocks: h, p, q, steps [[title, text]], tip, you (personal numbers for this step)
   ARTICLES = ARTICLES.concat([
-    { slug:'first-home-austin', type:'guide', stage:'goal', goals:['first'], region:'all', hood:'Austin area', author:'alex', date:'Dec 8, 2026', read:6, cover:'uploads/journey-discovery.jpg',
-      title:'Buying your first home in Austin: what to decide before you look',
+    { slug:'first-home-bay-area', type:'guide', stage:'goal', goals:['first'], region:'all', hood:'Bay Area', author:'alex', date:'Dec 8, 2026', read:6, cover:'uploads/journey-discovery.jpg',
+      title:'Buying your first home in the Bay Area: what to decide before you look',
       dek:'Five decisions that save first-time buyers months of searching and thousands of dollars.',
-      pros:['You can buy without a buyer\'s agent in Texas','Many lenders offer 3 to 5% down loans','You choose your own pace'],
-      cons:['Property tax is high in Texas, budget for it','Good homes sell fast, so be ready before you tour','You handle the paperwork yourself'],
+      pros:['You can buy without a buyer\'s agent in California','Many lenders offer 3 to 10% down loans, and CalHFA programs help with the down payment','You choose your own pace'],
+      cons:['Bay Area prices often mean a jumbo loan, which needs more down','Good homes draw multiple offers, so be ready before you tour','You handle the paperwork yourself'],
       body:[['you','goal'],['h','The five decisions'],
-        ['steps',[['Your real monthly limit','Not the bank\'s maximum. Include property tax (about 2% of the price a year in the Austin area), insurance and HOA.'],['Your must-haves vs nice-to-haves','Write down 3 must-haves. Everything else is a trade-off.'],['Your commute','Drive it at rush hour before you fall for an area.'],['How long you will stay','Under 5 years, buying costs often outweigh the gains.'],['Who helps you','Lender, title company, inspector. You can do the rest with this guide.']]],
-        ['tip','<b>Tip:</b> get pre-approved before you tour. Sellers in Austin expect a pre-approval letter with every offer.']] },
-    { slug:'move-up-or-downsize', type:'guide', stage:'goal', goals:['move','down'], region:'all', hood:'Austin area', author:'dana', date:'Dec 6, 2026', read:5, cover:'uploads/journey-showing.jpg',
+        ['steps',[['Your real monthly limit','Not the bank\'s maximum. Include property tax (about 1.1 to 1.4% of the price a year), insurance and HOA.'],['Your must-haves vs nice-to-haves','Write down 3 must-haves. Everything else is a trade-off.'],['Your commute','Drive or ride it at rush hour before you fall for an area. Bridges change everything.'],['How long you will stay','Under 5 years, buying costs often outweigh the gains.'],['Who helps you','Lender, escrow company, inspector. You can do the rest with this guide.']]],
+        ['tip','<b>Tip:</b> get pre-approved before you tour. Bay Area sellers expect a pre-approval letter with every offer, often by a set offer date.']] },
+    { slug:'move-up-or-downsize', type:'guide', stage:'goal', goals:['move','down'], region:'all', hood:'Bay Area', author:'dana', date:'Dec 6, 2026', read:5, cover:'uploads/journey-showing.jpg',
       title:'Moving up or downsizing: buy first or sell first?',
       dek:'How to time two deals at once without paying for two homes.',
-      pros:['Your equity can cover a big down payment','You know what you like and dislike','You can negotiate a leaseback'],
-      cons:['Two closings at once is stressful','Contingent offers are weaker in a hot market','Moving costs add up'],
-      body:[['you','goal'],['h','Three ways to time it'],['steps',[['Sell first, rent short-term','Safest for money, more moving.'],['Buy first with a bridge loan or HELOC','Smoothest move, costs more.'],['Offer with a sale contingency','Texas contracts have an addendum for this, but sellers often prefer offers without it.']]],
-        ['tip','<b>Tip:</b> ask the seller of the home you buy for a short leaseback, or ask your buyer for one, to line up the two moves.']] },
-    { slug:'investment-property-basics', type:'guide', stage:'goal', goals:['invest'], region:'all', hood:'Austin area', author:'marcus', date:'Dec 1, 2026', read:6, cover:'uploads/property-123-main-backyard.jpg',
-      title:'Buying a rental in the Austin area: the numbers that matter',
-      dek:'Rent, tax without the homestead exemption, HOA rules and vacancy. Run these before you buy.',
-      pros:['Steady rental demand around job centers','No state income tax in Texas','Newer homes mean fewer repairs'],
-      cons:['No homestead exemption on a rental, so higher tax','Some HOAs limit or ban rentals','Investment loans need more down'],
-      body:[['you','goal'],['h','Run these four numbers'],['steps',[['Rent','Compare 3 similar rentals nearby.'],['Full yearly cost','Tax, insurance, HOA, repairs (1% of price) and 5 to 8% vacancy.'],['Cash flow','Rent minus all costs and the mortgage.'],['Rules','Check the HOA rules and city short-term rental rules before you offer.']]],
+      pros:['Your equity can cover a big down payment','Over 55? Prop 19 can let you take your low property tax base to your new home','You can negotiate a rent-back'],
+      cons:['Two escrows at once is stressful','Contingent offers are weaker in a hot market','Moving costs add up'],
+      body:[['you','goal'],['h','Three ways to time it'],['steps',[['Sell first, rent short-term','Safest for money, more moving.'],['Buy first with a bridge loan or HELOC','Smoothest move, costs more.'],['Offer with a sale contingency','The California purchase agreement allows it, but sellers often prefer offers without it.']]],
+        ['tip','<b>Tip:</b> ask the seller of the home you buy for a short rent-back, or ask your buyer for one, to line up the two moves.']] },
+    { slug:'investment-property-basics', type:'guide', stage:'goal', goals:['invest'], region:'all', hood:'Bay Area', author:'marcus', date:'Dec 1, 2026', read:6, cover:'uploads/property-123-main-backyard.jpg',
+      title:'Buying a rental in the Bay Area: the numbers that matter',
+      dek:'Rent, full property tax, rent control and HOA rules. Run these before you buy.',
+      pros:['Steady rental demand near job centers and universities','Long-term appreciation has been strong','Newer homes mean fewer repairs'],
+      cons:['Rent control and just-cause eviction rules in several cities','Some HOAs limit or ban rentals','Cash flow is thin at Bay Area prices'],
+      body:[['you','goal'],['h','Run these four numbers'],['steps',[['Rent','Compare 3 similar rentals nearby.'],['Full yearly cost','Tax (about 1.2% of the price), insurance, HOA, repairs (1% of price) and 5% vacancy.'],['Cash flow','Rent minus all costs and the mortgage.'],['Rules','Check local rent control, just-cause eviction and short-term rental rules before you offer.']]],
         ['tip','<b>Tip:</b> ask each home\'s AI "what are the HOA rules on renting?" before you book a tour.']] },
-    { slug:'how-much-house-can-i-afford', type:'guide', stage:'budget', goals:['first','move','relo','down'], region:'all', hood:'Austin area', author:'alex', date:'Dec 5, 2026', read:5, cover:'uploads/property-148-maple-living.jpg',
-      title:'How much house can you afford in Austin? The honest math',
+    { slug:'how-much-house-can-i-afford', type:'guide', stage:'budget', goals:['first','move','relo','down'], region:'all', hood:'Bay Area', author:'alex', date:'Dec 5, 2026', read:5, cover:'uploads/property-148-maple-living.jpg',
+      title:'How much house can you afford in the Bay Area? The honest math',
       dek:'Lenders approve more than most people should spend. Here is how to set your own limit.',
       pros:['A clear budget makes offers faster','Lower payments leave room for repairs','Pre-approval shows sellers you are serious'],
-      cons:['Texas property tax adds a lot to the monthly cost','Rates change your budget week to week','Closing costs are cash on top of the down payment'],
+      cons:['Loans above the conforming limit (about $1.25M) are jumbo loans, often with 10 to 20% down','Rates change your budget week to week','Closing costs are cash on top of the down payment'],
       body:[['you','budget'],['h','The rule of thumb'],['p','Keep the full monthly cost (loan, tax, insurance, HOA) under about 28 to 30% of your gross monthly income, and all debts under about 36 to 43%. Lenders may go higher. You do not have to.'],
-        ['h','Cash you need'],['steps',[['Down payment','3 to 5% on many conventional loans, 3.5% on FHA, 20% to skip mortgage insurance.'],['Closing costs','About 2 to 3% of the price for buyers.'],['Earnest money and option fee','Usually about 1% earnest money plus a small option fee, paid in the first days after your offer is accepted.'],['A cushion','Keep a few months of payments for surprises.']]]] },
-    { slug:'closing-costs-texas', type:'guide', stage:'budget', goals:['all'], region:'all', hood:'Texas', author:'priya', date:'Nov 29, 2026', read:4, cover:'uploads/trust-listing-agent.jpg',
-      title:'Closing costs in Texas: what buyers pay and what you can negotiate',
-      dek:'Title, lender fees, prepaid tax and insurance. A line-by-line guide.',
-      pros:['Title insurance rates are set by the state in Texas','Sellers can pay part of your costs','Cash buyers skip lender fees'],
-      cons:['Prepaid tax and insurance surprise many buyers','Lender fees vary a lot, compare at least 3','Survey costs extra if the seller has none'],
-      body:[['you','budget'],['h','What buyers usually pay'],['steps',[['Lender fees','Origination, appraisal, credit report. Compare loan estimates.'],['Title and escrow','Escrow fee and the lender\'s title policy. In many Texas deals the seller pays the owner\'s title policy, it is set in the contract.'],['Prepaids','Insurance for a year and some months of property tax into escrow.'],['Survey','You can often use the seller\'s survey with a T-47 affidavit if nothing changed.']]],
+        ['h','Cash you need'],['steps',[['Down payment','3 to 5% on many conforming loans, often 10 to 20% on jumbo loans, 20% to skip mortgage insurance.'],['Closing costs','About 1 to 2% of the price for buyers.'],['Initial deposit','About 3% of the price, wired to escrow within 3 business days of acceptance. It counts toward your down payment.'],['A cushion','Keep a few months of payments for surprises, and the supplemental tax bill.']]]] },
+    { slug:'closing-costs-bay-area', type:'guide', stage:'budget', goals:['all'], region:'all', hood:'California', author:'priya', date:'Nov 29, 2026', read:4, cover:'uploads/trust-listing-agent.jpg',
+      title:'Closing costs in the Bay Area: what buyers pay and what you can negotiate',
+      dek:'Escrow, title, lender fees, prepaid tax and transfer tax. A line-by-line guide.',
+      pros:['Transfer taxes are usually a seller cost','Sellers can credit part of your costs','Cash buyers skip lender fees'],
+      cons:['Prepaid tax and insurance surprise many buyers','Lender fees vary a lot, compare at least 3','A supplemental tax bill arrives a few months after closing'],
+      body:[['you','budget'],['h','What buyers usually pay'],['steps',[['Lender fees','Origination, appraisal, credit report. Compare loan estimates.'],['Escrow and title','Escrow fee and title policies. Who pays what follows county custom and is set in the contract.'],['Prepaids','Insurance for a year and some months of property tax into an impound account.'],['Transfer tax','County and city transfer taxes are usually paid by the seller, though some cities often split them. Check your contract.']]],
         ['tip','<b>Tip:</b> you can ask the seller for a credit toward closing costs in your offer, especially on homes with price cuts.']] },
-    { slug:'texas-non-disclosure-pricing', type:'guide', stage:'analyze', goals:['all'], region:'all', hood:'Texas', author:'dana', date:'Dec 3, 2026', read:6, cover:'uploads/journey-offer.jpg',
-      title:'Texas does not publish sale prices. How to price a home anyway',
-      dek:'Texas is a non-disclosure state, so you cannot look up what the neighbors paid. Here is how buyers on their own work out a fair price.',
-      pros:['Price per sq ft of active and pending homes is public','Price cuts and days on market tell you a lot','The appraisal protects financed buyers'],
-      cons:['Recent sold prices are not public records','Online estimates are often off','Cash buyers have no appraisal check'],
-      body:[['you','analyze'],['h','Four signals you can use'],['steps',[['Price per sq ft','Compare homes of similar age and size in the same area. ReallyWise shows it on every listing.'],['Days on market and price cuts','Over 3 weeks or a cut means room to negotiate.'],['Appraisal district value','The county\'s market value is public. It is not the sale price, but a useful check.'],['Ask the listing agent','Ask for recent comparable sales. Many will share them.']]],
+    { slug:'pricing-bay-area-homes', type:'guide', stage:'analyze', goals:['all'], region:'all', hood:'California', author:'dana', date:'Dec 3, 2026', read:6, cover:'uploads/journey-offer.jpg',
+      title:'List price is not the price: how to judge value in the Bay Area',
+      dek:'California sale prices are public, but many Bay Area homes are listed low to draw multiple offers. Here is how buyers on their own work out a fair price.',
+      pros:['Recent sale prices are public records in California','Price per sq ft of active and sold homes is easy to compare','The appraisal protects financed buyers'],
+      cons:['Some homes are listed below their likely sale price','Online estimates are often off','Cash buyers have no appraisal check'],
+      body:[['you','analyze'],['h','Four signals you can use'],['steps',[['Price per sq ft','Compare homes of similar age and size in the same area. ReallyWise shows it on every listing.'],['Recent sales','Look at sales in the last 3 to 6 months within half a mile. How far over or under the list price did they sell?'],['Days on market and price cuts','Over 3 weeks or a cut means room to negotiate, often below list.'],['The offer date','If the seller set an offer date, ask the listing agent how many disclosure packages went out.']]],
         ['tip','<b>Tip:</b> ask any home\'s AI "is it priced fairly?" to get its price per sq ft, history and days on market in one answer.']] },
-    { slug:'read-disclosure-and-inspection', type:'guide', stage:'analyze', goals:['all'], region:'all', hood:'Texas', author:'priya', date:'Nov 27, 2026', read:5, cover:'uploads/property-123-main-kitchen.jpg',
-      title:'How to read a seller\'s disclosure and an inspection report',
-      dek:'What is normal, what is expensive and what should make you walk away.',
-      pros:['Most Texas resales come with a seller\'s disclosure notice','Inspectors follow a state standard report form','The option period gives you time to decide'],
-      cons:['Disclosures are only what the seller knows','Foundation and drainage issues are common in Austin clay soil','Big repairs can take weeks to quote'],
-      body:[['you','analyze'],['h','Sort every item into three groups'],['steps',[['Normal wear','Caulk, small leaks, worn fixtures. Ignore in negotiation.'],['Budget items','Roof, HVAC or water heater near end of life. Ask for a credit.'],['Deal breakers','Active foundation movement, major water damage, unpermitted additions.']]],
-        ['tip','<b>Tip:</b> ReallyWise\'s AI has already read each home\'s disclosure. Ask it "any known issues?" before you pay for an inspection.']] },
-    { slug:'buy-without-agent-texas', type:'guide', stage:'offer', goals:['all'], self:true, region:'all', hood:'Texas', author:'alex', date:'Dec 8, 2026', read:8, cover:'uploads/home-hero.jpg',
-      title:'Buying a home in Texas without a buyer\'s agent: step by step',
-      dek:'You can write and negotiate your own offer. Here is exactly how, using the standard state contract.',
-      pros:['Texas uses standard contract forms from the real estate commission (TREC)','The listing agent and title company guide the timeline','You can ask the seller to reflect the saved commission in the price'],
-      cons:['You negotiate on your own','You must track every deadline yourself','Mistakes in the contract can cost your earnest money'],
-      body:[['you','offer'],['h','The offer, step by step'],['steps',[['Get your pre-approval or proof of funds','Sellers expect it with the offer.'],['Fill in the TREC One to Four Family Residential Contract (Resale)','Price, financing, title company, survey, option period and closing date.'],['Add the right addenda','Third party financing addendum if you have a loan, HOA addendum if there is an HOA, lead-based paint for homes built before 1978.'],['Send it to the listing agent','Ask when the seller will respond.'],['Deliver earnest money and option fee','To the title company within 3 business days of the effective date.']]],
-        ['tip','<b>Not legal advice.</b> For a complex deal, a Texas real estate attorney can review your contract for a flat fee.']] },
-    { slug:'option-period-earnest-money', type:'guide', stage:'offer', goals:['all'], region:'all', hood:'Texas', author:'priya', date:'Nov 26, 2026', read:4, cover:'uploads/property-148-maple-backyard.jpg',
-      title:'The option period and earnest money, explained',
-      dek:'The Texas option period lets you back out for any reason. Use it well.',
-      pros:['You can terminate for any reason during the option period','You keep your earnest money if you terminate on time','Repairs can be negotiated during it'],
-      cons:['The option fee is usually not refunded','Deadlines end at 5:00 PM local time','Missing a deadline can cost your earnest money'],
-      body:[['you','offer'],['h','How it works'],['p','You pay the seller a small option fee for an unrestricted right to end the contract for a set number of days. Earnest money goes to the title company and counts toward your closing costs.'],
-        ['steps',[['Pick the length','5 to 10 days is common. Shorter makes your offer stronger.'],['Book the inspection on day 1','Inspectors in Austin book up fast.'],['Negotiate repairs or a credit','Before the period ends.'],['Terminate in writing if needed','Use the TREC termination notice before the deadline.']]]] },
-    { slug:'closing-timeline', type:'guide', stage:'close', goals:['all'], region:'all', hood:'Texas', author:'dana', date:'Nov 24, 2026', read:5, cover:'uploads/journey-closing.jpg',
-      title:'From accepted offer to keys: the 30-day closing timeline',
-      dek:'Appraisal, title, survey, final walkthrough and the homestead exemption. What happens each week.',
-      pros:['The title company runs most of the process','Cash closings can take about 2 weeks','You can watch every step in writing'],
-      cons:['Appraisal gaps can delay a financed closing','Wire fraud targets buyers, always call to confirm','Forgetting the homestead exemption costs you every year'],
-      body:[['you','close'],['h','After closing'],['p','Apply for the homestead exemption with your county appraisal district once the home is your main residence. It lowers your school property tax and limits how fast your taxable value can rise.'],
-        ['tip','<b>Wire fraud:</b> never wire money based on an email alone. Call the title company at a number you found yourself.']] }
+    { slug:'read-disclosure-package', type:'guide', stage:'analyze', goals:['all'], region:'all', hood:'California', author:'priya', date:'Nov 27, 2026', read:5, cover:'uploads/property-123-main-kitchen.jpg',
+      title:'How to read a California disclosure package and inspection reports',
+      dek:'TDS, SPQ, the natural hazard report and the seller\'s inspections. What is normal, what is expensive and what should make you walk away.',
+      pros:['California sellers must give a Transfer Disclosure Statement and a natural hazard report','Many Bay Area sellers order inspections before listing','Your inspection contingency gives you time to decide'],
+      cons:['Disclosures are only what the seller knows','Foundation, sewer and drainage issues are common in older homes','Big repairs can take weeks to quote'],
+      body:[['you','analyze'],['h','Sort every item into three groups'],['steps',[['Normal wear','Caulk, small leaks, worn fixtures. Ignore in negotiation.'],['Budget items','Roof, HVAC, water heater or sewer lateral near end of life. Ask for a credit.'],['Deal breakers','Active foundation movement, major water damage, unpermitted additions.']]],
+        ['tip','<b>Tip:</b> ReallyWise\'s AI has already read each home\'s disclosures. Ask it "any known issues?" before you pay for an inspection.']] },
+    { slug:'buy-without-agent-california', type:'guide', stage:'offer', goals:['all'], self:true, region:'all', hood:'California', author:'alex', date:'Dec 8, 2026', read:8, cover:'uploads/home-hero.jpg',
+      title:'Buying a home in California without a buyer\'s agent: step by step',
+      dek:'You can write and negotiate your own offer. Here is exactly how, using the standard purchase agreement.',
+      pros:['Most offers use the standard C.A.R. Residential Purchase Agreement','The listing agent and the escrow officer guide the timeline','You can ask the seller to reflect the saved commission in the price'],
+      cons:['You negotiate on your own','You must track every contingency deadline yourself','Mistakes in the contract can cost your deposit'],
+      body:[['you','offer'],['h','The offer, step by step'],['steps',[['Get your pre-approval or proof of funds','Sellers expect it with the offer.'],['Fill in the California Residential Purchase Agreement (RPA)','Price, deposit, loan, contingency periods, escrow company and close date. Ask the listing agent for the form, or have an attorney prepare it.'],['Read the disclosure package first','Many Bay Area sellers share disclosures and inspections before the offer date.'],['Send it to the listing agent','Ask when the seller will respond and whether there is an offer date.'],['Wire your initial deposit','To escrow within 3 business days of acceptance.']]],
+        ['tip','<b>Not legal advice.</b> For a complex deal, a California real estate attorney can review your contract for a flat fee.']] },
+    { slug:'contingencies-and-deposit', type:'guide', stage:'offer', goals:['all'], region:'all', hood:'California', author:'priya', date:'Nov 26, 2026', read:4, cover:'uploads/property-148-maple-backyard.jpg',
+      title:'Contingencies and your deposit, explained',
+      dek:'Contingencies let you back out for specific reasons. Remove them too early and your deposit is at risk.',
+      pros:['You can cancel over inspection, appraisal or loan issues while contingencies are active','You get your deposit back if you cancel on time','Repairs or credits can be negotiated during the inspection period'],
+      cons:['Competitive offers often shorten or waive contingencies','Once removed, you cannot get them back','After removal, the seller may keep up to 3% as liquidated damages'],
+      body:[['you','offer'],['h','How it works'],['p','Your initial deposit, usually about 3%, goes to escrow and counts toward your down payment. Each contingency (inspection, appraisal, loan) has a deadline, 17 days by default for inspections. You remove each one in writing when you are satisfied.'],
+        ['steps',[['Pick the length','17 days is the default. Shorter makes your offer stronger.'],['Book the inspection on day 1','Or review the seller\'s inspections and add your own if needed.'],['Negotiate repairs or a credit','Before the inspection contingency ends.'],['Cancel in writing if needed','Use the cancellation form before the deadline, or remove the contingency to move forward.']]]] },
+    { slug:'closing-timeline', type:'guide', stage:'close', goals:['all'], region:'all', hood:'California', author:'dana', date:'Nov 24, 2026', read:5, cover:'uploads/journey-closing.jpg',
+      title:'From accepted offer to keys: the 30-day escrow timeline',
+      dek:'Inspections, appraisal, title, final walkthrough and the supplemental tax bill. What happens each week.',
+      pros:['The escrow company runs most of the process','Cash closings can take about 2 weeks','You can watch every step in writing'],
+      cons:['Appraisal gaps can delay a financed closing','Wire fraud targets buyers, always call to confirm','The supplemental tax bill surprises many new owners'],
+      body:[['you','close'],['h','After closing'],['p','The county reassesses the home at your purchase price, so a supplemental tax bill arrives a few months later for the difference. If the home is your main residence, file the homeowners\' exemption with your county assessor. It takes $7,000 off the assessed value.'],
+        ['tip','<b>Wire fraud:</b> never wire money based on an email alone. Call the escrow company at a number you found yourself.']] }
   ]);
   var ART_BY = {}; ARTICLES.forEach(function(a){ ART_BY[a.slug] = a; });
 
@@ -1144,7 +1147,7 @@
     new:     { label:'Newer build',       miss:'Older home', re:/\bnew\b|newer|modern|move-in|turnkey/,          ok:function(l){ return 'Built in ' + l.year; } },
     updated: { label:'Updated',           miss:'Not recently updated', re:/updated|renovated|remodel/,                     ok:function(l){ return l.renovated ? 'Renovated in ' + l.renovated : 'Built in ' + l.year + ', updated finishes'; } },
     pool:    { label:'Pool',              miss:'No pool', re:/pool|swim/,                                     ok:function(){ return 'Community pool'; } },
-    lake:    { label:'Water view',        miss:'No water view', re:/lake|water|view|dock|boat/,                     ok:function(){ return 'Lake Travis views and dock access'; } },
+    lake:    { label:'Water view',        miss:'No water view', re:/lake|lagoon|waterfront|water view|bay view|dock|boat/, ok:function(){ return 'Lagoon views and a private dock'; } },
     pet:     { label:'Pet friendly',      miss:'Check pet rules', re:/\bdogs?\b|\bpets?\b|\bcats?\b|puppy/,           ok:function(){ return 'Pet friendly, fenced yard'; } }
   };
 
@@ -1242,7 +1245,7 @@
       as.forEach(function(a){ areaHits.push(['area', a.id]); html += areaItem('area', a.id, a.name, a.note, a.x, a.y); });
       zs.slice(0, 7 - as.length).forEach(function(z){ areaHits.push(['zip', z[0]]); html += areaItem('zip', z[0], z[1], '', z[2], z[3], z[0]); });
       if (!areaHits.length){
-        html = '<div class="area-none">' + (digits && q.length === 5 ? 'ReallyWise is not in <b>' + esc(q) + '</b> yet.' : 'No match for <b>' + esc(q) + '</b>.') + ' We are live around Austin: try a ZIP code starting with 786 or 787, or a name like Crestview or Round Rock.</div>';
+        html = '<div class="area-none">' + (digits && q.length === 5 ? 'ReallyWise is not in <b>' + esc(q) + '</b> yet.' : 'No match for <b>' + esc(q) + '</b>.') + ' We are live around the Bay Area: try a ZIP code starting with 940, 941, 945, 946 or 951, or a name like Rockridge or San Jose.</div>';
       }
     }
     $('area-list').innerHTML = html;
@@ -1367,7 +1370,7 @@
   var guideStage = 0; // 0 = your plan overview, 1..6 = a step
   function regionOfArea(){ return state.area.region || state.area.id; }
   function stageOf(key){ for (var i = 0; i < STAGES.length; i++) if (STAGES[i].key === key) return STAGES[i]; return STAGES[0]; }
-  function budget(){ return state.crit.maxPrice || (profile.goal === 'down' ? 600000 : profile.goal === 'invest' ? 550000 : 750000); }
+  function budget(){ return state.crit.maxPrice || (profile.goal === 'down' ? 1300000 : profile.goal === 'invest' ? 1200000 : 1600000); }
   function hereStage(){
     if (!profile.goal) return 1;
     if (!state.crit.maxPrice && !profile.pay) return 2;
@@ -1409,11 +1412,11 @@
   // Suggested questions for each step of the journey
   var QUESTIONS = {
     goal:['Where do I start as a first-time buyer?','Should I buy first or sell first?','Is buying a rental worth it here?','Can I buy a home without an agent?'],
-    budget:['How much house can I afford?','What would my monthly payment be?','What are closing costs in Texas?','How much cash do I need to close?'],
-    area:['Which area fits me best?','Tell me about Crestview','Tell me about Hyde Park','North Austin or Round Rock?'],
-    analyze:['How do I know if a home is priced fairly?','How do I read an inspection report?','Which homes match me?','Review 123 Main Street'],
-    offer:['How do I make an offer on my own?','What is the option period?','How much earnest money do I need?','What goes in my offer checklist?'],
-    close:['What happens after my offer is accepted?','How long does closing take?','What is the homestead exemption?','How do I avoid wire fraud?']
+    budget:['How much house can I afford?','What would my monthly payment be?','What are closing costs in the Bay Area?','How much cash do I need to close?'],
+    area:['Which area fits me best?','Tell me about Rockridge','Tell me about the Inner Sunset','East Bay or South Bay?'],
+    analyze:['How do I know if a home is priced fairly?','How do I read the disclosure package?','Which homes match me?','Review 123 Main Street'],
+    offer:['How do I make an offer on my own?','How do contingencies work?','How much deposit do I need?','What goes in my offer checklist?'],
+    close:['What happens after my offer is accepted?','How long does escrow take?','What is the supplemental tax bill?','How do I avoid wire fraud?']
   };
   if (!progress.asked) progress.asked = {};
 
@@ -1470,15 +1473,15 @@
       prosCons(a) + (homes.length ? '<h4>Homes for sale there</h4><div class="mini-list">' + homes.map(function(l){ return miniHTML({ l:l, d:dist(l), score:hasCrit() ? evaluate(l).score : null }); }).join('') + '</div>' : '') + srcArt(slug);
   }
   function budgetAnswer(focus){
-    var b = budget(), m = monthly({ price:b, tax:b * 0.02, hoa:0 }), cash = profile.pay === 'cash';
-    var rows = cash ? [['Property tax (about 2%/year)', m.tax], ['Home insurance', m.ins]] : [['Principal and interest (20% down, 6.5%)', m.pi], ['Property tax (about 2%/year)', m.tax], ['Home insurance', m.ins]];
-    var total = cash ? m.tax + m.ins : m.total, toClose = cash ? b * 1.015 : b * 0.225;
+    var b = budget(), m = monthly({ price:b, hoa:0 }), cash = profile.pay === 'cash';
+    var rows = cash ? [['Property tax (about 1.2%/year)', m.tax], ['Home insurance', m.ins]] : [['Principal and interest (20% down, 6.5%)', m.pi], ['Property tax (about 1.2%/year)', m.tax], ['Home insurance', m.ins]];
+    var total = cash ? m.tax + m.ins : m.total, toClose = cash ? b * 1.01 : b * 0.215;
     var lead = focus === 'cash' ? 'For a ' + short(b) + ' home you need about <b>' + money(toClose) + '</b> in cash at closing.' :
       'For a ' + short(b) + ' home' + (cash ? ' paid in cash' : '') + ', plan on about <b>' + money(total) + '/month</b> all in.';
-    return '<p>' + lead + ' ' + (state.crit.maxPrice ? 'That uses the budget from your home search.' : 'I used a typical budget for your goal. Tell me yours, for example "my budget is $650k".') + '</p>' +
+    return '<p>' + lead + ' ' + (state.crit.maxPrice ? 'That uses the budget from your home search.' : 'I used a typical budget for your goal. Tell me yours, for example "my budget is $1.5M".') + '</p>' +
       '<div class="ans-card"><div class="calc-rows">' + rows.map(function(x){ return '<div><span>' + x[0] + '</span><b>' + money(x[1]) + '</b></div>'; }).join('') +
-      '<div><span><b>Monthly total</b></span><b>' + money(total) + '</b></div><div><span><b>Cash to close</b> (' + (cash ? 'price plus about 1.5% costs' : '20% down plus about 2.5% costs') + ')</span><b>' + money(toClose) + '</b></div></div>' +
-      (cash ? '' : '<p class="calc-note">To keep this under 28% of gross pay you would earn about ' + money(total / 0.28 * 12) + ' a year. With 5% down the monthly cost rises and mortgage insurance is added.</p>') + '</div>';
+      '<div><span><b>Monthly total</b></span><b>' + money(total) + '</b></div><div><span><b>Cash to close</b> (' + (cash ? 'price plus about 1% costs' : '20% down plus about 1.5% costs') + ')</span><b>' + money(toClose) + '</b></div></div>' +
+      (cash ? '' : '<p class="calc-note">To keep this under 28% of gross pay you would earn about ' + money(total / 0.28 * 12) + ' a year.' + (b * 0.8 > 1249125 ? ' A loan of ' + short(b * 0.8) + ' is above the conforming limit of about $1.25M, so it is a jumbo loan.' : ' With 5% down the monthly cost rises and mortgage insurance is added.') + '</p>') + '</div>';
   }
   function areasAnswer(){
     var list = bestAreas();
@@ -1500,7 +1503,7 @@
     if (/rental|invest/.test(t)) set('goal', 'invest');
     if (/downsiz|smaller home/.test(t)) set('goal', 'down');
     if (/move up|moving up|bigger home|upsiz/.test(t)) set('goal', 'move');
-    if (/relocat|moving to austin/.test(t)) set('goal', 'relo');
+    if (/relocat|moving to (the bay|san francisco|sf|oakland|san jose)/.test(t)) set('goal', 'relo');
     if (/(pay|paying|buy) (in |with )?cash|all cash/.test(t)) set('pay', 'cash');
     if (/mortgage|loan/.test(t) && /\bmy\b|\bi\b|i'm|i am/.test(t) && !/what|how/.test(t)) set('pay', 'loan');
     if (/(on my own|without (an |a )?(buyer'?s )?agent|by myself)/.test(t) && /\bi\b|i'm|i am|\bmy\b/.test(t)) set('help', 'self');
@@ -1515,44 +1518,45 @@
     var zm = text.match(/\b(\d{5})\b/);
     if (zm){
       var z = findZip(zm[1]);
-      if (!z) return { html:'<p>ReallyWise is not in ZIP ' + esc(zm[1]) + ' yet. Our guides cover the Austin area: try a ZIP starting with 786 or 787, or an area name like Crestview.</p>', stage:'area' };
+      if (!z) return { html:'<p>ReallyWise is not in ZIP ' + esc(zm[1]) + ' yet. Our guides cover the Bay Area: try a ZIP starting with 940, 941, 945, 946 or 951, or an area name like Rockridge.</p>', stage:'area' };
       setArea('zip-' + z[0], true);
       var hood = z[1].split(',')[0], art = ARTICLES.filter(function(a){ return a.type === 'area' && (a.hood === hood || hood.indexOf(a.hood) >= 0 || a.hood.indexOf(hood) >= 0); })[0];
       if (art) return { html:'<p>Switched your area to <b>' + esc(state.area.name) + '</b>.</p>' + areaAnswer(art.slug), stage:'area' };
       return { html:'<p>Switched your area to <b>' + esc(state.area.name) + '</b>. We do not have a full review of ' + esc(hood) + ' yet. Here is how the areas we cover rank for you:</p>' + areasAnswer(), stage:'area' };
     }
-    var HOODMAP = [['crestview','crestview-neighborhood-review'],['hyde park','hyde-park-neighborhood-review'],['forest creek','round-rock-forest-creek-review'],['lakeway','lakeway-neighborhood-review'],['lake travis','lakeway-neighborhood-review']];
-    if (/north austin/.test(t) && /round rock/.test(t) || /\bvs\.?\b|versus|compare/.test(t) && /round rock|north austin/.test(t)) return { html:guideAnswer('north-austin-vs-round-rock', 'Short answer: Round Rock gives you much more space for the money, North Austin keeps you closer to the city and the rail.') + '<div class="scroll" style="margin-top:10px">' + cmpTable(['148-maple','27-willow','42-oak']) + '</div>', stage:'area' };
+    var HOODMAP = [['rockridge','rockridge-neighborhood-review'],['sunset','inner-sunset-neighborhood-review'],['evergreen','evergreen-san-jose-review'],['foster city','foster-city-neighborhood-review'],['lagoon','foster-city-neighborhood-review']];
+    if (/east bay/.test(t) && /south bay/.test(t) || /\bvs\.?\b|versus|compare/.test(t) && /east bay|south bay|oakland|san jose/.test(t)) return { html:guideAnswer('east-bay-vs-south-bay', 'Short answer: the suburbs give you much more space for the money, Rockridge keeps you close to San Francisco and BART.') + '<div class="scroll" style="margin-top:10px">' + cmpTable(['148-maple','27-willow','42-oak']) + '</div>', stage:'area' };
     for (var i = 0; i < HOODMAP.length; i++) if (t.indexOf(HOODMAP[i][0]) >= 0) return { html:areaAnswer(HOODMAP[i][1]), stage:'area' };
-    if (/round rock/.test(t)) return { html:areaAnswer('round-rock-forest-creek-review'), stage:'area' };
-    if (/123 main|tarrytown/.test(t)) return { html:homeReview('review-123-main-street'), stage:'analyze' };
+    if (/san jose|south bay/.test(t)) return { html:areaAnswer('evergreen-san-jose-review'), stage:'area' };
+    if (/oakland|east bay/.test(t)) return { html:areaAnswer('rockridge-neighborhood-review'), stage:'area' };
+    if (/123 main|noe valley/.test(t)) return { html:homeReview('review-123-main-street'), stage:'analyze' };
     if (/148 maple/.test(t)) return { html:homeReview('review-148-maple-avenue'), stage:'analyze' };
     for (var j = 0; j < LISTINGS.length; j++){ var L = LISTINGS[j]; if (t.indexOf(L.addr.toLowerCase().split(' ').slice(0, 2).join(' ')) >= 0) return { html:'<p>We have not written a full review of <b>' + esc(L.addr) + '</b> yet. Its own AI knows every detail: price history, disclosures, schools and monthly cost.</p><div class="mini-list">' + miniHTML({ l:L, d:dist(L), score:hasCrit() ? evaluate(L).score : null }) + '</div>', stage:'analyze' }; }
     if (/which area|best area|where should i|which neighborhood|best neighborhood|areas? (fit|for me)/.test(t)) return { html:areasAnswer(), stage:'area' };
-    if (/closing cost/.test(t)) return { html:guideAnswer('closing-costs-texas', 'Buyers in Texas usually pay about 2 to 3% of the price in closing costs, on top of the down payment.'), stage:'budget' };
+    if (/closing cost/.test(t)) return { html:guideAnswer('closing-costs-bay-area', 'Buyers in the Bay Area usually pay about 1 to 2% of the price in closing costs, on top of the down payment. Transfer taxes are mostly a seller cost.'), stage:'budget' };
     if (/cash (do i need|to close|needed)|down payment|how much cash/.test(t)) return { html:budgetAnswer('cash') + srcArt('how-much-house-can-i-afford'), stage:'budget' };
     if (/afford|how much house|budget/.test(t)) return { html:budgetAnswer() + guideAnswer('how-much-house-can-i-afford', 'How to set your own limit:'), stage:'budget' };
     if (/monthly|payment|mortgage|interest rate/.test(t)) return { html:budgetAnswer() + srcArt('how-much-house-can-i-afford'), stage:'budget' };
-    if (/without (an |a )?(buyer'?s )?agent|on my own|by myself|make an offer|write (an |my )?offer|\btrec\b|contract/.test(t)) return { html:guideAnswer('buy-without-agent-texas', 'Yes. Texas uses standard contract forms, so you can write and negotiate your own offer. Here is how:'), stage:'offer' };
-    if (/option period|option fee/.test(t)) return { html:guideAnswer('option-period-earnest-money'), stage:'offer' };
-    if (/earnest/.test(t)) return { html:'<p>Earnest money is usually about 1% of the price. On a ' + short(budget()) + ' offer that is about <b>' + money(budget() * 0.01) + '</b>, sent to the title company within 3 business days. It counts toward your closing costs, and you get it back if you terminate on time during the option period.</p>' + srcArt('option-period-earnest-money'), stage:'offer' };
-    if (/checklist|what goes in|documents|paperwork/.test(t)) return { html:'<p>Here is your offer checklist, based on how you are paying and buying. Tick items off as you go.</p>' + listCheck('offer', offerItems()) + srcArt('buy-without-agent-texas'), stage:'offer' };
-    if (/fair|priced|comps|comparable|worth|overpriced|price check|negotiat/.test(t)) return { html:guideAnswer('texas-non-disclosure-pricing', 'Texas does not publish sale prices, so you judge price with other signals. Here is a price check of ' + (hasCrit() ? 'the homes that match you' : 'homes near ' + esc(state.area.name)) + ':') + priceCheckHTML().replace('<div class="tool">', '<div class="ans-card">'), stage:'analyze' };
-    if (/inspection|disclosure|report|red flag/.test(t)) return { html:guideAnswer('read-disclosure-and-inspection'), stage:'analyze' };
+    if (/without (an |a )?(buyer'?s )?agent|on my own|by myself|make an offer|write (an |my )?offer|\brpa\b|contract|purchase agreement/.test(t)) return { html:guideAnswer('buy-without-agent-california', 'Yes. California does not require a buyer\'s agent. Most offers use the standard C.A.R. purchase agreement, and an escrow company holds the money. Here is how:'), stage:'offer' };
+    if (/contingenc|inspection period|remove/.test(t)) return { html:guideAnswer('contingencies-and-deposit'), stage:'offer' };
+    if (/earnest|deposit/.test(t)) return { html:'<p>Your initial deposit is usually about 3% of the price. On a ' + short(budget()) + ' offer that is about <b>' + money(budget() * 0.03) + '</b>, wired to escrow within 3 business days of acceptance. It counts toward your down payment. You get it back if you cancel on time under a contingency. After you remove contingencies, the seller may keep up to 3% if you both initialed the liquidated damages clause.</p>' + srcArt('contingencies-and-deposit'), stage:'offer' };
+    if (/checklist|what goes in|documents|paperwork/.test(t)) return { html:'<p>Here is your offer checklist, based on how you are paying and buying. Tick items off as you go.</p>' + listCheck('offer', offerItems()) + srcArt('buy-without-agent-california'), stage:'offer' };
+    if (/fair|priced|comps|comparable|worth|overpriced|price check|negotiat/.test(t)) return { html:guideAnswer('pricing-bay-area-homes', 'California sale prices are public, so comps are easy to find. The catch in the Bay Area is that many homes are listed below what they will sell for, to draw multiple offers. Here is a price check of ' + (hasCrit() ? 'the homes that match you' : 'homes near ' + esc(state.area.name)) + ':') + priceCheckHTML().replace('<div class="tool">', '<div class="ans-card">'), stage:'analyze' };
+    if (/inspection|disclosure|report|red flag/.test(t)) return { html:guideAnswer('read-disclosure-package'), stage:'analyze' };
     if (/match me|for me|which homes|homes that match|show me homes/.test(t)){
       var rows = ranked().slice(0, 4);
       return { html:'<p>' + (hasCrit() ? 'These homes fit what you told Realisa best, closest first when the fit is similar:' : 'Tell Realisa your budget and must-haves on the Homes tab for a real match. For now, the closest homes:') + '</p><div class="mini-list">' + rows.map(function(r){ return miniHTML({ l:r.l, d:r.d, score:hasCrit() ? r.score : null }); }).join('') + '</div>', stage:'analyze' };
     }
-    if (/wire|fraud|scam/.test(t)) return { html:'<p><b>Never wire money based on an email alone.</b> Scammers copy title company emails with new wiring instructions. Call the title company at a phone number you found yourself, confirm the account, and only then send the wire.</p>' + srcArt('closing-timeline'), stage:'close' };
-    if (/homestead|property tax/.test(t)) return { html:'<p>Once the home is your main residence, apply for the <b>homestead exemption</b> with your county appraisal district. It lowers your school property tax and limits how fast your taxable value can rise each year. You apply from January 1 of the year after you buy.</p>' + (profile.goal === 'invest' ? '<p>On a rental there is no homestead exemption, so budget for the full tax.</p>' : '') + srcArt('closing-timeline'), stage:'close' };
-    if (/accepted|after (my |the )?offer|how long|timeline|closing take|close on|closing day/.test(t)) return { html:'<p>' + (profile.pay === 'cash' ? 'Paying cash, you can close in about 2 weeks.' : 'With a mortgage, plan on about 30 days.') + ' Your dates, counted from an offer accepted today:</p>' + timelineHTML() + srcArt('closing-timeline'), stage:'close' };
+    if (/wire|fraud|scam/.test(t)) return { html:'<p><b>Never wire money based on an email alone.</b> Scammers copy escrow company emails with new wiring instructions. Call the escrow company at a phone number you found yourself, confirm the account, and only then send the wire.</p>' + srcArt('closing-timeline'), stage:'close' };
+    if (/supplemental|property tax|prop 13|exemption/.test(t)) return { html:'<p>Under Prop 13, your property tax is based on your purchase price: about 1% plus local bonds, usually 1.1 to 1.4% a year. On a ' + short(budget()) + ' home that is about <b>' + money(budget() * 0.012) + ' a year</b>. A few months after closing the county sends a <b>supplemental tax bill</b> for the gap between the seller\'s old assessed value and your price, so set money aside.</p>' + (profile.goal === 'invest' ? '<p>On a rental there is no homeowners\' exemption, so budget for the full tax.</p>' : '<p>If it is your main home, file the <b>homeowners\' exemption</b> with your county assessor. It takes $7,000 off the assessed value.</p>') + srcArt('closing-timeline'), stage:'close' };
+    if (/accepted|after (my |the )?offer|how long|timeline|closing take|escrow take|close on|closing day/.test(t)) return { html:'<p>' + (profile.pay === 'cash' ? 'Paying cash, you can close escrow in about 2 weeks.' : 'With a mortgage, plan on about 30 days of escrow.') + ' Your dates, counted from an offer accepted today:</p>' + timelineHTML() + srcArt('closing-timeline'), stage:'close' };
     if (/sell first|buy first|move up|downsiz|bigger|smaller/.test(t)) return { html:guideAnswer('move-up-or-downsize'), stage:'goal' };
     if (/rental|invest|landlord|rent it/.test(t)) return { html:guideAnswer('investment-property-basics'), stage:'goal' };
     if (/first[- ]time|first home|where do i start|start|begin|new to/.test(t)){
       var g = profile.goal || 'first';
-      return { html:guideAnswer('first-home-austin', 'Start with these decisions. Tick them off as you go:') .replace('<p>Start with these decisions. Tick them off as you go:</p>', '<p>Start with these decisions. Tick them off as you go:</p>' + listCheck('goal-' + g, GOAL_CHECK[g])), stage:'goal' };
+      return { html:guideAnswer('first-home-bay-area', 'Start with these decisions. Tick them off as you go:') .replace('<p>Start with these decisions. Tick them off as you go:</p>', '<p>Start with these decisions. Tick them off as you go:</p>' + listCheck('goal-' + g, GOAL_CHECK[g])), stage:'goal' };
     }
-    if (/agent/.test(t)) return { html:guideAnswer('buy-without-agent-texas', 'You do not need a buyer\'s agent in Texas. The listing agent and the title company keep the deal moving, and you use the state contract forms. Here is how:'), stage:'offer' };
+    if (/agent/.test(t)) return { html:guideAnswer('buy-without-agent-california', 'You do not need a buyer\'s agent in California. The listing agent and the escrow officer keep the deal moving, and you use the standard purchase agreement. Here is how:'), stage:'offer' };
     return null;
   }
   function homeReview(slug){
@@ -1590,10 +1594,10 @@
   }
 
   var GOAL_CHECK = {
-    first:[['Get pre-approved','Know your real budget and show sellers you are ready.'],['Pick 3 must-haves','Everything else is a trade-off.'],['Check first-time buyer programs','Texas and some cities offer down payment help.'],['Plan to stay 5+ years','Buying costs need time to pay off.']],
-    move:[['Get a value for your current home','Ask an agent or check the appraisal district value.'],['Decide: buy first or sell first','Read the guide below.'],['Talk to your lender about a bridge loan','If you want to buy first.'],['List what your current home lacks','That is your must-have list.']],
+    first:[['Get pre-approved','Know your real budget and show sellers you are ready.'],['Pick 3 must-haves','Everything else is a trade-off.'],['Check first-time buyer programs','CalHFA and some cities offer down payment help.'],['Plan to stay 5+ years','Buying costs need time to pay off.']],
+    move:[['Get a value for your current home','Ask an agent or check recent sales nearby.'],['Decide: buy first or sell first','Read the guide below.'],['Talk to your lender about a bridge loan','If you want to buy first.'],['List what your current home lacks','That is your must-have list.']],
     down:[['Decide how much space you really use','Count the rooms you used last month.'],['Check HOA rules and fees','Smaller homes often come with an HOA.'],['Plan for a single-story or main-floor primary','Think 10 years ahead.'],['Time your sale','Read the guide below.']],
-    invest:[['Set a cash flow target','Rent minus every cost.'],['Check HOA rental rules','Some ban or limit rentals.'],['Budget for higher tax','No homestead exemption on a rental.'],['Line up a property manager or plan to self-manage','About 8 to 10% of rent.']],
+    invest:[['Set a cash flow target','Rent minus every cost.'],['Check HOA rental rules','Some ban or limit rentals.'],['Check rent control rules','San Francisco, Oakland, Berkeley and San Jose have their own.'],['Line up a property manager or plan to self-manage','About 8 to 10% of rent.']],
     relo:[['Do a video tour first','Book one from any home page.'],['Learn the areas from far away','Read the neighborhood reviews below.'],['Check the commute to your new job','At rush hour.'],['Plan a short trip to see your top 3 homes','Book the tours on the same day.']]
   };
 
@@ -1604,32 +1608,31 @@
   function offerItems(){
     var b = budget(), items = [];
     items.push(profile.pay === 'cash' ? ['Proof of funds', 'A recent bank or brokerage statement covering ' + short(b) + '.'] : ['Pre-approval letter', 'Dated in the last 30 days, for at least ' + short(b) + '.']);
-    items.push(['TREC One to Four Family Residential Contract (Resale)', 'The standard Texas contract. Fill in price, title company and closing date.']);
-    if (profile.pay !== 'cash') items.push(['Third party financing addendum', 'Lets you exit if your loan is not approved in time.']);
-    items.push(['Option fee and period', 'Commonly a few hundred dollars for 5 to 10 days.']);
-    items.push(['Earnest money', 'About ' + money(b * 0.01) + ' (1%), sent to the title company within 3 business days.']);
-    items.push(['Seller\'s disclosure notice', 'Read it before the option period ends. The home\'s AI has a summary.']);
-    items.push(['HOA addendum', 'Only if the home has an HOA.']);
+    items.push(['California Residential Purchase Agreement (RPA)', 'The standard C.A.R. form. Fill in price, deposit, contingencies, escrow company and close date.']);
+    if (profile.pay !== 'cash') items.push(['Loan and appraisal contingencies', 'Let you exit if your loan or the appraisal falls short. Often 17 to 21 days.']);
+    items.push(['Inspection contingency', '17 days by default. Shorter, or relying on the seller\'s inspections, makes your offer stronger.']);
+    items.push(['Initial deposit', 'About ' + money(b * 0.03) + ' (3%), wired to escrow within 3 business days of acceptance.']);
+    items.push(['Disclosure package', 'TDS, seller questionnaire, natural hazard report and inspections. The home\'s AI has a summary.']);
+    items.push(['HOA documents', 'Only if the home has an HOA.']);
     if (profile.help === 'self') items.push(['Ask for the commission savings', 'Without a buyer\'s agent, ask the seller to reflect it in the price or a closing credit.']);
     return items;
   }
   function timelineHTML(){
     var d0 = new Date(), cash = profile.pay === 'cash';
     function at(days){ var d = new Date(d0); d.setDate(d.getDate() + days); return DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); }
-    var steps = [[0,'Offer accepted','Effective date of your contract.',1],[3,'Earnest money and option fee due','To the title company and the seller.',0],[2,'Inspection','Book it on day one.',0],[7,'Option period ends','Last day to negotiate repairs or walk away for any reason, 5:00 PM.',1]];
-    if (cash){ steps.push([10,'Title commitment and survey','Review for liens and easements.',0],[13,'Final walkthrough','Check that repairs are done.',0],[14,'Closing day','Sign, wire funds, get the keys.',1]); }
-    else { steps.push([12,'Appraisal','The lender checks the value.',0],[15,'Title commitment and survey','Review for liens and easements.',0],[21,'Loan approval','Your financing addendum deadline.',1],[29,'Final walkthrough','Check that repairs are done.',0],[30,'Closing day','Sign, fund, get the keys.',1]); }
+    var steps = [[0,'Offer accepted','Escrow opens.',1],[3,'Initial deposit due','Wired to the escrow company.',0],[2,'Inspections','Book them on day one, or review the seller\'s reports.',0]];
+    if (cash){ steps.push([7,'Remove contingencies','Last day to negotiate repairs or cancel for what you found.',1],[9,'Preliminary title report','Review for liens and easements.',0],[13,'Final walkthrough','Check that repairs are done.',0],[14,'Close of escrow','Sign, wire funds, get the keys.',1]); }
+    else { steps.push([10,'Preliminary title report','Review for liens and easements.',0],[12,'Appraisal','The lender checks the value.',0],[17,'Remove inspection and appraisal contingencies','Last day to negotiate repairs or cancel for what you found.',1],[21,'Remove the loan contingency','Loan approved, last day to cancel over financing.',1],[29,'Final walkthrough','Check that repairs are done.',0],[30,'Close of escrow','Sign, fund, record, get the keys.',1]); }
     steps.sort(function(a, b){ return a[0] - b[0]; });
-    var next = new Date(d0.getFullYear() + 1, 0, 1);
     return '<ol class="timeline">' + steps.map(function(x){ return '<li class="' + (x[3] ? 'k' : '') + '"><span class="tl-d">Day ' + x[0] + ' · ' + at(x[0]) + '</span><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></li>'; }).join('') +
-      '<li class="k"><span class="tl-d">From Jan 1, ' + next.getFullYear() + '</span><b>Apply for the homestead exemption</b><span>With your county appraisal district, once it is your main home.</span></li></ol>';
+      '<li class="k"><span class="tl-d">1 to 4 months after closing</span><b>Supplemental tax bill and homeowners\' exemption</b><span>Pay the bill for the reassessed value, and file the exemption with your county assessor if it is your main home.</span></li></ol>';
   }
 
   var AREA_KEY = { school:'Schools', walk:'Walkability', quiet:'Quiet', yard:'Parks and outdoors', lake:'Parks and outdoors', pool:'Parks and outdoors' };
   function areaWeights(){
     var w = { 'Commute':1, 'Walkability':1, 'Schools':1, 'Parks and outdoors':1, 'Quiet':1, 'Value':1 };
     state.crit.tags.forEach(function(t){ if (AREA_KEY[t]) w[AREA_KEY[t]] += 2; });
-    if (state.crit.maxPrice && state.crit.maxPrice < 800000) w.Value += 2;
+    if (state.crit.maxPrice && state.crit.maxPrice < 1500000) w.Value += 2;
     if (profile.goal === 'invest') w.Value += 2;
     if (profile.goal === 'first') w.Commute += 1;
     if (profile.goal === 'down'){ w.Quiet += 1; w.Walkability += 1; }
@@ -1659,13 +1662,13 @@
   }
 
   function personalNote(stageKey){
-    var b = budget(), m = monthly({ price:b, tax:b * 0.02, hoa:0 }), ba = bestAreas()[0], g = profile.goal ? GOALS[profile.goal].toLowerCase() : null;
+    var b = budget(), m = monthly({ price:b, hoa:0 }), ba = bestAreas()[0], g = profile.goal ? GOALS[profile.goal].toLowerCase() : null;
     if (stageKey === 'goal') return g ? 'You are buying ' + ({ first:'your first home', move:'a bigger home', down:'a smaller home', invest:'a rental property', relo:'a home in a new city' })[profile.goal] + (profile.time ? ', ' + BUY_TIMES[profile.time].toLowerCase() : '') + '. ' + (profile.help === 'self' ? 'You plan to buy on your own, so step 5 has the contract checklist you need.' : 'Use the six steps in the buyer\'s guide to stay on track.') : 'Pick your goal in the buyer\'s guide and this box will tailor the advice to you.';
-    if (stageKey === 'budget') return profile.pay === 'cash' ? 'Paying cash for a ' + short(b) + ' home: about ' + money(b * 0.015) + ' in closing costs and ' + money(m.tax + m.ins) + '/month in tax and insurance.' : 'For a ' + short(b) + ' home with 20% down at 6.5%: about ' + money(m.total) + '/month all in, and about ' + money(b * 0.225) + ' cash to close.';
+    if (stageKey === 'budget') return profile.pay === 'cash' ? 'Paying cash for a ' + short(b) + ' home: about ' + money(b * 0.01) + ' in closing costs and ' + money(m.tax + m.ins) + '/month in tax and insurance.' : 'For a ' + short(b) + ' home with 20% down at 6.5%: about ' + money(m.total) + '/month all in, and about ' + money(b * 0.215) + ' cash to close.';
     if (stageKey === 'area') return ba ? 'Based on what you told us, ' + ba.hood + ' fits you best (' + ba.fit + '%).' : '';
     if (stageKey === 'analyze') return hasCrit() ? ranked().filter(function(r){ return r.score >= 80; }).length + ' homes match your search right now. Use these checks on each one before you book a tour.' : 'Tell Realisa what you need and we will flag which homes to check first.';
-    if (stageKey === 'offer') return 'On a ' + short(b) + ' offer, plan about ' + money(b * 0.01) + ' earnest money' + (profile.pay === 'cash' ? ' and proof of funds.' : ', a pre-approval letter and the financing addendum.') + (profile.help === 'self' ? ' Buying on your own, ask the seller to reflect the commission savings.' : '');
-    if (stageKey === 'close') return profile.pay === 'cash' ? 'Paying cash, you can close in about 2 weeks.' : 'With a loan, plan about 30 days from accepted offer to keys.';
+    if (stageKey === 'offer') return 'On a ' + short(b) + ' offer, plan about ' + money(b * 0.03) + ' as your initial deposit (3%)' + (profile.pay === 'cash' ? ' and proof of funds.' : ', a pre-approval letter and loan and appraisal contingencies.') + (profile.help === 'self' ? ' Buying on your own, ask the seller to reflect the commission savings.' : '');
+    if (stageKey === 'close') return profile.pay === 'cash' ? 'Paying cash, you can close escrow in about 2 weeks.' : 'With a loan, plan about 30 days of escrow from accepted offer to keys.';
     return '';
   }
 
@@ -1710,13 +1713,13 @@
     if (nextSt) html += '<div class="a-next"><div><small>Next step</small><b>Step ' + nextSt.n + ': ' + esc(nextSt.name) + '</b></div><button class="btn btn-primary" data-gostage="' + nextSt.n + '">Continue</button></div>';
     var more = ranked_articles(ARTICLES.filter(function(x){ return x.slug !== a.slug && x.stage === a.stage; })).slice(0, 3);
     if (more.length) html += '<div class="g-section"><h2>More for this step</h2><div class="g-grid">' + more.map(artCard).join('') + '</div></div>';
-    html += '<p class="a-note">Sample content for this prototype. General information for buyers in Texas, not legal, tax or financial advice. Reviews and scores are the author\'s opinion, based on listing data, disclosures and public sources.</p>';
+    html += '<p class="a-note">Sample content for this prototype. General information for buyers in California, not legal, tax or financial advice. Reviews and scores are the author\'s opinion, based on listing data, disclosures and public sources.</p>';
     $('article-view').innerHTML = html;
   }
 
   // ================= SEARCH ASSISTANT =================
   var WORDNUM = { one:1, two:2, three:3, four:4, five:5, six:6 };
-  var HOODS = [['tarrytown','Tarrytown','central'],['hyde park','Hyde Park','central'],['crestview','Crestview','north'],['wells branch','Wells Branch','north'],['round rock','Round Rock','roundrock'],['forest creek','Forest Creek','roundrock'],['lakeway','Lakeway','lakeway'],['lake travis','Lakeway','lakeway'],['north austin','North Austin','north'],['central austin','Central Austin','central'],['downtown','Central Austin','central']];
+  var HOODS = [['noe valley','Noe Valley','sf'],['inner sunset','Inner Sunset','sf'],['sunset','Inner Sunset','sf'],['rockridge','Rockridge','eastbay'],['oakland','Oakland','eastbay'],['walnut creek','Walnut Creek','eastbay'],['east bay','East Bay','eastbay'],['evergreen','Evergreen','southbay'],['san jose','San Jose','southbay'],['south bay','South Bay','southbay'],['silicon valley','South Bay','southbay'],['foster city','Foster City','peninsula'],['peninsula','Peninsula','peninsula'],['san francisco','San Francisco','sf']];
 
   function parseMoney(numStr, unit){
     var n = parseFloat(numStr.replace(/,/g, ''));
@@ -1779,7 +1782,7 @@
 
   function nextQuestion(){
     var c = state.crit;
-    if (!c.maxPrice) return { q:'What is your budget?', chips:['Under $700k','Under $900k','Up to $1.2M'] };
+    if (!c.maxPrice) return { q:'What is your budget?', chips:['Under $1.4M','Under $1.8M','Up to $2.5M'] };
     if (!c.beds) return { q:'How many bedrooms do you need?', chips:['2+ beds','3+ beds','4+ beds'] };
     if (!c.tags.length) return { q:'Anything you cannot live without?', chips:['A yard for my dog','Good schools','Home office','Walkable to cafes'] };
     if (c.tags.indexOf('school') < 0 && c.tags.indexOf('walk') < 0) return { q:'Want me to also weigh schools or walkability?', chips:['Good schools matter','Walkable please'] };
@@ -1817,13 +1820,13 @@
       }
       if (!res.changed.length && !parts.length){
         addMsg('search-thread', '<p>I can match on budget, bedrooms, bathrooms, neighborhood and things like a yard, schools, a home office, a quiet street or walkability. What matters most to you?</p>');
-        setSearchChips(['3 beds under $800k','Good schools and a yard','Walkable, newer home']); return;
+        setSearchChips(['3 beds under $1.6M','Good schools and a yard','Walkable, newer home']); return;
       }
       var top = rows.filter(function(r){ return r.score >= 80; });
       var html = '<p>Got it. Looking for <b>' + esc(parts.join(', ')) + '</b>, with homes near ' + esc(state.area.name) + ' first.</p>';
       if (top.length){
         var best = top[0];
-        html += '<p>' + (top.length === 1 ? '1 home is' : top.length + ' homes are') + ' a strong match. ' + (best.d <= 8 ? 'Closest to you' : 'The best fit') + ' is <b>' + esc(best.l.addr) + '</b> in ' + esc(best.l.hood) + ' (' + mi(best.d) + '): ' + esc(best.ok.slice(0, 2).join(', ').toLowerCase()) + '.</p>';
+        html += '<p>' + (top.length === 1 ? '1 home is' : top.length + ' homes are') + ' a strong match. ' + (best.d <= 8 ? 'Closest to you' : 'The best fit') + ' is <b>' + esc(best.l.addr) + '</b> in ' + esc(best.l.hood) + ' (' + mi(best.d) + '): ' + esc(best.ok.slice(0, 2).map(function(x){ return x.charAt(0).toLowerCase() + x.slice(1); }).join(', ')) + '.</p>';
         html += '<div class="mini-list">' + top.slice(0, 3).map(miniHTML).join('') + '</div>';
       } else {
         var near = rows.slice().sort(function(a, b){ return b.score - a.score; })[0];
@@ -1847,7 +1850,7 @@
 
   function greetSearch(){
     addMsg('search-thread', '<p>Hi, I am Realisa. Tell me what you are looking for in your own words, like you would tell a friend. I will match homes to it and show you why each one fits.</p><p>You are browsing near <b>' + esc(state.area.name) + '</b>, so homes there come first.</p>');
-    setSearchChips(['3 beds under $800k with a yard','Good schools, quiet street','Homes near 78757','Lake view, budget $1.2M']);
+    setSearchChips(['3 beds under $1.6M with a yard','Good schools, quiet street','Homes near 94618','Water view, budget $2.5M']);
   }
 
   // ================= DETAIL =================
@@ -1873,12 +1876,12 @@
     html += sec('overview', 'About this home', '<p>' + esc(l.desc) + '</p>');
     html += sec('facts', 'Facts', '<div class="facts">' + [
       ['Type', l.type], ['Lot', l.lot], ['Year built', l.year + (l.renovated ? ', renovated ' + l.renovated : '')], ['Parking', l.garage],
-      ['HOA', l.hoa ? money(l.hoa) + '/month' : 'None'], ['Property tax', money(l.tax) + '/year'], ['Days on ReallyWise', l.dom], ['Price per sq ft', money(ppsf)]
+      ['HOA', l.hoa ? money(l.hoa) + '/month' : 'None'], ['Seller\'s property tax', money(l.tax) + '/year'], ['Days on ReallyWise', l.dom], ['Price per sq ft', money(ppsf)]
     ].map(function(f){ return '<div><span>' + f[0] + '</span><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</div>');
     html += sec('features', 'Features', '<ul class="feat">' + l.features.map(function(f){ return '<li>' + ICON.check + esc(f) + '</li>'; }).join('') + '</ul>');
     html += sec('schools', 'Schools', '<div class="rows">' + l.schools.map(function(s){ return '<div class="row"><div class="r-main">' + esc(s[0]) + '<span>' + s[1] + ' away</span></div><span class="rating">' + s[2] + '/10</span></div>'; }).join('') + '</div><p class="disclaimer">Ratings from the school district. Check attendance zones with the district.</p>');
     html += sec('costs', 'Monthly cost estimate', '<div class="facts">' + [
-      ['Principal and interest', money(est.pi)], ['Property tax', money(est.tax)], ['Home insurance', money(est.ins)], ['HOA', l.hoa ? money(l.hoa) : '$0'], ['Total', money(est.total)], ['Assumes', '20% down, 6.5% 30-year fixed']
+      ['Principal and interest', money(est.pi)], ['Property tax', money(est.tax)], ['Home insurance', money(est.ins)], ['HOA', l.hoa ? money(l.hoa) : '$0'], ['Total', money(est.total)], ['Assumes', '20% down, 6.5% 30-year fixed, tax at 1.2% of price']
     ].map(function(f){ return '<div><span>' + f[0] + '</span><b>' + f[1] + '</b></div>'; }).join('') + '</div><p class="disclaimer">An estimate, not a loan offer. Your lender will give you real numbers.</p>');
     html += sec('disclosures', 'Disclosures and inspection', l.disclosures.map(function(x){ return '<div class="disc"><i class="' + x[0] + '">' + (x[0] === 'ok' ? '✓' : '!') + '</i><div><b>' + esc(x[1]) + '</b><p>' + esc(x[2]) + '</p></div></div>'; }).join(''));
     html += sec('neighborhood', 'Neighborhood', '<div class="rows">' +
@@ -1915,7 +1918,7 @@
   function monthly(l){
     var loan = l.price * 0.8, r = 0.065 / 12, n = 360;
     var pi = loan * r / (1 - Math.pow(1 + r, -n));
-    var tax = l.tax / 12, ins = l.price * 0.0045 / 12;
+    var tax = l.price * 0.012 / 12, ins = l.price * 0.003 / 12; // Prop 13: tax resets to about 1.2% of the purchase price
     return { pi:pi, tax:tax, ins:ins, total:pi + tax + ins + l.hoa };
   }
 
@@ -1949,14 +1952,15 @@
       return { html:'<p>It is a <b>' + ev.score + '% match</b> for what you told Realisa.</p><ul>' + ev.ok.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + ev.miss.map(function(x){ return '<li><b>Watch out:</b> ' + esc(x) + '</li>'; }).join('') + '</ul>', srcs:[['facts','Facts'],['features','Features']] };
     }
     var dkey = null;
-    ['roof','hvac','foundation','flood','solar','water heater','hoa','noise','permits'].forEach(function(k){ if (!dkey && t.indexOf(k) >= 0) dkey = k; });
+    ['roof','hvac','foundation','flood','solar','water heater','sewer','hoa','noise','permits'].forEach(function(k){ if (!dkey && t.indexOf(k) >= 0) dkey = k; });
     if (!dkey && /\bac\b|air condition|heating|cooling/.test(t)) dkey = 'hvac';
     if (!dkey && /flood|water damage/.test(t)) dkey = 'flood';
-    if (!dkey && /crack|structur|slab/.test(t)) dkey = 'foundation';
+    if (!dkey && /crack|structur|slab|earthquake|seismic|retrofit|liquefaction/.test(t)) dkey = 'foundation';
+    if (!dkey && /fire (zone|hazard|risk|insurance)|wildfire/.test(t)) dkey = 'fire';
     if (dkey && dkey !== 'hoa' && dkey !== 'noise'){
       var hit = l.disclosures.filter(function(x){ return x[3] === dkey; })[0];
       if (hit) say('<p><b>' + esc(hit[1]) + '.</b> ' + esc(hit[2]) + '</p>');
-      else say('<p>The disclosures and inspection do not mention anything about the ' + esc(dkey) + '. I can ask ' + esc(a.first) + ' to confirm.</p>');
+      else say('<p>The disclosures and inspection do not mention anything about the ' + esc(({ fire:'fire hazard zone', sewer:'sewer lateral', hvac:'HVAC' })[dkey] || dkey) + '. I can ask ' + esc(a.first) + ' to confirm.</p>');
       srcs.push(['disclosures','Disclosures and inspection']);
     } else if (/issue|problem|repair|defect|inspection|disclos|wrong|concern|red flag|known/.test(t)){
       var warns = l.disclosures.filter(function(x){ return x[0] === 'warn'; });
@@ -1972,13 +1976,13 @@
       say('<p>Roughly <b>' + money(est.total) + '/month</b> with 20% down at 6.5%: ' + money(est.pi) + ' principal and interest, ' + money(est.tax) + ' tax, ' + money(est.ins) + ' insurance' + (l.hoa ? ', ' + money(l.hoa) + ' HOA' : '') + '. Utilities: ' + esc(l.utilities) + '</p>'); srcs.push(['costs','Monthly cost estimate']);
     }
     if (/hoa/.test(t)){ say('<p>' + (l.hoa ? 'HOA is <b>' + money(l.hoa) + '/month</b>. ' + esc(l.utilities.split('. ').slice(1).join('. ')) : 'There is <b>no HOA</b> on this home.') + '</p>'); srcs.push(['facts','Facts']); }
-    if (/tax/.test(t)){ say('<p>Property tax was <b>' + money(l.tax) + '</b> last year, about ' + money(l.tax/12) + '/month.</p>'); srcs.push(['facts','Facts']); }
+    if (/tax/.test(t)){ say('<p>The seller paid <b>' + money(l.tax) + '</b> in property tax last year. Under Prop 13 it resets when you buy: at about 1.2% of the price, plan on <b>' + money(l.price * 0.012) + ' a year</b> (' + money(l.price * 0.001) + '/month), plus a one-time supplemental bill after closing.</p>'); srcs.push(['facts','Facts']); }
     if (/price|worth|offer|negotia|overpriced|reduc|history|sold for|paid/.test(t)){
       var h = l.history;
       say('<p>Listed at <b>' + money(l.price) + '</b> (' + money(l.price/l.sqft) + '/sqft), ' + l.dom + ' days on the market. History: ' + h.map(function(x){ return esc(x[1].toLowerCase()) + ' ' + money(x[2]) + ' on ' + esc(x[0]); }).join('; ') + '.</p><p>For offer strategy, ' + esc(a.first) + ' can share recent comparable sales on a tour.</p>');
       srcs.push(['history','Price history']);
     }
-    if (/commute|downtown|drive|traffic|work|bus|train/.test(t) && !/work from home/.test(t)){ say('<p>' + esc(l.commute) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
+    if (/commute|downtown|drive|traffic|work|bus|train|bart|caltrain|muni/.test(t) && !/work from home/.test(t)){ say('<p>' + esc(l.commute) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
     if (/quiet|noise|noisy|loud|neighbor/.test(t) || dkey === 'noise'){ say('<p>' + esc(l.noise) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
     if (/walk|cafe|coffee|restaurant|grocery|\bparks?\b|nearby|around/.test(t)){ say('<p>Nearby: ' + esc(l.nearby) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
     if (/garage|parking|park my|\bcars?\b|\bev\b|charger/.test(t)){ say('<p>Parking: ' + esc(l.garage) + '.</p>'); srcs.push(['facts','Facts']); }
@@ -2145,7 +2149,7 @@
     if ((el = e.target.closest('[data-time]'))){ tour.time = +el.getAttribute('data-time'); var n = $('t-name').value, p = $('t-phone').value, no = $('t-note').value; renderTour(); $('t-name').value = n; $('t-phone').value = p; $('t-note').value = no; return; }
     if (e.target.closest('#t-submit')){ submitTour(); return; }
     if (e.target.closest('#area-btn')){ openAreaMenu($('area-menu').hidden); return; }
-    if (e.target.closest('#locate-btn')){ setArea('central'); toast('Using your approximate location: Central Austin'); return; }
+    if (e.target.closest('#locate-btn')){ setArea('sf'); toast('Using your approximate location: San Francisco'); return; }
     if (!e.target.closest('#area-menu')) $('area-menu').hidden = true;
   });
   document.addEventListener('keydown', function(e){
