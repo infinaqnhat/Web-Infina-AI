@@ -511,7 +511,7 @@
           <input id="area-input" type="text" inputmode="search" placeholder="ZIP code, city or neighborhood" aria-label="ZIP code, city or neighborhood" autocomplete="postal-code">
         </div>
         <div id="area-list" role="listbox"></div>
-        <p>Homes in your area come first. Agents who work your area reply fastest.</p>
+        <p>Homes in your area come first, listed by agents who work there.</p>
         <button class="locate" id="locate-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
           Use my location
@@ -665,10 +665,10 @@
   ];
 
   var AGENTS = {
-    alex:   { name:'Alex Rivera', first:'Alex', photo:'uploads/avatar-alex-rivera.jpg', brokerage:'Rivera Home Group', areas:['central','north'], reply:'about 10 min', phone:'(512) 555-0142', sold:38 },
-    priya:  { name:'Priya Shah', first:'Priya', photo:'uploads/testi-priya.jpg', brokerage:'Shah Realty', areas:['central'], reply:'about 5 min', phone:'(512) 555-0187', sold:52 },
-    dana:   { name:'Dana Brooks', first:'Dana', photo:'uploads/testi-dana.jpg', brokerage:'Brooks & Co. Realty', areas:['north','roundrock'], reply:'about 15 min', phone:'(512) 555-0119', sold:44 },
-    marcus: { name:'Marcus Hale', first:'Marcus', photo:'uploads/testi-marcus.jpg', brokerage:'Hill Country Homes', areas:['lakeway'], reply:'about 20 min', phone:'(512) 555-0163', sold:29 }
+    alex:   { name:'Alex Rivera', first:'Alex', photo:'uploads/avatar-alex-rivera.jpg', brokerage:'Rivera Home Group', areas:['central','north'], phone:'(512) 555-0142', sold:38 },
+    priya:  { name:'Priya Shah', first:'Priya', photo:'uploads/testi-priya.jpg', brokerage:'Shah Realty', areas:['central'], phone:'(512) 555-0187', sold:52 },
+    dana:   { name:'Dana Brooks', first:'Dana', photo:'uploads/testi-dana.jpg', brokerage:'Brooks & Co. Realty', areas:['north','roundrock'], phone:'(512) 555-0119', sold:44 },
+    marcus: { name:'Marcus Hale', first:'Marcus', photo:'uploads/testi-marcus.jpg', brokerage:'Hill Country Homes', areas:['lakeway'], phone:'(512) 555-0163', sold:29 }
   };
 
   var LISTINGS = [
@@ -995,7 +995,7 @@
       '<div class="card-body"><div class="card-price">' + money(l.price) + '</div>' +
       '<div class="card-specs"><b>' + l.beds + '</b> bd · <b>' + l.baths + '</b> ba · <b>' + l.sqft.toLocaleString('en-US') + '</b> sqft</div>' +
       '<div class="card-addr">' + esc(l.addr) + '</div><div class="card-loc">' + esc(l.hood) + ', ' + esc(l.city) + '</div>' + why + '</div>' +
-      '<div class="card-agent"><img src="' + a.photo + '" alt=""><div><b>' + esc(a.name) + '</b><span>' + (isLocalAgent(a) ? 'Local agent, ' : 'Listing agent, ') + 'replies in ' + a.reply + '</span></div>' +
+      '<div class="card-agent"><img src="' + a.photo + '" alt=""><div><b>' + esc(a.name) + '</b><span>' + (isLocalAgent(a) ? 'Local agent' : 'Listing agent') + ' · AI answers instantly</span></div>' +
       '<span class="ask">' + ICON.chat + 'Ask AI</span></div></article>';
   }
 
@@ -1057,7 +1057,7 @@
       '<span class="new-tag">New · ' + esc(ago(l.dom)) + '</span>' +
       '<div class="fb-body"><div><div class="fb-price">' + money(l.price) + '</div><div class="fb-addr">' + esc(l.addr) + '</div>' +
       '<div class="fb-meta">' + l.beds + ' bd · ' + l.baths + ' ba · ' + l.sqft.toLocaleString('en-US') + ' sqft · ' + esc(l.hood) + ' · ' + mi(f.d) + ' away</div>' +
-      '<div class="fb-agent"><img src="' + a.photo + '" alt="">Listed by ' + esc(a.name) + ', replies in ' + a.reply + '</div></div>' +
+      '<div class="fb-agent"><img src="' + a.photo + '" alt="">Listed by ' + esc(a.name) + ' · AI answers instantly</div></div>' +
       '<div class="fb-actions"><button class="btn btn-line" data-open="' + l.id + '">' + ICON.chat + 'Ask AI</button><button class="btn btn-white" data-open-tour="' + l.id + '">Book a tour</button></div></div></article>';
     var side = rows.slice(0, 4).map(function(r, i){
       if (i === heroSel) return '';
@@ -1149,7 +1149,7 @@
       html += '<div class="a-homes"><h2>Homes in this ' + (a.type === 'home' ? 'review' : 'guide') + '</h2><div class="mini-list">' +
         a.listings.map(function(id){ var l = BY_ID[id]; return miniHTML({ l:l, d:dist(l), score:null }); }).join('') + '</div></div>';
     }
-    html += '<div class="a-author"><img src="' + ag.photo + '" alt=""><div><b>Written by ' + esc(ag.name) + '</b><span>' + esc(ag.brokerage) + ' · ' + ag.sold + ' homes sold in ' + esc(areaName(ag.areas[0])) + ' · replies in ' + ag.reply + '</span></div>' +
+    html += '<div class="a-author"><img src="' + ag.photo + '" alt=""><div><b>Written by ' + esc(ag.name) + '</b><span>' + esc(ag.brokerage) + ' · ' + ag.sold + ' homes sold in ' + esc(areaName(ag.areas[0])) + '</span></div>' +
       (a.listings.length ? '<button class="btn btn-white" data-open-tour="' + a.listings[0] + '">Book a tour with ' + esc(ag.first) + '</button>' : '') + '</div>';
     var more = ARTICLES.filter(function(x){ return x.slug !== a.slug && (x.region === a.region || x.author === a.author); }).slice(0, 3);
     if (more.length) html += '<div class="g-section"><h2>Keep reading</h2><div class="g-grid">' + more.map(function(x){ return '<article class="g-card" data-guide="' + x.slug + '" tabindex="0"><div class="gc-img"><img src="' + x.cover + '" alt="" loading="lazy"></div><div class="gc-body">' + typeTag(x) + '<h3>' + esc(x.title) + '</h3>' + byline(x) + '</div></article>'; }).join('') + '</div></div>';
@@ -1332,7 +1332,7 @@
     var guides = ARTICLES.filter(function(g){ return g.listings.indexOf(l.id) >= 0 || g.hood === l.hood; });
     if (guides.length) html += sec('guides', 'Reviews and guides', '<div class="d-guides">' + guides.map(function(g){ return '<a href="#guide-' + g.slug + '"><img src="' + g.cover + '" alt=""><div><b>' + esc(g.title) + '</b><span>' + TYPE_LABEL[g.type] + ' by ' + esc(AGENTS[g.author].name) + ' · ' + g.read + ' min read</span></div></a>'; }).join('') + '</div>');
     html += sec('history', 'Price history', '<div class="rows">' + l.history.map(function(h){ return '<div class="row"><div class="r-main">' + esc(h[1]) + '<span>' + esc(h[0]) + '</span></div><b class="num">' + money(h[2]) + '</b></div>'; }).join('') + '</div>');
-    html += sec('agent', 'Listing agent', '<div class="agent-card"><img src="' + a.photo + '" alt="' + esc(a.name) + '"><div class="a-info"><b>' + esc(a.name) + '</b><span>' + esc(a.brokerage) + ' · ' + a.sold + ' homes sold in ' + esc(areaName(a.areas[0])) + '</span><span>Usually replies in ' + a.reply + '</span>' +
+    html += sec('agent', 'Listing agent', '<div class="agent-card"><img src="' + a.photo + '" alt="' + esc(a.name) + '"><div class="a-info"><b>' + esc(a.name) + '</b><span>' + esc(a.brokerage) + ' · ' + a.sold + ' homes sold in ' + esc(areaName(a.areas[0])) + '</span>' +
       (isLocalAgent(a) || a.areas.indexOf(l.areaId) >= 0 ? '<span class="local">' + ICON.pin + 'Works in ' + esc(l.hood) + '</span>' : '') + '</div>' +
       '<button class="btn btn-primary" data-tour="1">Book a tour with ' + esc(a.first) + '</button></div><p class="disclaimer">Tours are booked straight on ' + esc(a.first) + '\'s calendar. No middleman, no call center.</p>');
     $('d-inner').innerHTML = html;
@@ -1384,7 +1384,7 @@
         '</div><div class="inline-act"><button class="btn btn-ghost" data-tour="1">More times or a video tour</button></div>' };
     }
     if (/agent|talk to|call|phone|contact|human|real person/.test(t)){
-      return { html:'<p>' + esc(a.name) + ' (' + esc(a.brokerage) + ') is the listing agent and usually replies in ' + a.reply + '. You can book a tour on their calendar, or I can pass a question to them.</p><div class="inline-act"><button class="btn btn-primary" data-tour="1">Book a tour</button><button class="btn btn-ghost" data-forward="1">Send a question to ' + esc(a.first) + '</button></div>', srcs:[['agent','Listing agent']] };
+      return { html:'<p>' + esc(a.name) + ' (' + esc(a.brokerage) + ') is the listing agent. You can book a tour on their calendar, or I can pass a question to them.</p><div class="inline-act"><button class="btn btn-primary" data-tour="1">Book a tour</button><button class="btn btn-ghost" data-forward="1">Send a question to ' + esc(a.first) + '</button></div>', srcs:[['agent','Listing agent']] };
     }
     if (/fit|match|good for (me|us)|right for|my needs/.test(t)){
       if (!hasCrit()) return { html:'<p>Tell me what you need (budget, bedrooms, must-haves) and I will check this home against it. You can also set it with Realisa on the search page.</p>' };
@@ -1434,7 +1434,7 @@
     if (/\byear|built|how old|\bage\b|\bnew\b/.test(t)){ say('<p>Built in ' + l.year + (l.renovated ? ' and renovated in ' + l.renovated : '') + '.</p>'); srcs.push(['facts','Facts']); }
     if (/kitchen|feature|amenit|fireplace|pool/.test(t)){ say('<p>Highlights: ' + esc(l.features.join(', ')) + '.</p>'); srcs.push(['features','Features']); }
     if (!out.length){
-      return { html:'<p>I do not see that in the listing documents, and I would rather not guess. I can send your question to ' + esc(a.name) + ', who usually replies in ' + a.reply + '.</p><div class="inline-act"><button class="btn btn-ghost" data-forward="1" data-q="' + esc(text) + '">Send to ' + esc(a.first) + '</button></div>' };
+      return { html:'<p>I do not see that in the listing documents, and I would rather not guess. I can send your question to ' + esc(a.name) + ', the listing agent.</p><div class="inline-act"><button class="btn btn-ghost" data-forward="1" data-q="' + esc(text) + '">Send to ' + esc(a.first) + '</button></div>' };
     }
     var seen = {}, uniq = srcs.filter(function(s){ if (seen[s[0]]) return false; seen[s[0]] = 1; return true; });
     return { html: out.join('') + '<div class="src-row">' + uniq.map(function(s){ return srcBtn(s[0], s[1]); }).join('') + '</div>' };
@@ -1500,7 +1500,7 @@
     state.tours[l.id] = when;
     $('tour-modal').innerHTML = '<div class="confirm"><div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
       '<h3>You are booked, ' + esc(name.split(' ')[0]) + '</h3><p>' + (tour.mode === 'video' ? 'Video tour' : 'In-person tour') + ' of ' + esc(l.addr) + ' with ' + esc(a.name) + '.</p>' +
-      '<div class="when">' + esc(when) + '</div><p>' + esc(a.first) + ' will confirm by text or email within ' + a.reply + '. Your chat with the AI is shared with ' + esc(a.first) + ' so you do not have to repeat yourself.</p>' +
+      '<div class="when">' + esc(when) + '</div><p>' + esc(a.first) + ' will confirm by text or email. Your chat with the AI is shared with ' + esc(a.first) + ' so you do not have to repeat yourself.</p>' +
       '<button class="btn btn-primary" data-close="1" style="margin-top:18px">Done</button></div>';
     addMsg('home-thread', '<p>Your tour is booked for <b>' + esc(when) + '</b> with ' + esc(a.name) + '. I have shared your questions so far with ' + esc(a.first) + '. Keep asking me anything before the tour.</p>');
     state.chats[l.id] = $('home-thread').innerHTML;
@@ -1574,7 +1574,7 @@
     if ((el = e.target.closest('[data-forward]'))){
       var a = AGENTS[state.listing.agent];
       el.disabled = true; el.textContent = 'Sent to ' + a.first;
-      addMsg('home-thread', '<p>Sent. ' + esc(a.first) + ' usually replies in ' + a.reply + ', and you will get the answer here and by text.</p>');
+      addMsg('home-thread', '<p>Sent to ' + esc(a.first) + '. You will get the answer here and by text.</p>');
       state.chats[state.listing.id] = $('home-thread').innerHTML; return;
     }
     if ((el = e.target.closest('[data-g]'))){ showPhoto(state.photo + (+el.getAttribute('data-g'))); return; }
