@@ -134,7 +134,7 @@
 
     /* ===== Tabs ===== */
     .tabs { display:flex; gap:4px; margin-left:8px; }
-    .tabs a { font-size:14px; font-weight:600; color:var(--fg-secondary); padding:9px 14px; border-radius:10px; }
+    .tabs a { white-space:nowrap; font-size:14px; font-weight:600; color:var(--fg-secondary); padding:9px 14px; border-radius:10px; }
     .tabs a:hover { color:var(--accent); background:var(--surface); }
     .tabs a.is-active { color:var(--accent); background:var(--navy-100); }
 
@@ -171,6 +171,134 @@
     .g-card p { font-size:14px; color:var(--fg-secondary); }
     .g-card .g-by { margin-top:auto; padding-top:6px; }
     .g-empty { padding:28px; text-align:center; color:var(--muted); background:#fff; border:1px dashed var(--border); border-radius:16px; }
+
+    /* ===== Buyer's guide ===== */
+    .bg-hero { background:var(--navy-900); color:#fff; padding:34px 24px 30px; }
+    .bg-hero-in { max-width:1240px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:start; }
+    .bg-kicker { display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:600; color:#8FE3B8; }
+    .bg-hero h1 { color:#fff; font-size:clamp(28px,3.4vw,44px); font-weight:800; letter-spacing:-.02em; line-height:1.08; margin-top:8px; text-wrap:balance; }
+    .bg-hero p.lead { color:rgba(255,255,255,.8); font-size:16.5px; margin-top:10px; max-width:620px; }
+    .bg-search { position:relative; margin-top:20px; max-width:520px; }
+    .bg-search input { width:100%; border:0; border-radius:12px; padding:14px 14px 14px 42px; font-size:16px; outline:none; color:var(--fg); }
+    .bg-search input:focus { box-shadow:0 0 0 3px rgba(143,227,184,.6); }
+    .bg-search > svg { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); }
+    .bg-search-list { position:absolute; top:calc(100% + 6px); left:0; right:0; background:#fff; color:var(--fg); border-radius:14px; box-shadow:var(--shadow); padding:6px; z-index:40; }
+    .bg-search-list button { display:flex; width:100%; justify-content:space-between; align-items:center; padding:10px; border-radius:9px; font-size:14px; font-weight:600; text-align:left; }
+    .bg-search-list button:hover, .bg-search-list button.is-hi { background:var(--surface); }
+    .bg-search-list button span { font-size:12px; font-weight:500; color:var(--muted); }
+    .bg-search-list .area-zip { font-family:var(--font-mono); font-size:13px; color:var(--accent); margin-right:6px; }
+    .bg-search-list .area-group, .bg-search-list .area-none { font-size:12.5px; color:var(--muted); padding:8px 10px; }
+    .bg-area-now { font-size:13.5px; color:rgba(255,255,255,.75); margin-top:10px; }
+    .bg-area-now b { color:#fff; }
+    .tailor { background:#fff; color:var(--fg); border-radius:18px; padding:18px 20px; box-shadow:0 10px 30px rgba(0,0,0,.18); }
+    .tailor h2 { font-size:16px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .tailor h2 small { font-family:var(--font-body); font-size:12.5px; font-weight:500; color:var(--muted); }
+    .t-row { margin-top:12px; }
+    .t-row > span { display:block; font-size:12.5px; font-weight:600; color:var(--muted); margin-bottom:6px; }
+    .t-opts { display:flex; flex-wrap:wrap; gap:6px; }
+    .t-opts button { font-size:13px; font-weight:600; padding:7px 11px; border-radius:999px; border:1px solid var(--border); background:#fff; }
+    .t-opts button:hover { border-color:var(--accent); }
+    .t-opts button.is-on { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .t-from { font-size:12.5px; color:var(--fg-secondary); margin-top:12px; padding-top:10px; border-top:1px solid var(--border-light); }
+    .t-from b { color:var(--fg); }
+
+    .steps-bar { background:#fff; border-bottom:1px solid var(--border-light); position:sticky; top:var(--top); z-index:30; }
+    .steps-in { max-width:1240px; margin:0 auto; display:flex; gap:6px; overflow-x:auto; padding:10px 24px; scrollbar-width:none; }
+    .steps-in::-webkit-scrollbar { display:none; }
+    .step-btn { flex:1 0 150px; display:flex; flex-direction:column; align-items:flex-start; gap:3px; padding:10px 12px; border-radius:12px; text-align:left; border:1px solid transparent; position:relative; }
+    .step-btn:hover { background:var(--surface); }
+    .step-btn.is-on { background:var(--navy-100); border-color:var(--navy-100); }
+    .step-btn .sn { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; font-family:var(--font-head); }
+    .step-btn .sn i { width:24px; height:24px; border-radius:50%; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:12px; }
+    .step-btn.is-done .sn i { background:var(--green-700); border-color:var(--green-700); color:#fff; }
+    .step-btn.is-here .sn i { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .step-btn small { font-size:12px; color:var(--muted); }
+    .step-btn .here { position:absolute; top:-2px; right:8px; font-size:10.5px; font-weight:700; color:var(--green-700); }
+    .step-prog { width:100%; height:3px; background:var(--border-light); border-radius:99px; overflow:hidden; margin-top:4px; }
+    .step-prog b { display:block; height:100%; background:var(--green-700); }
+
+    .bg-main { max-width:1240px; margin:0 auto; padding:28px 24px 70px; display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:26px; align-items:start; }
+    .stage-head h2 { font-size:clamp(24px,2.6vw,32px); font-weight:800; letter-spacing:-.01em; line-height:1.15; }
+    .stage-head p { color:var(--fg-secondary); font-size:16px; margin-top:8px; max-width:680px; }
+    .stage-num { font-size:13px; font-weight:700; color:var(--green-700); }
+    .tool { background:#fff; border:1px solid var(--border-light); border-radius:18px; padding:22px; margin-top:20px; }
+    .tool h3 { font-size:16px; margin-bottom:4px; }
+    .tool > p.sub { font-size:13.5px; color:var(--muted); margin-bottom:14px; }
+    .calc { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; }
+    .calc label { display:block; font-size:13px; font-weight:600; margin-bottom:12px; }
+    .calc label span { display:flex; justify-content:space-between; margin-bottom:6px; }
+    .calc label output { font-family:var(--font-mono); color:var(--accent); }
+    .calc input[type=range] { width:100%; accent-color:var(--accent); height:24px; }
+    .calc-out { background:var(--surface); border-radius:14px; padding:18px; }
+    .calc-big { font-family:var(--font-accent); font-size:clamp(30px,3.4vw,40px); font-weight:700; line-height:1; }
+    .calc-big small { font-family:var(--font-body); font-size:14px; font-weight:500; color:var(--muted); }
+    .calc-rows { margin-top:12px; }
+    .calc-rows div { display:flex; justify-content:space-between; gap:10px; font-size:13.5px; padding:6px 0; border-bottom:1px solid var(--border-light); }
+    .calc-rows div:last-child { border-bottom:0; }
+    .calc-rows span { color:var(--fg-secondary); }
+    .calc-rows b { font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .calc-note { font-size:12px; color:var(--muted); margin-top:10px; }
+    .fitlist { display:flex; flex-direction:column; gap:10px; }
+    .fit-area { display:grid; grid-template-columns:minmax(0,1fr) 120px 52px; gap:14px; align-items:center; padding:12px 14px; border:1px solid var(--border-light); border-radius:14px; cursor:pointer; }
+    .fit-area:hover { border-color:var(--accent); }
+    .fit-area b { display:block; font-size:15px; }
+    .fit-area small { font-size:12.5px; color:var(--muted); }
+    .fit-area .s-bar { height:8px; border-radius:99px; background:var(--navy-100); overflow:hidden; }
+    .fit-area .s-bar i { display:block; height:100%; background:var(--green-700); }
+    .fit-area .pct { font-family:var(--font-accent); font-weight:700; text-align:right; }
+    .fit-area.is-top { border-color:var(--green-500); background:#FBFEFC; }
+    .checklist { list-style:none; display:flex; flex-direction:column; gap:2px; }
+    .checklist li { display:flex; gap:12px; align-items:flex-start; padding:10px 4px; border-bottom:1px solid var(--border-light); }
+    .checklist li:last-child { border-bottom:0; }
+    .checklist input { width:20px; height:20px; margin-top:2px; accent-color:var(--green-700); flex-shrink:0; }
+    .checklist b { display:block; font-size:14.5px; }
+    .checklist span { font-size:13.5px; color:var(--fg-secondary); }
+    .checklist li.is-done b { text-decoration:line-through; color:var(--muted); }
+    .timeline { list-style:none; position:relative; padding-left:26px; }
+    .timeline::before { content:''; position:absolute; left:8px; top:6px; bottom:6px; width:2px; background:var(--navy-100); }
+    .timeline li { position:relative; padding:0 0 16px; }
+    .timeline li::before { content:''; position:absolute; left:-23px; top:5px; width:12px; height:12px; border-radius:50%; background:#fff; border:3px solid var(--accent); }
+    .timeline li.k::before { border-color:var(--green-700); background:var(--green-700); }
+    .timeline .tl-d { font-family:var(--font-mono); font-size:12.5px; color:var(--accent); }
+    .timeline b { display:block; font-size:14.5px; }
+    .timeline span { font-size:13.5px; color:var(--fg-secondary); }
+    .bg-arts { margin-top:26px; }
+    .bg-arts h3 { font-size:17px; margin-bottom:12px; }
+    .why-you { display:flex; flex-wrap:wrap; gap:5px; }
+    .why-you span { font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:var(--green-100); color:var(--green-700); }
+    .g-type.t-guide { background:#EEF0FF; color:#3A3F9E; }
+    .plan-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:14px; margin-top:20px; }
+    .plan-card { background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:18px; cursor:pointer; display:flex; flex-direction:column; gap:8px; transition:box-shadow .2s; }
+    .plan-card:hover { box-shadow:var(--shadow); }
+    .plan-card.is-here { border-color:var(--accent); box-shadow:0 0 0 3px var(--navy-100); }
+    .plan-card .pn { font-size:12.5px; font-weight:700; color:var(--green-700); }
+    .plan-card h3 { font-size:17px; }
+    .plan-card p { font-size:13.5px; color:var(--fg-secondary); }
+    .plan-card .pc-next { margin-top:auto; padding-top:8px; font-size:13px; font-weight:600; color:var(--accent); }
+    .side-card { background:#fff; border:1px solid var(--border-light); border-radius:18px; padding:18px; position:sticky; top:calc(var(--top) + 90px); }
+    .side-card h3 { font-size:15px; margin-bottom:10px; }
+    .side-stat { padding:10px 0; border-bottom:1px solid var(--border-light); }
+    .side-stat:last-of-type { border-bottom:0; }
+    .side-stat small { display:block; font-size:12px; color:var(--muted); }
+    .side-stat b { font-family:var(--font-accent); font-size:20px; }
+    .side-stat span { display:block; font-size:12.5px; color:var(--fg-secondary); }
+    .side-card .btn { width:100%; margin-top:12px; }
+    .legal { font-size:12px; color:var(--muted); margin-top:28px; }
+    .for-you { background:var(--green-100); border-radius:14px; padding:16px 18px; margin:20px 0; }
+    .for-you b.t { display:block; font-family:var(--font-head); font-size:14px; color:var(--green-700); margin-bottom:4px; }
+    .for-you p { font-size:15px !important; margin:0 !important; color:#1F4A35 !important; }
+    .a-steps { list-style:none; counter-reset:st; margin:8px 0 16px; }
+    .a-steps li { counter-increment:st; position:relative; padding:0 0 14px 42px; }
+    .a-steps li::before { content:counter(st); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+    .a-steps b { display:block; font-size:16px; }
+    .a-steps span { font-size:15.5px; color:#26335A; }
+    .a-tip { border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin:16px 0; font-size:15px; color:var(--fg-secondary); background:#fff; }
+    .a-tip b { color:var(--fg); }
+    .a-next { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:30px; padding:18px 20px; border-radius:16px; background:#fff; border:1px solid var(--border-light); }
+    .a-next small { display:block; font-size:12.5px; color:var(--muted); }
+    .a-next b { font-size:16px; }
+    .a-crumb { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+    .a-crumb button { font-weight:600; color:var(--accent); }
 
     /* ===== Article ===== */
     .article { max-width:780px; margin:0 auto; padding:28px 24px 80px; }
@@ -445,9 +573,19 @@
       .topbar-inner { padding:0 14px; gap:10px; }
       .list-view { grid-template-columns:1fr; padding:14px; }
       .tabs { margin-left:0; }
-      .tabs a { padding:8px 10px; }
+      .tabs a { padding:8px 8px; font-size:13.5px; }
+      .area-btn { padding:8px 10px; }
       .tabs .t-long { display:none; }
       .guides { padding:24px 14px 60px; }
+      .bg-hero { padding:24px 14px; }
+      .bg-hero-in, .bg-main { grid-template-columns:1fr; }
+      .bg-main { padding:20px 14px 60px; }
+      .steps-in { padding:8px 14px; }
+      .step-btn { flex:0 0 140px; }
+      .calc { grid-template-columns:1fr; }
+      .fit-area { grid-template-columns:minmax(0,1fr) 44px; }
+      .fit-area .s-bar { display:none; }
+      .side-card { position:static; }
       .g-feature { grid-template-columns:1fr; }
       .g-feature .gf-img { min-height:220px; }
       .g-feature .gf-body { padding:20px; }
@@ -520,7 +658,7 @@
     </div>
     <nav class="tabs" aria-label="Sections">
       <a href="#" id="tab-homes" class="is-active">Homes</a>
-      <a href="#guides" id="tab-guides">Guides<span class="t-long">&nbsp;and reviews</span></a>
+      <a href="#guides" id="tab-guides">Buyer's guide</a>
     </nav>
     <div class="topbar-spacer"></div>
     <a class="top-link" href="reallywise.html">For listing agents</a>
@@ -590,13 +728,28 @@
 
 <!-- ===================== DETAIL VIEW ===================== -->
 <!-- ===================== GUIDES (CONTENT BLOG) ===================== -->
-<main class="guides" id="guides-view" hidden>
-  <div class="g-head">
-    <h1 id="g-title">Guides and reviews near Central Austin</h1>
-    <p>Honest home reviews, neighborhood reviews and market breakdowns, written by the agents who list and sell homes here. Pros, cons and the numbers, not just the nice photos.</p>
+<main id="guides-view" hidden>
+  <section class="bg-hero">
+    <div class="bg-hero-in">
+      <div>
+        <span class="bg-kicker"><span class="dot" style="background:#8FE3B8"></span>ReallyWise buyer's guide</span>
+        <h1 id="bg-title">Your plan to buy a home near Central Austin</h1>
+        <p class="lead">Everything you need to buy on your own, in six steps: the decisions, the numbers, the paperwork and honest reviews of every area and home. Tailored to you.</p>
+        <div class="bg-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="bg-area-input" placeholder="Search guides by area, neighborhood or ZIP code" aria-label="Search guides by area, neighborhood or ZIP code" autocomplete="off">
+          <div class="bg-search-list" id="bg-area-list" hidden></div>
+        </div>
+        <p class="bg-area-now" id="bg-area-now"></p>
+      </div>
+      <div class="tailor" id="tailor"></div>
+    </div>
+  </section>
+  <nav class="steps-bar" aria-label="Buying steps"><div class="steps-in" id="steps-in"></div></nav>
+  <div class="bg-main">
+    <div id="bg-stage"></div>
+    <aside id="bg-side"></aside>
   </div>
-  <div class="g-filters" id="g-filters"></div>
-  <div id="g-list"></div>
 </main>
 
 <!-- ===================== ARTICLE ===================== -->
@@ -860,8 +1013,112 @@
             ['h','Flood zones, explained'],['p','On many lakefront lots, the edge near the water is in FEMA zone AE while the house pad is not. That usually makes flood insurance optional rather than required, but ask for the elevation certificate and an insurance quote before you offer.']],
       listings:['88-lakeview'] }
   ];
+  var TYPE_LABEL = { home:'Home review', area:'Neighborhood review', market:'Market analysis', guide:'Buyer guide' };
+
+  // The six steps of buying a home on your own
+  var STAGES = [
+    { n:1, key:'goal',    name:'Your goal',        short:'Why you are buying' },
+    { n:2, key:'budget',  name:'Budget and loan',  short:'What you can afford' },
+    { n:3, key:'area',    name:'Choose the area',  short:'Where to live' },
+    { n:4, key:'analyze', name:'Analyze homes',    short:'Price and condition' },
+    { n:5, key:'offer',   name:'Make an offer',    short:'Contract and negotiation' },
+    { n:6, key:'close',   name:'Inspect and close', short:'From offer to keys' }
+  ];
+  var GOALS = { first:'First home', move:'Move up', down:'Downsize', invest:'Investment', relo:'Relocating' };
+  var BUY_TIMES = { now:'Within 3 months', soon:'3 to 6 months', look:'Just exploring' };
+  var PAYS = { loan:'Mortgage', cash:'Cash' };
+  var AGENTS_OPT = { self:'On my own', agent:'With a buyer\'s agent' };
+
+  // stage and audience for the reviews above
+  var REVIEW_META = {
+    'crestview-neighborhood-review':['area',['all']], 'review-123-main-street':['analyze',['all']], 'hyde-park-neighborhood-review':['area',['all']],
+    'north-austin-vs-round-rock':['area',['first','move','invest']], 'review-148-maple-avenue':['analyze',['all']],
+    'round-rock-forest-creek-review':['area',['all']], 'lakeway-neighborhood-review':['area',['move','down','relo']]
+  };
+  ARTICLES.forEach(function(a){ var m = REVIEW_META[a.slug]; if (m){ a.stage = m[0]; a.goals = m[1]; } });
+
+  // How-to guides. Blocks: h, p, q, steps [[title, text]], tip, you (personal numbers for this step)
+  ARTICLES = ARTICLES.concat([
+    { slug:'first-home-austin', type:'guide', stage:'goal', goals:['first'], region:'all', hood:'Austin area', author:'alex', date:'Dec 8, 2026', read:6, cover:'uploads/journey-discovery.jpg',
+      title:'Buying your first home in Austin: what to decide before you look',
+      dek:'Five decisions that save first-time buyers months of searching and thousands of dollars.',
+      pros:['You can buy without a buyer\'s agent in Texas','Many lenders offer 3 to 5% down loans','You choose your own pace'],
+      cons:['Property tax is high in Texas, budget for it','Good homes sell fast, so be ready before you tour','You handle the paperwork yourself'],
+      body:[['you','goal'],['h','The five decisions'],
+        ['steps',[['Your real monthly limit','Not the bank\'s maximum. Include property tax (about 2% of the price a year in the Austin area), insurance and HOA.'],['Your must-haves vs nice-to-haves','Write down 3 must-haves. Everything else is a trade-off.'],['Your commute','Drive it at rush hour before you fall for an area.'],['How long you will stay','Under 5 years, buying costs often outweigh the gains.'],['Who helps you','Lender, title company, inspector. You can do the rest with this guide.']]],
+        ['tip','<b>Tip:</b> get pre-approved before you tour. Sellers in Austin expect a pre-approval letter with every offer.']] },
+    { slug:'move-up-or-downsize', type:'guide', stage:'goal', goals:['move','down'], region:'all', hood:'Austin area', author:'dana', date:'Dec 6, 2026', read:5, cover:'uploads/journey-showing.jpg',
+      title:'Moving up or downsizing: buy first or sell first?',
+      dek:'How to time two deals at once without paying for two homes.',
+      pros:['Your equity can cover a big down payment','You know what you like and dislike','You can negotiate a leaseback'],
+      cons:['Two closings at once is stressful','Contingent offers are weaker in a hot market','Moving costs add up'],
+      body:[['you','goal'],['h','Three ways to time it'],['steps',[['Sell first, rent short-term','Safest for money, more moving.'],['Buy first with a bridge loan or HELOC','Smoothest move, costs more.'],['Offer with a sale contingency','Texas contracts have an addendum for this, but sellers often prefer offers without it.']]],
+        ['tip','<b>Tip:</b> ask the seller of the home you buy for a short leaseback, or ask your buyer for one, to line up the two moves.']] },
+    { slug:'investment-property-basics', type:'guide', stage:'goal', goals:['invest'], region:'all', hood:'Austin area', author:'marcus', date:'Dec 1, 2026', read:6, cover:'uploads/property-123-main-backyard.jpg',
+      title:'Buying a rental in the Austin area: the numbers that matter',
+      dek:'Rent, tax without the homestead exemption, HOA rules and vacancy. Run these before you buy.',
+      pros:['Steady rental demand around job centers','No state income tax in Texas','Newer homes mean fewer repairs'],
+      cons:['No homestead exemption on a rental, so higher tax','Some HOAs limit or ban rentals','Investment loans need more down'],
+      body:[['you','goal'],['h','Run these four numbers'],['steps',[['Rent','Compare 3 similar rentals nearby.'],['Full yearly cost','Tax, insurance, HOA, repairs (1% of price) and 5 to 8% vacancy.'],['Cash flow','Rent minus all costs and the mortgage.'],['Rules','Check the HOA rules and city short-term rental rules before you offer.']]],
+        ['tip','<b>Tip:</b> ask each home\'s AI "what are the HOA rules on renting?" before you book a tour.']] },
+    { slug:'how-much-house-can-i-afford', type:'guide', stage:'budget', goals:['first','move','relo','down'], region:'all', hood:'Austin area', author:'alex', date:'Dec 5, 2026', read:5, cover:'uploads/property-148-maple-living.jpg',
+      title:'How much house can you afford in Austin? The honest math',
+      dek:'Lenders approve more than most people should spend. Here is how to set your own limit.',
+      pros:['A clear budget makes offers faster','Lower payments leave room for repairs','Pre-approval shows sellers you are serious'],
+      cons:['Texas property tax adds a lot to the monthly cost','Rates change your budget week to week','Closing costs are cash on top of the down payment'],
+      body:[['you','budget'],['h','The rule of thumb'],['p','Keep the full monthly cost (loan, tax, insurance, HOA) under about 28 to 30% of your gross monthly income, and all debts under about 36 to 43%. Lenders may go higher. You do not have to.'],
+        ['h','Cash you need'],['steps',[['Down payment','3 to 5% on many conventional loans, 3.5% on FHA, 20% to skip mortgage insurance.'],['Closing costs','About 2 to 3% of the price for buyers.'],['Earnest money and option fee','Usually about 1% earnest money plus a small option fee, paid in the first days after your offer is accepted.'],['A cushion','Keep a few months of payments for surprises.']]]] },
+    { slug:'closing-costs-texas', type:'guide', stage:'budget', goals:['all'], region:'all', hood:'Texas', author:'priya', date:'Nov 29, 2026', read:4, cover:'uploads/trust-listing-agent.jpg',
+      title:'Closing costs in Texas: what buyers pay and what you can negotiate',
+      dek:'Title, lender fees, prepaid tax and insurance. A line-by-line guide.',
+      pros:['Title insurance rates are set by the state in Texas','Sellers can pay part of your costs','Cash buyers skip lender fees'],
+      cons:['Prepaid tax and insurance surprise many buyers','Lender fees vary a lot, compare at least 3','Survey costs extra if the seller has none'],
+      body:[['you','budget'],['h','What buyers usually pay'],['steps',[['Lender fees','Origination, appraisal, credit report. Compare loan estimates.'],['Title and escrow','Escrow fee and the lender\'s title policy. In many Texas deals the seller pays the owner\'s title policy, it is set in the contract.'],['Prepaids','Insurance for a year and some months of property tax into escrow.'],['Survey','You can often use the seller\'s survey with a T-47 affidavit if nothing changed.']]],
+        ['tip','<b>Tip:</b> you can ask the seller for a credit toward closing costs in your offer, especially on homes with price cuts.']] },
+    { slug:'texas-non-disclosure-pricing', type:'guide', stage:'analyze', goals:['all'], region:'all', hood:'Texas', author:'dana', date:'Dec 3, 2026', read:6, cover:'uploads/journey-offer.jpg',
+      title:'Texas does not publish sale prices. How to price a home anyway',
+      dek:'Texas is a non-disclosure state, so you cannot look up what the neighbors paid. Here is how buyers on their own work out a fair price.',
+      pros:['Price per sq ft of active and pending homes is public','Price cuts and days on market tell you a lot','The appraisal protects financed buyers'],
+      cons:['Recent sold prices are not public records','Online estimates are often off','Cash buyers have no appraisal check'],
+      body:[['you','analyze'],['h','Four signals you can use'],['steps',[['Price per sq ft','Compare homes of similar age and size in the same area. ReallyWise shows it on every listing.'],['Days on market and price cuts','Over 3 weeks or a cut means room to negotiate.'],['Appraisal district value','The county\'s market value is public. It is not the sale price, but a useful check.'],['Ask the listing agent','Ask for recent comparable sales. Many will share them.']]],
+        ['tip','<b>Tip:</b> ask any home\'s AI "is it priced fairly?" to get its price per sq ft, history and days on market in one answer.']] },
+    { slug:'read-disclosure-and-inspection', type:'guide', stage:'analyze', goals:['all'], region:'all', hood:'Texas', author:'priya', date:'Nov 27, 2026', read:5, cover:'uploads/property-123-main-kitchen.jpg',
+      title:'How to read a seller\'s disclosure and an inspection report',
+      dek:'What is normal, what is expensive and what should make you walk away.',
+      pros:['Most Texas resales come with a seller\'s disclosure notice','Inspectors follow a state standard report form','The option period gives you time to decide'],
+      cons:['Disclosures are only what the seller knows','Foundation and drainage issues are common in Austin clay soil','Big repairs can take weeks to quote'],
+      body:[['you','analyze'],['h','Sort every item into three groups'],['steps',[['Normal wear','Caulk, small leaks, worn fixtures. Ignore in negotiation.'],['Budget items','Roof, HVAC or water heater near end of life. Ask for a credit.'],['Deal breakers','Active foundation movement, major water damage, unpermitted additions.']]],
+        ['tip','<b>Tip:</b> ReallyWise\'s AI has already read each home\'s disclosure. Ask it "any known issues?" before you pay for an inspection.']] },
+    { slug:'buy-without-agent-texas', type:'guide', stage:'offer', goals:['all'], self:true, region:'all', hood:'Texas', author:'alex', date:'Dec 8, 2026', read:8, cover:'uploads/home-hero.jpg',
+      title:'Buying a home in Texas without a buyer\'s agent: step by step',
+      dek:'You can write and negotiate your own offer. Here is exactly how, using the standard state contract.',
+      pros:['Texas uses standard contract forms from the real estate commission (TREC)','The listing agent and title company guide the timeline','You can ask the seller to reflect the saved commission in the price'],
+      cons:['You negotiate on your own','You must track every deadline yourself','Mistakes in the contract can cost your earnest money'],
+      body:[['you','offer'],['h','The offer, step by step'],['steps',[['Get your pre-approval or proof of funds','Sellers expect it with the offer.'],['Fill in the TREC One to Four Family Residential Contract (Resale)','Price, financing, title company, survey, option period and closing date.'],['Add the right addenda','Third party financing addendum if you have a loan, HOA addendum if there is an HOA, lead-based paint for homes built before 1978.'],['Send it to the listing agent','Ask when the seller will respond.'],['Deliver earnest money and option fee','To the title company within 3 business days of the effective date.']]],
+        ['tip','<b>Not legal advice.</b> For a complex deal, a Texas real estate attorney can review your contract for a flat fee.']] },
+    { slug:'option-period-earnest-money', type:'guide', stage:'offer', goals:['all'], region:'all', hood:'Texas', author:'priya', date:'Nov 26, 2026', read:4, cover:'uploads/property-148-maple-backyard.jpg',
+      title:'The option period and earnest money, explained',
+      dek:'The Texas option period lets you back out for any reason. Use it well.',
+      pros:['You can terminate for any reason during the option period','You keep your earnest money if you terminate on time','Repairs can be negotiated during it'],
+      cons:['The option fee is usually not refunded','Deadlines end at 5:00 PM local time','Missing a deadline can cost your earnest money'],
+      body:[['you','offer'],['h','How it works'],['p','You pay the seller a small option fee for an unrestricted right to end the contract for a set number of days. Earnest money goes to the title company and counts toward your closing costs.'],
+        ['steps',[['Pick the length','5 to 10 days is common. Shorter makes your offer stronger.'],['Book the inspection on day 1','Inspectors in Austin book up fast.'],['Negotiate repairs or a credit','Before the period ends.'],['Terminate in writing if needed','Use the TREC termination notice before the deadline.']]]] },
+    { slug:'closing-timeline', type:'guide', stage:'close', goals:['all'], region:'all', hood:'Texas', author:'dana', date:'Nov 24, 2026', read:5, cover:'uploads/journey-closing.jpg',
+      title:'From accepted offer to keys: the 30-day closing timeline',
+      dek:'Appraisal, title, survey, final walkthrough and the homestead exemption. What happens each week.',
+      pros:['The title company runs most of the process','Cash closings can take about 2 weeks','You can watch every step in writing'],
+      cons:['Appraisal gaps can delay a financed closing','Wire fraud targets buyers, always call to confirm','Forgetting the homestead exemption costs you every year'],
+      body:[['you','close'],['h','After closing'],['p','Apply for the homestead exemption with your county appraisal district once the home is your main residence. It lowers your school property tax and limits how fast your taxable value can rise.'],
+        ['tip','<b>Wire fraud:</b> never wire money based on an email alone. Call the title company at a number you found yourself.']] }
+  ]);
   var ART_BY = {}; ARTICLES.forEach(function(a){ ART_BY[a.slug] = a; });
-  var TYPE_LABEL = { home:'Home review', area:'Neighborhood review', market:'Market analysis' };
+
+  // Buyer profile, kept in this browser only
+  var profile = { goal:null, time:null, pay:null, help:null };
+  var progress = { read:{}, checks:{} };
+  try { var sp = JSON.parse(localStorage.getItem('rw-buyer-profile') || 'null'); if (sp) profile = sp; } catch (e) {}
+  try { var sr = JSON.parse(localStorage.getItem('rw-buyer-progress') || 'null'); if (sr) progress = sr; } catch (e) {}
+  function saveProfile(){ try { localStorage.setItem('rw-buyer-profile', JSON.stringify(profile)); localStorage.setItem('rw-buyer-progress', JSON.stringify(progress)); } catch (e) {} }
 
   var TAGS = {
     yard:    { label:'Yard',              miss:'No private yard', re:/yard|garden|outdoor|lawn|grass/,                ok:function(l){ return pick(l.features, /yard|lawn|patio|garden/i) || 'Has a yard'; } },
@@ -1092,68 +1349,280 @@
     if (sb){ sb.innerHTML = v.muted ? ICON.muted : ICON.sound; sb.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Mute'); }
   }
 
-  // ================= GUIDES (CONTENT BLOG) =================
-  var guideFilter = 'all';
+  // ================= BUYER'S GUIDE =================
+  var guideStage = 0; // 0 = your plan overview, 1..6 = a step
   function regionOfArea(){ return state.area.region || state.area.id; }
-  function sortedArticles(){
-    var r = regionOfArea();
-    return ARTICLES.filter(function(a){ return guideFilter === 'all' || a.type === guideFilter; })
-      .map(function(a, i){ return { a:a, i:i }; })
-      .sort(function(x, y){ var lx = x.a.region === r ? 0 : 1, ly = y.a.region === r ? 0 : 1; return lx - ly || x.i - y.i; })
-      .map(function(x){ return x.a; });
+  function stageOf(key){ for (var i = 0; i < STAGES.length; i++) if (STAGES[i].key === key) return STAGES[i]; return STAGES[0]; }
+  function budget(){ return state.crit.maxPrice || (profile.goal === 'down' ? 600000 : profile.goal === 'invest' ? 550000 : 750000); }
+  function hereStage(){
+    if (!profile.goal) return 1;
+    if (!state.crit.maxPrice && !profile.pay) return 2;
+    if (!state.areaChosen && !state.crit.hood) return 3;
+    if (!Object.keys(state.tours).length) return 4;
+    return 5;
+  }
+  function stageArticles(key){ return ARTICLES.filter(function(a){ return a.stage === key; }); }
+  function stageRead(key){ var arr = stageArticles(key); return { done:arr.filter(function(a){ return progress.read[a.slug]; }).length, total:arr.length }; }
+
+  function relevance(a){
+    var r = 0, why = [], reg = regionOfArea();
+    if (profile.goal && a.goals && a.goals.indexOf(profile.goal) >= 0){ r += 3; why.push('For ' + GOALS[profile.goal].toLowerCase()); }
+    else if (a.goals && a.goals.indexOf('all') >= 0) r += 1;
+    if (a.region === reg){ r += 3; why.push('In your area'); }
+    if (profile.help === 'self' && a.self){ r += 3; why.push('Buying on your own'); }
+    if (stageOf(a.stage).n === hereStage()){ r += 2; why.push('Your next step'); }
+    if (a.listings){ var lr = a.listings.map(function(id){ return evaluate(BY_ID[id]).score; }); if (hasCrit() && Math.max.apply(null, lr) >= 80){ r += 2; why.push('Homes that match you'); } }
+    if (progress.read[a.slug]) r -= 4;
+    return { r:r, why:why.slice(0, 2) };
+  }
+  function ranked_articles(list){ return list.map(function(a){ var v = relevance(a); return { a:a, r:v.r, why:v.why }; }).sort(function(x, y){ return y.r - x.r; }); }
+
+  function artCard(x){
+    var a = x.a || x, why = x.why || [];
+    return '<article class="g-card" data-guide="' + a.slug + '" tabindex="0"><div class="gc-img"><img src="' + a.cover + '" alt="" loading="lazy"></div><div class="gc-body">' +
+      (why.length ? '<div class="why-you">' + why.map(function(w){ return '<span>' + esc(w) + '</span>'; }).join('') + '</div>' : '') +
+      typeTag(a) + '<h3>' + esc(a.title) + '</h3><p>' + esc(a.dek) + '</p>' + byline(a) + (progress.read[a.slug] ? '<small style="color:var(--green-700);font-weight:600">Read</small>' : '') + '</div></article>';
   }
   function byline(a){ var ag = AGENTS[a.author]; return '<div class="g-by"><img src="' + ag.photo + '" alt=""><span><b>' + esc(ag.name) + '</b> · ' + esc(a.date) + ' · ' + a.read + ' min read</span></div>'; }
   function typeTag(a){ return '<span class="g-type t-' + a.type + '">' + TYPE_LABEL[a.type] + ' · ' + esc(a.hood) + '</span>'; }
+
+  function optRow(label, key, opts){
+    return '<div class="t-row"><span>' + label + '</span><div class="t-opts">' + Object.keys(opts).map(function(k){
+      return '<button data-prof="' + key + ':' + k + '" class="' + (profile[key] === k ? 'is-on' : '') + '">' + esc(opts[k]) + '</button>';
+    }).join('') + '</div></div>';
+  }
+
   function renderGuides(){
-    $('g-title').textContent = 'Guides and reviews near ' + state.area.name;
-    var counts = { all:ARTICLES.length };
-    ARTICLES.forEach(function(a){ counts[a.type] = (counts[a.type] || 0) + 1; });
-    $('g-filters').innerHTML = [['all','All'],['area','Neighborhood reviews'],['home','Home reviews'],['market','Market analysis']].map(function(f){
-      return '<button data-gfilter="' + f[0] + '" class="' + (guideFilter === f[0] ? 'is-active' : '') + '">' + f[1] + ' (' + (counts[f[0]] || 0) + ')</button>';
-    }).join('');
-    var list = sortedArticles(), r = regionOfArea();
-    if (!list.length){ $('g-list').innerHTML = '<div class="g-empty" style="margin-top:24px">No articles of this type yet.</div>'; return; }
-    var f = list[0];
-    var html = '<article class="g-feature" data-guide="' + f.slug + '" tabindex="0"><div class="gf-img"><img src="' + f.cover + '" alt=""></div><div class="gf-body">' + typeTag(f) + '<h2>' + esc(f.title) + '</h2><p>' + esc(f.dek) + '</p>' + byline(f) + '</div></article>';
-    var near = list.slice(1).filter(function(a){ return a.region === r; }), rest = list.slice(1).filter(function(a){ return a.region !== r; });
-    function grid(title, arr){ return arr.length ? '<div class="g-section"><h2>' + esc(title) + '</h2><div class="g-grid">' + arr.map(function(a){
-      return '<article class="g-card" data-guide="' + a.slug + '" tabindex="0"><div class="gc-img"><img src="' + a.cover + '" alt="" loading="lazy"></div><div class="gc-body">' + typeTag(a) + '<h3>' + esc(a.title) + '</h3><p>' + esc(a.dek) + '</p>' + byline(a) + '</div></article>';
-    }).join('') + '</div></div>' : ''; }
-    html += grid('More from ' + state.area.name, near) + grid('Other areas', rest);
-    $('g-list').innerHTML = html;
+    var reg = state.area.name, goal = profile.goal ? GOALS[profile.goal].toLowerCase() : 'home';
+    $('bg-title').textContent = 'Your plan to buy a ' + (profile.goal === 'invest' ? 'rental' : profile.goal === 'first' ? 'first home' : goal === 'home' ? 'home' : 'home') + ' near ' + reg;
+    var nArea = ARTICLES.filter(function(a){ return a.region === regionOfArea(); }).length;
+    $('bg-area-now').innerHTML = 'Showing guides for <b>' + esc(reg) + '</b>: ' + nArea + ' local review' + (nArea === 1 ? '' : 's') + ' plus ' + ARTICLES.filter(function(a){ return a.region === 'all'; }).length + ' step-by-step guides.';
+    var crit = critSummary();
+    $('tailor').innerHTML = '<h2>Tailor this guide <small>Saved in this browser</small></h2>' +
+      optRow('What is your goal?', 'goal', GOALS) + optRow('How will you pay?', 'pay', PAYS) + optRow('When do you want to buy?', 'time', BUY_TIMES) + optRow('Who is helping you?', 'help', AGENTS_OPT) +
+      '<p class="t-from">' + (crit.length ? 'From your search with Realisa: <b>' + esc(crit.join(', ')) + '</b>.' : 'Tell Realisa your budget and must-haves on the Homes tab and this guide will use them.') + '</p>';
+    var here = hereStage();
+    $('steps-in').innerHTML = '<button class="step-btn' + (guideStage === 0 ? ' is-on' : '') + '" data-stage="0"><span class="sn"><i>★</i>Your plan</span><small>All six steps</small></button>' +
+      STAGES.map(function(st){
+        var rd = stageRead(st.key), done = st.n < here;
+        return '<button class="step-btn' + (guideStage === st.n ? ' is-on' : '') + (done ? ' is-done' : '') + (st.n === here ? ' is-here' : '') + '" data-stage="' + st.n + '">' + (st.n === here ? '<span class="here">You are here</span>' : '') +
+          '<span class="sn"><i>' + (done ? '✓' : st.n) + '</i>' + esc(st.name) + '</span><small>' + rd.done + ' of ' + rd.total + ' read</small><span class="step-prog"><b style="width:' + (rd.total ? 100 * rd.done / rd.total : 0) + '%"></b></span></button>';
+      }).join('');
+    $('bg-stage').innerHTML = guideStage ? stageHTML(STAGES[guideStage - 1]) : planHTML();
+    $('bg-side').innerHTML = sideHTML();
+    wireTools();
+  }
+
+  function planHTML(){
+    var here = hereStage(), recs = ranked_articles(ARTICLES).slice(0, 4);
+    var lines = {
+      goal: profile.goal ? GOALS[profile.goal] + (profile.time ? ', ' + BUY_TIMES[profile.time].toLowerCase() : '') + '. See what to decide first.' : 'Pick your goal on the right to tailor every step.',
+      budget: 'About ' + money(monthly({ price:budget(), tax:budget() * 0.02, hoa:0 }).total) + '/month for a ' + short(budget()) + ' home' + (profile.pay === 'cash' ? ' (cash, no loan)' : ' with 20% down') + '.',
+      area: bestAreas()[0] ? 'Best fit for you so far: ' + bestAreas()[0].hood + ' (' + bestAreas()[0].fit + '%).' : 'Compare neighborhoods by what matters to you.',
+      analyze: hasCrit() ? ranked().filter(function(r){ return r.score >= 80; }).length + ' homes match you. Learn to check price and condition.' : 'Learn to check price and condition before you tour.',
+      offer: profile.help === 'self' ? 'Write your own offer with the state contract.' : 'Contract, option period and earnest money.',
+      close: profile.pay === 'cash' ? 'About 2 weeks to close with cash.' : 'About 30 days from accepted offer to keys.'
+    };
+    return '<div class="stage-head"><span class="stage-num">Your plan</span><h2>Six steps from "just looking" to keys in hand</h2><p>Every step has the numbers worked out for you and guides written by local agents. Start with step ' + here + ', or jump to any step.</p></div>' +
+      '<div class="plan-grid">' + STAGES.map(function(st){
+        var top = ranked_articles(stageArticles(st.key))[0];
+        return '<div class="plan-card' + (st.n === here ? ' is-here' : '') + '" data-stage="' + st.n + '" tabindex="0"><span class="pn">Step ' + st.n + (st.n === here ? ' · You are here' : '') + '</span><h3>' + esc(st.name) + '</h3><p>' + esc(lines[st.key]) + '</p>' +
+          (top ? '<span class="pc-next">Read: ' + esc(top.a.title) + '</span>' : '') + '</div>';
+      }).join('') + '</div>' +
+      '<div class="bg-arts"><h3>Recommended for you</h3><div class="g-grid">' + recs.map(artCard).join('') + '</div></div>' +
+      '<p class="legal">General information for buyers in Texas, not legal, tax or financial advice. Sample content for this prototype.</p>';
+  }
+
+  var STAGE_INTRO = {
+    goal:['Start with why','Your goal decides everything after it: the budget, the area and how fast you need to move.'],
+    budget:['Know your numbers','Set your own limit before a lender sets it for you. Move the sliders, everything updates.'],
+    area:['Pick the area that fits your life','We scored each neighborhood on what you told us matters. Search any area or ZIP above.'],
+    analyze:['Check price and condition like a pro','Texas does not publish sale prices, so use these signals to judge each home.'],
+    offer:['Write and negotiate your offer','Texas uses standard state contract forms, so you can make an offer without a buyer\'s agent.'],
+    close:['From accepted offer to keys','Your personal timeline. Every date is counted from an offer accepted today.']
+  };
+  var GOAL_CHECK = {
+    first:[['Get pre-approved','Know your real budget and show sellers you are ready.'],['Pick 3 must-haves','Everything else is a trade-off.'],['Check first-time buyer programs','Texas and some cities offer down payment help.'],['Plan to stay 5+ years','Buying costs need time to pay off.']],
+    move:[['Get a value for your current home','Ask an agent or check the appraisal district value.'],['Decide: buy first or sell first','Read the guide below.'],['Talk to your lender about a bridge loan','If you want to buy first.'],['List what your current home lacks','That is your must-have list.']],
+    down:[['Decide how much space you really use','Count the rooms you used last month.'],['Check HOA rules and fees','Smaller homes often come with an HOA.'],['Plan for a single-story or main-floor primary','Think 10 years ahead.'],['Time your sale','Read the guide below.']],
+    invest:[['Set a cash flow target','Rent minus every cost.'],['Check HOA rental rules','Some ban or limit rentals.'],['Budget for higher tax','No homestead exemption on a rental.'],['Line up a property manager or plan to self-manage','About 8 to 10% of rent.']],
+    relo:[['Do a video tour first','Book one from any home page.'],['Learn the areas from far away','Read the neighborhood reviews below.'],['Check the commute to your new job','At rush hour.'],['Plan a short trip to see your top 3 homes','Book the tours on the same day.']]
+  };
+
+  function stageHTML(st){
+    var intro = STAGE_INTRO[st.key], tool = '';
+    if (st.key === 'goal'){
+      var g = profile.goal || 'first';
+      tool = '<div class="tool"><h3>What to decide first' + (profile.goal ? ' for a ' + esc(GOALS[g].toLowerCase()) : '') + '</h3><p class="sub">' + (profile.goal ? 'Check items off as you go. Saved in this browser.' : 'Showing first-home items. Pick your goal on the right to change this list.') + '</p>' + checklistHTML('goal-' + g, GOAL_CHECK[g]) + '</div>';
+    }
+    if (st.key === 'budget') tool = calcHTML();
+    if (st.key === 'area') tool = '<div class="tool"><h3>Neighborhoods ranked for you</h3><p class="sub">' + esc(areaWeightsText()) + '</p><div class="fitlist">' + bestAreas().map(function(x, i){
+        return '<div class="fit-area' + (i === 0 ? ' is-top' : '') + '" data-guide="' + x.slug + '" tabindex="0"><div><b>' + esc(x.hood) + (i === 0 ? ' · Best fit' : '') + '</b><small>' + esc(x.note) + '</small></div><span class="s-bar"><i style="width:' + x.fit + '%"></i></span><span class="pct">' + x.fit + '%</span></div>';
+      }).join('') + '</div></div>';
+    if (st.key === 'analyze') tool = priceCheckHTML();
+    if (st.key === 'offer') tool = '<div class="tool"><h3>Your offer checklist</h3><p class="sub">Amounts use your budget of ' + short(budget()) + '. Saved in this browser.</p>' + checklistHTML('offer', offerItems()) + '</div>';
+    if (st.key === 'close') tool = '<div class="tool"><h3>Your closing timeline</h3><p class="sub">' + (profile.pay === 'cash' ? 'Paying cash: no appraisal or loan approval, so it is faster.' : 'With a mortgage. Choose Cash on the right to see the faster version.') + '</p>' + timelineHTML() + '</div>';
+    var arts = ranked_articles(stageArticles(st.key));
+    var next = STAGES[st.n] ? '<button class="btn btn-primary" data-stage="' + (st.n + 1) + '" style="margin-top:24px">Next: step ' + (st.n + 1) + ', ' + esc(STAGES[st.n].name) + '</button>' : '';
+    return '<div class="stage-head"><span class="stage-num">Step ' + st.n + ' of 6</span><h2>' + esc(intro[0]) + '</h2><p>' + esc(intro[1]) + '</p></div>' + tool +
+      '<div class="bg-arts"><h3>Guides and reviews for this step</h3><div class="g-grid">' + arts.map(artCard).join('') + '</div></div>' + next +
+      '<p class="legal">General information for buyers in Texas, not legal, tax or financial advice. Sample content for this prototype.</p>';
+  }
+
+  function checklistHTML(key, items){
+    return '<ul class="checklist">' + items.map(function(it, i){ var id = key + '-' + i, on = !!progress.checks[id];
+      return '<li class="' + (on ? 'is-done' : '') + '"><input type="checkbox" id="ck-' + id + '" data-check="' + id + '"' + (on ? ' checked' : '') + '><label for="ck-' + id + '"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></label></li>'; }).join('') + '</ul>';
+  }
+  function offerItems(){
+    var b = budget(), items = [];
+    items.push(profile.pay === 'cash' ? ['Proof of funds', 'A recent bank or brokerage statement covering ' + short(b) + '.'] : ['Pre-approval letter', 'Dated in the last 30 days, for at least ' + short(b) + '.']);
+    items.push(['TREC One to Four Family Residential Contract (Resale)', 'The standard Texas contract. Fill in price, title company and closing date.']);
+    if (profile.pay !== 'cash') items.push(['Third party financing addendum', 'Lets you exit if your loan is not approved in time.']);
+    items.push(['Option fee and period', 'Commonly a few hundred dollars for 5 to 10 days.']);
+    items.push(['Earnest money', 'About ' + money(b * 0.01) + ' (1%), sent to the title company within 3 business days.']);
+    items.push(['Seller\'s disclosure notice', 'Read it before the option period ends. The home\'s AI has a summary.']);
+    items.push(['HOA addendum', 'Only if the home has an HOA.']);
+    if (profile.help === 'self') items.push(['Ask for the commission savings', 'Without a buyer\'s agent, ask the seller to reflect it in the price or a closing credit.']);
+    return items;
+  }
+  function timelineHTML(){
+    var d0 = new Date(), cash = profile.pay === 'cash';
+    function at(days){ var d = new Date(d0); d.setDate(d.getDate() + days); return DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+    var steps = [[0,'Offer accepted','Effective date of your contract.',1],[3,'Earnest money and option fee due','To the title company and the seller.',0],[2,'Inspection','Book it on day one.',0],[7,'Option period ends','Last day to negotiate repairs or walk away for any reason, 5:00 PM.',1]];
+    if (cash){ steps.push([10,'Title commitment and survey','Review for liens and easements.',0],[13,'Final walkthrough','Check that repairs are done.',0],[14,'Closing day','Sign, wire funds, get the keys.',1]); }
+    else { steps.push([12,'Appraisal','The lender checks the value.',0],[15,'Title commitment and survey','Review for liens and easements.',0],[21,'Loan approval','Your financing addendum deadline.',1],[29,'Final walkthrough','Check that repairs are done.',0],[30,'Closing day','Sign, fund, get the keys.',1]); }
+    steps.sort(function(a, b){ return a[0] - b[0]; });
+    var next = new Date(d0.getFullYear() + 1, 0, 1);
+    return '<ol class="timeline">' + steps.map(function(x){ return '<li class="' + (x[3] ? 'k' : '') + '"><span class="tl-d">Day ' + x[0] + ' · ' + at(x[0]) + '</span><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></li>'; }).join('') +
+      '<li class="k"><span class="tl-d">From Jan 1, ' + next.getFullYear() + '</span><b>Apply for the homestead exemption</b><span>With your county appraisal district, once it is your main home.</span></li></ol>';
+  }
+
+  function calcHTML(){
+    var b = budget(), down = profile.pay === 'cash' ? 100 : 20;
+    return '<div class="tool"><h3>What ' + short(b) + ' really costs you</h3><p class="sub">' + (state.crit.maxPrice ? 'Starting from the budget you gave Realisa.' : 'Starting from a typical budget for your goal. Tell Realisa your budget to use yours.') + '</p>' +
+      '<div class="calc"><div>' +
+      '<label><span>Home price <output id="c-price-o"></output></span><input type="range" id="c-price" min="300000" max="1500000" step="5000" value="' + b + '"></label>' +
+      '<label><span>Down payment <output id="c-down-o"></output></span><input type="range" id="c-down" min="3" max="100" step="1" value="' + down + '"></label>' +
+      '<label><span>Interest rate <output id="c-rate-o"></output></span><input type="range" id="c-rate" min="4" max="9" step="0.125" value="6.5"></label>' +
+      '<label><span>Monthly HOA <output id="c-hoa-o"></output></span><input type="range" id="c-hoa" min="0" max="300" step="5" value="0"></label>' +
+      '</div><div class="calc-out"><div class="calc-big" id="c-month"></div><div class="calc-rows" id="c-rows"></div><p class="calc-note" id="c-note"></p></div></div></div>';
+  }
+  function updateCalc(){
+    if (!$('c-price')) return;
+    var price = +$('c-price').value, dp = +$('c-down').value, rate = +$('c-rate').value, hoa = +$('c-hoa').value;
+    var loan = price * (1 - dp / 100), r = rate / 1200, pi = loan > 0 ? loan * r / (1 - Math.pow(1 + r, -360)) : 0;
+    var tax = price * 0.02 / 12, ins = price * 0.0045 / 12, pmi = dp < 20 && loan > 0 ? loan * 0.006 / 12 : 0, total = pi + tax + ins + hoa + pmi;
+    var closing = price * (loan > 0 ? 0.025 : 0.015), cashNeed = price * dp / 100 + closing;
+    $('c-price-o').textContent = money(price); $('c-down-o').textContent = dp >= 100 ? 'Cash' : dp + '% (' + short(price * dp / 100) + ')'; $('c-rate-o').textContent = rate.toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + '%'; $('c-hoa-o').textContent = money(hoa);
+    $('c-month').innerHTML = money(total) + '<small> /month</small>';
+    $('c-rows').innerHTML = [['Principal and interest', pi], ['Property tax (about 2%/year)', tax], ['Home insurance', ins], ['Mortgage insurance', pmi], ['HOA', hoa]].filter(function(x){ return x[1] > 0 || x[0] === 'Principal and interest'; }).map(function(x){ return '<div><span>' + x[0] + '</span><b>' + money(x[1]) + '</b></div>'; }).join('') +
+      '<div><span><b>Cash to close</b> (down payment + about ' + (loan > 0 ? '2.5' : '1.5') + '% costs)</span><b>' + money(cashNeed) + '</b></div>';
+    var within = LISTINGS.filter(function(l){ return l.price <= price; }).length;
+    $('c-note').innerHTML = 'Income to keep this under 28% of gross pay: about <b>' + money(total / 0.28 * 12) + '/year</b>. ' + within + ' of ' + LISTINGS.length + ' homes on ReallyWise are at or under this price. Estimates only.';
+  }
+
+  var AREA_KEY = { school:'Schools', walk:'Walkability', quiet:'Quiet', yard:'Parks and outdoors', lake:'Parks and outdoors', pool:'Parks and outdoors' };
+  function areaWeights(){
+    var w = { 'Commute':1, 'Walkability':1, 'Schools':1, 'Parks and outdoors':1, 'Quiet':1, 'Value':1 };
+    state.crit.tags.forEach(function(t){ if (AREA_KEY[t]) w[AREA_KEY[t]] += 2; });
+    if (state.crit.maxPrice && state.crit.maxPrice < 800000) w.Value += 2;
+    if (profile.goal === 'invest') w.Value += 2;
+    if (profile.goal === 'first') w.Commute += 1;
+    if (profile.goal === 'down'){ w.Quiet += 1; w.Walkability += 1; }
+    if (profile.goal === 'move'){ w.Schools += 1; w['Parks and outdoors'] += 1; }
+    return w;
+  }
+  function areaWeightsText(){
+    var w = areaWeights(), top = Object.keys(w).filter(function(k){ return w[k] > 1; });
+    return top.length ? 'Weighted toward what matters to you: ' + top.join(', ').toLowerCase() + '. Change it on the right or by telling Realisa your must-haves.' : 'All factors weighted equally. Tell Realisa your must-haves or pick a goal to personalize this.';
+  }
+  function bestAreas(){
+    var w = areaWeights();
+    return ARTICLES.filter(function(a){ return a.type === 'area' && a.scores; }).map(function(a){
+      var tot = 0, wt = 0; a.scores.forEach(function(x){ var k = w[x[0]] || 1; tot += x[1] * k; wt += 10 * k; });
+      var homes = LISTINGS.filter(function(l){ return l.hood === a.hood || a.listings.indexOf(l.id) >= 0; });
+      return { slug:a.slug, hood:a.hood, fit:Math.round(100 * tot / wt), note:a.scores.slice().sort(function(x, y){ return (w[y[0]] || 1) * y[1] - (w[x[0]] || 1) * x[1]; }).slice(0, 2).map(function(x){ return x[0] + ' ' + x[1] + '/10'; }).join(' · ') + ' · ' + homes.length + ' home' + (homes.length === 1 ? '' : 's') + ' for sale' };
+    }).sort(function(x, y){ return y.fit - x.fit; });
+  }
+  function priceCheckHTML(){
+    var avg = LISTINGS.reduce(function(t, l){ return t + l.price / l.sqft; }, 0) / LISTINGS.length;
+    var rows = ranked().slice(0, 6);
+    return '<div class="tool"><h3>Price check: ' + (hasCrit() ? 'homes that match you' : 'homes near ' + esc(state.area.name)) + '</h3><p class="sub">Price per sq ft against the ReallyWise average of ' + money(avg) + ', plus days on market and price cuts.</p><div class="scroll"><table class="cmp"><thead><tr><th>Home</th>' + (hasCrit() ? '<th class="n">Match</th>' : '') + '<th class="n">$/sqft</th><th>vs average</th><th class="n">Days</th><th>Signal</th></tr></thead><tbody>' +
+      rows.map(function(r){ var l = r.l, pp = l.price / l.sqft, diff = Math.round(100 * (pp - avg) / avg), cut = l.history.some(function(h){ return /reduced/i.test(h[1]); });
+        var sig = cut ? 'Price already cut' : l.dom > 14 ? 'Room to negotiate' : l.dom <= 5 ? 'Fresh, expect competition' : 'Normal';
+        return '<tr><td><a href="#home-' + l.id + '"><b>' + esc(l.addr) + '</b></a><br><small style="color:var(--muted)">' + esc(l.hood) + '</small></td>' + (hasCrit() ? '<td class="n">' + r.score + '%</td>' : '') + '<td class="n">' + money(pp) + '</td><td style="color:' + (diff > 0 ? 'var(--warning)' : 'var(--green-700)') + ';font-weight:600">' + (diff > 0 ? '+' : '') + diff + '%</td><td class="n">' + l.dom + '</td><td>' + sig + '</td></tr>';
+      }).join('') + '</tbody></table></div><p class="calc-note">Price per sq ft depends on age, lot and location. Compare homes of similar age in the same area.</p></div>';
+  }
+
+  function sideHTML(){
+    var m = monthly({ price:budget(), tax:budget() * 0.02, hoa:0 }), matches = ranked().filter(function(r){ return r.score >= 80; }), ba = bestAreas()[0];
+    return '<div class="side-card"><h3>Your numbers</h3>' +
+      '<div class="side-stat"><small>Budget</small><b>' + short(budget()) + '</b><span>' + (state.crit.maxPrice ? 'From your search' : 'Typical for your goal, tell Realisa yours') + '</span></div>' +
+      '<div class="side-stat"><small>Monthly cost</small><b>' + money(profile.pay === 'cash' ? m.tax + m.ins : m.total) + '</b><span>' + (profile.pay === 'cash' ? 'Tax and insurance only, paying cash' : '20% down at 6.5%, with tax and insurance') + '</span></div>' +
+      '<div class="side-stat"><small>Cash to close</small><b>' + money(profile.pay === 'cash' ? budget() * 1.015 : budget() * 0.225) + '</b><span>' + (profile.pay === 'cash' ? 'Price plus about 1.5% costs' : '20% down plus about 2.5% costs') + '</span></div>' +
+      (ba ? '<div class="side-stat"><small>Best area for you</small><b>' + esc(ba.hood) + '</b><span>' + ba.fit + '% fit</span></div>' : '') +
+      '<div class="side-stat"><small>Homes that match you</small><b>' + (hasCrit() ? matches.length : LISTINGS.length) + '</b><span>' + (hasCrit() ? 'Strong matches near ' + esc(state.area.name) : 'Tell Realisa what you need to rank them') + '</span></div>' +
+      '<a class="btn btn-primary" href="#">See matching homes</a></div>';
+  }
+
+  function wireTools(){
+    ['c-price','c-down','c-rate','c-hoa'].forEach(function(id){ var el = $(id); if (el) el.addEventListener('input', updateCalc); });
+    updateCalc();
+  }
+
+  function personalNote(stageKey){
+    var b = budget(), m = monthly({ price:b, tax:b * 0.02, hoa:0 }), ba = bestAreas()[0], g = profile.goal ? GOALS[profile.goal].toLowerCase() : null;
+    if (stageKey === 'goal') return g ? 'You are buying ' + ({ first:'your first home', move:'a bigger home', down:'a smaller home', invest:'a rental property', relo:'a home in a new city' })[profile.goal] + (profile.time ? ', ' + BUY_TIMES[profile.time].toLowerCase() : '') + '. ' + (profile.help === 'self' ? 'You plan to buy on your own, so step 5 has the contract checklist you need.' : 'Use the six steps in the buyer\'s guide to stay on track.') : 'Pick your goal in the buyer\'s guide and this box will tailor the advice to you.';
+    if (stageKey === 'budget') return profile.pay === 'cash' ? 'Paying cash for a ' + short(b) + ' home: about ' + money(b * 0.015) + ' in closing costs and ' + money(m.tax + m.ins) + '/month in tax and insurance.' : 'For a ' + short(b) + ' home with 20% down at 6.5%: about ' + money(m.total) + '/month all in, and about ' + money(b * 0.225) + ' cash to close.';
+    if (stageKey === 'area') return ba ? 'Based on what you told us, ' + ba.hood + ' fits you best (' + ba.fit + '%).' : '';
+    if (stageKey === 'analyze') return hasCrit() ? ranked().filter(function(r){ return r.score >= 80; }).length + ' homes match your search right now. Use these checks on each one before you book a tour.' : 'Tell Realisa what you need and we will flag which homes to check first.';
+    if (stageKey === 'offer') return 'On a ' + short(b) + ' offer, plan about ' + money(b * 0.01) + ' earnest money' + (profile.pay === 'cash' ? ' and proof of funds.' : ', a pre-approval letter and the financing addendum.') + (profile.help === 'self' ? ' Buying on your own, ask the seller to reflect the commission savings.' : '');
+    if (stageKey === 'close') return profile.pay === 'cash' ? 'Paying cash, you can close in about 2 weeks.' : 'With a loan, plan about 30 days from accepted offer to keys.';
+    return '';
   }
 
   function renderArticle(a){
-    var ag = AGENTS[a.author], html = '';
-    html += '<a class="back" href="#guides"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>All guides and reviews</a>';
-    html += '<div>' + typeTag(a) + '</div><h1>' + esc(a.title) + '</h1><p class="a-dek">' + esc(a.dek) + '</p>';
+    var ag = AGENTS[a.author], html = '', st = stageOf(a.stage);
+    progress.read[a.slug] = 1; saveProfile();
+    html += '<div class="a-crumb"><a class="back" href="#guides" style="margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Buyer\'s guide</a><span>/</span><button data-gostage="' + st.n + '">Step ' + st.n + ': ' + esc(st.name) + '</button></div>';
+    html += '<div style="margin-top:12px">' + typeTag(a) + '</div><h1>' + esc(a.title) + '</h1><p class="a-dek">' + esc(a.dek) + '</p>';
     html += '<div class="a-meta"><img src="' + ag.photo + '" alt=""><div><b>' + esc(ag.name) + '</b>' + esc(ag.brokerage) + ' · ' + esc(a.date) + ' · ' + a.read + ' min read</div>' +
-      (a.listings.length ? '<button class="btn btn-primary" data-open-tour="' + a.listings[0] + '">Tour ' + esc(BY_ID[a.listings[0]].addr) + '</button>' : '') + '</div>';
+      (a.listings && a.listings.length ? '<button class="btn btn-primary" data-open-tour="' + a.listings[0] + '">Tour ' + esc(BY_ID[a.listings[0]].addr) + '</button>' : '') + '</div>';
     html += '<div class="a-cover"><img src="' + a.cover + '" alt=""></div>';
+    var pn = personalNote(a.stage);
+    if (pn && !a.body.some(function(b){ return b[0] === 'you'; })) html += '<div class="for-you"><b class="t">For you</b><p>' + esc(pn) + '</p></div>';
     if (a.scores){
       var avg = a.scores.reduce(function(t, x){ return t + x[1]; }, 0) / a.scores.length;
       html += '<div class="score"><div class="score-top"><h3>' + (a.type === 'home' ? 'Our verdict' : 'Neighborhood scorecard') + '</h3><span class="big">' + avg.toFixed(1) + '<small> / 10</small></span></div>' +
         a.scores.map(function(x){ return '<div class="s-row"><span>' + esc(x[0]) + '</span><span class="s-bar"><i style="width:' + (x[1] * 10) + '%"></i></span><b>' + x[1] + '</b><span class="note">' + esc(x[2]) + '</span></div>'; }).join('') + '</div>';
     }
-    html += '<div class="pc"><div class="pros"><h3>What we like</h3><ul>' + a.pros.map(function(x){ return '<li>' + ICON.check + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="cons"><h3>What to know</h3><ul>' + a.cons.map(function(x){ return '<li>' + ICON.alert + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
+    html += '<div class="pc"><div class="pros"><h3>' + (a.type === 'guide' ? 'Good to know' : 'What we like') + '</h3><ul>' + a.pros.map(function(x){ return '<li>' + ICON.check + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="cons"><h3>' + (a.type === 'guide' ? 'Watch out for' : 'What to know') + '</h3><ul>' + a.cons.map(function(x){ return '<li>' + ICON.alert + esc(x) + '</li>'; }).join('') + '</ul></div></div>';
     html += '<div class="a-body">' + a.body.map(function(b){
       if (b[0] === 'h') return '<h2>' + esc(b[1]) + '</h2>';
       if (b[0] === 'q') return '<blockquote>' + esc(b[1]) + '</blockquote>';
+      if (b[0] === 'tip') return '<div class="a-tip">' + b[1] + '</div>';
+      if (b[0] === 'you'){ var t = personalNote(b[1]); return t ? '<div class="for-you"><b class="t">For you</b><p>' + esc(t) + '</p></div>' : ''; }
+      if (b[0] === 'steps') return '<ol class="a-steps">' + b[1].map(function(x){ return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('') + '</ol>';
       if (b[0] === 'cmp') return '<div class="scroll"><table class="cmp"><thead><tr><th>Home</th><th>Area</th><th class="n">Price</th><th class="n">Beds</th><th class="n">Sq ft</th><th class="n">$/sqft</th><th class="n">HOA</th></tr></thead><tbody>' +
         b[1].map(function(id){ var l = BY_ID[id]; return '<tr><td><a href="#home-' + l.id + '"><b>' + esc(l.addr) + '</b></a></td><td>' + esc(l.hood) + '</td><td class="n">' + money(l.price) + '</td><td class="n">' + l.beds + '</td><td class="n">' + l.sqft.toLocaleString('en-US') + '</td><td class="n">' + money(l.price / l.sqft) + '</td><td class="n">' + (l.hoa ? money(l.hoa) + '/mo' : 'None') + '</td></tr>'; }).join('') +
         '</tbody></table></div>';
       return '<p>' + esc(b[1]) + '</p>';
     }).join('') + '</div>';
-    if (a.listings.length){
+    if (a.listings && a.listings.length){
       html += '<div class="a-homes"><h2>Homes in this ' + (a.type === 'home' ? 'review' : 'guide') + '</h2><div class="mini-list">' +
-        a.listings.map(function(id){ var l = BY_ID[id]; return miniHTML({ l:l, d:dist(l), score:null }); }).join('') + '</div></div>';
+        a.listings.map(function(id){ var l = BY_ID[id], ev = hasCrit() ? evaluate(l).score : null; return miniHTML({ l:l, d:dist(l), score:ev }); }).join('') + '</div></div>';
+    } else {
+      var picks = ranked().slice(0, 3);
+      html += '<div class="a-homes"><h2>' + (hasCrit() ? 'Homes that match you' : 'Homes near ' + esc(state.area.name)) + '</h2><div class="mini-list">' + picks.map(function(r){ return miniHTML({ l:r.l, d:r.d, score:hasCrit() ? r.score : null }); }).join('') + '</div></div>';
     }
     html += '<div class="a-author"><img src="' + ag.photo + '" alt=""><div><b>Written by ' + esc(ag.name) + '</b><span>' + esc(ag.brokerage) + ' · ' + ag.sold + ' homes sold in ' + esc(areaName(ag.areas[0])) + '</span></div>' +
-      (a.listings.length ? '<button class="btn btn-white" data-open-tour="' + a.listings[0] + '">Book a tour with ' + esc(ag.first) + '</button>' : '') + '</div>';
-    var more = ARTICLES.filter(function(x){ return x.slug !== a.slug && (x.region === a.region || x.author === a.author); }).slice(0, 3);
-    if (more.length) html += '<div class="g-section"><h2>Keep reading</h2><div class="g-grid">' + more.map(function(x){ return '<article class="g-card" data-guide="' + x.slug + '" tabindex="0"><div class="gc-img"><img src="' + x.cover + '" alt="" loading="lazy"></div><div class="gc-body">' + typeTag(x) + '<h3>' + esc(x.title) + '</h3>' + byline(x) + '</div></article>'; }).join('') + '</div></div>';
-    html += '<p class="a-note">Sample content for this prototype. Reviews and scores are the author\'s opinion, based on listing data, disclosures and public sources.</p>';
+      (a.listings && a.listings.length ? '<button class="btn btn-white" data-open-tour="' + a.listings[0] + '">Book a tour with ' + esc(ag.first) + '</button>' : '') + '</div>';
+    var nextSt = STAGES[st.n];
+    if (nextSt) html += '<div class="a-next"><div><small>Next step</small><b>Step ' + nextSt.n + ': ' + esc(nextSt.name) + '</b></div><button class="btn btn-primary" data-gostage="' + nextSt.n + '">Continue</button></div>';
+    var more = ranked_articles(ARTICLES.filter(function(x){ return x.slug !== a.slug && x.stage === a.stage; })).slice(0, 3);
+    if (more.length) html += '<div class="g-section"><h2>More for this step</h2><div class="g-grid">' + more.map(artCard).join('') + '</div></div>';
+    html += '<p class="a-note">Sample content for this prototype. General information for buyers in Texas, not legal, tax or financial advice. Reviews and scores are the author\'s opinion, based on listing data, disclosures and public sources.</p>';
     $('article-view').innerHTML = html;
   }
 
@@ -1329,7 +1798,7 @@
       '<div class="row"><div class="r-main">Nearby<span>' + esc(l.nearby) + '</span></div></div>' +
       '<div class="row"><div class="r-main">Noise<span>' + esc(l.noise) + '</span></div></div>' +
       '<div class="row"><div class="r-main">Utilities and internet<span>' + esc(l.utilities) + ' ' + esc(l.internet) + '</span></div></div></div>');
-    var guides = ARTICLES.filter(function(g){ return g.listings.indexOf(l.id) >= 0 || g.hood === l.hood; });
+    var guides = ARTICLES.filter(function(g){ return (g.listings || []).indexOf(l.id) >= 0 || g.hood === l.hood; });
     if (guides.length) html += sec('guides', 'Reviews and guides', '<div class="d-guides">' + guides.map(function(g){ return '<a href="#guide-' + g.slug + '"><img src="' + g.cover + '" alt=""><div><b>' + esc(g.title) + '</b><span>' + TYPE_LABEL[g.type] + ' by ' + esc(AGENTS[g.author].name) + ' · ' + g.read + ' min read</span></div></a>'; }).join('') + '</div>');
     html += sec('history', 'Price history', '<div class="rows">' + l.history.map(function(h){ return '<div class="row"><div class="r-main">' + esc(h[1]) + '<span>' + esc(h[0]) + '</span></div><b class="num">' + money(h[2]) + '</b></div>'; }).join('') + '</div>');
     html += sec('agent', 'Listing agent', '<div class="agent-card"><img src="' + a.photo + '" alt="' + esc(a.name) + '"><div class="a-info"><b>' + esc(a.name) + '</b><span>' + esc(a.brokerage) + ' · ' + a.sold + ' homes sold in ' + esc(areaName(a.areas[0])) + '</span>' +
@@ -1521,7 +1990,7 @@
       state.listing = null; closeChatSheet(); closeTour();
       showView(art ? 'article' : 'guides');
       if (art){ $('article-view').hidden = false; renderArticle(art); document.title = 'ReallyWise: ' + art.title; }
-      else { $('guides-view').hidden = false; renderGuides(); document.title = 'ReallyWise: guides and reviews'; }
+      else { $('guides-view').hidden = false; renderGuides(); document.title = 'ReallyWise: buyer\'s guide'; }
       window.scrollTo(0, 0);
       return;
     }
@@ -1546,7 +2015,10 @@
     var el;
     if ((el = e.target.closest('[data-open-tour]'))){ e.preventDefault(); openListing(el.getAttribute('data-open-tour')); setTimeout(function(){ openTour(); }, 60); return; }
     if ((el = e.target.closest('[data-guide]'))){ location.hash = 'guide-' + el.getAttribute('data-guide'); return; }
-    if ((el = e.target.closest('[data-gfilter]'))){ guideFilter = el.getAttribute('data-gfilter'); renderGuides(); return; }
+    if ((el = e.target.closest('[data-prof]'))){ var pv = el.getAttribute('data-prof').split(':'); profile[pv[0]] = profile[pv[0]] === pv[1] ? null : pv[1]; saveProfile(); renderGuides(); return; }
+    if ((el = e.target.closest('[data-stage]'))){ guideStage = +el.getAttribute('data-stage'); renderGuides(); var sb = document.querySelector('.steps-bar'); if (sb && window.scrollY > sb.offsetTop) window.scrollTo({ top:sb.offsetTop - 64, behavior:'smooth' }); var on = document.querySelector('.step-btn.is-on'); if (on) on.scrollIntoView({ block:'nearest', inline:'center' }); return; }
+    if ((el = e.target.closest('[data-gostage]'))){ guideStage = +el.getAttribute('data-gostage'); if (location.hash === '#guides') route(); else location.hash = 'guides'; return; }
+    if (!e.target.closest('.bg-search')){ var bl = $('bg-area-list'); if (bl) bl.hidden = true; }
     if ((el = e.target.closest('[data-hero]'))){ heroSel = +el.getAttribute('data-hero'); renderHero(); var hv = $('hero-video'); if (hv) hv.muted = true; return; }
     if ((el = e.target.closest('[data-vid]'))){
       var vv = $('hero-video');
@@ -1595,6 +2067,7 @@
   });
 
   function setArea(id, quiet){
+    state.areaChosen = true;
     if (/^zip-/.test(id)){ var z = findZip(id.slice(4)); if (z) state.area = zipArea(z); }
     else for (var i = 0; i < AREAS.length; i++) if (AREAS[i].id === id) state.area = AREAS[i];
     $('area-menu').hidden = true; $('area-btn').setAttribute('aria-expanded', 'false'); renderAreaMenu();
@@ -1613,6 +2086,23 @@
   }
 
   $('area-input').addEventListener('input', function(){ renderAreaMenu(this.value); });
+  // Guide area search reuses the area suggestions
+  $('bg-area-input').addEventListener('input', function(){
+    renderAreaMenu(this.value); var l = $('bg-area-list');
+    l.innerHTML = $('area-list').innerHTML; l.hidden = !this.value.trim();
+  });
+  $('bg-area-input').addEventListener('focus', function(){ renderAreaMenu(''); var l = $('bg-area-list'); l.innerHTML = $('area-list').innerHTML; l.hidden = false; });
+  $('bg-area-input').addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ $('bg-area-list').hidden = true; return; }
+    if (e.key !== 'Enter') return; e.preventDefault();
+    if (areaHits.length){ var h = areaHits[0]; this.value = ''; $('bg-area-list').hidden = true; setArea(h[0] === 'zip' ? 'zip-' + h[1] : h[1]); }
+  });
+  document.addEventListener('click', function(e){ if (e.target.closest('#bg-area-list [data-area], #bg-area-list [data-zip]')){ $('bg-area-input').value = ''; $('bg-area-list').hidden = true; } }, true);
+  document.addEventListener('change', function(e){
+    var c = e.target.getAttribute && e.target.getAttribute('data-check'); if (!c) return;
+    if (e.target.checked) progress.checks[c] = 1; else delete progress.checks[c];
+    saveProfile(); e.target.closest('li').classList.toggle('is-done', e.target.checked);
+  });
   $('area-input').addEventListener('keydown', function(e){
     if (e.key !== 'Enter') return;
     e.preventDefault();
