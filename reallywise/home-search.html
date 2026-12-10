@@ -479,6 +479,74 @@
       .homes-col .fr-meta { font-size:12px; }
       .homes-col .fr-play { width:32px; height:32px; }
     }
+
+    /* ---------- Match mode: swipe through homes ---------- */
+    .results-tools { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .view-tog { display:inline-flex; background:var(--navy-100); border-radius:11px; padding:3px; }
+    .view-tog button { font-size:13px; font-weight:700; padding:6px 14px; border-radius:8px; color:var(--fg-secondary); display:inline-flex; gap:6px; align-items:center; }
+    .view-tog button.is-on { background:#fff; color:var(--accent); box-shadow:0 1px 3px rgba(1,41,118,.14); }
+    .match { margin-top:18px; display:flex; flex-direction:column; align-items:center; }
+    .mstack { position:relative; width:100%; max-width:440px; height:620px; }
+    .mcard { position:absolute; inset:0; background:#fff; border-radius:22px; box-shadow:0 10px 30px rgba(1,41,118,.16); overflow:hidden; display:flex; flex-direction:column; transform:translateY(calc(var(--d) * 14px)) scale(calc(1 - var(--d) * .045)); transition:transform .3s ease, opacity .3s; user-select:none; -webkit-user-select:none; touch-action:pan-y; cursor:grab; }
+    .mcard.is-drag { transition:none; cursor:grabbing; }
+    .mcard.is-back { pointer-events:none; }
+    .mcard.is-back .mc-body, .mcard.is-back .mc-foot { opacity:.4; }
+    .mc-photo { position:relative; height:340px; flex-shrink:0; background:var(--navy-100); }
+    .mc-photo img { width:100%; height:100%; object-fit:cover; pointer-events:none; }
+    .mc-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(1,20,60,0) 45%, rgba(1,20,60,.85) 100%); }
+    .mc-top { position:absolute; top:14px; left:14px; right:14px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; z-index:1; }
+    .mtag { font-size:12px; font-weight:700; padding:5px 10px; border-radius:999px; background:#fff; color:var(--accent); box-shadow:0 2px 8px rgba(0,0,0,.12); }
+    .mtag.is-dark { background:rgba(1,41,118,.78); color:#fff; }
+    .mtag.is-new { background:var(--green-500); color:#012976; }
+    .mc-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .mc-name { position:absolute; left:18px; right:18px; bottom:14px; z-index:1; color:#fff; }
+    .mc-name b { display:block; font-family:var(--font-accent); font-size:30px; font-weight:700; line-height:1.1; }
+    .mc-name span { font-size:15px; font-weight:600; }
+    .stamp { position:absolute; top:64px; z-index:2; font-family:var(--font-accent); font-weight:800; font-size:30px; letter-spacing:.06em; padding:2px 14px; border:4px solid; border-radius:10px; opacity:0; background:rgba(255,255,255,.88); }
+    .s-like { left:22px; color:var(--green-700); border-color:var(--green-700); transform:rotate(-14deg); }
+    .s-pass { right:22px; color:var(--danger); border-color:var(--danger); transform:rotate(14deg); }
+    .mc-body { padding:12px 18px 10px; flex:1; overflow:hidden; display:flex; flex-direction:column; gap:3px; }
+    .mc-specs { font-size:14px; color:var(--fg-secondary); }
+    .mc-specs b { color:var(--fg); }
+    .mc-loc { font-size:12.5px; color:var(--muted); }
+    .mc-foot { display:flex; align-items:center; gap:10px; padding:10px 18px; border-top:1px solid var(--border-light); background:#FBFCFE; font-size:12.5px; color:var(--muted); }
+    .mc-foot img { width:28px; height:28px; border-radius:50%; object-fit:cover; }
+    .mc-foot b { color:var(--fg); }
+    .mc-foot .ask { margin-left:auto; font-weight:700; color:var(--green-700); display:inline-flex; gap:5px; align-items:center; white-space:nowrap; }
+    .mfly-right { transform:translate(140%, -8%) rotate(24deg) !important; opacity:0; transition:transform .35s ease, opacity .35s !important; }
+    .mfly-left { transform:translate(-140%, -8%) rotate(-24deg) !important; opacity:0; transition:transform .35s ease, opacity .35s !important; }
+    .mctrl { display:flex; gap:18px; justify-content:center; align-items:center; margin-top:26px; }
+    .mctrl button { width:64px; height:64px; border-radius:50%; background:#fff; box-shadow:0 6px 18px rgba(1,41,118,.16); display:flex; align-items:center; justify-content:center; transition:transform .15s; }
+    .mctrl button:hover { transform:scale(1.08); }
+    .mctrl .mc-no { color:var(--danger); }
+    .mctrl .mc-yes { color:var(--green-700); }
+    .mctrl .mc-tour { width:50px; height:50px; color:var(--accent); }
+    .mhint { font-size:12.5px; color:var(--muted); margin-top:12px; text-align:center; }
+    .mhint button { color:var(--accent); font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+    .mlearn { margin-top:16px; width:100%; max-width:440px; background:#fff; border:1px solid var(--border-light); border-left:3px solid var(--green-500); border-radius:14px; padding:12px 14px; font-size:13.5px; color:var(--fg-secondary); }
+    .mlearn .k { display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:var(--green-700); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+    .mlearn b { color:var(--fg); }
+    .mlearn .acts { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+    .mlearn .acts button { font-size:12.5px; font-weight:600; padding:6px 11px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); background:#fff; }
+    .mlearn .acts button.is-quiet { border-color:var(--border); color:var(--muted); }
+    .mlikes { width:100%; max-width:440px; margin-top:24px; }
+    .mlikes h3 { font-size:15px; display:flex; align-items:center; gap:8px; }
+    .mlikes h3 span { font-size:12px; font-weight:700; color:#fff; background:var(--green-700); border-radius:999px; padding:1px 8px; }
+    .mempty { position:absolute; inset:0; border:2px dashed var(--border); border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:12px; padding:30px; color:var(--fg-secondary); background:#fff; }
+    .mempty h3 { font-size:20px; }
+    .mmatch { position:absolute; inset:0; z-index:5; border-radius:22px; background:linear-gradient(160deg, rgba(1,41,118,.97), rgba(6,122,67,.95)); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px; gap:14px; animation:mpop .35s ease; }
+    .mmatch h3 { color:#fff; font-family:var(--font-accent); font-size:36px; font-weight:800; letter-spacing:-.01em; }
+    .mmatch p { color:rgba(255,255,255,.85); font-size:15px; max-width:320px; }
+    .mm-pics { display:flex; }
+    .mm-pics img { width:104px; height:104px; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+    .mm-pics img + img { margin-left:-22px; }
+    .mm-acts { display:flex; flex-direction:column; gap:10px; width:100%; max-width:280px; margin-top:6px; }
+    @keyframes mpop { from { transform:scale(.92); opacity:0; } }
+    @media (max-width:520px) {
+      .mstack { height:560px; }
+      .mc-photo { height:270px; }
+      .mctrl { gap:14px; }
+    }
     /* ---------- AI-native: buyer brief ---------- */
     .brief { background:#fff; border-bottom:1px solid var(--border-light); padding:28px 24px 22px; }
     .brief-inner { max-width:1432px; margin:0 auto; position:relative; }
@@ -819,7 +887,13 @@
         <h2 id="results-title">Homes for sale near San Francisco</h2>
         <p id="results-sub">Closest homes first. Tell Realisa what you need to rank them by fit.</p>
       </div>
-      <div class="order" id="order" aria-label="Order homes"></div>
+      <div class="results-tools">
+        <div class="view-tog" role="tablist" aria-label="How to browse">
+          <button data-view="match" role="tab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5" transform="rotate(-8 12 12)"/></svg>Match</button>
+          <button data-view="list" role="tab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>List</button>
+        </div>
+        <div class="order" id="order" aria-label="Order homes"></div>
+      </div>
     </div>
 <!-- ===================== HERO: NEW LISTINGS ===================== -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
@@ -837,7 +911,8 @@
         <div class="hero-grid" id="hero-grid"></div>
       </div>
     </section>
-        <div id="bands"></div>
+        <div class="match" id="matchbox" aria-label="Swipe through homes"></div>
+    <div id="bands"></div>
   </section>
 </main>
 
@@ -1257,7 +1332,8 @@
   // ================= STATE =================
   var state = {
     area: AREAS[0],
-    crit: { maxPrice:null, minPrice:null, beds:null, baths:null, tags:[], hood:null, noHoa:false, maxCommute:null },
+    crit: { maxPrice:null, minPrice:null, beds:null, baths:null, tags:[], hood:null, noHoa:false, maxDist:null, maxCommute:null },
+    view: 'match', swiped: {}, swipeHist: [], mlearn: null, matchFor: null,
     dismissed: {},
     sort: 'match',
     listing: null,
@@ -1299,7 +1375,7 @@
   window.toast = toast;
 
   // ================= MATCHING =================
-  function hasCrit(){ var c = state.crit; return !!(c.maxPrice || c.minPrice || c.beds || c.baths || c.tags.length || c.hood || c.noHoa); }
+  function hasCrit(){ var c = state.crit; return !!(c.maxPrice || c.minPrice || c.beds || c.baths || c.tags.length || c.hood || c.noHoa || c.maxDist); }
 
   function evaluate(l){
     var c = state.crit, ok = [], miss = [], total = 0, got = 0, hard = false;
@@ -1308,6 +1384,7 @@
     if (c.beds){ total += 2; if (l.beds >= c.beds){ got += 2; ok.push(l.beds + ' bedrooms (you asked for ' + c.beds + '+)'); } else { hard = true; miss.push('Only ' + l.beds + ' bedrooms'); } }
     if (c.baths){ total += 1; if (l.baths >= c.baths){ got += 1; ok.push(l.baths + ' bathrooms'); } else miss.push('Only ' + l.baths + ' bathrooms'); }
     if (c.hood){ total += 1; if (l.hood.toLowerCase() === c.hood.toLowerCase() || l.areaId === c.hoodArea){ got += 1; ok.push('In ' + l.hood); } else miss.push('Not in ' + c.hood); }
+    if (c.maxDist){ total += 1; var dd = dist(l); if (dd <= c.maxDist){ got += 1; ok.push('Within ' + c.maxDist + ' mi of ' + state.area.name); } else miss.push(mi(dd) + ' from ' + state.area.name); }
     if (c.noHoa){ total += 1; if (!l.hoa){ got += 1; ok.push('No HOA'); } else miss.push('HOA ' + money(l.hoa) + '/month'); }
     c.tags.forEach(function(t){ total += 1; if (l.tags.indexOf(t) >= 0){ got += 1; ok.push(TAGS[t].ok(l)); } else miss.push(TAGS[t].miss); });
     var score = total ? Math.round(55 + 44 * got / total) : 0;
@@ -1376,17 +1453,116 @@
     if (open){ $('area-input').value = ''; renderAreaMenu(''); $('area-input').focus(); }
   }
 
-  function cardHTML(r){
-    var l = r.l, a = AGENTS[l.agent], withCrit = hasCrit(), f = withCrit ? fitInfo(l) : null;
-    var badge = withCrit ? '<span class="badge fit-badge ' + f.cls + '" title="' + esc(checkedTitle(f)) + '">' + esc(f.label) + '</span>' : (l.dom <= 7 ? '<span class="badge">New, ' + l.dom + ' days</span>' : '');
+  function reasonHTML(l, f){
+    var a = AGENTS[l.agent], withCrit = !!f;
     var warns = l.disclosures.filter(function(x){ return x[0] === 'warn'; }).map(function(x){ return x[1]; });
     var why = withCrit ? f.ev.ok.slice(0, 2) : [l.features[0]];
     var trade = (withCrit ? f.ev.miss : []).concat(warns).slice(0, 2);
-    var reason = '<div class="reason">' +
+    return '<div class="reason">' +
       (why.length ? '<div class="rs rs-ok"><b>' + (withCrit ? 'Why it fits' : 'Highlight') + '</b><span>' + esc(why.join('. ')) + '</span></div>' : '') +
       (trade.length ? '<div class="rs rs-trade"><b>Trade-offs</b><span>' + esc(trade.join('. ')) + '</span></div>' : '') +
       (l.unknown ? '<div class="rs rs-q"><b>Not known yet</b><span>' + esc(l.unknown[0]) + '. <button class="ask-agent" data-askhome="' + l.id + '" data-q="' + esc(l.unknown[1]) + '">Ask ' + esc(a.first) + '</button></span></div>' : '') +
       (withCrit ? '<div class="checked">Checked against ' + f.asked + ' thing' + (f.asked === 1 ? '' : 's') + ' in your brief, meets ' + f.met + '</div>' : '') + '</div>';
+  }
+
+  // ================= MATCH MODE: swipe through homes =================
+  function saveSwipes(){ try { localStorage.setItem('rw-swipes', JSON.stringify({ s:state.swiped, h:state.swipeHist })); } catch (e) {} }
+  try { var sw = JSON.parse(localStorage.getItem('rw-swipes') || 'null'); if (sw){ state.swiped = sw.s || {}; state.swipeHist = sw.h || []; } } catch (e) {}
+  try { var sv = localStorage.getItem('rw-view'); if (sv === 'list' || sv === 'match') state.view = sv; } catch (e) {}
+  function likedIds(){ return Object.keys(state.swiped).filter(function(id){ return state.swiped[id] === 'like' && BY_ID[id]; }); }
+  function mcardHTML(r, depth){
+    var l = r.l, a = AGENTS[l.agent], f = hasCrit() ? fitInfo(l) : null;
+    return '<article class="mcard' + (depth ? ' is-back' : ' is-top') + '" data-mid="' + l.id + '" data-open="' + l.id + '" style="--d:' + depth + '" aria-label="' + esc(l.addr) + '"' + (depth ? ' aria-hidden="true"' : ' tabindex="0"') + '>' +
+      '<div class="mc-photo"><img src="' + l.photos[0] + '" alt="' + esc(l.addr) + ' exterior" draggable="false">' +
+      '<div class="mc-top"><div class="mc-tags">' + (f ? '<span class="mtag fit-badge ' + f.cls + '" title="' + esc(checkedTitle(f)) + '">' + esc(f.label) + '</span>' : '') + (l.dom <= 14 ? '<span class="mtag is-new">New · ' + esc(ago(l.dom).replace('Listed ', '')) + '</span>' : '') + '</div><span class="mtag is-dark">' + mi(r.d) + ' away</span></div>' +
+      '<span class="stamp s-like">SAVE</span><span class="stamp s-pass">PASS</span>' +
+      '<div class="mc-name"><b>' + money(l.price) + '</b><span>' + esc(l.addr) + '</span></div></div>' +
+      '<div class="mc-body"><div class="mc-specs"><b>' + l.beds + '</b> bd · <b>' + l.baths + '</b> ba · <b>' + l.sqft.toLocaleString('en-US') + '</b> sqft</div><div class="mc-loc">' + esc(l.hood) + ', ' + esc(l.city) + '</div>' + reasonHTML(l, f) + '</div>' +
+      '<div class="mc-foot"><img src="' + a.photo + '" alt=""><span><b>' + esc(a.name) + '</b> · listing agent</span><span class="ask">' + ICON.chat + 'Ask AI</span></div></article>';
+  }
+  function passReasons(l){
+    var c = state.crit, out = [], d = dist(l);
+    if (!c.maxPrice || l.price <= c.maxPrice) out.push(['Too expensive', 'budget:' + Math.max(500000, Math.floor(l.price * 0.95 / 50000) * 50000)]);
+    if (l.beds < 5 && (!c.beds || c.beds <= l.beds)) out.push(['Too small', 'beds:' + (l.beds + 1)]);
+    if (d > 3) out.push(['Too far', 'maxdist:' + Math.max(3, Math.floor(d * 0.7))]);
+    if (l.tags.indexOf('yard') < 0 && c.tags.indexOf('yard') < 0) out.push(['Needs a yard', 'tag:yard']);
+    if (l.tags.indexOf('garage') < 0 && c.tags.indexOf('garage') < 0) out.push(['Needs a garage', 'tag:garage']);
+    if (l.tags.indexOf('walk') < 0 && c.tags.indexOf('walk') < 0) out.push(['Not walkable', 'tag:walk']);
+    if (l.hoa && !c.noHoa) out.push(['Has an HOA', 'nohoa:1']);
+    return out.slice(0, 4);
+  }
+  function likeLearn(){
+    var count = {}, c = state.crit;
+    likedIds().forEach(function(id){ BY_ID[id].tags.forEach(function(t){ if (c.tags.indexOf(t) < 0 && TAGQ[t]) count[t] = (count[t] || 0) + 1; }); });
+    return Object.keys(count).sort(function(x, y){ return count[y] - count[x]; }).slice(0, 2);
+  }
+  function renderMatch(){
+    var rows = ranked().filter(function(r){ return !state.swiped[r.l.id]; }), total = LISTINGS.length;
+    var stack = rows.slice(0, 3), html = '<div class="mstack" id="mstack">';
+    if (!stack.length) html += '<div class="mempty"><h3>You have seen every home near ' + esc(state.area.name) + '</h3><p>New listings show up here first. Change your brief or the area to see more, or look at them all as a list.</p><button class="btn btn-primary" data-view="list">See them as a list</button>' + (state.swipeHist.length ? '<button class="btn btn-ghost" data-undo="1">Undo last swipe</button>' : '') + '</div>';
+    html += stack.map(function(r, i){ return { r:r, i:i }; }).reverse().map(function(x){ return mcardHTML(x.r, x.i); }).join('');
+    if (state.matchFor && BY_ID[state.matchFor]){
+      var ml = BY_ID[state.matchFor], ma = AGENTS[ml.agent];
+      html += '<div class="mmatch" role="dialog" aria-label="It is a match"><div class="mm-pics"><img src="' + ml.photos[0] + '" alt=""><img src="' + ma.photo + '" alt=""></div><h3>It\'s a match</h3><p><b style="color:#fff">' + esc(ml.addr) + '</b> fits everything in your brief. ' + esc(ma.first) + ' can show it to you this week.</p><div class="mm-acts"><button class="btn btn-white" data-open-tour="' + ml.id + '">Book a tour with ' + esc(ma.first) + '</button><button class="btn btn-line" data-mclose="1">Keep swiping</button></div></div>';
+    }
+    html += '</div>';
+    if (stack.length) html += '<div class="mctrl"><button class="mc-no" data-swipe="pass" aria-label="Pass"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>' +
+      '<button class="mc-tour" data-swipe="tour" aria-label="Save and book a tour" title="Save and book a tour"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></button>' +
+      '<button class="mc-yes" data-swipe="like" aria-label="Save"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3.1 4.5 6.9 4.5c2.1 0 3.6 1.1 5.1 3 1.5-1.9 3-3 5.1-3 3.8 0 6 3.9 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg></button></div>' +
+      '<p class="mhint">Swipe right to save, left to pass, or use the arrow keys · ' + rows.length + ' of ' + total + ' left' + (state.swipeHist.length ? ' · <button data-undo="1">Undo</button>' : '') + '</p>';
+    var ml2 = state.mlearn && BY_ID[state.mlearn.id];
+    if (ml2 && state.mlearn.type === 'pass'){
+      html += '<div class="mlearn"><span class="k">' + ICON.spark + 'Realisa is learning</span><p>Why pass on <b>' + esc(ml2.addr) + '</b>? I will use it to rank the rest.</p><div class="acts">' + passReasons(ml2).map(function(x){ return '<button data-bset="' + x[1] + '">' + esc(x[0]) + '</button>'; }).join('') + '<button class="is-quiet" data-mlearnx="1">Just not for me</button></div></div>';
+    } else if (ml2 && state.mlearn.type === 'like'){
+      var lt = likeLearn();
+      html += '<div class="mlearn"><span class="k">' + ICON.spark + 'Realisa is learning</span><p>Saved <b>' + esc(ml2.addr) + '</b>.' + (lt.length ? (likedIds().length > 1 ? ' Your likes have ' : ' It has ') + esc(lt.map(function(t){ return TAGQ[t]; }).join(' and ')) + (likedIds().length > 1 ? ' in common.' : '.') + ' Add to your brief?' : ' Swipe a few more and I will spot what you like.') + '</p>' + (lt.length ? '<div class="acts">' + lt.map(function(t){ return '<button data-bset="tag:' + t + '">Must have ' + esc(TAGS[t].label.toLowerCase()) + '</button>'; }).join('') + '<button class="is-quiet" data-mlearnx="1">Not now</button></div>' : '') + '</div>';
+    }
+    var likes = likedIds();
+    if (likes.length) html += '<div class="mlikes"><h3>Your likes <span>' + likes.length + '</span></h3><div class="mini-list">' + likes.map(function(id){ var l = BY_ID[id]; return miniHTML({ l:l, d:dist(l), score:hasCrit() ? 1 : null }); }).join('') + '</div></div>';
+    $('matchbox').innerHTML = html;
+    wireSwipe();
+  }
+  function wireSwipe(){
+    var card = document.querySelector('#mstack .mcard.is-top'); if (!card || state.matchFor) return;
+    var sx = 0, sy = 0, dx = 0, dy = 0, down = false;
+    var like = card.querySelector('.s-like'), pass = card.querySelector('.s-pass');
+    card.addEventListener('pointerdown', function(e){ if (e.button) return; down = true; sx = e.clientX; sy = e.clientY; dx = dy = 0; card.dataset.dragged = ''; });
+    card.addEventListener('pointermove', function(e){
+      if (!down) return; dx = e.clientX - sx; dy = e.clientY - sy;
+      if (!card.dataset.dragged && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)){ card.dataset.dragged = '1'; card.classList.add('is-drag'); try { card.setPointerCapture(e.pointerId); } catch (er) {} }
+      if (!card.dataset.dragged) return;
+      card.style.transform = 'translate(' + dx + 'px,' + (dy * 0.2) + 'px) rotate(' + (dx / 18) + 'deg)';
+      like.style.opacity = Math.max(0, Math.min(1, dx / 100)); pass.style.opacity = Math.max(0, Math.min(1, -dx / 100));
+    });
+    function end(){
+      if (!down) return; down = false; card.classList.remove('is-drag');
+      if (card.dataset.dragged && Math.abs(dx) > 110) swipe(dx > 0 ? 'like' : 'pass');
+      else { card.style.transform = ''; like.style.opacity = 0; pass.style.opacity = 0; }
+    }
+    card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+  }
+  var swiping = false;
+  function swipe(dir){
+    var card = document.querySelector('#mstack .mcard.is-top'); if (!card || swiping) return;
+    var id = card.getAttribute('data-mid'), l = BY_ID[id];
+    if (dir === 'tour'){ state.swiped[id] = 'like'; state.swipeHist.push(id); saveSwipes(); openListing(id); setTimeout(function(){ openTour(); }, 60); return; }
+    swiping = true;
+    card.querySelector(dir === 'like' ? '.s-like' : '.s-pass').style.opacity = 1;
+    card.style.transform = ''; card.classList.add(dir === 'like' ? 'mfly-right' : 'mfly-left');
+    setTimeout(function(){
+      swiping = false;
+      state.swiped[id] = dir; state.swipeHist.push(id); saveSwipes();
+      state.mlearn = { type:dir, id:id };
+      var f = hasCrit() ? fitInfo(l) : null;
+      state.matchFor = dir === 'like' && f && f.cls === 'is-fit' && !f.soft ? id : null;
+      renderMatch();
+    }, 300);
+  }
+
+  function cardHTML(r){
+    var l = r.l, a = AGENTS[l.agent], withCrit = hasCrit(), f = withCrit ? fitInfo(l) : null;
+    var badge = withCrit ? '<span class="badge fit-badge ' + f.cls + '" title="' + esc(checkedTitle(f)) + '">' + esc(f.label) + '</span>' : (l.dom <= 7 ? '<span class="badge">New, ' + l.dom + ' days</span>' : '');
+    var reason = reasonHTML(l, f);
     return '<article class="card' + (withCrit && !f.fit ? ' is-weak' : '') + '" data-open="' + l.id + '" tabindex="0" aria-label="' + esc(l.addr) + '">' +
       '<div class="card-photo"><img src="' + l.photos[0] + '" alt="' + esc(l.addr) + ' exterior" loading="lazy">' + badge + '<span class="badge badge-r">' + mi(r.d) + ' away</span></div>' +
       '<div class="card-body"><div class="card-price">' + money(l.price) + '</div>' +
@@ -1412,6 +1588,7 @@
       bchip('beds', 'Bedrooms', c.beds ? c.beds + '+' : '', 'beds') +
       (c.baths ? bchip('beds', 'Baths', c.baths + '+', 'baths') : '') +
       (c.hood ? bchip('area', 'Neighborhood', c.hood, 'hood') : '') +
+      (c.maxDist ? bchip('dist', 'Within', c.maxDist + ' mi', 'maxDist') : '') +
       c.tags.map(function(t){ return bchip('tags', 'Must have', TAGS[t].label, 'tag:' + t); }).join('') +
       (c.noHoa ? bchip('tags', 'Must have', 'No HOA', 'noHoa') : '') +
       bchip('tags', 'Must-have', c.tags.length || c.noHoa ? '' : '') +
@@ -1425,6 +1602,7 @@
     var c = state.crit, h = '', pop = $('brief-pop');
     function opt(spec, label, on){ return '<button data-bset="' + spec + '" class="' + (on ? 'is-on' : '') + '">' + esc(label) + '</button>'; }
     if (kind === 'budget') h = '<h4>Your budget</h4><div class="opts">' + BUDGETS.map(function(v){ return opt('budget:' + v, 'Under ' + short(v), c.maxPrice === v); }).join('') + opt('budget:any', 'No limit', !c.maxPrice) + '</div><p class="pop-note">Or type it, like "about $1.7M".</p>';
+    if (kind === 'dist') h = '<h4>How far from ' + esc(state.area.name) + '</h4><div class="opts">' + [5,10,15,25].map(function(v){ return opt('maxdist:' + v, 'Within ' + v + ' mi', c.maxDist === v); }).join('') + opt('maxdist:any', 'Any distance', !c.maxDist) + '</div>';
     if (kind === 'beds') h = '<h4>Bedrooms</h4><div class="opts">' + [2,3,4,5].map(function(v){ return opt('beds:' + v, v + '+', c.beds === v); }).join('') + opt('beds:any', 'Any', !c.beds) + '</div>';
     if (kind === 'tags') h = '<h4>Must-haves</h4><div class="opts">' + Object.keys(TAGS).map(function(t){ return opt('tag:' + t, TAGS[t].label, c.tags.indexOf(t) >= 0); }).join('') + opt('nohoa:' + (c.noHoa ? '0' : '1'), 'No HOA', c.noHoa) + '</div><p class="pop-note">Tap to add or remove.</p>';
     if (kind === 'goal') h = '<h4>Why you are buying</h4><div class="opts">' + Object.keys(GOALS).map(function(k){ return opt('goal:' + k, GOALS[k], profile.goal === k); }).join('') + '</div>';
@@ -1440,10 +1618,11 @@
     if (k === 'budget'){ c.maxPrice = v === 'any' ? null : +v; said = v === 'any' ? 'no budget limit' : 'budget under ' + short(+v); }
     else if (k === 'beds'){ c.beds = v === 'any' ? null : +v; said = v === 'any' ? 'any number of bedrooms' : v + '+ bedrooms'; }
     else if (k === 'tag'){ var at = c.tags.indexOf(v); if (at >= 0){ c.tags.splice(at, 1); said = 'removed ' + TAGS[v].label.toLowerCase(); } else { c.tags.push(v); said = 'must have ' + TAGS[v].label.toLowerCase(); } }
+    else if (k === 'maxdist'){ c.maxDist = v === 'any' ? null : +v; said = v === 'any' ? 'any distance' : 'within ' + v + ' mi of ' + state.area.name; }
     else if (k === 'nohoa'){ c.noHoa = v === '1'; said = c.noHoa ? 'no HOA' : 'HOA is fine'; }
     else if (k === 'goal' || k === 'pay'){ profile[k] = profile[k] === v ? null : v; saveProfile(); said = profile[k] ? (k === 'goal' ? GOALS[v] : 'paying with ' + PAYS[v].toLowerCase()) : ''; }
     else if (k === 'order'){ state.sort = v; renderList(); return; }
-    $('brief-pop').hidden = true;
+    $('brief-pop').hidden = true; state.mlearn = null;
     renderList();
     if (said && hasCrit()){ var n = fitCount(); addMsg('search-thread', '<p>Updated your brief: <b>' + esc(said) + '</b>. ' + (n ? n + ' home' + (n === 1 ? ' fits' : 's fit') + ' now.' : 'Nothing fits everything now. See my suggestions above the homes.') + '</p>'); }
   }
@@ -1513,13 +1692,17 @@
 
   function renderList(){
     renderHero(); renderBrief();
+    var matchMode = state.view === 'match';
+    document.querySelectorAll('[data-view]').forEach(function(b){ if (b.closest('.view-tog')){ b.classList.toggle('is-on', b.getAttribute('data-view') === state.view); b.setAttribute('aria-selected', String(b.getAttribute('data-view') === state.view)); } });
+    $('matchbox').hidden = !matchMode; $('bands').hidden = matchMode; $('order').hidden = matchMode;
+    if (matchMode){ $('hero').hidden = true; var hv0 = $('hero-video'); if (hv0) hv0.pause(); renderMatch(); }
     var rows = ranked(), withCrit = hasCrit();
     $('results-title').textContent = 'Homes for sale near ' + state.area.name;
     if (withCrit){
       var strong = rows.filter(function(r){ return fitInfo(r.l).fit; }).length;
-      $('results-sub').textContent = 'Ranked against your brief: ' + strong + ' of ' + rows.length + ' homes fit. Homes near ' + state.area.name + ' come first when the fit is similar.';
+      $('results-sub').textContent = matchMode ? 'Best fit for your brief first. Swipe, and Realisa learns from every home you save or pass.' : 'Ranked against your brief: ' + strong + ' of ' + rows.length + ' homes fit. Homes near ' + state.area.name + ' come first when the fit is similar.';
     } else {
-      $('results-sub').textContent = 'Closest homes first. Tell Realisa what you need and every home will be checked against it.';
+      $('results-sub').textContent = matchMode ? 'Closest homes first. Swipe right to save, left to pass. Realisa learns what you like from every swipe.' : 'Closest homes first. Tell Realisa what you need and every home will be checked against it.';
     }
     renderSuggest(rows);
 
@@ -2012,6 +2195,7 @@
     if (c.minPrice) parts.push('over ' + short(c.minPrice));
     c.tags.forEach(function(t){ parts.push(TAGS[t].label.toLowerCase()); });
     if (c.noHoa) parts.push('no HOA');
+    if (c.maxDist) parts.push('within ' + c.maxDist + ' mi');
     if (c.hood) parts.push('in ' + c.hood);
     return parts;
   }
@@ -2082,7 +2266,7 @@
   }
 
   function resetSearch(fromChat){
-    state.crit = { maxPrice:null, minPrice:null, beds:null, baths:null, tags:[], hood:null, noHoa:false, maxCommute:null }; state.dismissed = {};
+    state.crit = { maxPrice:null, minPrice:null, beds:null, baths:null, tags:[], hood:null, noHoa:false, maxDist:null, maxCommute:null }; state.dismissed = {}; state.swiped = {}; state.swipeHist = []; state.mlearn = null; state.matchFor = null; saveSwipes();
     state.sort = 'match';
     renderList();
     if (!fromChat) $('search-thread').innerHTML = '';
@@ -2359,7 +2543,7 @@
   // ================= EVENTS =================
   document.addEventListener('click', function(e){
     var el;
-    if ((el = e.target.closest('[data-open-tour]'))){ e.preventDefault(); openListing(el.getAttribute('data-open-tour')); setTimeout(function(){ openTour(); }, 60); return; }
+    if ((el = e.target.closest('[data-open-tour]'))){ e.preventDefault(); state.matchFor = null; openListing(el.getAttribute('data-open-tour')); setTimeout(function(){ openTour(); }, 60); return; }
     if ((el = e.target.closest('[data-guide]'))){ location.hash = 'guide-' + el.getAttribute('data-guide'); return; }
     if ((el = e.target.closest('[data-prof]'))){ var pv = el.getAttribute('data-prof').split(':'); profile[pv[0]] = profile[pv[0]] === pv[1] ? null : pv[1]; saveProfile(); renderGuides(); if ($('guide-thread').querySelector('.gc-empty')) guideEmpty(); return; }
     if ((el = e.target.closest('[data-gask]'))){ askGuide(el.getAttribute('data-gask')); return; }
@@ -2371,6 +2555,12 @@
       if (vv){ if (el.getAttribute('data-vid') === 'play'){ if (vv.paused) vv.play(); else vv.pause(); } else { vv.muted = !vv.muted; if (!vv.muted && vv.paused) vv.play(); } syncVidButtons(); }
       return;
     }
+    if ((el = e.target.closest('[data-swipe]'))){ swipe(el.getAttribute('data-swipe')); return; }
+    if ((el = e.target.closest('[data-view]'))){ state.view = el.getAttribute('data-view'); try { localStorage.setItem('rw-view', state.view); } catch (er) {} renderList(); return; }
+    if ((el = e.target.closest('[data-undo]'))){ var last = state.swipeHist.pop(); if (last) delete state.swiped[last]; state.mlearn = null; state.matchFor = null; saveSwipes(); renderMatch(); return; }
+    if ((el = e.target.closest('[data-mclose]'))){ state.matchFor = null; renderMatch(); return; }
+    if ((el = e.target.closest('[data-mlearnx]'))){ state.mlearn = null; renderMatch(); return; }
+    if ((el = e.target.closest('.mcard')) && el.dataset.dragged){ el.dataset.dragged = ''; return; }
     if ((el = e.target.closest('[data-askhome]'))){ e.preventDefault(); askAgentFromCard(el.getAttribute('data-askhome'), el.getAttribute('data-q')); return; }
     if ((el = e.target.closest('[data-bset]'))){ applyBset(el.getAttribute('data-bset')); return; }
     if ((el = e.target.closest('[data-sugx]'))){ state.dismissed[el.getAttribute('data-sugx')] = 1; renderSuggest(ranked()); return; }
@@ -2415,7 +2605,8 @@
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape'){ closeTour(); $('area-menu').hidden = true; $('brief-pop').hidden = true; closeChatSheet(); }
     if (e.key === 'Enter' && e.target.getAttribute && e.target.getAttribute('data-bedit') && e.target.matches('span')) e.target.click();
-    if (e.key === 'Enter' && e.target.matches && e.target.matches('.card')) openListing(e.target.getAttribute('data-open'));
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('.card, .mcard')) openListing(e.target.getAttribute('data-open'));
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !$('list-view').hidden && state.view === 'match' && !state.matchFor && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')){ e.preventDefault(); swipe(e.key === 'ArrowRight' ? 'like' : 'pass'); }
     if (e.key === 'Enter' && e.target.getAttribute && e.target.getAttribute('data-guide')) location.hash = 'guide-' + e.target.getAttribute('data-guide');
   });
 
