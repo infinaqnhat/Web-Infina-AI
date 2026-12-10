@@ -647,7 +647,7 @@
     .fit h3 .pct { font-size:12px; color:#fff; background:var(--green-700); padding:3px 9px; border-radius:999px; }
     .fit .why { border-top:0; padding-top:4px; display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; }
 
-    .sec { margin-top:28px; background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:22px 24px; scroll-margin-top:16px; transition:box-shadow .3s, border-color .3s; }
+    .sec { scroll-margin-top:62px; margin-top:28px; background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:22px 24px; transition:box-shadow .3s, border-color .3s; }
     .sec.is-flash { border-color:var(--green-500); box-shadow:0 0 0 4px var(--green-100); }
     .sec h2 { font-size:18px; font-weight:700; margin-bottom:12px; }
     .sec p { color:var(--fg-secondary); font-size:15px; }
@@ -820,6 +820,147 @@
       .fields { grid-template-columns:1fr; }
       .grid { grid-template-columns:1fr; }
     }
+
+    /* ===== Detail: section nav, video tour, 3D map, disclosure package, CMA ===== */
+    .d-nav { position:sticky; top:0; z-index:5; display:flex; gap:6px; overflow-x:auto; margin:18px -6px 0; padding:8px 6px; background:var(--surface); scrollbar-width:none; }
+    .d-nav::-webkit-scrollbar { display:none; }
+    .d-nav button { flex-shrink:0; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--navy-700); background:#fff; border:1px solid var(--border); padding:7px 12px; border-radius:999px; }
+    .d-nav button:hover { border-color:var(--accent); color:var(--accent); }
+    .d-nav button em { font-style:normal; font-size:10.5px; font-weight:800; color:#fff; background:var(--warning); border-radius:999px; padding:1px 6px; }
+    .ai-line { display:flex; gap:8px; align-items:flex-start; margin-top:12px; font-size:13.5px; color:var(--fg-secondary); line-height:1.5; }
+    .ai-line svg { color:var(--green-700); flex-shrink:0; margin-top:2px; }
+    .dp-h { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:18px 0 6px; }
+
+    .vt { position:relative; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:#0b1a2b; }
+    .vt video { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
+    .vt-still { display:none; position:absolute; inset:0; }
+    .vt.vt-off video { visibility:hidden; }
+    .vt.vt-off .vt-still { display:block; }
+    .vt-still img { width:100%; height:100%; object-fit:cover; }
+    .vt-cap { position:absolute; left:0; right:0; bottom:0; padding:40px 18px 14px; background:linear-gradient(transparent, rgba(6,18,32,.85)); color:#fff; display:flex; flex-direction:column; gap:2px; }
+    .vt-cap b { font-size:18px; }
+    .vt-cap small { font-size:12.5px; opacity:.85; }
+    .vt-tag { align-self:flex-start; font-size:11px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; background:rgba(255,255,255,.18); padding:3px 8px; border-radius:6px; margin-bottom:4px; }
+    .vt-ch { display:flex; gap:8px; overflow-x:auto; margin-top:10px; padding-bottom:2px; }
+    .vt-ch button { flex:0 0 200px; display:flex; gap:9px; align-items:center; text-align:left; padding:6px; border:1px solid var(--border-light); border-radius:12px; background:#fff; }
+    .vt-ch button.is-active { border-color:var(--accent); box-shadow:0 0 0 2px var(--green-100); }
+    .vt-ch img { width:54px; height:40px; border-radius:8px; object-fit:cover; flex-shrink:0; }
+    .vt-ch b { display:block; font-size:13px; }
+    .vt-ch small { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:11.5px; color:var(--muted); line-height:1.35; }
+    .vt-ch em { font-style:normal; font-weight:700; color:var(--accent); }
+
+    .m3d { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:14px; }
+    .m3d-view { position:relative; height:380px; border-radius:14px; overflow:hidden; background:linear-gradient(#dfe9f3, #eef3f7 55%); perspective:1100px; cursor:grab; touch-action:pan-y; user-select:none; }
+    .m3d-view.is-drag { cursor:grabbing; }
+    .m3d-plane { position:absolute; left:50%; top:50%; width:602px; height:602px; margin:-301px 0 0 -301px; background:#e7ebe3; border-radius:24px; transform-style:preserve-3d; transform:rotateX(var(--tilt)) rotateZ(var(--rz)) scale(.82); transition:transform .5s ease; box-shadow:0 30px 60px rgba(16,42,67,.18); }
+    .m3d-view.is-drag .m3d-plane { transition:none; }
+    .m3d-streets { position:absolute; inset:0; }
+    .m3d-streets line { stroke:#fff; stroke-width:16; stroke-linecap:round; }
+    .m3d-park { position:absolute; background:#b9dcb4; border-radius:10px; }
+    .m3d-ring { position:absolute; border:1.5px dashed rgba(31,95,63,.45); border-radius:50%; pointer-events:none; }
+    .m3d-ring span { position:absolute; top:-9px; left:50%; transform:translateX(-50%); font-size:11px; font-weight:800; color:var(--green-700); background:#e7ebe3; padding:0 4px; }
+    .b { position:absolute; transform-style:preserve-3d; }
+    .b i { position:absolute; display:block; }
+    .b .bt { inset:0; transform:translateZ(var(--h)); background:#fbfbf8; box-shadow:inset 0 0 0 1px rgba(16,42,67,.08); }
+    .b .bn, .b .bs { left:0; width:100%; height:var(--h); transform-origin:top; transform:rotateX(90deg); }
+    .b .bn { top:0; background:#d4d8dc; }
+    .b .bs { top:100%; background:#c3c9cf; }
+    .b .bw, .b .be { top:0; height:100%; width:var(--h); transform-origin:left; transform:rotateY(-90deg); }
+    .b .bw { left:0; background:#dde1e4; }
+    .b .be { left:100%; background:#b8bfc6; }
+    .b.is-home .bt { background:var(--green-500); }
+    .b.is-home .bn, .b.is-home .bw { background:#3d8b61; }
+    .b.is-home .bs, .b.is-home .be { background:#2c6e4a; }
+    .m3d-pin { position:absolute; width:0; height:0; transform-style:preserve-3d; transform:translateZ(var(--z, 34px)) rotateZ(calc(var(--rz) * -1)) rotateX(calc(var(--tilt) * -1)); transition:transform .5s ease; }
+    .m3d-view.is-drag .m3d-pin { transition:none; }
+    .m3d-pin span { position:absolute; left:0; bottom:0; transform:translateX(-50%) scale(1.15); transform-origin:bottom center; display:inline-flex; align-items:center; gap:4px; white-space:nowrap; font-size:11px; font-weight:700; color:#fff; background:var(--c); padding:4px 8px; border-radius:999px; box-shadow:0 4px 10px rgba(0,0,0,.2); max-width:150px; overflow:hidden; text-overflow:ellipsis; }
+    .m3d-pin span::after { content:''; position:absolute; left:50%; bottom:-5px; margin-left:-5px; border:5px solid transparent; border-bottom:0; border-top-color:var(--c); }
+    .m3d-pin span { overflow:visible; }
+    .m3d-pin.is-home span { font-size:12.5px; padding:6px 11px; }
+    .m3d-pin.is-home svg { width:13px; height:13px; }
+    .m3d-pin.is-hot span { transform:translateX(-50%) scale(1.45); z-index:2; outline:3px solid #fff; }
+    .m3d-compass { position:absolute; left:12px; top:12px; width:34px; height:34px; border-radius:50%; background:#fff; box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; color:var(--danger); transform:rotate(var(--rz)); transition:transform .5s ease; }
+    .m3d-ctl { position:absolute; right:10px; top:10px; display:flex; flex-direction:column; gap:6px; }
+    .m3d-ctl button { min-width:40px; height:34px; padding:0 8px; border-radius:10px; background:#fff; box-shadow:var(--shadow); font-size:13px; font-weight:800; color:var(--navy-700); }
+    .m3d-ctl button:hover { color:var(--accent); }
+    .m3d-hint { position:absolute; left:12px; bottom:10px; font-size:11.5px; font-weight:600; color:var(--muted); background:rgba(255,255,255,.85); padding:3px 8px; border-radius:6px; }
+    .m3d-legend { display:flex; flex-direction:column; gap:4px; max-height:380px; overflow-y:auto; }
+    .m3d-legend button { display:flex; align-items:center; gap:9px; text-align:left; padding:8px 9px; border-radius:10px; border:1px solid transparent; }
+    .m3d-legend button:hover, .m3d-legend button.is-active { background:var(--surface); border-color:var(--border-light); }
+    .m3d-legend i { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+    .m3d-legend span { flex:1; font-size:13px; font-weight:600; line-height:1.3; }
+    .m3d-legend b { font-size:12.5px; text-align:right; white-space:nowrap; }
+    .m3d-legend small { display:block; font-size:11px; font-weight:500; color:var(--muted); }
+
+    .dp-sum { display:flex; gap:10px; background:var(--green-100); border-radius:12px; padding:12px 14px; margin-top:4px; }
+    .dp-sum svg { color:var(--green-700); flex-shrink:0; margin-top:3px; }
+    .dp-sum b { font-size:14.5px; }
+    .dp-sum p { font-size:13.5px; margin-top:2px; }
+    .nhd { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .nhd div { border-radius:10px; padding:9px 11px; background:var(--surface); border:1px solid var(--border-light); }
+    .nhd div.warn { background:#FFF4E5; border-color:#F5D3A3; }
+    .nhd span { display:block; font-size:11.5px; font-weight:700; color:var(--muted); }
+    .nhd b { font-size:13px; }
+    .nhd .warn b { color:var(--warning); }
+    .disc .ask-agent { margin-top:4px; display:inline-block; }
+    .dp-ok { margin-top:10px; }
+    .dp-ok summary { cursor:pointer; font-size:13.5px; font-weight:700; color:var(--green-700); padding:6px 0; }
+    .dp-docs { display:flex; flex-direction:column; border:1px solid var(--border-light); border-radius:12px; overflow:hidden; }
+    .dp-doc { display:flex; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--border-light); }
+    .dp-doc:last-child { border-bottom:0; }
+    .dp-doc svg { color:var(--navy-500); flex-shrink:0; }
+    .dp-doc div { flex:1; min-width:0; }
+    .dp-doc b { display:block; font-size:13.5px; }
+    .dp-doc span { font-size:12px; color:var(--muted); }
+    .dp-doc em { font-style:normal; font-size:11.5px; font-weight:700; color:var(--green-700); background:var(--green-100); padding:3px 8px; border-radius:999px; white-space:nowrap; }
+    .dp-doc em.is-pend { color:var(--warning); background:#FFF4E5; }
+
+    .cma-top { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .cma-top div { background:var(--surface); border-radius:12px; padding:12px 14px; }
+    .cma-top span { display:block; font-size:12px; font-weight:700; color:var(--muted); }
+    .cma-top b { display:block; font-family:var(--font-accent); font-size:22px; }
+    .cma-top small { font-size:12px; color:var(--muted); }
+    .up { color:var(--green-700) !important; font-weight:700; }
+    .down { color:var(--warning) !important; font-weight:700; }
+    .cma-range { position:relative; height:54px; margin:16px 8px 4px; }
+    .cr-bar { position:absolute; left:0; right:0; top:30px; height:8px; border-radius:999px; background:var(--border-light); }
+    .cr-bar i { position:absolute; top:0; bottom:0; border-radius:999px; background:var(--green-500); }
+    .cr-m { position:absolute; top:0; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; }
+    .cr-m b { font-size:11px; font-weight:800; padding:2px 7px; border-radius:6px; color:#fff; }
+    .cr-m::after { content:''; width:3px; height:26px; margin-top:2px; border-radius:2px; }
+    .cr-m.is-est b { background:var(--green-700); } .cr-m.is-est::after { background:var(--green-700); }
+    .cr-m.is-list b { background:var(--navy-700); } .cr-m.is-list::after { background:var(--navy-700); }
+    .cr-m.is-list { top:auto; bottom:-10px; flex-direction:column-reverse; }
+    .cr-m.is-list::after { margin:0 0 2px; height:20px; }
+    .cma-table { overflow-x:auto; margin-top:16px; border:1px solid var(--border-light); border-radius:12px; }
+    .cma-table table { width:100%; border-collapse:collapse; font-size:13px; min-width:560px; }
+    .cma-table th { text-align:left; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); padding:9px 10px; background:var(--surface); }
+    .cma-table td { padding:9px 10px; border-top:1px solid var(--border-light); vertical-align:top; }
+    .cma-table td small { display:block; font-size:11.5px; color:var(--muted); }
+    .cma-table tr.is-subj td { background:#F3FAF6; }
+    .cma-bars { display:flex; flex-direction:column; gap:6px; }
+    .cma-bars div { display:grid; grid-template-columns:150px 1fr 64px; gap:10px; align-items:center; font-size:12.5px; }
+    .cma-bars span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--fg-secondary); }
+    .cma-bars i { height:10px; border-radius:999px; background:var(--border-light); overflow:hidden; }
+    .cma-bars em { display:block; height:100%; border-radius:999px; background:#9FB3C8; }
+    .cma-bars .is-subj em { background:var(--green-700); }
+    .cma-bars .is-subj span { font-weight:700; color:var(--fg); }
+    .cma-bars b { text-align:right; }
+    .sec .dp-sum + .disclaimer { margin-top:12px; }
+
+    @media (max-width:900px){
+      .d-nav { top:0; }
+      .m3d { grid-template-columns:1fr; }
+      .m3d-view { height:320px; }
+      .m3d-plane { transform:rotateX(var(--tilt)) rotateZ(var(--rz)) scale(.6); }
+      .m3d-legend { max-height:none; display:grid; grid-template-columns:1fr 1fr; }
+      .nhd { grid-template-columns:1fr 1fr; }
+      .cma-top { grid-template-columns:1fr; }
+      .cma-top div { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; }
+      .cma-top span { width:100%; }
+      .cma-bars div { grid-template-columns:110px 1fr 56px; }
+    }
+    @media (max-width:520px){ .m3d-legend { grid-template-columns:1fr; } .vt-ch button { flex-basis:170px; } }
   </style>
 </head>
 <body>
@@ -2281,6 +2422,265 @@
   // ================= DETAIL =================
   function sec(id, title, body){ return '<section class="sec" id="sec-' + id + '"><h2>' + title + '</h2>' + body + '</section>'; }
 
+  // ================= DETAIL: VIDEO TOUR, 3D MAP, DISCLOSURE PACKAGE, CMA =================
+  function seeded(str){
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h = h || 1;
+    return function(){ h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 10000) / 10000; };
+  }
+  function fmtT(s){ s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function round5k(n){ return Math.round(n / 5000) * 5000; }
+
+  // ---- Video tour ----
+  function chapters(l){
+    var keys = ['main','living','kitchen','bedroom','backyard'];
+    var names = ['Exterior','Living room','Kitchen','Primary bedroom','Outdoor space'];
+    var res = [/edwardian|farmhouse|exterior|curb|street|facade|lagoon|corner/i, /living|fireplace|vault|family room|great room/i, /kitchen|island|range|pantry/i, /primary|suite|bedroom/i, /yard|patio|deck|garden|outdoor|trail|dock/i];
+    return names.map(function(n, i){
+      var p = l.photos.filter(function(ph){ return ph.indexOf('-' + keys[i]) >= 0 || (i === 0 && ph === l.photos[0]); })[0] || l.photos[0];
+      return { name:n, photo:p, note:pick(l.features, res[i]) || '', t:i * 24 };
+    });
+  }
+  function videoSec(l){
+    var ch = chapters(l), a = AGENTS[l.agent];
+    return '<div class="vt vt-off" id="vt"><video id="vt-video" src="' + videoOf(l) + '" poster="' + l.photos[0] + '" controls playsinline preload="metadata"></video>' +
+      '<div class="vt-still"><img id="vt-img" src="' + ch[0].photo + '" alt="' + esc(l.addr) + ', ' + ch[0].name + '"><div class="vt-cap"><span class="vt-tag">Video coming soon</span><b id="vt-cap-t">' + ch[0].name + '</b><small>' + esc(a.first) + ' is uploading the walkthrough. Tap a chapter to preview the room.</small></div></div></div>' +
+      '<div class="vt-ch" id="vt-ch">' + ch.map(function(c, i){
+        return '<button class="' + (i ? '' : 'is-active') + '" data-chap="' + i + '"><img src="' + c.photo + '" alt=""><span><b>' + esc(c.name) + '</b><small><em data-chapt="' + i + '">' + fmtT(c.t) + '</em>' + (c.note ? ' · ' + esc(c.note) : '') + '</small></span></button>';
+      }).join('') + '</div>' +
+      '<div class="ai-line">' + ICON.spark + '<span>Chapters are tagged by AI. See something in the video? Ask the AI expert about it, for example <button class="ask-agent" data-askai="What is included in the kitchen?">what is included in the kitchen</button>.</span></div>';
+  }
+  function wireVideo(l){
+    var v = $('vt-video'), box = $('vt'); if (!v) return;
+    v.addEventListener('loadedmetadata', function(){
+      box.classList.remove('vt-off');
+      var n = 5, d = v.duration || 120;
+      for (var i = 0; i < n; i++){ var em = document.querySelector('[data-chapt="' + i + '"]'); if (em) em.textContent = fmtT(d * i / n); }
+    });
+    v.addEventListener('error', function(){ box.classList.add('vt-off'); });
+  }
+  function goChapter(i){
+    var l = state.listing, ch = chapters(l)[i], v = $('vt-video'), box = $('vt'); if (!ch || !box) return;
+    document.querySelectorAll('#vt-ch [data-chap]').forEach(function(b){ b.classList.toggle('is-active', +b.getAttribute('data-chap') === i); });
+    if (!box.classList.contains('vt-off') && v && v.duration){ v.currentTime = v.duration * i / 5; v.play && v.play().catch(function(){}); }
+    else { $('vt-img').src = ch.photo; $('vt-img').alt = l.addr + ', ' + ch.name; $('vt-cap-t').textContent = ch.name; }
+  }
+
+  // ---- 3D neighborhood map ----
+  var POI_KIND = {
+    transit:{ c:'#2F6FDE', label:'Transit' }, park:{ c:'#2E9A5B', label:'Parks and trails' }, school:{ c:'#8A5CD6', label:'Schools' },
+    shop:{ c:'#E08A1E', label:'Groceries' }, food:{ c:'#D9534F', label:'Cafes and shops' }
+  };
+  function poiKind(n){
+    if (/bart|caltrain|muni|station|bridge|line\b/i.test(n)) return 'transit';
+    if (/park|trail|open space|lagoon|pool/i.test(n)) return 'park';
+    if (/school|elementary|middle|high\b/i.test(n)) return 'school';
+    if (/grocery|market/i.test(n)) return 'shop';
+    return 'food';
+  }
+  function poisOf(l){
+    var out = [], seen = {};
+    function add(n, d){ n = n.replace(/^\w/, function(c){ return c.toUpperCase(); }); var k = n.toLowerCase(); if (seen[k] || d > 2.6) return; seen[k] = 1; out.push({ name:n, d:d, kind:poiKind(n) }); }
+    l.nearby.replace(/\.$/, '').split(', ').forEach(function(s){
+      var m = s.match(/^(.*?)\s+([\d.]+)\s*mi$/);
+      if (m) add(m[1], +m[2]); else if (/at the door/i.test(s)) add(s.replace(/\s*at the door/i, ''), 0.05);
+    });
+    var re = /([A-Z0-9][\w ]*?(?:BART|Caltrain|station))\s*\(([\d.]+) mi\)/g, m2;
+    while ((m2 = re.exec(l.commute))) add(m2[1].replace(/^(from|on|at) /i, ''), +m2[2]);
+    l.schools.slice(0, 2).forEach(function(s){ add(s[0], parseFloat(s[1])); });
+    var r = seeded(l.id + 'poi');
+    out.sort(function(a, b){ return a.d - b.d; });
+    out.forEach(function(p, i){ p.ang = -1.2 + i * 2.39996 + r() * 0.25; });
+    return out;
+  }
+  var M3D_C = 301, M3D_CELL = 86, M3D_N = 7;
+  function poiXY(p){ var rr = 34 + Math.sqrt(p.d / 2.6) * 236; return [M3D_C + Math.cos(p.ang) * rr, M3D_C + Math.sin(p.ang) * rr]; }
+  function box3d(x, y, w, h, z, cls){
+    return '<div class="b ' + (cls || '') + '" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;--h:' + z + 'px"><i class="bt"></i><i class="bn"></i><i class="bs"></i><i class="bw"></i><i class="be"></i></div>';
+  }
+  function mapSec(l){
+    var pois = poisOf(l), r = seeded(l.id + 'map'), ground = '', blds = '';
+    var parkCells = {};
+    pois.filter(function(p){ return p.kind === 'park'; }).slice(0, 2).forEach(function(p){ var xy = poiXY(p); parkCells[Math.floor(xy[0] / M3D_CELL) + ',' + Math.floor(xy[1] / M3D_CELL)] = 1; });
+    var tall = l.areaId === 'sf' ? 1.25 : 1;
+    for (var cx = 0; cx < M3D_N; cx++) for (var cy = 0; cy < M3D_N; cy++){
+      var x0 = cx * M3D_CELL + 9, y0 = cy * M3D_CELL + 9, s = M3D_CELL - 18;
+      if (parkCells[cx + ',' + cy]){ ground += '<div class="m3d-park" style="left:' + x0 + 'px;top:' + y0 + 'px;width:' + s + 'px;height:' + s + 'px"></div>'; continue; }
+      if (cx === 3 && cy === 3){
+        blds += box3d(x0 + 4, y0 + 4, 28, 28, Math.round(16 * tall), '') + box3d(x0 + 22, y0 + 22, 42, 42, 30, 'is-home');
+        continue;
+      }
+      var k = r() < 0.35 ? 2 : 4;
+      for (var j = 0; j < k; j++){
+        var bw = k === 2 ? s : (s - 6) / 2, bh = (s - 6) / 2;
+        var bx = x0 + (k === 2 ? 0 : (j % 2) * (bw + 6)), by = y0 + (k === 2 ? j : Math.floor(j / 2)) * (bh + 6);
+        var edge = Math.max(Math.abs(cx - 3), Math.abs(cy - 3));
+        if (r() < 0.12) continue;
+        blds += box3d(Math.round(bx), Math.round(by), Math.round(bw), Math.round(bh), Math.round((10 + r() * 16 + (edge > 2 && r() < 0.3 ? 30 : 0)) * tall), '');
+      }
+    }
+    var rings = [0.25, 0.5, 1].map(function(d){ var rr = 34 + Math.sqrt(d / 2.6) * 236; return '<div class="m3d-ring" style="width:' + rr * 2 + 'px;height:' + rr * 2 + 'px;left:' + (M3D_C - rr) + 'px;top:' + (M3D_C - rr) + 'px"><span>' + d + ' mi</span></div>'; }).join('');
+    var pins = pois.map(function(p, i){
+      var xy = poiXY(p);
+      return '<div class="m3d-pin" data-pin="' + i + '" style="left:' + Math.round(Math.min(590, Math.max(12, xy[0]))) + 'px;top:' + Math.round(Math.min(590, Math.max(12, xy[1]))) + 'px;--c:' + POI_KIND[p.kind].c + '"><span>' + esc(p.name) + '</span></div>';
+    }).join('');
+    var home = '<div class="m3d-pin is-home" style="left:' + (M3D_C + 22) + 'px;top:' + (M3D_C + 22) + 'px;--c:var(--green-700);--z:58px"><span>' + ICON.pin + esc(l.addr) + '</span></div>';
+    var legend = pois.map(function(p, i){
+      var walk = Math.max(1, Math.round(p.d * 20));
+      return '<button data-poi="' + i + '"><i style="background:' + POI_KIND[p.kind].c + '"></i><span>' + esc(p.name) + '<small>' + POI_KIND[p.kind].label + '</small></span><b>' + (p.d < 0.1 ? 'Next door' : p.d + ' mi') + '<small>' + (p.d <= 1.5 ? walk + ' min walk' : Math.max(3, Math.round(p.d * 3)) + ' min drive') + '</small></b></button>';
+    }).join('');
+    return '<div class="m3d" id="m3d" style="--tilt:56deg;--rz:-30deg">' +
+      '<div class="m3d-view" id="m3d-view"><div class="m3d-plane" id="m3d-plane">' +
+      '<svg class="m3d-streets" width="602" height="602" viewBox="0 0 602 602" aria-hidden="true">' +
+        Array.apply(null, Array(M3D_N + 1)).map(function(_, i){ var p = i * M3D_CELL; return '<line x1="' + p + '" y1="0" x2="' + p + '" y2="602"/><line x1="0" y1="' + p + '" x2="602" y2="' + p + '"/>'; }).join('') +
+      '</svg>' + ground + rings + blds + pins + home + '</div>' +
+      '<div class="m3d-compass" id="m3d-compass" aria-hidden="true">N</div>' +
+      '<div class="m3d-ctl"><button data-m3d="left" aria-label="Rotate left">⟲</button><button data-m3d="right" aria-label="Rotate right">⟳</button><button data-m3d="tilt" aria-label="Change tilt">3D</button><button data-m3d="reset" aria-label="Reset view">Reset</button></div>' +
+      '<p class="m3d-hint">Drag to rotate</p></div>' +
+      '<div class="m3d-legend">' + legend + '</div></div>' +
+      '<div class="ai-line">' + ICON.spark + '<span>' + esc(m3dSummary(l, pois)) + '</span></div>' +
+      '<p class="disclaimer">An illustrated 3D view, not to scale. Distances are measured from the home. Rings mark 0.25, 0.5 and 1 mile.</p>';
+  }
+  function m3dSummary(l, pois){
+    var walk = pois.filter(function(p){ return p.d <= 0.5; });
+    var tr = pois.filter(function(p){ return p.kind === 'transit'; })[0];
+    return 'Within a 10 minute walk: ' + (walk.length ? walk.map(function(p){ return p.name; }).join(', ') : 'mostly homes') + '.' +
+      (tr ? ' Closest transit: ' + tr.name + ', ' + tr.d + ' mi.' : ' No rail station within walking distance, so plan on driving.');
+  }
+  var m3dDrag = null;
+  function m3dSet(rz, tilt){
+    var m = $('m3d'); if (!m) return;
+    state.m3d = { rz:rz, tilt:tilt };
+    m.style.setProperty('--rz', rz + 'deg'); m.style.setProperty('--tilt', tilt + 'deg');
+  }
+  function wireMap(){
+    state.m3d = { rz:-30, tilt:56 };
+    var v = $('m3d-view'); if (!v) return;
+    v.addEventListener('pointerdown', function(e){ if (e.target.closest('button')) return; m3dDrag = { x:e.clientX, y:e.clientY, rz:state.m3d.rz, tilt:state.m3d.tilt, id:e.pointerId }; v.classList.add('is-drag'); });
+    v.addEventListener('pointermove', function(e){
+      if (!m3dDrag) return;
+      var dx = e.clientX - m3dDrag.x, dy = e.clientY - m3dDrag.y;
+      if (Math.abs(dx) > 4 && v.setPointerCapture) try { v.setPointerCapture(m3dDrag.id); } catch(_){}
+      m3dSet(m3dDrag.rz + dx * 0.4, Math.max(0, Math.min(70, m3dDrag.tilt - dy * 0.25)));
+    });
+    function end(){ m3dDrag = null; v.classList.remove('is-drag'); }
+    v.addEventListener('pointerup', end); v.addEventListener('pointercancel', end);
+  }
+  function m3dAction(k){
+    var s = state.m3d || { rz:-30, tilt:56 };
+    if (k === 'left') m3dSet(s.rz - 45, s.tilt);
+    else if (k === 'right') m3dSet(s.rz + 45, s.tilt);
+    else if (k === 'tilt') m3dSet(s.rz, s.tilt > 40 ? 0 : 56);
+    else m3dSet(-30, 56);
+  }
+  function m3dFocus(i){
+    document.querySelectorAll('#m3d [data-pin]').forEach(function(p){ p.classList.toggle('is-hot', +p.getAttribute('data-pin') === i); });
+    document.querySelectorAll('#m3d [data-poi]').forEach(function(p){ p.classList.toggle('is-active', +p.getAttribute('data-poi') === i); });
+  }
+
+  // ---- Disclosure package ----
+  function discDocs(l){
+    var has = function(k){ return l.disclosures.some(function(x){ return x[3] === k; }); };
+    var r = seeded(l.id + 'docs'), a = AGENTS[l.agent];
+    var docs = [
+      ['Transfer Disclosure Statement (TDS)', 'Seller', 3, 'Signed'],
+      ['Seller Property Questionnaire (SPQ)', 'Seller', 4, 'Signed'],
+      ['Natural Hazard Disclosure (NHD) report', 'Third-party hazard report', 16 + Math.round(r() * 10), 'Complete'],
+      ['Pre-listing home inspection', 'Licensed home inspector', 38 + Math.round(r() * 20), 'Complete'],
+      ['Wood destroying pest report', 'Licensed pest inspector', 8 + Math.round(r() * 6), 'Complete'],
+      ['Permit history', l.city.split(',')[0] + ' building department', 2 + Math.round(r() * 4), 'Complete']
+    ];
+    if (has('sewer')) docs.push(['Sewer lateral video scope', 'Plumber', 2, 'Complete']);
+    if (has('solar')) docs.push(['Solar lease agreement', 'Solar company', 12, 'Complete']);
+    if (l.disclosures.some(function(x){ return /engineer/i.test(x[2]); })) docs.push(['Structural engineer report', 'Licensed engineer', 6, 'Complete']);
+    if (l.year < 1978) docs.push(['Lead-based paint disclosure', 'Seller', 1, 'Signed']);
+    if (l.hoa) docs.push(['HOA documents (CC&Rs, budget, minutes)', 'HOA management', 74 + Math.round(r() * 30), 'Requested from the HOA']);
+    return docs;
+  }
+  function nhdChips(l){
+    function find(k, re){ return l.disclosures.filter(function(x){ return x[3] === k || (re && re.test(x[1] + ' ' + x[2])); })[0]; }
+    var fl = find('flood'), fi = find('fire'), lq = l.disclosures.filter(function(x){ return /liquefaction/i.test(x[1]) && x[0] === 'warn'; })[0];
+    return [
+      ['Flood', fl ? (fl[0] === 'warn' ? 'warn' : 'ok') : 'ok', fl ? (fl[0] === 'warn' ? 'Zone AE in part' : 'Zone X, minimal') : 'Zone X, minimal'],
+      ['Fire hazard', fi && fi[0] === 'warn' ? 'warn' : 'ok', fi && fi[0] === 'warn' ? 'Moderate zone' : 'Not in a mapped zone'],
+      ['Liquefaction', lq ? 'warn' : 'ok', lq ? 'Mapped zone' : 'Not in a mapped zone'],
+      ['Earthquake fault', 'ok', 'Not in an Alquist-Priolo zone']
+    ];
+  }
+  function discSec(l){
+    var docs = discDocs(l), pages = docs.reduce(function(s, d){ return s + d[2]; }, 0), a = AGENTS[l.agent];
+    var warns = l.disclosures.filter(function(x){ return x[0] === 'warn'; }), oks = l.disclosures.filter(function(x){ return x[0] === 'ok'; });
+    var row = function(x){ return '<div class="disc"><i class="' + x[0] + '">' + (x[0] === 'ok' ? '✓' : '!') + '</i><div><b>' + esc(x[1]) + '</b><p>' + esc(x[2]) + '</p>' + (x[0] === 'warn' ? '<button class="ask-agent" data-askai="Tell me more about the ' + esc(x[3]) + '">Ask the AI about this</button>' : '') + '</div></div>'; };
+    return '<div class="dp-sum">' + ICON.spark + '<div><b>AI read ' + docs.length + ' documents, ' + pages + ' pages.</b><p>' +
+      (warns.length ? warns.length + (warns.length === 1 ? ' thing needs' : ' things need') + ' your attention before you offer. ' + oks.length + ' checked out fine.' : 'Nothing needs your attention. ' + oks.length + ' items checked out fine.') + '</p></div></div>' +
+      '<h3 class="dp-h">Natural hazards</h3><div class="nhd">' + nhdChips(l).map(function(c){ return '<div class="' + c[1] + '"><span>' + c[0] + '</span><b>' + c[2] + '</b></div>'; }).join('') + '</div>' +
+      (warns.length ? '<h3 class="dp-h">Needs your attention</h3>' + warns.map(row).join('') : '') +
+      '<details class="dp-ok"' + (warns.length ? '' : ' open') + '><summary>Checked and fine (' + oks.length + ')</summary>' + oks.map(row).join('') + '</details>' +
+      '<h3 class="dp-h">Disclosure package</h3><div class="dp-docs">' + docs.map(function(d){
+        var pending = /Requested/.test(d[3]);
+        return '<div class="dp-doc">' + ICON.doc + '<div><b>' + esc(d[0]) + '</b><span>' + esc(d[1]) + ' · ' + d[2] + ' pages</span></div><em class="' + (pending ? 'is-pend' : '') + '">' + esc(d[3]) + '</em></div>';
+      }).join('') + '</div>' +
+      '<div class="inline-act"><button class="btn btn-primary" data-reqpkg="1">Request the full package from ' + esc(a.first) + '</button><button class="btn btn-ghost" data-askai="Summarize the disclosures for me">Summarize with AI</button></div>' +
+      '<p class="disclaimer">California sellers must give the TDS, SPQ and a Natural Hazard Disclosure. Read the full documents and order your own inspection if you are unsure.</p>';
+  }
+
+  // ---- CMA (comparative market analysis) ----
+  var COMP_STREETS = {
+    'Noe Valley':['Sanchez St','Elizabeth St','Jersey St','Clipper St','Castro St'],
+    'Rockridge':['Ocean View Dr','Manila Ave','Lawton Ave','Chabot Rd','Hudson St'],
+    'Inner Sunset':['Irving St','Kirkham St','10th Ave','Lawton St','Judah St'],
+    'Walnut Creek':['Castle Hill Rd','Northgate Rd','Ridgewood Rd','Shell Ridge Dr','Oak Grove Rd'],
+    'Evergreen':['Silver Creek Rd','Yerba Buena Rd','Aborn Rd','Ruby Ave','Villages Pkwy'],
+    'Foster City':['Beach Park Blvd','Shell Blvd','Edgewater Blvd','Marlin Ave','Bounty Dr']
+  };
+  function cmaOf(l){
+    if (l._cma) return l._cma;
+    var r = seeded(l.id + 'cma'), base = l.price / l.sqft * (1.0 + r() * 0.06), streets = COMP_STREETS[l.hood] || ['Oak St','Pine St','Elm St','Cedar St','Maple St'];
+    var months = ['Jul','Aug','Sep','Oct','Nov'], comps = [];
+    for (var i = 0; i < 4; i++){
+      var sq = Math.round(l.sqft * (0.84 + r() * 0.3) / 10) * 10;
+      var bd = Math.max(2, l.beds + (r() < 0.25 ? -1 : r() < 0.2 ? 1 : 0));
+      var ppsf = base * (0.9 + r() * 0.18);
+      var sold = round5k(ppsf * sq), over = 0.98 + r() * 0.14, list = round5k(sold / over);
+      var adj = sold + (l.sqft - sq) * ppsf * 0.55 + (l.beds - bd) * 45000 + (l.renovated || l.year > 2015 ? 0.02 : -0.01) * sold;
+      comps.push({ addr:(100 + Math.round(r() * 3800)) + ' ' + streets[i % streets.length], date:months[Math.floor(r() * 5)] + ' ' + (3 + Math.round(r() * 24)) + ', 2026', sold:sold, list:list, sq:sq, beds:bd, baths:Math.max(1, l.baths + (r() < 0.3 ? -0.5 : 0)), ppsf:Math.round(sold / sq), dist:(0.1 + r() * 0.7).toFixed(1), over:over, adj:round5k(adj), dom:5 + Math.round(r() * 18) });
+    }
+    var adjs = comps.map(function(c){ return c.adj; }).sort(function(a, b){ return a - b; });
+    var est = round5k((adjs[1] + adjs[2]) / 2), lo = round5k(adjs[0]), hi = round5k(adjs[3]);
+    var avgOver = comps.reduce(function(s, c){ return s + c.over; }, 0) / comps.length;
+    var avgDom = Math.round(comps.reduce(function(s, c){ return s + c.dom; }, 0) / comps.length);
+    l._cma = { comps:comps, est:est, lo:lo, hi:hi, avgOver:avgOver, avgDom:avgDom, avgPpsf:Math.round(comps.reduce(function(s, c){ return s + c.ppsf; }, 0) / comps.length) };
+    return l._cma;
+  }
+  function pct(x){ return (x >= 0 ? '+' : '') + (x * 100).toFixed(1) + '%'; }
+  function cmaSec(l){
+    var c = cmaOf(l), a = AGENTS[l.agent], ppsf = Math.round(l.price / l.sqft);
+    var minV = Math.min(c.lo, l.price) * 0.97, maxV = Math.max(c.hi, l.price) * 1.03, pos = function(v){ return ((v - minV) / (maxV - minV) * 100).toFixed(1) + '%'; };
+    var gap = (c.est - l.price) / l.price;
+    var offerLo = round5k(Math.max(l.price, c.est * 0.99)), offerHi = round5k(Math.max(offerLo + 25000, Math.min(c.hi, l.price * c.avgOver)));
+    var maxP = Math.max.apply(null, c.comps.map(function(x){ return x.ppsf; }).concat([ppsf])) * 1.05;
+    var verdict = gap > 0.03 ? 'Priced below recent sales' : gap < -0.03 ? 'Priced above recent sales' : 'Priced in line with recent sales';
+    return '<div class="cma-top"><div><span>AI estimated value</span><b>' + money(c.est) + '</b><small>Range ' + money(c.lo) + '–' + money(c.hi) + '</small></div>' +
+      '<div><span>List price</span><b>' + money(l.price) + '</b><small class="' + (gap > 0.03 ? 'up' : gap < -0.03 ? 'down' : '') + '">' + verdict + (Math.abs(gap) > 0.03 ? ' (' + pct(-gap) + ')' : '') + '</small></div>' +
+      '<div><span>Comps sold at</span><b>' + Math.round(c.avgOver * 100) + '%</b><small>of list, in about ' + c.avgDom + ' days</small></div></div>' +
+      '<div class="cma-range"><div class="cr-bar"><i style="left:' + pos(c.lo) + ';right:calc(100% - ' + pos(c.hi) + ')"></i></div>' +
+        '<span class="cr-m is-est" style="left:' + pos(c.est) + '"><b>Estimate</b></span><span class="cr-m is-list" style="left:' + pos(l.price) + '"><b>List</b></span></div>' +
+      '<div class="cma-table"><table><thead><tr><th>Sold home</th><th>Sold</th><th>Beds / baths</th><th>Sq ft</th><th>$/sq ft</th><th>vs list</th></tr></thead><tbody>' +
+        '<tr class="is-subj"><td><b>This home</b><small>' + esc(l.addr) + '</small></td><td><b>' + money(l.price) + '</b><small>List price</small></td><td>' + l.beds + ' / ' + l.baths + '</td><td>' + l.sqft.toLocaleString('en-US') + '</td><td>' + money(ppsf) + '</td><td>Listed</td></tr>' +
+        c.comps.map(function(x){ return '<tr><td><b>' + esc(x.addr) + '</b><small>' + x.dist + ' mi · sold ' + x.date + '</small></td><td><b>' + money(x.sold) + '</b><small>Adj. ' + money(x.adj) + '</small></td><td>' + x.beds + ' / ' + x.baths + '</td><td>' + x.sq.toLocaleString('en-US') + '</td><td>' + money(x.ppsf) + '</td><td class="' + (x.over >= 1 ? 'up' : 'down') + '">' + pct(x.over - 1) + '</td></tr>'; }).join('') +
+      '</tbody></table></div>' +
+      '<h3 class="dp-h">Price per sq ft</h3><div class="cma-bars">' +
+        [{ n:'This home', v:ppsf, s:1 }].concat(c.comps.map(function(x){ return { n:x.addr, v:x.ppsf }; })).map(function(b){ return '<div class="' + (b.s ? 'is-subj' : '') + '"><span>' + esc(b.n) + '</span><i><em style="width:' + (b.v / maxP * 100).toFixed(1) + '%"></em></i><b>' + money(b.v) + '</b></div>'; }).join('') +
+      '</div>' +
+      '<div class="dp-sum">' + ICON.spark + '<div><b>Offer strategy</b><p>' + (gap > 0.03
+        ? 'This home is listed about ' + Math.round(gap * 100) + '% under what similar homes sold for, which in the Bay Area usually means an offer date and multiple offers. Recent comps went for ' + Math.round(c.avgOver * 100) + '% of list. A competitive range is ' + money(offerLo) + '–' + money(offerHi) + '.'
+        : gap < -0.03 ? 'The list price is above recent sales, and it has been on the market ' + l.dom + ' days. You have room to offer near ' + money(c.est) + ' and ask for credits, such as for the items in the disclosures.'
+        : 'The list price lines up with recent sales. Offers near ' + money(c.est) + ' with a short inspection contingency should be competitive.') +
+      '</p><div class="inline-act"><button class="btn btn-ghost" data-askai="What should I offer?">Ask the AI about pricing</button></div></div></div>' +
+      '<p class="disclaimer">A CMA is an estimate built from recent nearby sales, not an appraisal. Adjusted prices account for size, bedrooms and condition. ' + esc(a.first) + ' can share the full comp report.</p>';
+  }
+
   function renderDetail(l){
     var a = AGENTS[l.agent], ev = evaluate(l), d = dist(l);
     state.photo = 0;
@@ -2298,7 +2698,13 @@
         ev.ok.map(function(t){ return '<li class="ok">' + ICON.check + esc(t) + '</li>'; }).join('') +
         ev.miss.map(function(t){ return '<li class="miss">' + ICON.alert + esc(t) + '</li>'; }).join('') + '</ul></div>';
     }
+    var nWarn = l.disclosures.filter(function(x){ return x[0] === 'warn'; }).length;
+    html += '<nav class="d-nav" aria-label="Sections">' + [['video','Video tour'],['disclosures','Disclosures' + (nWarn ? ' <em>' + nWarn + '</em>' : '')],['map','3D map'],['cma','CMA'],['facts','Facts'],['costs','Monthly cost'],['agent','Agent']].map(function(n){ return '<button data-src="' + n[0] + '">' + n[1] + '</button>'; }).join('') + '</nav>';
     html += sec('overview', 'About this home', '<p>' + esc(l.desc) + '</p>');
+    html += sec('video', 'Video tour', videoSec(l));
+    html += sec('disclosures', 'Disclosures and inspection', discSec(l));
+    html += sec('map', '3D neighborhood map', mapSec(l));
+    html += sec('cma', 'Comparable sales (CMA)', cmaSec(l));
     html += sec('facts', 'Facts', '<div class="facts">' + [
       ['Type', l.type], ['Lot', l.lot], ['Year built', l.year + (l.renovated ? ', renovated ' + l.renovated : '')], ['Parking', l.garage],
       ['HOA', l.hoa ? money(l.hoa) + '/month' : 'None'], ['Seller\'s property tax', money(l.tax) + '/year'], ['Days on ReallyWise', l.dom], ['Price per sq ft', money(ppsf)]
@@ -2308,7 +2714,6 @@
     html += sec('costs', 'Monthly cost estimate', '<div class="facts">' + [
       ['Principal and interest', money(est.pi)], ['Property tax', money(est.tax)], ['Home insurance', money(est.ins)], ['HOA', l.hoa ? money(l.hoa) : '$0'], ['Total', money(est.total)], ['Assumes', '20% down, 6.5% 30-year fixed, tax at 1.2% of price']
     ].map(function(f){ return '<div><span>' + f[0] + '</span><b>' + f[1] + '</b></div>'; }).join('') + '</div><p class="disclaimer">An estimate, not a loan offer. Your lender will give you real numbers.</p>');
-    html += sec('disclosures', 'Disclosures and inspection', l.disclosures.map(function(x){ return '<div class="disc"><i class="' + x[0] + '">' + (x[0] === 'ok' ? '✓' : '!') + '</i><div><b>' + esc(x[1]) + '</b><p>' + esc(x[2]) + '</p></div></div>'; }).join(''));
     html += sec('neighborhood', 'Neighborhood', '<div class="rows">' +
       '<div class="row"><div class="r-main">Commute<span>' + esc(l.commute) + '</span></div></div>' +
       '<div class="row"><div class="r-main">Nearby<span>' + esc(l.nearby) + '</span></div></div>' +
@@ -2321,6 +2726,7 @@
       (isLocalAgent(a) || a.areas.indexOf(l.areaId) >= 0 ? '<span class="local">' + ICON.pin + 'Works in ' + esc(l.hood) + '</span>' : '') + '</div>' +
       '<button class="btn btn-primary" data-tour="1">Book a tour with ' + esc(a.first) + '</button></div><p class="disclaimer">Tours are booked straight on ' + esc(a.first) + '\'s calendar. No middleman, no call center.</p>');
     $('d-inner').innerHTML = html;
+    wireVideo(l); wireMap();
     $('d-info').scrollTop = 0; window.scrollTo(0, 0);
 
     // chat header
@@ -2349,7 +2755,7 @@
 
   function setHomeChips(l){
     var asked = state.chats[l.id + ':asked'] || [];
-    var all = ['Any known issues?','How are the schools?','What would I pay per month?','Is it a good fit for me?','How is the commute?','Is it quiet?','Can I see it this week?'];
+    var all = ['Any known issues?','What should I offer?','How are the schools?','What would I pay per month?','Is it a good fit for me?','How is the commute?','Is it quiet?','Can I see it this week?'];
     if (!hasCrit()) all.splice(3, 1);
     var left = all.filter(function(q){ return asked.indexOf(q) < 0; }).slice(0, 4);
     $('home-chips').innerHTML = left.map(function(c){ return '<button class="chip" data-ask="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
@@ -2361,6 +2767,12 @@
   function answer(l, text){
     var t = text.toLowerCase(), a = AGENTS[l.agent], est = monthly(l), out = [], srcs = [];
     function say(h){ out.push(h); }
+    if (/\bvideo\b/.test(t) && !/book|schedul|live|call/.test(t)){
+      return { html:'<p>The video walkthrough has ' + chapters(l).length + ' chapters: ' + chapters(l).map(function(c){ return c.name.toLowerCase(); }).join(', ') + '. Tap a chapter to jump to that room.</p>' + '<div class="src-row">' + srcBtn('video','Video tour') + '</div>' };
+    }
+    if (/\bmap\b|\b3d\b|what is around|walkab/.test(t)){
+      return { html:'<p>' + esc(m3dSummary(l, poisOf(l))) + '</p><div class="src-row">' + srcBtn('map','3D neighborhood map') + '</div>' };
+    }
     // Tour intent
     if (/tour|visit|see it|see the (home|house)|showing|view(ing)? (it|the)|come by|xem nhà|đi xem/.test(t)){
       var slots = nextSlots(3);
@@ -2402,10 +2814,12 @@
     }
     if (/hoa/.test(t)){ say('<p>' + (l.hoa ? 'HOA is <b>' + money(l.hoa) + '/month</b>. ' + esc(l.utilities.split('. ').slice(1).join('. ')) : 'There is <b>no HOA</b> on this home.') + '</p>'); srcs.push(['facts','Facts']); }
     if (/tax/.test(t)){ say('<p>The seller paid <b>' + money(l.tax) + '</b> in property tax last year. Under Prop 13 it resets when you buy: at about 1.2% of the price, plan on <b>' + money(l.price * 0.012) + ' a year</b> (' + money(l.price * 0.001) + '/month), plus a one-time supplemental bill after closing.</p>'); srcs.push(['facts','Facts']); }
-    if (/price|worth|offer|negotia|overpriced|reduc|history|sold for|paid/.test(t)){
+    if (/price|worth|offer|negotia|overpriced|reduc|history|sold for|paid|\bcomps?\b|cma|comparable|value/.test(t)){
       var h = l.history;
-      say('<p>Listed at <b>' + money(l.price) + '</b> (' + money(l.price/l.sqft) + '/sqft), ' + l.dom + ' days on the market. History: ' + h.map(function(x){ return esc(x[1].toLowerCase()) + ' ' + money(x[2]) + ' on ' + esc(x[0]); }).join('; ') + '.</p><p>For offer strategy, ' + esc(a.first) + ' can share recent comparable sales on a tour.</p>');
-      srcs.push(['history','Price history']);
+      say('<p>Listed at <b>' + money(l.price) + '</b> (' + money(l.price/l.sqft) + '/sqft), ' + l.dom + ' days on the market. History: ' + h.map(function(x){ return esc(x[1].toLowerCase()) + ' ' + money(x[2]) + ' on ' + esc(x[0]); }).join('; ') + '.</p>');
+      var cm = cmaOf(l), gp = (cm.est - l.price) / l.price;
+      say('<p>Recent comparable sales put the value at about <b>' + money(cm.est) + '</b> (range ' + money(cm.lo) + '–' + money(cm.hi) + '). Comps sold at ' + Math.round(cm.avgOver * 100) + '% of list on average. ' + (gp > 0.03 ? 'The list price is under the comps, so expect competition.' : gp < -0.03 ? 'The list price is above the comps, so there is room to negotiate.' : 'The list price is in line with the comps.') + '</p>');
+      srcs.push(['cma','Comparable sales (CMA)']); srcs.push(['history','Price history']);
     }
     if (/commute|downtown|drive|traffic|work|bus|train|bart|caltrain|muni/.test(t) && !/work from home/.test(t)){ say('<p>' + esc(l.commute) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
     if (/quiet|noise|noisy|loud|neighbor/.test(t) || dkey === 'noise'){ say('<p>' + esc(l.noise) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
@@ -2578,6 +2992,19 @@
     if ((el = e.target.closest('[data-ask]'))){ handleHome(el.getAttribute('data-ask')); return; }
     if ((el = e.target.closest('[data-area]'))){ setArea(el.getAttribute('data-area')); return; }
     if ((el = e.target.closest('[data-zip]'))){ setArea('zip-' + el.getAttribute('data-zip')); return; }
+    if ((el = e.target.closest('[data-chap]'))){ goChapter(+el.getAttribute('data-chap')); return; }
+    if ((el = e.target.closest('[data-m3d]'))){ m3dAction(el.getAttribute('data-m3d')); return; }
+    if ((el = e.target.closest('[data-poi]'))){ m3dFocus(+el.getAttribute('data-poi')); return; }
+    if ((el = e.target.closest('[data-pin]'))){ m3dFocus(+el.getAttribute('data-pin')); return; }
+    if ((el = e.target.closest('[data-askai]'))){ if (window.matchMedia && matchMedia('(max-width:900px)').matches) openChatSheet(); handleHome(el.getAttribute('data-askai')); return; }
+    if ((el = e.target.closest('[data-reqpkg]'))){
+      var ra = AGENTS[state.listing.agent];
+      el.disabled = true; el.textContent = 'Requested from ' + ra.first;
+      if (window.matchMedia && matchMedia('(max-width:900px)').matches) openChatSheet();
+      addMsg('home-thread', 'Please send me the full disclosure package.', 'user');
+      typing('home-thread', function(){ addMsg('home-thread', '<p>Done. I asked <b>' + esc(ra.name) + '</b> to share the full disclosure package. You will get a secure link by email, and I can walk you through any page here.</p>'); state.chats[state.listing.id] = $('home-thread').innerHTML; }, 600);
+      return;
+    }
     if ((el = e.target.closest('[data-src]'))){
       var s = $('sec-' + el.getAttribute('data-src'));
       if (s){ closeChatSheet(); s.scrollIntoView({ behavior:'smooth', block:'start' }); s.classList.add('is-flash'); setTimeout(function(){ s.classList.remove('is-flash'); }, 1600); }
