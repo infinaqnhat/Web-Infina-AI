@@ -447,6 +447,72 @@
     .card-agent b { display:block; font-size:13px; }
     .card-agent span { color:var(--muted); }
     .card-agent .ask { margin-left:auto; font-size:12.5px; font-weight:700; color:var(--green-700); display:inline-flex; gap:5px; align-items:center; white-space:nowrap; }
+
+    /* ---------- AI-native: buyer brief ---------- */
+    .brief { background:#fff; border-bottom:1px solid var(--border-light); padding:28px 24px 22px; }
+    .brief-inner { max-width:1432px; margin:0 auto; position:relative; }
+    .brief-top { display:flex; gap:14px; align-items:flex-start; }
+    .brief-top .ai-mark { flex-shrink:0; }
+    .brief h1 { font-size:clamp(24px,2.6vw,34px); font-weight:800; letter-spacing:-.02em; line-height:1.12; text-wrap:balance; }
+    .brief-top p { color:var(--fg-secondary); font-size:15px; margin-top:6px; max-width:760px; }
+    .brief-form { display:flex; gap:10px; align-items:center; margin-top:18px; background:#fff; border:1.5px solid var(--accent); border-radius:16px; padding:8px 8px 8px 18px; box-shadow:0 6px 24px rgba(1,41,118,.10); }
+    .brief-form input { flex:1; border:0; outline:0; font-size:17px; min-width:0; background:transparent; color:var(--fg); padding:8px 0; }
+    .brief-form .btn { white-space:nowrap; }
+    .brief.has-brief { padding-top:20px; }
+    .brief.has-brief h1 { font-size:22px; }
+    .brief.has-brief .brief-top p { font-size:14px; }
+    .brief.has-brief .brief-form { margin-top:14px; box-shadow:none; border-width:1px; }
+    .brief.has-brief .brief-form input { font-size:15px; }
+    .brief-card { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; }
+    .brief-card .bl { font-size:12.5px; font-weight:700; color:var(--green-700); display:inline-flex; gap:6px; align-items:center; margin-right:2px; }
+    .bchip { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; padding:6px 11px; border-radius:999px; background:var(--navy-100); color:var(--accent); border:1px solid transparent; }
+    .bchip small { font-weight:500; color:var(--muted); font-size:11.5px; }
+    .bchip:hover { border-color:var(--accent); }
+    .bchip.is-empty { background:#fff; border:1px dashed var(--border); color:var(--fg-secondary); }
+    .bchip.is-empty:hover { border-color:var(--accent); color:var(--accent); }
+    .bchip .x { opacity:.55; font-size:15px; line-height:1; padding-left:2px; }
+    .bchip .x:hover { opacity:1; }
+    .brief-note { font-size:12px; color:var(--muted); width:100%; margin-top:2px; }
+    .brief-note button { color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .brief-pop { position:absolute; z-index:40; background:#fff; border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:12px; width:310px; max-width:calc(100vw - 28px); }
+    .brief-pop h4 { font-size:13px; margin-bottom:8px; }
+    .brief-pop .opts { display:flex; flex-wrap:wrap; gap:6px; }
+    .brief-pop .opts button { font-size:13px; font-weight:600; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:#fff; color:var(--fg); }
+    .brief-pop .opts button:hover { border-color:var(--accent); }
+    .brief-pop .opts button.is-on { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .brief-pop .pop-note { font-size:12px; color:var(--muted); margin-top:8px; }
+
+    /* ---------- AI-native: suggestions instead of sort ---------- */
+    .order { display:flex; align-items:center; gap:2px; font-size:13px; color:var(--muted); flex-wrap:wrap; }
+    .order span { margin-right:4px; }
+    .order button { font-size:13px; font-weight:600; padding:5px 9px; border-radius:8px; color:var(--fg-secondary); }
+    .order button:hover { color:var(--accent); }
+    .order button.is-on { background:var(--navy-100); color:var(--accent); }
+    .suggest { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; margin-top:16px; }
+    .sug { position:relative; background:#fff; border:1px solid var(--border-light); border-left:3px solid var(--green-500); border-radius:14px; padding:13px 34px 14px 16px; font-size:14px; color:var(--fg-secondary); line-height:1.5; }
+    .sug .k { display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--green-700); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px; }
+    .sug p b { color:var(--fg); }
+    .sug .acts { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    .sug .acts button { font-size:13px; font-weight:600; padding:6px 11px; border-radius:999px; border:1px solid var(--accent); color:var(--accent); background:#fff; }
+    .sug .acts button:first-child { background:var(--accent); color:#fff; }
+    .sug .sx { position:absolute; top:8px; right:10px; color:var(--muted); font-size:18px; line-height:1; padding:2px 4px; }
+    .sug .sx:hover { color:var(--accent); }
+
+    /* ---------- AI-native: reasons on every card ---------- */
+    .fit-badge.is-fit { background:var(--green-700); color:#fff; }
+    .fit-badge.is-near { background:#fff; color:var(--green-700); }
+    .fit-badge.is-over, .fit-badge.is-miss { background:#FFF4E5; color:var(--warning); }
+    .reason { display:flex; flex-direction:column; gap:7px; margin-top:8px; padding-top:10px; border-top:1px dashed var(--border); }
+    .rs { display:grid; grid-template-columns:96px 1fr; gap:8px; font-size:12.5px; line-height:1.45; color:var(--fg-secondary); }
+    .rs > b { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; padding-top:1px; }
+    .rs-ok > b { color:var(--green-700); }
+    .rs-trade > b { color:var(--warning); }
+    .rs-q > b { color:var(--navy-500); }
+    .ask-agent { font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:2px; font-size:12.5px; }
+    .checked { font-size:11.5px; color:var(--muted); margin-top:2px; }
+    .band-pin.is-warn { background:#FFF4E5; color:var(--warning); }
+    .band-pin.is-fit { background:var(--green-700); color:#fff; }
+    .band.is-off .card { opacity:.7; }
     .empty { padding:30px; text-align:center; color:var(--muted); background:#fff; border:1px dashed var(--border); border-radius:16px; }
 
     /* ===== Detail view (split screen) ===== */
@@ -631,6 +697,13 @@
       .d-price { text-align:left; }
     }
     @media (max-width:520px) {
+      .brief { padding:18px 14px 16px; }
+      .feat-big .no-vid { display:none; }
+      .brief-top .ai-mark { display:none; }
+      .brief-form { padding:6px 6px 6px 14px; }
+      .brief-form .bt-long { display:none; }
+      .rs { grid-template-columns:84px 1fr; }
+      .suggest { grid-template-columns:1fr; }
       .area-btn .area-label-long { display:none; }
       .logo .logo-full { display:none; }
       .logo .logo-icon { display:block; }
@@ -678,6 +751,25 @@
   </div>
 </header>
 
+<!-- ===================== BUYER BRIEF (AI-native entry) ===================== -->
+<section class="brief" id="brief" aria-labelledby="brief-title">
+  <div class="brief-inner" id="brief-inner">
+    <div class="brief-top">
+      <div class="ai-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path d="M17 3l.6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z" fill="currentColor"/></svg></div>
+      <div>
+        <h1 id="brief-title">Tell Realisa about the home, and the life, you want</h1>
+        <p id="brief-sub">Say it in your own words. Realisa keeps a brief of what you need, checks every home against it and tells you why each one fits.</p>
+      </div>
+    </div>
+    <form class="brief-form" id="brief-form" autocomplete="off">
+      <input id="brief-input" placeholder="e.g. We have a dog, need 3 bedrooms under $1.6M, a yard and good schools" aria-label="Describe the home you want">
+      <button class="btn btn-primary" type="submit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span class="bt-long">Find my homes</span></button>
+    </form>
+    <div class="brief-card" id="brief-card"></div>
+    <div class="brief-pop" id="brief-pop" hidden></div>
+  </div>
+</section>
+
 <!-- ===================== HERO: NEW LISTINGS ===================== -->
 <section class="hero" id="hero" aria-labelledby="hero-title">
   <div class="hero-inner">
@@ -685,7 +777,7 @@
       <div>
         <span class="hero-kicker"><span class="dot"></span><span id="hero-kicker">Just listed this week</span></span>
         <h1 id="hero-title">New homes near San Francisco</h1>
-        <p>Fresh on the market, closest to you first. Ask each home's AI anything, then tour it directly with the listing agent.</p>
+        <p id="hero-sub">Fresh on the market, closest to you first. Ask each home's AI anything, then tour it directly with the listing agent.</p>
       </div>
       <button class="hero-all" id="hero-all">See all new listings
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -711,7 +803,7 @@
     <div class="thread" id="search-thread" aria-live="polite"></div>
     <div class="chips" id="search-chips"></div>
     <form class="composer" id="search-form" autocomplete="off">
-      <input id="search-input" placeholder="e.g. 3 beds under $1.6M with a yard, good schools" aria-label="Describe the home you want">
+      <input id="search-input" placeholder="Reply to Realisa or ask about these homes" aria-label="Message Realisa">
       <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
     </form>
     <p class="ai-note">AI matches use listing data. Always confirm details with the listing agent.</p>
@@ -723,17 +815,9 @@
         <h2 id="results-title">Homes for sale near San Francisco</h2>
         <p id="results-sub">Closest homes first. Tell Realisa what you need to rank them by fit.</p>
       </div>
-      <label class="sort">Sort
-        <select id="sort-select">
-          <option value="match">Best match in your area</option>
-          <option value="distance">Nearest first</option>
-          <option value="price-asc">Price: low to high</option>
-          <option value="price-desc">Price: high to low</option>
-          <option value="new">Newest listings</option>
-        </select>
-      </label>
+      <div class="order" id="order" aria-label="Order homes"></div>
     </div>
-    <div class="active-crit" id="active-crit"></div>
+    <div class="suggest" id="suggest" aria-label="Suggestions from Realisa"></div>
     <div id="bands"></div>
   </section>
 </main>
@@ -843,7 +927,7 @@
 
   var LISTINGS = [
     {
-      id:'123-main', addr:'123 Main Street', hood:'Noe Valley', areaId:'sf', city:'San Francisco, CA 94114', x:-2.4, y:-2.9,
+      id:'123-main', unknown:['Whether the seller will credit the $9,000 sewer repair','Will the seller credit the sewer lateral repair?'], addr:'123 Main Street', hood:'Noe Valley', areaId:'sf', city:'San Francisco, CA 94114', x:-2.4, y:-2.9,
       price:2195000, beds:4, baths:3, sqft:2450, lot:'0.07 acre', year:1908, renovated:2022, type:'Single-family', dom:6, agent:'alex',
       photos:['uploads/property-123-main.jpg','uploads/property-123-main-living.jpg','uploads/property-123-main-kitchen.jpg','uploads/property-123-main-bedroom.jpg','uploads/property-123-main-backyard.jpg'],
       tags:['yard','garage','office','school','quiet','updated','pet'],
@@ -860,7 +944,7 @@
       internet:'Sonic Fiber and AT&T Fiber are both available at this address.'
     },
     {
-      id:'148-maple', addr:'148 Maple Avenue', hood:'Rockridge', areaId:'eastbay', city:'Oakland, CA 94618', x:9.1, y:3.3,
+      id:'148-maple', unknown:['Whether there is an offer date, and how many disclosure packages went out','Is there an offer date, and how many disclosure packages have gone out?'], addr:'148 Maple Avenue', hood:'Rockridge', areaId:'eastbay', city:'Oakland, CA 94618', x:9.1, y:3.3,
       price:1495000, beds:3, baths:2.5, sqft:2080, lot:'0.10 acre', year:2021, type:'Single-family', dom:12, agent:'alex',
       photos:['uploads/property-148-maple-main.jpg','uploads/property-148-maple-living.jpg','uploads/property-148-maple-kitchen.jpg','uploads/property-148-maple-bedroom.jpg','uploads/property-148-maple-backyard.jpg'],
       tags:['yard','office','new','garage','walk','pet','updated','school'],
@@ -877,7 +961,7 @@
       internet:'Sonic Fiber and Xfinity are available.'
     },
     {
-      id:'2210-pecan', addr:'2210 Pecan Street', hood:'Inner Sunset', areaId:'sf', city:'San Francisco, CA 94122', x:-4.9, y:-1.7,
+      id:'2210-pecan', unknown:['Which public elementary school it is assigned to (San Francisco uses a lottery)','Which elementary school is this home assigned to?'], addr:'2210 Pecan Street', hood:'Inner Sunset', areaId:'sf', city:'San Francisco, CA 94122', x:-4.9, y:-1.7,
       price:1850000, beds:3, baths:3, sqft:1960, lot:'0.06 acre', year:2019, type:'Single-family', dom:3, agent:'priya',
       photos:['uploads/hero-seller-signqr-v3.jpg'],
       tags:['walk','office','new','school','updated','yard'],
@@ -894,7 +978,7 @@
       internet:'Sonic Fiber and Xfinity are available.'
     },
     {
-      id:'27-willow', addr:'27 Willow Bend', hood:'Walnut Creek', areaId:'eastbay', city:'Walnut Creek, CA 94598', x:19.4, y:5.6,
+      id:'27-willow', unknown:['How much the HOA dues have gone up in recent years','How much have the HOA dues gone up in recent years?'], addr:'27 Willow Bend', hood:'Walnut Creek', areaId:'eastbay', city:'Walnut Creek, CA 94598', x:19.4, y:5.6,
       price:1425000, beds:4, baths:3, sqft:2640, lot:'0.24 acre', year:2020, type:'Single-family', dom:9, agent:'dana',
       photos:['uploads/hero-listing-new.jpg'],
       tags:['yard','garage','school','quiet','new','pool','pet'],
@@ -911,7 +995,7 @@
       internet:'AT&T Fiber and Xfinity are available.'
     },
     {
-      id:'42-oak', addr:'42 Oak Lane', hood:'Evergreen', areaId:'southbay', city:'San Jose, CA 95135', x:30.2, y:-41.2,
+      id:'42-oak', unknown:['Whether the seller has repair quotes for the water heater and HVAC','Does the seller have repair quotes for the water heater and HVAC?'], addr:'42 Oak Lane', hood:'Evergreen', areaId:'southbay', city:'San Jose, CA 95135', x:30.2, y:-41.2,
       price:1895000, beds:5, baths:3.5, sqft:3320, lot:'0.18 acre', year:2001, type:'Single-family', dom:21, agent:'dana',
       photos:['uploads/property-oaklane-42.jpg'],
       tags:['yard','garage','school','quiet','pet'],
@@ -928,7 +1012,7 @@
       internet:'AT&T Fiber and Xfinity are available.'
     },
     {
-      id:'88-lakeview', addr:'88 Lakeview Drive', hood:'Foster City', areaId:'peninsula', city:'Foster City, CA 94404', x:7.1, y:-17.6,
+      id:'88-lakeview', unknown:['Whether the lender will require flood insurance','Has a lender required flood insurance on this home before?'], addr:'88 Lakeview Drive', hood:'Foster City', areaId:'peninsula', city:'Foster City, CA 94404', x:7.1, y:-17.6,
       price:2350000, beds:4, baths:3.5, sqft:3050, lot:'0.16 acre', year:1974, renovated:2021, type:'Single-family', dom:15, agent:'marcus',
       photos:['uploads/property-lakeview-88.jpg'],
       tags:['lake','garage','quiet','yard','updated','pet'],
@@ -1154,7 +1238,8 @@
   // ================= STATE =================
   var state = {
     area: AREAS[0],
-    crit: { maxPrice:null, minPrice:null, beds:null, baths:null, tags:[], hood:null, maxCommute:null },
+    crit: { maxPrice:null, minPrice:null, beds:null, baths:null, tags:[], hood:null, noHoa:false, maxCommute:null },
+    dismissed: {},
     sort: 'match',
     listing: null,
     photo: 0,
@@ -1186,6 +1271,7 @@
     pause:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
     muted:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>',
     sound:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+    spark:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
     doc:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>'
   };
 
@@ -1194,7 +1280,7 @@
   window.toast = toast;
 
   // ================= MATCHING =================
-  function hasCrit(){ var c = state.crit; return !!(c.maxPrice || c.minPrice || c.beds || c.baths || c.tags.length || c.hood); }
+  function hasCrit(){ var c = state.crit; return !!(c.maxPrice || c.minPrice || c.beds || c.baths || c.tags.length || c.hood || c.noHoa); }
 
   function evaluate(l){
     var c = state.crit, ok = [], miss = [], total = 0, got = 0, hard = false;
@@ -1203,11 +1289,26 @@
     if (c.beds){ total += 2; if (l.beds >= c.beds){ got += 2; ok.push(l.beds + ' bedrooms (you asked for ' + c.beds + '+)'); } else { hard = true; miss.push('Only ' + l.beds + ' bedrooms'); } }
     if (c.baths){ total += 1; if (l.baths >= c.baths){ got += 1; ok.push(l.baths + ' bathrooms'); } else miss.push('Only ' + l.baths + ' bathrooms'); }
     if (c.hood){ total += 1; if (l.hood.toLowerCase() === c.hood.toLowerCase() || l.areaId === c.hoodArea){ got += 1; ok.push('In ' + l.hood); } else miss.push('Not in ' + c.hood); }
+    if (c.noHoa){ total += 1; if (!l.hoa){ got += 1; ok.push('No HOA'); } else miss.push('HOA ' + money(l.hoa) + '/month'); }
     c.tags.forEach(function(t){ total += 1; if (l.tags.indexOf(t) >= 0){ got += 1; ok.push(TAGS[t].ok(l)); } else miss.push(TAGS[t].miss); });
     var score = total ? Math.round(55 + 44 * got / total) : 0;
     if (hard) score = Math.min(score, 72);
     return { score:score, ok:ok, miss:miss };
   }
+
+
+  // How a home stands against the buyer's brief, in words instead of a percentage
+  function fitInfo(l){
+    var c = state.crit, ev = evaluate(l);
+    var over = !!(c.maxPrice && l.price > c.maxPrice), beds = !!(c.beds && l.beds < c.beds);
+    var soft = ev.miss.length - (over ? 1 : 0) - (beds ? 1 : 0), label, cls, sh;
+    if (beds){ label = 'Too few bedrooms'; sh = 'Too few beds'; cls = 'is-miss'; }
+    else if (over){ label = short(l.price - c.maxPrice) + ' over budget'; sh = 'Over budget'; cls = 'is-over'; }
+    else if (!soft){ label = 'Fits everything you asked'; sh = 'Fits all'; cls = 'is-fit'; }
+    else { label = 'Fits, ' + soft + ' trade-off' + (soft > 1 ? 's' : ''); sh = soft + ' trade-off' + (soft > 1 ? 's' : ''); cls = soft === 1 ? 'is-fit' : 'is-near'; }
+    return { label:label, short:sh, cls:cls, fit:!over && !beds && soft <= 1, over:over, beds:beds, soft:soft, met:ev.ok.length, asked:ev.ok.length + ev.miss.length, ev:ev };
+  }
+  function checkedTitle(f){ return 'Checked against your brief. Meets: ' + (f.ev.ok.join('; ') || 'none') + '. Misses: ' + (f.ev.miss.join('; ') || 'none') + '.'; }
 
   function ranked(){
     var withCrit = hasCrit();
@@ -1257,41 +1358,153 @@
   }
 
   function cardHTML(r){
-    var l = r.l, a = AGENTS[l.agent], withCrit = hasCrit();
-    var badge = withCrit ? '<span class="badge is-match">' + r.score + '% match</span>' : (l.dom <= 7 ? '<span class="badge">New, ' + l.dom + ' days</span>' : '');
-    var why = '';
-    if (withCrit){
-      why = '<ul class="why">' + r.ok.slice(0, 3).map(function(t){ return '<li class="ok">' + ICON.check + esc(t) + '</li>'; }).join('') +
-            r.miss.slice(0, 2).map(function(t){ return '<li class="miss">' + ICON.alert + esc(t) + '</li>'; }).join('') + '</ul>';
-    }
-    return '<article class="card' + (withCrit && r.score < 80 ? ' is-weak' : '') + '" data-open="' + l.id + '" tabindex="0" aria-label="' + esc(l.addr) + '">' +
+    var l = r.l, a = AGENTS[l.agent], withCrit = hasCrit(), f = withCrit ? fitInfo(l) : null;
+    var badge = withCrit ? '<span class="badge fit-badge ' + f.cls + '" title="' + esc(checkedTitle(f)) + '">' + esc(f.label) + '</span>' : (l.dom <= 7 ? '<span class="badge">New, ' + l.dom + ' days</span>' : '');
+    var warns = l.disclosures.filter(function(x){ return x[0] === 'warn'; }).map(function(x){ return x[1]; });
+    var why = withCrit ? f.ev.ok.slice(0, 2) : [l.features[0]];
+    var trade = (withCrit ? f.ev.miss : []).concat(warns).slice(0, 2);
+    var reason = '<div class="reason">' +
+      (why.length ? '<div class="rs rs-ok"><b>' + (withCrit ? 'Why it fits' : 'Highlight') + '</b><span>' + esc(why.join('. ')) + '</span></div>' : '') +
+      (trade.length ? '<div class="rs rs-trade"><b>Trade-offs</b><span>' + esc(trade.join('. ')) + '</span></div>' : '') +
+      (l.unknown ? '<div class="rs rs-q"><b>Not known yet</b><span>' + esc(l.unknown[0]) + '. <button class="ask-agent" data-askhome="' + l.id + '" data-q="' + esc(l.unknown[1]) + '">Ask ' + esc(a.first) + '</button></span></div>' : '') +
+      (withCrit ? '<div class="checked">Checked against ' + f.asked + ' thing' + (f.asked === 1 ? '' : 's') + ' in your brief, meets ' + f.met + '</div>' : '') + '</div>';
+    return '<article class="card' + (withCrit && !f.fit ? ' is-weak' : '') + '" data-open="' + l.id + '" tabindex="0" aria-label="' + esc(l.addr) + '">' +
       '<div class="card-photo"><img src="' + l.photos[0] + '" alt="' + esc(l.addr) + ' exterior" loading="lazy">' + badge + '<span class="badge badge-r">' + mi(r.d) + ' away</span></div>' +
       '<div class="card-body"><div class="card-price">' + money(l.price) + '</div>' +
       '<div class="card-specs"><b>' + l.beds + '</b> bd · <b>' + l.baths + '</b> ba · <b>' + l.sqft.toLocaleString('en-US') + '</b> sqft</div>' +
-      '<div class="card-addr">' + esc(l.addr) + '</div><div class="card-loc">' + esc(l.hood) + ', ' + esc(l.city) + '</div>' + why + '</div>' +
+      '<div class="card-addr">' + esc(l.addr) + '</div><div class="card-loc">' + esc(l.hood) + ', ' + esc(l.city) + '</div>' + reason + '</div>' +
       '<div class="card-agent"><img src="' + a.photo + '" alt=""><div><b>' + esc(a.name) + '</b><span>' + (isLocalAgent(a) ? 'Local agent' : 'Listing agent') + ' · AI answers instantly</span></div>' +
       '<span class="ask">' + ICON.chat + 'Ask AI</span></div></article>';
   }
 
+  // ---------- the buyer's brief: what Realisa understood, editable in place ----------
+  var BUDGETS = [1200000, 1400000, 1600000, 1800000, 2000000, 2500000];
+  var TAGQ = { yard:'a yard', garage:'a garage', office:'a home office', school:'highly rated schools nearby', quiet:'a quiet street', walk:'a walkable area', new:'a newer build', updated:'an updated home', pool:'a pool', lake:'a water view', pet:'a pet-friendly home' };
+  function bchip(edit, field, value, rm){
+    if (!value) return '<button class="bchip is-empty" data-bedit="' + edit + '">+ ' + esc(field) + '</button>';
+    return '<span class="bchip" data-bedit="' + edit + '" role="button" tabindex="0"><small>' + esc(field) + '</small>' + esc(value) + (rm ? '<button class="x" data-rm="' + rm + '" aria-label="Remove ' + esc(value) + '">×</button>' : '') + '</span>';
+  }
+  function renderBrief(){
+    var c = state.crit, has = hasCrit();
+    $('brief').classList.toggle('has-brief', has);
+    $('brief-title').textContent = has ? 'Your brief' : 'Tell Realisa about the home, and the life, you want';
+    $('brief-sub').textContent = has ? 'Every home below is checked against this. Change anything by typing, or tap a part of the brief.' : 'Say it in your own words. Realisa keeps a brief of what you need, checks every home against it and tells you why each one fits.';
+    $('brief-input').placeholder = has ? 'Add or change anything, e.g. must have a garage, or my budget is $1.8M' : 'e.g. We have a dog, need 3 bedrooms under $1.6M, a yard and good schools';
+    var html = '<span class="bl">' + ICON.check + 'Realisa understood</span>' +
+      bchip('area', 'Near', state.area.name) +
+      bchip('budget', 'Budget', c.maxPrice ? 'Under ' + short(c.maxPrice) : '', 'maxPrice') +
+      bchip('beds', 'Bedrooms', c.beds ? c.beds + '+' : '', 'beds') +
+      (c.baths ? bchip('beds', 'Baths', c.baths + '+', 'baths') : '') +
+      (c.hood ? bchip('area', 'Neighborhood', c.hood, 'hood') : '') +
+      c.tags.map(function(t){ return bchip('tags', 'Must have', TAGS[t].label, 'tag:' + t); }).join('') +
+      (c.noHoa ? bchip('tags', 'Must have', 'No HOA', 'noHoa') : '') +
+      bchip('tags', 'Must-have', c.tags.length || c.noHoa ? '' : '') +
+      bchip('goal', 'Buying', profile.goal ? GOALS[profile.goal] : '') +
+      bchip('pay', 'Paying with', profile.pay ? PAYS[profile.pay] : '');
+    html += '<p class="brief-note">Shared with the Buyer\'s guide and every home\'s AI, saved in this browser.' + (has ? ' <button data-breset="1">Start a new brief</button>' : '') + '</p>';
+    $('brief-card').innerHTML = html;
+  }
+  function openBriefPop(kind, anchor){
+    if (kind === 'area'){ openAreaMenu(true); return; }
+    var c = state.crit, h = '', pop = $('brief-pop');
+    function opt(spec, label, on){ return '<button data-bset="' + spec + '" class="' + (on ? 'is-on' : '') + '">' + esc(label) + '</button>'; }
+    if (kind === 'budget') h = '<h4>Your budget</h4><div class="opts">' + BUDGETS.map(function(v){ return opt('budget:' + v, 'Under ' + short(v), c.maxPrice === v); }).join('') + opt('budget:any', 'No limit', !c.maxPrice) + '</div><p class="pop-note">Or type it, like "about $1.7M".</p>';
+    if (kind === 'beds') h = '<h4>Bedrooms</h4><div class="opts">' + [2,3,4,5].map(function(v){ return opt('beds:' + v, v + '+', c.beds === v); }).join('') + opt('beds:any', 'Any', !c.beds) + '</div>';
+    if (kind === 'tags') h = '<h4>Must-haves</h4><div class="opts">' + Object.keys(TAGS).map(function(t){ return opt('tag:' + t, TAGS[t].label, c.tags.indexOf(t) >= 0); }).join('') + opt('nohoa:' + (c.noHoa ? '0' : '1'), 'No HOA', c.noHoa) + '</div><p class="pop-note">Tap to add or remove.</p>';
+    if (kind === 'goal') h = '<h4>Why you are buying</h4><div class="opts">' + Object.keys(GOALS).map(function(k){ return opt('goal:' + k, GOALS[k], profile.goal === k); }).join('') + '</div>';
+    if (kind === 'pay') h = '<h4>Paying with</h4><div class="opts">' + Object.keys(PAYS).map(function(k){ return opt('pay:' + k, PAYS[k], profile.pay === k); }).join('') + '</div>';
+    pop.innerHTML = h; pop.hidden = false;
+    var box = $('brief-inner').getBoundingClientRect(), r = anchor.getBoundingClientRect();
+    pop.style.top = (r.bottom - box.top + 8) + 'px';
+    pop.style.left = Math.max(0, Math.min(r.left - box.left, box.width - pop.offsetWidth)) + 'px';
+  }
+  function fitCount(){ return ranked().filter(function(r){ return fitInfo(r.l).fit; }).length; }
+  function applyBset(spec){
+    var i = spec.indexOf(':'), k = spec.slice(0, i), v = spec.slice(i + 1), c = state.crit, said = '';
+    if (k === 'budget'){ c.maxPrice = v === 'any' ? null : +v; said = v === 'any' ? 'no budget limit' : 'budget under ' + short(+v); }
+    else if (k === 'beds'){ c.beds = v === 'any' ? null : +v; said = v === 'any' ? 'any number of bedrooms' : v + '+ bedrooms'; }
+    else if (k === 'tag'){ var at = c.tags.indexOf(v); if (at >= 0){ c.tags.splice(at, 1); said = 'removed ' + TAGS[v].label.toLowerCase(); } else { c.tags.push(v); said = 'must have ' + TAGS[v].label.toLowerCase(); } }
+    else if (k === 'nohoa'){ c.noHoa = v === '1'; said = c.noHoa ? 'no HOA' : 'HOA is fine'; }
+    else if (k === 'goal' || k === 'pay'){ profile[k] = profile[k] === v ? null : v; saveProfile(); said = profile[k] ? (k === 'goal' ? GOALS[v] : 'paying with ' + PAYS[v].toLowerCase()) : ''; }
+    else if (k === 'order'){ state.sort = v; renderList(); return; }
+    $('brief-pop').hidden = true;
+    renderList();
+    if (said && hasCrit()){ var n = fitCount(); addMsg('search-thread', '<p>Updated your brief: <b>' + esc(said) + '</b>. ' + (n ? n + ' home' + (n === 1 ? ' fits' : 's fit') + ' now.' : 'Nothing fits everything now. See my suggestions above the homes.') + '</p>'); }
+  }
+
+  // ---------- proactive suggestions, generated from the homes on screen ----------
+  function suggestions(rows){
+    var c = state.crit, out = [], n = rows.length;
+    if (!hasCrit()){
+      out.push({ key:'q-budget', kind:'One question first', text:'<b>What is your budget?</b> It changes the order of these homes more than anything else.', acts:[['Under $1.4M','budget:1400000'],['Under $1.8M','budget:1800000'],['Up to $2.5M','budget:2500000']] });
+      out.push({ key:'q-beds', kind:'Then', text:'<b>How many bedrooms do you need?</b> ' + rows.filter(function(r){ return r.l.beds >= 4; }).length + ' of ' + n + ' homes here have 4 or more.', acts:[['3+ beds','beds:3'],['4+ beds','beds:4']] });
+      return out;
+    }
+    if (c.maxPrice){
+      var stretch = rows.filter(function(r){ var f = fitInfo(r.l); return f.over && !f.beds && f.soft <= 1 && r.l.price <= c.maxPrice * 1.2; });
+      if (stretch.length){
+        var need = Math.ceil(Math.max.apply(null, stretch.map(function(r){ return r.l.price; })) / 50000) * 50000;
+        out.push({ key:'stretch-' + c.maxPrice, kind:'Worth a look', text:'Adding <b>' + short(need - c.maxPrice) + '</b> to your budget adds ' + stretch.length + ' home' + (stretch.length === 1 ? '' : 's') + ': ' + esc(stretch.map(function(r){ return r.l.addr + ' in ' + r.l.hood; }).join(', ')) + '.', acts:[['Raise to ' + short(need), 'budget:' + need]] });
+      }
+    }
+    if (c.beds && c.beds > 2){
+      var fewer = rows.filter(function(r){ return r.l.beds === c.beds - 1 && (!c.maxPrice || r.l.price <= c.maxPrice); });
+      if (fewer.length) out.push({ key:'beds-' + c.beds, kind:'Worth a look', text:'Open to <b>' + (c.beds - 1) + ' bedrooms</b>? ' + fewer.length + ' more home' + (fewer.length === 1 ? ' fits' : 's fit') + ' your budget, like ' + esc(fewer[0].l.addr) + ' in ' + esc(fewer[0].l.hood) + '.', acts:[['Show ' + (c.beds - 1) + '+ beds', 'beds:' + (c.beds - 1)]] });
+    }
+    if (!c.noHoa){
+      var hoa = rows.filter(function(r){ return r.l.hoa > 0 && fitInfo(r.l).fit; });
+      if (hoa.length) out.push({ key:'hoa', kind:'Heads up', text:esc(hoa.length + ' of the homes that fit you ' + (hoa.length === 1 ? 'has' : 'have') + ' an HOA (' + hoa.map(function(r){ return money(r.l.hoa); }).join(', ') + '/month), with rules on exterior changes and pets.') + ' <b>Hide homes with an HOA?</b>', acts:[['Hide them','nohoa:1'],['HOA is fine','dismiss']] });
+    }
+    var best = null;
+    Object.keys(TAGQ).forEach(function(t){
+      if (c.tags.indexOf(t) >= 0 || state.dismissed['q-' + t]) return;
+      var k = rows.filter(function(r){ return r.l.tags.indexOf(t) >= 0; }).length;
+      if (k > 0 && k < n && (!best || Math.abs(2 * k - n) < Math.abs(2 * best.k - n))) best = { t:t, k:k };
+    });
+    if (best) out.push({ key:'q-' + best.t, kind:'One question that changes the order most', text:'<b>Do you need ' + esc(TAGQ[best.t]) + '?</b> ' + best.k + ' of ' + n + ' homes have it, so your answer reorders the list.', acts:[['Yes, must have','tag:' + best.t],['Not needed','dismiss']] });
+    var fresh = rows.filter(function(r){ return r.l.dom <= 5 && fitInfo(r.l).fit; });
+    if (fresh.length && state.sort !== 'new') out.push({ key:'fresh', kind:'Act fast', text:esc(fresh.map(function(r){ return r.l.addr; }).join(' and ')) + (fresh.length === 1 ? ' fits you and was' : ' fit you and were') + ' listed in the last 5 days. New homes here often draw several offers.', acts:[['Show newest first','order:new'],['Book a tour','tour:' + fresh[0].l.id]] });
+    return out.filter(function(x){ return !state.dismissed[x.key]; }).slice(0, 3);
+  }
+  function renderSuggest(rows){
+    var list = suggestions(rows);
+    $('suggest').innerHTML = list.map(function(x){
+      return '<div class="sug"><span class="k">' + ICON.spark + esc(x.kind) + '</span><p>' + x.text + '</p><div class="acts">' + x.acts.map(function(a){ return '<button ' + (a[1] === 'dismiss' ? 'data-sugx="' + x.key + '"' : /^tour:/.test(a[1]) ? 'data-open-tour="' + a[1].slice(5) + '"' : 'data-bset="' + a[1] + '"') + '>' + esc(a[0]) + '</button>'; }).join('') + '</div><button class="sx" data-sugx="' + x.key + '" aria-label="Dismiss">×</button></div>';
+    }).join('');
+    var o = state.sort;
+    $('order').innerHTML = '<span>Order:</span>' + [['match', hasCrit() ? 'Best fit' : 'Nearest'], ['price-asc', 'Price'], ['new', 'Newest']].map(function(x){ return '<button data-bset="order:' + x[0] + '" class="' + (o === x[0] || (x[0] === 'match' && o === 'distance') ? 'is-on' : '') + '">' + x[1] + '</button>'; }).join('');
+  }
+
+  // ---------- groups by meaning when there is a brief ----------
+  function fitGroups(rows){
+    var c = state.crit, g = [
+      { title:'Best fits near you', note:'In or near ' + state.area.name, pin:'is-fit', rows:[] },
+      { title:'Worth the drive', note:'Fits you, farther from ' + state.area.name, pin:'is-fit', rows:[] },
+      { title:'Over budget, but worth a look', note:'Up to 20% over and fits the rest', pin:'is-warn', rows:[] },
+      { title:'Close, with more trade-offs', note:'In budget, misses a few things', pin:'', rows:[] },
+      { title:'Not a fit for your brief', note:'Shown so you can see what is out there', pin:'is-warn', off:true, rows:[] }
+    ];
+    rows.forEach(function(r){
+      var f = fitInfo(r.l);
+      if (f.fit) (r.d <= 8 ? g[0] : g[1]).rows.push(r);
+      else if (f.over && !f.beds && f.soft <= 1 && r.l.price <= c.maxPrice * 1.2) g[2].rows.push(r);
+      else if (!f.over && !f.beds) g[3].rows.push(r);
+      else g[4].rows.push(r);
+    });
+    return g;
+  }
+
   function renderList(){
-    renderHero();
+    renderHero(); renderBrief();
     var rows = ranked(), withCrit = hasCrit();
     $('results-title').textContent = 'Homes for sale near ' + state.area.name;
     if (withCrit){
-      var strong = rows.filter(function(r){ return r.score >= 80; }).length;
-      $('results-sub').textContent = strong + ' of ' + rows.length + ' homes are a strong match. Homes in your area are ranked first when the fit is similar.';
+      var strong = rows.filter(function(r){ return fitInfo(r.l).fit; }).length;
+      $('results-sub').textContent = 'Ranked against your brief: ' + strong + ' of ' + rows.length + ' homes fit. Homes near ' + state.area.name + ' come first when the fit is similar.';
     } else {
-      $('results-sub').textContent = 'Closest homes first. Tell Realisa what you need to rank them by fit.';
+      $('results-sub').textContent = 'Closest homes first. Tell Realisa what you need and every home will be checked against it.';
     }
-    // active criteria
-    var c = state.crit, chips = [];
-    if (c.maxPrice) chips.push(['maxPrice', 'Under ' + short(c.maxPrice)]);
-    if (c.minPrice) chips.push(['minPrice', 'Over ' + short(c.minPrice)]);
-    if (c.beds) chips.push(['beds', c.beds + '+ beds']);
-    if (c.baths) chips.push(['baths', c.baths + '+ baths']);
-    if (c.hood) chips.push(['hood', c.hood]);
-    c.tags.forEach(function(t){ chips.push(['tag:' + t, TAGS[t].label]); });
-    $('active-crit').innerHTML = chips.length ? '<small>Realisa is matching on:</small>' + chips.map(function(ch){ return '<span class="crit">' + esc(ch[1]) + '<button data-rm="' + ch[0] + '" aria-label="Remove ' + esc(ch[1]) + '">×</button></span>'; }).join('') : '';
+    renderSuggest(rows);
 
     // bands by area: in your area first, then nearby, then farther
     var bands = [
@@ -1299,7 +1512,14 @@
       { title:'Nearby areas', note:'8 to 16 mi', test:function(r){ return r.d > 8 && r.d <= 16; }, far:true },
       { title:'Farther out', note:'More than 16 mi', test:function(r){ return r.d > 16; }, far:true }
     ];
-    if (state.sort !== 'match' && state.sort !== 'distance') bands = [{ title:'All homes', note:rows.length + ' listings', test:function(){ return true; }, far:false }];
+    if (state.sort !== 'match' && state.sort !== 'distance') bands = [{ title:'All homes', note:rows.length + ' listings, ' + (state.sort === 'new' ? 'newest first' : 'lowest price first'), test:function(){ return true; }, far:false }];
+    else if (withCrit){
+      $('bands').innerHTML = fitGroups(rows).filter(function(g){ return g.rows.length; }).map(function(g){
+        return '<div class="band' + (g.off ? ' is-off' : '') + '"><div class="band-head"><span class="band-pin ' + g.pin + '">' + (g.pin === 'is-fit' ? ICON.check : g.pin === 'is-warn' ? ICON.alert : ICON.pin) + '</span><h2>' + esc(g.title) + '</h2><span>' + esc(g.note) + ' · ' + g.rows.length + ' home' + (g.rows.length === 1 ? '' : 's') + '</span></div>' +
+          '<div class="grid">' + g.rows.map(cardHTML).join('') + '</div></div>';
+      }).join('');
+      return;
+    }
     $('bands').innerHTML = bands.map(function(b){
       var rs = rows.filter(b.test);
       if (!rs.length) return '';
@@ -1316,9 +1536,11 @@
       .sort(function(a, b){ var ba = a.d <= 8 ? 0 : 1, bb = b.d <= 8 ? 0 : 1; return ba - bb || a.l.dom - b.l.dom; });
   }
   function renderHero(){
-    var rows = newHomes();
-    $('hero-title').textContent = 'New homes near ' + state.area.name;
-    $('hero-kicker').textContent = rows.length + ' just listed in the last 2 weeks';
+    var rows = newHomes(), withCrit = hasCrit();
+    if (withCrit) rows.sort(function(a, b){ return (fitInfo(b.l).fit ? 1 : 0) - (fitInfo(a.l).fit ? 1 : 0); });
+    $('hero-title').textContent = withCrit ? 'New listings, checked against your brief' : 'New homes near ' + state.area.name;
+    $('hero-kicker').textContent = withCrit ? rows.filter(function(r){ return fitInfo(r.l).fit; }).length + ' of ' + rows.length + ' new listings fit you' : rows.length + ' just listed in the last 2 weeks';
+    $('hero-sub').textContent = withCrit ? 'Homes that fit you come first. Watch the video, ask each home\'s AI anything, then tour it with the listing agent.' : 'Fresh on the market, closest to you first. Ask each home\'s AI anything, then tour it directly with the listing agent.';
     if (!rows.length){ $('hero').hidden = true; return; }
     $('hero').hidden = false;
     if (heroSel >= rows.length) heroSel = 0;
@@ -1330,7 +1552,7 @@
       '<span class="no-vid" id="no-vid" hidden>Video coming soon</span><div class="vid-bar" hidden id="vid-bar"><i></i></div>' +
       '<span class="new-tag">New · ' + esc(ago(l.dom)) + '</span>' +
       '<div class="fb-body"><div><div class="fb-price">' + money(l.price) + '</div><div class="fb-addr">' + esc(l.addr) + '</div>' +
-      '<div class="fb-meta">' + l.beds + ' bd · ' + l.baths + ' ba · ' + l.sqft.toLocaleString('en-US') + ' sqft · ' + esc(l.hood) + ' · ' + mi(f.d) + ' away</div>' +
+      '<div class="fb-meta">' + l.beds + ' bd · ' + l.baths + ' ba · ' + l.sqft.toLocaleString('en-US') + ' sqft · ' + esc(l.hood) + ' · ' + mi(f.d) + ' away</div>' + (withCrit ? '<div class="fb-meta" style="color:#8FE3B8;font-weight:700">' + esc(fitInfo(l).label) + '</div>' : '') +
       '<div class="fb-agent"><img src="' + a.photo + '" alt="">Listed by ' + esc(a.name) + ' · AI answers instantly</div></div>' +
       '<div class="fb-actions"><button class="btn btn-line" data-open="' + l.id + '">' + ICON.chat + 'Ask AI</button><button class="btn btn-white" data-open-tour="' + l.id + '">Book a tour</button></div></div></article>';
     var side = rows.slice(0, 4).map(function(r, i){
@@ -1338,7 +1560,7 @@
       var x = r.l;
       return '<button class="feat-row" data-hero="' + i + '" aria-label="Play ' + esc(x.addr) + '"><span class="fr-photo"><img src="' + x.photos[0] + '" alt="' + esc(x.addr) + ' exterior" loading="lazy"><span class="new-tag">' + esc(ago(x.dom).replace('Listed ', '')) + '</span><span class="fr-play">' + ICON.play + '</span></span>' +
         '<span class="fr-body"><span class="fr-price">' + money(x.price) + '</span><span class="fr-addr">' + esc(x.addr) + '</span>' +
-        '<span class="fr-meta">' + x.beds + ' bd · ' + x.baths + ' ba · ' + esc(x.hood) + ' · ' + mi(r.d) + '</span>' +
+        '<span class="fr-meta">' + x.beds + ' bd · ' + x.baths + ' ba · ' + esc(x.hood) + ' · ' + mi(r.d) + '</span>' + (withCrit ? '<span class="fr-meta" style="color:#8FE3B8;font-weight:600">' + esc(fitInfo(x).label) + '</span>' : '') +
         '<span class="fr-links"><span>' + ICON.play + 'Watch</span></span></span></button>';
     }).join('');
     $('hero-grid').innerHTML = big + (side ? '<div class="feat-side">' + side + '</div>' : '');
@@ -1657,7 +1879,7 @@
     return '<div class="tool"><h3>Price check: ' + (hasCrit() ? 'homes that match you' : 'homes near ' + esc(state.area.name)) + '</h3><p class="sub">Price per sq ft against the ReallyWise average of ' + money(avg) + ', plus days on market and price cuts.</p><div class="scroll"><table class="cmp"><thead><tr><th>Home</th>' + (hasCrit() ? '<th class="n">Match</th>' : '') + '<th class="n">$/sqft</th><th>vs average</th><th class="n">Days</th><th>Signal</th></tr></thead><tbody>' +
       rows.map(function(r){ var l = r.l, pp = l.price / l.sqft, diff = Math.round(100 * (pp - avg) / avg), cut = l.history.some(function(h){ return /reduced/i.test(h[1]); });
         var sig = cut ? 'Price already cut' : l.dom > 14 ? 'Room to negotiate' : l.dom <= 5 ? 'Fresh, expect competition' : 'Normal';
-        return '<tr><td><a href="#home-' + l.id + '"><b>' + esc(l.addr) + '</b></a><br><small style="color:var(--muted)">' + esc(l.hood) + '</small></td>' + (hasCrit() ? '<td class="n">' + r.score + '%</td>' : '') + '<td class="n">' + money(pp) + '</td><td style="color:' + (diff > 0 ? 'var(--warning)' : 'var(--green-700)') + ';font-weight:600">' + (diff > 0 ? '+' : '') + diff + '%</td><td class="n">' + l.dom + '</td><td>' + sig + '</td></tr>';
+        return '<tr><td><a href="#home-' + l.id + '"><b>' + esc(l.addr) + '</b></a><br><small style="color:var(--muted)">' + esc(l.hood) + '</small></td>' + (hasCrit() ? '<td>' + esc(fitInfo(l).short) + '</td>' : '') + '<td class="n">' + money(pp) + '</td><td style="color:' + (diff > 0 ? 'var(--warning)' : 'var(--green-700)') + ';font-weight:600">' + (diff > 0 ? '+' : '') + diff + '%</td><td class="n">' + l.dom + '</td><td>' + sig + '</td></tr>';
       }).join('') + '</tbody></table></div><p class="calc-note">Price per sq ft depends on age, lot and location. Compare homes of similar age in the same area.</p></div>';
   }
 
@@ -1748,7 +1970,7 @@
         c.tags.push(k); changed.push(k);
       }
     });
-    if (/no (hoa|garage)/.test(t)){ /* acknowledged in reply only */ }
+    if (/no hoa|without (an )?hoa|hoa[- ]free/.test(t) && !c.noHoa){ c.noHoa = true; changed.push('nohoa'); }
     for (var i = 0; i < HOODS.length; i++){ if (t.indexOf(HOODS[i][0]) >= 0){ c.hood = HOODS[i][1]; c.hoodArea = HOODS[i][2]; changed.push('hood'); break; } }
     return { changed:changed };
   }
@@ -1772,12 +1994,14 @@
     if (c.maxPrice) parts.push('under ' + short(c.maxPrice));
     if (c.minPrice) parts.push('over ' + short(c.minPrice));
     c.tags.forEach(function(t){ parts.push(TAGS[t].label.toLowerCase()); });
+    if (c.noHoa) parts.push('no HOA');
     if (c.hood) parts.push('in ' + c.hood);
     return parts;
   }
 
   function miniHTML(r){
-    return '<button class="mini" data-open="' + r.l.id + '"><img src="' + r.l.photos[0] + '" alt=""><div><b>' + money(r.l.price) + ' · ' + esc(r.l.addr) + '</b><span>' + r.l.beds + ' bd · ' + r.l.baths + ' ba · ' + esc(r.l.hood) + ' · ' + mi(r.d) + '</span></div>' + (r.score ? '<span class="pct">' + r.score + '%</span>' : '') + '</button>';
+    var f = r.score ? fitInfo(r.l) : null;
+    return '<button class="mini" data-open="' + r.l.id + '"><img src="' + r.l.photos[0] + '" alt=""><div><b>' + money(r.l.price) + ' · ' + esc(r.l.addr) + '</b><span>' + r.l.beds + ' bd · ' + r.l.baths + ' ba · ' + esc(r.l.hood) + ' · ' + mi(r.d) + '</span></div>' + (f ? '<span class="pct"' + (f.fit ? '' : ' style="background:#FFF4E5;color:var(--warning)"') + '>' + esc(f.short) + '</span>' : '') + '</button>';
   }
 
   function nextQuestion(){
@@ -1799,7 +2023,7 @@
     addMsg('search-thread', text, 'user');
     setSearchChips([]);
     var t = text.toLowerCase();
-    if (/newest|just listed|new listings/.test(t)){ state.sort = 'new'; $('sort-select').value = 'new'; }
+    if (/newest|just listed|new listings/.test(t)){ state.sort = 'new'; }
     if (/(\d+)\s*min.*downtown|downtown.*(\d+)\s*min|commute/.test(t) && state.crit.tags.indexOf('walk') < 0){ state.area = AREAS[0]; renderAreaMenu(); }
     var zipNote = '', zm = text.match(/\b(\d{5})\b/);
     if (zm){
@@ -1822,15 +2046,15 @@
         addMsg('search-thread', '<p>I can match on budget, bedrooms, bathrooms, neighborhood and things like a yard, schools, a home office, a quiet street or walkability. What matters most to you?</p>');
         setSearchChips(['3 beds under $1.6M','Good schools and a yard','Walkable, newer home']); return;
       }
-      var top = rows.filter(function(r){ return r.score >= 80; });
+      var top = rows.filter(function(r){ return fitInfo(r.l).fit; });
       var html = '<p>Got it. Looking for <b>' + esc(parts.join(', ')) + '</b>, with homes near ' + esc(state.area.name) + ' first.</p>';
       if (top.length){
         var best = top[0];
-        html += '<p>' + (top.length === 1 ? '1 home is' : top.length + ' homes are') + ' a strong match. ' + (best.d <= 8 ? 'Closest to you' : 'The best fit') + ' is <b>' + esc(best.l.addr) + '</b> in ' + esc(best.l.hood) + ' (' + mi(best.d) + '): ' + esc(best.ok.slice(0, 2).map(function(x){ return x.charAt(0).toLowerCase() + x.slice(1); }).join(', ')) + '.</p>';
+        html += '<p>' + (top.length === 1 ? '1 home fits' : top.length + ' homes fit') + ' your brief. ' + (best.d <= 8 ? 'Closest to you' : 'The best fit') + ' is <b>' + esc(best.l.addr) + '</b> in ' + esc(best.l.hood) + ' (' + mi(best.d) + '): ' + esc(best.ok.slice(0, 2).map(function(x){ return x.charAt(0).toLowerCase() + x.slice(1); }).join(', ')) + '.</p>';
         html += '<div class="mini-list">' + top.slice(0, 3).map(miniHTML).join('') + '</div>';
       } else {
         var near = rows.slice().sort(function(a, b){ return b.score - a.score; })[0];
-        html += '<p>Nothing matches everything yet. The closest is <b>' + esc(near.l.addr) + '</b> (' + near.score + '%), but: ' + esc(near.miss.slice(0, 2).join(', ').toLowerCase()) + '. Want to relax one of these?</p>';
+        html += '<p>Nothing matches everything yet. The closest is <b>' + esc(near.l.addr) + '</b> (' + esc(fitInfo(near.l).label.toLowerCase()) + '), but: ' + esc(near.miss.slice(0, 2).join(', ').toLowerCase()) + '. Want to relax one of these?</p>';
         html += '<div class="mini-list">' + miniHTML(near) + '</div>';
       }
       var nq = nextQuestion();
@@ -1841,15 +2065,15 @@
   }
 
   function resetSearch(fromChat){
-    state.crit = { maxPrice:null, minPrice:null, beds:null, baths:null, tags:[], hood:null, maxCommute:null };
-    state.sort = 'match'; $('sort-select').value = 'match';
+    state.crit = { maxPrice:null, minPrice:null, beds:null, baths:null, tags:[], hood:null, noHoa:false, maxCommute:null }; state.dismissed = {};
+    state.sort = 'match';
     renderList();
     if (!fromChat) $('search-thread').innerHTML = '';
     greetSearch();
   }
 
   function greetSearch(){
-    addMsg('search-thread', '<p>Hi, I am Realisa. Tell me what you are looking for in your own words, like you would tell a friend. I will match homes to it and show you why each one fits.</p><p>You are browsing near <b>' + esc(state.area.name) + '</b>, so homes there come first.</p>');
+    addMsg('search-thread', '<p>Hi, I am Realisa. Tell me what you are looking for in your own words, like you would tell a friend. I keep your brief at the top of the page, check every home against it and show you why each one fits, and what it trades off.</p><p>You are browsing near <b>' + esc(state.area.name) + '</b>, so homes there come first.</p>');
     setSearchChips(['3 beds under $1.6M with a yard','Good schools, quiet street','Homes near 94618','Water view, budget $2.5M']);
   }
 
@@ -1869,7 +2093,7 @@
       '<div class="d-price">' + money(l.price) + '<small>Est. ' + money(est.total) + '/mo · ' + money(ppsf) + '/sqft</small></div></div>' +
       '<div class="specs"><div class="spec"><b>' + l.beds + '</b><span>Bedrooms</span></div><div class="spec"><b>' + l.baths + '</b><span>Bathrooms</span></div><div class="spec"><b>' + l.sqft.toLocaleString('en-US') + '</b><span>Sq ft</span></div><div class="spec"><b>' + l.year + '</b><span>Year built</span></div></div>';
     if (hasCrit()){
-      html += '<div class="fit"><h3>Why it fits what you told Realisa <span class="pct">' + ev.score + '% match</span></h3><ul class="why">' +
+      html += '<div class="fit"><h3>Why it fits what you told Realisa <span class="pct">' + esc(fitInfo(l).label) + '</span></h3><ul class="why">' +
         ev.ok.map(function(t){ return '<li class="ok">' + ICON.check + esc(t) + '</li>'; }).join('') +
         ev.miss.map(function(t){ return '<li class="miss">' + ICON.alert + esc(t) + '</li>'; }).join('') + '</ul></div>';
     }
@@ -1908,7 +2132,7 @@
     else {
       th.innerHTML = '';
       var greet = '<p>Hi! I am the AI Property Expert for <b>' + esc(l.addr) + '</b>, working for ' + esc(a.name) + '. I have read the listing, disclosures, inspection and public records, so you do not have to.</p>';
-      if (hasCrit()) greet += '<p>Based on what you told Realisa, this home is a <b>' + ev.score + '% match</b>' + (ev.miss.length ? '. One thing to know: ' + esc(ev.miss[0].toLowerCase()) + '.' : ', it checks every box.') + '</p>';
+      if (hasCrit()) greet += '<p>Based on what you told Realisa, this home: <b>' + esc(fitInfo(l).label.toLowerCase()) + '</b>' + (ev.miss.length ? '. One thing to know: ' + esc(ev.miss[0].toLowerCase()) + '.' : ', it checks every box.') + '</p>';
       greet += '<p>Ask me anything. When you want to see it, I can book a tour with ' + esc(a.first) + ' right here.</p>';
       addMsg('home-thread', greet);
     }
@@ -1949,7 +2173,7 @@
     if (/fit|match|good for (me|us)|right for|my needs/.test(t)){
       if (!hasCrit()) return { html:'<p>Tell me what you need (budget, bedrooms, must-haves) and I will check this home against it. You can also set it with Realisa on the search page.</p>' };
       var ev = evaluate(l);
-      return { html:'<p>It is a <b>' + ev.score + '% match</b> for what you told Realisa.</p><ul>' + ev.ok.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + ev.miss.map(function(x){ return '<li><b>Watch out:</b> ' + esc(x) + '</li>'; }).join('') + '</ul>', srcs:[['facts','Facts'],['features','Features']] };
+      return { html:'<p>Against your brief: <b>' + esc(fitInfo(l).label.toLowerCase()) + '</b>.</p><ul>' + ev.ok.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + ev.miss.map(function(x){ return '<li><b>Watch out:</b> ' + esc(x) + '</li>'; }).join('') + '</ul>', srcs:[['facts','Facts'],['features','Features']] };
     }
     var dkey = null;
     ['roof','hvac','foundation','flood','solar','water heater','sewer','hoa','noise','permits'].forEach(function(k){ if (!dkey && t.indexOf(k) >= 0) dkey = k; });
@@ -2069,7 +2293,7 @@
 
   // ================= ROUTING =================
   function showView(v){
-    ['list-view','hero','detail-view','guides-view','article-view'].forEach(function(id){ $(id).hidden = true; });
+    ['list-view','brief','hero','detail-view','guides-view','article-view'].forEach(function(id){ $(id).hidden = true; });
     var guides = v === 'guides' || v === 'article';
     $('tab-homes').classList.toggle('is-active', !guides); $('tab-guides').classList.toggle('is-active', guides);
     if (v !== 'list'){ var hv = $('hero-video'); if (hv) hv.pause(); }
@@ -2093,12 +2317,25 @@
       document.title = 'ReallyWise: ' + l.addr + ', ' + l.hood;
     } else {
       state.listing = null; closeChatSheet(); closeTour();
-      showView('list'); $('list-view').hidden = false;
+      showView('list'); $('list-view').hidden = false; $('brief').hidden = false;
       renderList();
       document.title = 'ReallyWise: find your home with AI, tour it with the listing agent';
     }
   }
   function openListing(id){ location.hash = 'home-' + id; }
+  function askAgentFromCard(id, q){
+    openListing(id);
+    setTimeout(function(){
+      if (!state.listing || state.listing.id !== id) return;
+      var a = AGENTS[state.listing.agent];
+      if (window.matchMedia && matchMedia('(max-width:900px)').matches) openChatSheet();
+      addMsg('home-thread', q, 'user');
+      typing('home-thread', function(){
+        addMsg('home-thread', '<p>That is not in the listing documents yet, so I would rather not guess. I sent your question to <b>' + esc(a.name) + '</b>, the listing agent. You will get the answer here and by text.</p>');
+        state.chats[id] = $('home-thread').innerHTML;
+      }, 700);
+    }, 350);
+  }
   function openChatSheet(){ $('d-chat').classList.add('is-open'); setTimeout(function(){ $('home-input').focus(); }, 300); }
   function closeChatSheet(){ $('d-chat').classList.remove('is-open'); }
 
@@ -2117,15 +2354,21 @@
       if (vv){ if (el.getAttribute('data-vid') === 'play'){ if (vv.paused) vv.play(); else vv.pause(); } else { vv.muted = !vv.muted; if (!vv.muted && vv.paused) vv.play(); } syncVidButtons(); }
       return;
     }
-    if ((el = e.target.closest('[data-open]'))){ e.preventDefault(); openListing(el.getAttribute('data-open')); return; }
-    if ((el = e.target.closest('[data-say]'))){ handleSearch(el.getAttribute('data-say')); return; }
-    if ((el = e.target.closest('[data-ask]'))){ handleHome(el.getAttribute('data-ask')); return; }
+    if ((el = e.target.closest('[data-askhome]'))){ e.preventDefault(); askAgentFromCard(el.getAttribute('data-askhome'), el.getAttribute('data-q')); return; }
+    if ((el = e.target.closest('[data-bset]'))){ applyBset(el.getAttribute('data-bset')); return; }
+    if ((el = e.target.closest('[data-sugx]'))){ state.dismissed[el.getAttribute('data-sugx')] = 1; renderSuggest(ranked()); return; }
+    if ((el = e.target.closest('[data-breset]'))){ resetSearch(false); return; }
     if ((el = e.target.closest('[data-rm]'))){
       var k = el.getAttribute('data-rm');
       if (k.indexOf('tag:') === 0) state.crit.tags = state.crit.tags.filter(function(t){ return t !== k.slice(4); });
-      else { state.crit[k] = null; if (k === 'hood') state.crit.hoodArea = null; }
-      renderList(); return;
+      else { state.crit[k] = k === 'noHoa' ? false : null; if (k === 'hood') state.crit.hoodArea = null; }
+      $('brief-pop').hidden = true; renderList(); return;
     }
+    if ((el = e.target.closest('[data-bedit]'))){ var bp = $('brief-pop'), kind = el.getAttribute('data-bedit'); if (!bp.hidden && bp.getAttribute('data-for') === kind){ bp.hidden = true; return; } bp.setAttribute('data-for', kind); openBriefPop(kind, el); return; }
+    if (!e.target.closest('#brief-pop')) $('brief-pop').hidden = true;
+    if ((el = e.target.closest('[data-open]'))){ e.preventDefault(); openListing(el.getAttribute('data-open')); return; }
+    if ((el = e.target.closest('[data-say]'))){ handleSearch(el.getAttribute('data-say')); return; }
+    if ((el = e.target.closest('[data-ask]'))){ handleHome(el.getAttribute('data-ask')); return; }
     if ((el = e.target.closest('[data-area]'))){ setArea(el.getAttribute('data-area')); return; }
     if ((el = e.target.closest('[data-zip]'))){ setArea('zip-' + el.getAttribute('data-zip')); return; }
     if ((el = e.target.closest('[data-src]'))){
@@ -2153,7 +2396,8 @@
     if (!e.target.closest('#area-menu')) $('area-menu').hidden = true;
   });
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape'){ closeTour(); $('area-menu').hidden = true; closeChatSheet(); }
+    if (e.key === 'Escape'){ closeTour(); $('area-menu').hidden = true; $('brief-pop').hidden = true; closeChatSheet(); }
+    if (e.key === 'Enter' && e.target.getAttribute && e.target.getAttribute('data-bedit') && e.target.matches('span')) e.target.click();
     if (e.key === 'Enter' && e.target.matches && e.target.matches('.card')) openListing(e.target.getAttribute('data-open'));
     if (e.key === 'Enter' && e.target.getAttribute && e.target.getAttribute('data-guide')) location.hash = 'guide-' + e.target.getAttribute('data-guide');
   });
@@ -2194,10 +2438,10 @@
   $('home-form').addEventListener('submit', function(e){ e.preventDefault(); var v = $('home-input').value; $('home-input').value = ''; handleHome(v); });
   $('reset-btn').addEventListener('click', function(){ resetSearch(false); });
   $('hero-all').addEventListener('click', function(){
-    state.sort = 'new'; $('sort-select').value = 'new'; renderList();
+    state.sort = 'new'; renderList();
     document.querySelector('.results-head').scrollIntoView({ behavior:'smooth', block:'start' });
   });
-  $('sort-select').addEventListener('change', function(){ state.sort = this.value; renderList(); });
+  $('brief-form').addEventListener('submit', function(e){ e.preventDefault(); var v = $('brief-input').value; $('brief-input').value = ''; if (!v.trim()) return; handleSearch(v); setTimeout(function(){ document.querySelector('.results-head').scrollIntoView({ behavior:'smooth', block:'start' }); }, 900); });
   $('dc-tour-btn').addEventListener('click', function(){ openTour(); });
   $('m-tour').addEventListener('click', function(){ openTour(); });
   $('m-ask').addEventListener('click', openChatSheet);
