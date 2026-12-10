@@ -1094,6 +1094,67 @@
       .slc-steps { padding-bottom:14px; }
       .sl-bar .btn { padding:9px 11px; font-size:13px; }
     }
+
+    /* ===== Offer suggestion ===== */
+    .of-comp { display:flex; flex-direction:column; gap:2px; border-radius:12px; padding:12px 14px; border:1px solid var(--border-light); background:var(--surface); }
+    .of-comp b { font-size:14.5px; }
+    .of-comp span { font-size:13px; color:var(--fg-secondary); }
+    .of-comp.is-high { background:#FFF4E5; border-color:#F5D3A3; } .of-comp.is-high b { color:var(--warning); }
+    .of-comp.is-low { background:var(--green-100); border-color:var(--green-500); } .of-comp.is-low b { color:var(--green-700); }
+    .of-opts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .of-opt { position:relative; text-align:left; border:1.5px solid var(--border); border-radius:14px; padding:12px 14px; background:#fff; display:flex; flex-direction:column; gap:1px; }
+    .of-opt:hover { border-color:var(--accent); }
+    .of-opt.is-active { border-color:var(--accent); box-shadow:0 0 0 3px var(--navy-100); }
+    .of-opt span { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+    .of-opt b { font-family:var(--font-accent); font-size:20px; }
+    .of-opt small { font-size:12px; font-weight:700; color:var(--fg-secondary); }
+    .of-opt p { font-size:12px !important; color:var(--muted) !important; margin-top:4px; line-height:1.35; }
+    .of-opt em { position:absolute; top:-9px; right:10px; font-style:normal; font-size:10.5px; font-weight:800; color:#fff; background:var(--green-700); border-radius:999px; padding:2px 8px; }
+    .of-custom { display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center; margin-top:14px; }
+    .of-custom label { font-size:13px; font-weight:700; color:var(--fg-secondary); }
+    .of-custom input { width:100%; accent-color:var(--accent); }
+    .of-custom b { font-family:var(--font-accent); font-size:16px; min-width:100px; text-align:right; }
+    .of-ruler { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin:2px 0 0; padding-left:120px; padding-right:112px; }
+    .of-terms { display:flex; flex-direction:column; border:1px solid var(--border-light); border-radius:12px; }
+    .of-t { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:11px 14px; border-bottom:1px solid var(--border-light); }
+    .of-t:last-child { border-bottom:0; }
+    .of-t > div:first-child { flex:1; min-width:0; }
+    .of-t b { font-size:14px; display:block; }
+    .of-t small { font-size:12px; color:var(--muted); }
+    .of-seg { display:flex; gap:4px; background:var(--surface); padding:3px; border-radius:10px; flex-shrink:0; }
+    .of-seg button { position:relative; font-size:12.5px; font-weight:700; color:var(--fg-secondary); padding:7px 11px; border-radius:8px; white-space:nowrap; }
+    .of-seg button.is-active { background:#fff; color:var(--accent); box-shadow:0 1px 3px rgba(1,20,60,.12); }
+    .of-seg button small { position:absolute; top:-8px; left:50%; transform:translateX(-50%); font-size:9px; font-weight:800; color:#fff; background:var(--green-700); padding:1px 5px; border-radius:999px; white-space:nowrap; }
+    .of-meter { margin-top:18px; border:1px solid var(--border-light); border-radius:14px; padding:14px 16px; }
+    .of-mh { display:flex; justify-content:space-between; align-items:baseline; }
+    .of-mh span { font-size:13px; font-weight:700; color:var(--muted); }
+    .of-mh b { font-family:var(--font-accent); font-size:20px; }
+    .s-weak { color:var(--danger); } .s-fair { color:var(--warning); } .s-strong, .s-very-strong { color:var(--green-700); }
+    .of-bar { position:relative; height:10px; border-radius:999px; background:var(--border-light); margin-top:8px; }
+    .of-bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, var(--warning), var(--green-500) 60%, var(--green-700)); transition:width .3s; }
+    .of-bar em { position:absolute; top:-2px; bottom:-2px; width:2px; background:#fff; }
+    .of-scale { display:grid; grid-template-columns:40% 20% 20% 20%; font-size:11px; color:var(--muted); margin-top:4px; }
+    .of-tips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:12px; }
+    .of-tips > span { font-size:12px; font-weight:700; color:var(--fg-secondary); }
+    .of-tips button { font-size:12.5px; font-weight:600; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:5px 10px; background:#fff; }
+    .of-tips button b { color:var(--green-700); }
+    .of-cash > div { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--border-light); font-size:14px; }
+    .of-cash span { color:var(--fg-secondary); }
+    .of-cash .is-total { border-bottom:0; font-weight:800; }
+    .of-cash .is-total span { color:var(--fg); }
+    .of-cash .is-warn b, .of-cash .is-warn span { color:var(--warning); }
+    .of-risks p { display:flex; gap:8px; font-size:13.5px !important; padding:6px 0; }
+    .of-risks svg { color:var(--warning); flex-shrink:0; margin-top:3px; }
+    #sec-offer .dp-sum { margin-top:16px; }
+    #sec-offer .dp-sum p + p { margin-top:6px; }
+    .slc-plan { display:block; margin-top:6px; font-size:12.5px; font-weight:700; color:var(--green-700); }
+    @media (max-width:900px){
+      .of-opts { grid-template-columns:1fr; }
+      .of-t { flex-direction:column; align-items:flex-start; gap:8px; }
+      .of-custom { grid-template-columns:1fr auto; }
+      .of-custom label { grid-column:1 / -1; }
+      .of-ruler { padding:0; }
+    }
   </style>
 </head>
 <body>
@@ -2817,7 +2878,7 @@
         ? 'This home is listed about ' + Math.round(gap * 100) + '% under what similar homes sold for, which in the Bay Area usually means an offer date and multiple offers. Recent comps went for ' + Math.round(c.avgOver * 100) + '% of list. A competitive range is ' + money(offerLo) + '–' + money(offerHi) + '.'
         : gap < -0.03 ? 'The list price is above recent sales, and it has been on the market ' + l.dom + ' days. You have room to offer near ' + money(c.est) + ' and ask for credits, such as for the items in the disclosures.'
         : 'The list price lines up with recent sales. Offers near ' + money(c.est) + ' with a short inspection contingency should be competitive.') +
-      '</p><div class="inline-act"><button class="btn btn-ghost" data-askai="What should I offer?">Ask the AI about pricing</button></div></div></div>' +
+      '</p><div class="inline-act"><button class="btn btn-primary" data-src="offer">See the offer suggestion</button><button class="btn btn-ghost" data-askai="What should I offer?">Ask the AI about pricing</button></div></div></div>' +
       '<p class="disclaimer">A CMA is an estimate built from recent nearby sales, not an appraisal. Adjusted prices account for size, bedrooms and condition. ' + esc(a.first) + ' can share the full comp report.</p>';
   }
 
@@ -2839,12 +2900,13 @@
         ev.miss.map(function(t){ return '<li class="miss">' + ICON.alert + esc(t) + '</li>'; }).join('') + '</ul></div>';
     }
     var nWarn = l.disclosures.filter(function(x){ return x[0] === 'warn'; }).length;
-    html += '<nav class="d-nav" aria-label="Sections">' + [['video','Video tour'],['disclosures','Disclosures' + (nWarn ? ' <em>' + nWarn + '</em>' : '')],['map','3D map'],['cma','CMA'],['facts','Facts'],['costs','Monthly cost'],['agent','Agent']].map(function(n){ return '<button data-src="' + n[0] + '">' + n[1] + '</button>'; }).join('') + '</nav>';
+    html += '<nav class="d-nav" aria-label="Sections">' + [['video','Video tour'],['disclosures','Disclosures' + (nWarn ? ' <em>' + nWarn + '</em>' : '')],['map','3D map'],['cma','CMA'],['offer','Offer'],['facts','Facts'],['costs','Monthly cost'],['agent','Agent']].map(function(n){ return '<button data-src="' + n[0] + '">' + n[1] + '</button>'; }).join('') + '</nav>';
     html += sec('overview', 'About this home', '<p>' + esc(l.desc) + '</p>');
     html += sec('video', 'Video tour', videoSec(l));
     html += sec('disclosures', 'Disclosures and inspection', discSec(l));
     html += sec('map', '3D neighborhood map', mapSec(l));
     html += sec('cma', 'Comparable sales (CMA)', cmaSec(l));
+    html += sec('offer', 'Offer suggestion', '<p class="of-lead">What a reasonable offer looks like for this home, built from the comps, the competition and your situation.</p><div id="of-box"></div>');
     html += sec('facts', 'Facts', '<div class="facts">' + [
       ['Type', l.type], ['Lot', l.lot], ['Year built', l.year + (l.renovated ? ', renovated ' + l.renovated : '')], ['Parking', l.garage],
       ['HOA', l.hoa ? money(l.hoa) + '/month' : 'None'], ['Seller\'s property tax', money(l.tax) + '/year'], ['Days on ReallyWise', l.dom], ['Price per sq ft', money(ppsf)]
@@ -2866,7 +2928,7 @@
       (isLocalAgent(a) || a.areas.indexOf(l.areaId) >= 0 ? '<span class="local">' + ICON.pin + 'Works in ' + esc(l.hood) + '</span>' : '') + '</div>' +
       '<button class="btn btn-primary" data-tour="1">Book a tour with ' + esc(a.first) + '</button></div><p class="disclaimer">Tours are booked straight on ' + esc(a.first) + '\'s calendar. No middleman, no call center.</p>');
     $('d-inner').innerHTML = html;
-    wireVideo(l); wireMap();
+    wireVideo(l); wireMap(); renderOffer(l);
     $('d-info').scrollTop = 0; window.scrollTo(0, 0);
 
     // chat header
@@ -2954,11 +3016,13 @@
     }
     if (/hoa/.test(t)){ say('<p>' + (l.hoa ? 'HOA is <b>' + money(l.hoa) + '/month</b>. ' + esc(l.utilities.split('. ').slice(1).join('. ')) : 'There is <b>no HOA</b> on this home.') + '</p>'); srcs.push(['facts','Facts']); }
     if (/tax/.test(t)){ say('<p>The seller paid <b>' + money(l.tax) + '</b> in property tax last year. Under Prop 13 it resets when you buy: at about 1.2% of the price, plan on <b>' + money(l.price * 0.012) + ' a year</b> (' + money(l.price * 0.001) + '/month), plus a one-time supplemental bill after closing.</p>'); srcs.push(['facts','Facts']); }
+    if (/my offer plan|explain my offer/.test(t)){ var op = offerSummary(l), rk = offerRisks(l, op.x, op.p); return { html:'<p>Your plan: <b>' + esc(op.text) + '</b>. Strength: <b>' + scoreLabel(op.sc).toLowerCase() + '</b>.</p><p>' + esc(COMP_TXT[op.x.comp][0] + '. ' + COMP_TXT[op.x.comp][1]) + '</p>' + (rk.length ? '<ul>' + rk.map(function(r){ return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' : '<p>I do not see any big risks in this plan.</p>') + '<div class="src-row">' + srcBtn('offer','Offer suggestion') + '</div>' }; }
     if (/price|worth|offer|negotia|overpriced|reduc|history|sold for|paid|\bcomps?\b|cma|comparable|value/.test(t)){
       var h = l.history;
       say('<p>Listed at <b>' + money(l.price) + '</b> (' + money(l.price/l.sqft) + '/sqft), ' + l.dom + ' days on the market. History: ' + h.map(function(x){ return esc(x[1].toLowerCase()) + ' ' + money(x[2]) + ' on ' + esc(x[0]); }).join('; ') + '.</p>');
       var cm = cmaOf(l), gp = (cm.est - l.price) / l.price;
       say('<p>Recent comparable sales put the value at about <b>' + money(cm.est) + '</b> (range ' + money(cm.lo) + '–' + money(cm.hi) + '). Comps sold at ' + Math.round(cm.avgOver * 100) + '% of list on average. ' + (gp > 0.03 ? 'The list price is under the comps, so expect competition.' : gp < -0.03 ? 'The list price is above the comps, so there is room to negotiate.' : 'The list price is in line with the comps.') + '</p>');
+      if (/offer|bid|should i (pay|offer)/.test(t)){ var os = offerSummary(l); say('<p>My suggestion: <b>' + esc(os.text) + '</b>. Offer strength: <b>' + scoreLabel(os.sc).toLowerCase() + '</b>. You can change the price and terms in the offer suggestion.</p>'); srcs.push(['offer','Offer suggestion']); }
       srcs.push(['cma','Comparable sales (CMA)']); srcs.push(['history','Price history']);
     }
     if (/commute|downtown|drive|traffic|work|bus|train|bart|caltrain|muni/.test(t) && !/work from home/.test(t)){ say('<p>' + esc(l.commute) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
@@ -3100,7 +3164,8 @@
     if (s === 'tour') return { t:'Tour on ' + state.tours[id] + ' with ' + a.name + '.' + (warns.length ? ' Look at: ' + warns.map(function(x){ return x[1].toLowerCase(); }).join('; ') + '.' : ''), acts:'<button class="btn btn-ghost" data-open="' + id + '">Prep with the AI</button><button class="btn btn-primary" data-slstage="' + id + ':toured">I toured it</button>' };
     if (s === 'toured') return { t:'How did it feel? Could you see yourself living here?', acts:'<button class="btn btn-primary" data-slstage="' + id + ':offer">Yes, I want to offer</button><button class="btn btn-ghost" data-slstage="' + id + ':drop">No, remove it</button>' };
     var rc = readyCount();
-    return { t:'Comps say ' + money(c.lo) + '–' + money(c.hi) + '. ' + (gap > 0.03 ? 'Listed under the comps, so expect an offer date and competition.' : 'Priced in line with the comps.') + ' Offer readiness: ' + rc[0] + ' of ' + rc[1] + '.', acts:'<button class="btn btn-ghost" data-opensec="' + id + ':cma">See comps</button><button class="btn btn-primary" data-intent="' + id + '">Tell ' + esc(a.first) + ' I plan to offer</button>' };
+    if (state.offerPlan[id] && state.offerPlan[id].saved){ var osu = offerSummary(l); return { t:'Your offer plan: ' + osu.text + '. Strength: ' + scoreLabel(osu.sc).toLowerCase() + '. Offer readiness: ' + rc[0] + ' of ' + rc[1] + '.', acts:'<button class="btn btn-ghost" data-opensec="' + id + ':offer">Edit offer plan</button><button class="btn btn-primary" data-intent="' + id + '">Tell ' + esc(a.first) + ' I plan to offer</button>' }; }
+    return { t:'Comps say ' + money(c.lo) + '–' + money(c.hi) + '. ' + (gap > 0.03 ? 'Listed under the comps, so expect an offer date and competition.' : 'Priced in line with the comps.') + ' Offer readiness: ' + rc[0] + ' of ' + rc[1] + '.', acts:'<button class="btn btn-ghost" data-opensec="' + id + ':offer">' + (state.offerPlan[id] && state.offerPlan[id].saved ? 'Edit offer plan' : 'See offer suggestion') + '</button><button class="btn btn-primary" data-intent="' + id + '">Tell ' + esc(a.first) + ' I plan to offer</button>' };
   }
   function slCard(id){
     var l = BY_ID[id], a = AGENTS[l.agent], si = stageIdx(id), ns = nextStep(id), f = hasCrit() ? fitInfo(l) : null, on = !!(state.slSel || {})[id];
@@ -3242,6 +3307,137 @@
     renderShortlist();
   }
 
+  // ================= OFFER SUGGESTION (sending is on hold) =================
+  state.offerPlan = state.offerPlan || {};
+  try { var ofs = JSON.parse(localStorage.getItem('rw-offers') || 'null'); if (ofs) state.offerPlan = ofs; } catch (e) {}
+  function saveOffers(){ try { localStorage.setItem('rw-offers', JSON.stringify(state.offerPlan)); } catch (e) {} }
+  function isCash(){ return profile.pay === 'cash'; }
+  function offerCtx(l){
+    var c = cmaOf(l), gap = (c.est - l.price) / l.price;
+    var comp = (gap > 0.03 || l.dom <= 7) ? 'high' : (gap < -0.03 && l.dom >= 10) ? 'low' : 'med';
+    var base = Math.min(l.price, c.est), o;
+    if (comp === 'high'){ var s0 = round5k(Math.max(l.price, c.est * 0.99)), c0 = round5k(Math.max(s0 + 25000, Math.min(c.hi, l.price * c.avgOver))); o = [s0, c0, round5k(Math.max(c0 + 25000, c.hi))]; }
+    else if (comp === 'low') o = [round5k(base * 0.95), round5k(base * 0.975), round5k(Math.min(l.price, c.est * 1.01))];
+    else o = [round5k(base * 0.98), round5k(Math.max(l.price, c.est)), round5k(Math.max(l.price, c.est) * 1.03)];
+    for (var i = 1; i < 3; i++) if (o[i] <= o[i - 1]) o[i] = o[i - 1] + 15000;
+    var credits = l.disclosures.filter(function(x){ return x[0] === 'warn' && /\$[\d,]+/.test(x[2]) && !/year|month/i.test(x[2].match(/\$[\d,]+[^.]*/)[0]); }).map(function(x){ return { title:x[1], amt:+x[2].match(/\$([\d,]+)/)[1].replace(/,/g, '') }; });
+    return { c:c, gap:gap, comp:comp, opts:o, credits:credits };
+  }
+  function offerRec(l, x){
+    var cash = isCash(), hi = x.comp === 'high';
+    return { opt:1, price:x.opts[1], dep:3, insp:hi ? 10 : 17, loan:cash ? 0 : (hi ? 10 : 17), appr:(hi && x.opts[1] <= x.c.est * 1.02) || cash ? 0 : 17, coe:cash ? 21 : 30, credit:x.comp === 'low' && x.credits.length > 0 };
+  }
+  function offerPlan(l){
+    var x = offerCtx(l);
+    if (!state.offerPlan[l.id]) state.offerPlan[l.id] = offerRec(l, x);
+    if (isCash()) state.offerPlan[l.id].loan = 0;
+    return state.offerPlan[l.id];
+  }
+  function offerScore(l, x, p){
+    var s = 50 + Math.max(-40, Math.min(30, (p.price - l.price) / l.price * 400));
+    if (x.comp === 'low') s += 15; if (x.comp === 'high') s -= 10;
+    if (p.dep === 5) s += 5;
+    s += p.insp === 0 ? 10 : p.insp === 10 ? 5 : 0;
+    if (!isCash()) s += p.loan === 0 ? 8 : p.loan === 10 ? 4 : 0; else s += 10;
+    if (p.appr === 0) s += 8;
+    if (p.coe === 21) s += 4;
+    if (p.credit) s -= x.comp === 'high' ? 15 : x.comp === 'med' ? 8 : 3;
+    if (state.ready.funds) s += 3;
+    if (!isCash()) s += state.ready.pre ? 4 : -8;
+    return Math.round(Math.max(5, Math.min(98, s)));
+  }
+  function scoreLabel(s){ return s < 40 ? 'Weak' : s < 60 ? 'Fair' : s < 80 ? 'Strong' : 'Very strong'; }
+  function offerCash(l, x, p){
+    var cash = isCash(), dep = p.price * p.dep / 100, down = cash ? p.price : p.price * 0.2, close = p.price * 0.01;
+    var apGap = !cash && p.appr === 0 && p.price > x.c.est ? p.price - x.c.est : 0;
+    var mo = cash ? null : monthly({ price:p.price, hoa:l.hoa });
+    return { dep:dep, down:down, close:close, apGap:apGap, total:down + close + apGap, mo:mo };
+  }
+  function offerRisks(l, x, p){
+    var r = [], warns = l.disclosures.filter(function(d){ return d[0] === 'warn'; }), cash = isCash();
+    if (p.insp === 0 && warns.length) r.push('You would waive the inspection contingency on a home with ' + warns.length + ' known issue' + (warns.length === 1 ? '' : 's') + '. Read the seller\'s inspection report first.');
+    if (!cash && p.appr === 0 && p.price > x.c.est) r.push('Without an appraisal contingency, if the home appraises at about ' + money(x.c.est) + ' you need ' + money(p.price - x.c.est) + ' more in cash.');
+    if (!cash && p.loan === 0) r.push('Without a loan contingency, you can lose your ' + money(p.price * p.dep / 100) + ' deposit if your loan falls through.');
+    if (p.price > x.c.hi) r.push('This is above the top of recent comps (' + money(x.c.hi) + '), your walk-away price.');
+    if (state.crit.maxPrice && p.price > state.crit.maxPrice) r.push('This is ' + money(p.price - state.crit.maxPrice) + ' over the budget in your brief (' + money(state.crit.maxPrice) + ').');
+    if (!cash && !state.ready.pre) r.push('Sellers may ignore an offer without a pre-approval letter. Add it in your shortlist.');
+    return r;
+  }
+  function offerTips(l, x, p){
+    var base = offerScore(l, x, p), tries = [
+      ['Waive the appraisal contingency', { appr:0 }], ['Shorten inspection to 10 days', { insp:10 }], ['Put down a 5% deposit', { dep:5 }],
+      ['Close in 21 days', { coe:21 }], ['Drop the credit request', { credit:false }], ['Go to the competitive price', { price:x.opts[1], opt:1 }]
+    ];
+    if (!isCash()) tries.push(['Shorten the loan contingency to 10 days', { loan:10 }]);
+    return tries.map(function(t){ var q = {}; for (var k in p) q[k] = p[k]; for (var k2 in t[1]) q[k2] = t[1][k2]; return { t:t[0], gain:offerScore(l, x, q) - base, q:q }; })
+      .filter(function(t){ return t.gain > 0 && JSON.stringify(t.q) !== JSON.stringify(p); }).sort(function(a, b){ return b.gain - a.gain; }).slice(0, 2);
+  }
+  var COMP_TXT = { high:['High competition','Listed under recent sales or brand new. Expect an offer date and several offers.'], med:['Normal competition','Priced close to recent sales. A clean offer near the estimate should work.'], low:['Low competition','Priced above recent sales and sitting for a while. You have room to negotiate.'] };
+  function offerWhy(l, x){
+    var a = AGENTS[l.agent], out = [];
+    out.push(esc(l.addr) + ' is listed at ' + money(l.price) + '. The ' + x.c.comps.length + ' closest sales put it at about ' + money(x.c.est) + (Math.abs(x.gap) > 0.03 ? ' (' + (x.gap > 0 ? Math.round(x.gap * 100) + '% above the list price' : Math.round(-x.gap * 100) + '% below the list price') + ')' : ', in line with the list price') + '.');
+    out.push('Comps sold at ' + Math.round(x.c.avgOver * 100) + '% of list after about ' + x.c.avgDom + ' days. This home has been on the market ' + l.dom + ' days.');
+    if (x.comp === 'high') out.push('Ask ' + esc(a.first) + ' whether there is an offer date and how many disclosure packages went out. That tells you how many buyers you are up against.');
+    if (x.comp === 'low') out.push('Asking for a credit on the known issues is reasonable here, and you can start below the list price.');
+    return out;
+  }
+  function seg(key, opts, cur, rec){
+    return '<div class="of-seg">' + opts.map(function(o){ return '<button data-ofterm="' + key + ':' + o[0] + '" class="' + (cur === o[0] ? 'is-active' : '') + '">' + o[1] + (rec === o[0] ? '<small>AI pick</small>' : '') + '</button>'; }).join('') + '</div>';
+  }
+  function offerCalcHTML(l, x, p){
+    var sc = offerScore(l, x, p), cs = offerCash(l, x, p), risks = offerRisks(l, x, p), tips = offerTips(l, x, p);
+    return '<div class="of-meter"><div class="of-mh"><span>Offer strength</span><b class="s-' + scoreLabel(sc).toLowerCase().replace(' ', '-') + '">' + scoreLabel(sc) + '</b></div><div class="of-bar"><i style="width:' + sc + '%"></i><em style="left:40%"></em><em style="left:60%"></em><em style="left:80%"></em></div><div class="of-scale"><span>Weak</span><span>Fair</span><span>Strong</span><span>Very strong</span></div>' +
+      (tips.length ? '<div class="of-tips"><span>To make it stronger</span>' + tips.map(function(t){ return '<button data-oftip="' + esc(JSON.stringify(t.q)) + '">' + esc(t.t) + ' <b>+' + t.gain + '</b></button>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div class="of-cash"><h3 class="dp-h">Cash you need</h3>' +
+        '<div><span>Deposit into escrow within 3 days (' + p.dep + '%)</span><b>' + money(cs.dep) + '</b></div>' +
+        '<div><span>' + (isCash() ? 'Full price at closing' : 'Down payment, 20%, includes the deposit') + '</span><b>' + money(cs.down) + '</b></div>' +
+        '<div><span>Closing costs, about 1%</span><b>' + money(cs.close) + '</b></div>' +
+        (cs.apGap ? '<div class="is-warn"><span>Appraisal gap, if it appraises at the estimate</span><b>' + money(cs.apGap) + '</b></div>' : '') +
+        '<div class="is-total"><span>Total cash by closing</span><b>' + money(cs.total) + '</b></div>' +
+        (cs.mo ? '<div><span>Monthly payment at this price</span><b>' + money(cs.mo.total) + '/mo</b></div>' : '') + '</div>' +
+      (risks.length ? '<div class="of-risks"><h3 class="dp-h">Know the risks</h3>' + risks.map(function(r){ return '<p>' + ICON.alert + '<span>' + esc(r) + '</span></p>'; }).join('') + '</div>' : '');
+  }
+  function renderOffer(l){
+    var box = $('of-box'); if (!box) return;
+    var x = offerCtx(l), p = offerPlan(l), rec = offerRec(l, x), a = AGENTS[l.agent], cash = isCash();
+    var names = [['Safe','Lowest price that still has a real chance'],['Competitive','Most likely to win at a fair price'],['Max','Your walk-away, the top of recent comps']];
+    var lo = round5k(Math.min(x.opts[0], l.price) * 0.94), hi = round5k(Math.max(x.opts[2], x.c.hi) * 1.04);
+    box.innerHTML =
+      '<div class="of-comp is-' + x.comp + '"><b>' + COMP_TXT[x.comp][0] + '</b><span>' + COMP_TXT[x.comp][1] + '</span></div>' +
+      '<h3 class="dp-h">1. Your price</h3><div class="of-opts">' + x.opts.map(function(v, i){
+        var d = (v - l.price) / l.price;
+        return '<button class="of-opt' + (p.opt === i ? ' is-active' : '') + '" data-ofopt="' + i + '">' + (i === 1 ? '<em>Recommended</em>' : '') + '<span>' + names[i][0] + '</span><b>' + money(v) + '</b><small>' + (Math.abs(d) < 0.005 ? 'At list price' : (d > 0 ? '+' : '') + (d * 100).toFixed(1) + '% vs list') + '</small><p>' + names[i][1] + '</p></button>';
+      }).join('') + '</div>' +
+      '<div class="of-custom"><label for="of-price">Or set your own</label><input type="range" id="of-price" min="' + lo + '" max="' + hi + '" step="5000" value="' + p.price + '"><b id="of-price-v">' + money(p.price) + '</b></div>' +
+      '<div class="of-ruler"><span>' + money(lo) + '</span><span>List ' + money(l.price) + '</span><span>' + money(hi) + '</span></div>' +
+      '<h3 class="dp-h">2. Your terms</h3><div class="of-terms">' +
+        '<div class="of-t"><div><b>Deposit</b><small>Goes into escrow and counts toward your down payment.</small></div>' + seg('dep', [[3,'3%'],[5,'5%']], p.dep, rec.dep) + '</div>' +
+        '<div class="of-t"><div><b>Inspection contingency</b><small>Days you can back out after inspections. ' + (l.disclosures.some(function(d){ return d[0] === 'warn'; }) ? 'The seller\'s reports are already in the disclosure package.' : '') + '</small></div>' + seg('insp', [[17,'17 days'],[10,'10 days'],[0,'Waive']], p.insp, rec.insp) + '</div>' +
+        (cash ? '<div class="of-t"><div><b>Loan contingency</b><small>Not needed, you are paying cash.</small></div><div class="of-seg"><button class="is-active" disabled>None</button></div></div>'
+              : '<div class="of-t"><div><b>Loan contingency</b><small>Days you can back out if your loan is not approved.</small></div>' + seg('loan', [[17,'17 days'],[10,'10 days'],[0,'Waive']], p.loan, rec.loan) + '</div>') +
+        '<div class="of-t"><div><b>Appraisal contingency</b><small>Protects you if the home appraises below your price.</small></div>' + seg('appr', [[17,'17 days'],[0,'Waive']], p.appr, rec.appr) + '</div>' +
+        '<div class="of-t"><div><b>Close of escrow</b><small>Faster closing appeals to sellers.</small></div>' + seg('coe', [[30,'30 days'],[21,'21 days']], p.coe, rec.coe) + '</div>' +
+        (x.credits.length ? '<div class="of-t"><div><b>Ask for a credit</b><small>' + esc(x.credits.map(function(c){ return c.title + ' (' + money(c.amt) + ')'; }).join(', ')) + '. ' + (x.comp === 'high' ? 'With high competition, asking weakens your offer.' : 'Reasonable given the known issues.') + '</small></div>' + seg('credit', [[false,'No'],[true,'Ask ' + money(x.credits.reduce(function(s, c){ return s + c.amt; }, 0))]], p.credit, rec.credit) + '</div>' : '') +
+      '</div>' +
+      '<div id="of-calc">' + offerCalcHTML(l, x, p) + '</div>' +
+      '<div class="dp-sum">' + ICON.spark + '<div><b>Why this suggestion</b>' + offerWhy(l, x).map(function(t){ return '<p>' + t + '</p>'; }).join('') + '<p>Skip the personal letter to the seller. Many agents in California advise against them because of fair housing rules.</p></div></div>' +
+      '<div class="inline-act"><button class="btn btn-primary" data-ofsave="1">Save this offer plan</button><button class="btn btn-ghost" data-askai="Explain my offer plan">Ask the AI about this offer</button><button class="btn btn-ghost" data-ofreset="1">Reset to AI pick</button></div>' +
+      '<p class="disclaimer">A suggestion from recent sales and the listing\'s history, not an appraisal or legal advice. ' + esc(a.name) + ' represents the seller, so decide your price on your own. Sending offers from ReallyWise is coming later.</p>';
+    var r = $('of-price');
+    r.addEventListener('input', function(){
+      p.price = +r.value; p.opt = x.opts.indexOf(p.price);
+      $('of-price-v').textContent = money(p.price);
+      document.querySelectorAll('#of-box .of-opt').forEach(function(b){ b.classList.toggle('is-active', +b.getAttribute('data-ofopt') === p.opt); });
+      $('of-calc').innerHTML = offerCalcHTML(l, x, p);
+    });
+    r.addEventListener('change', saveOffers);
+  }
+  function offerSummary(l){
+    var x = offerCtx(l), p = offerPlan(l), sc = offerScore(l, x, p);
+    var terms = [p.dep + '% deposit', p.insp ? p.insp + '-day inspection' : 'no inspection contingency', isCash() ? 'cash' : (p.loan ? p.loan + '-day loan' : 'no loan contingency'), p.appr ? 'appraisal contingency' : 'no appraisal contingency', p.coe + '-day close'];
+    return { x:x, p:p, sc:sc, text:money(p.price) + ' with ' + terms.join(', ') + (p.credit ? ', asking for a credit' : '') };
+  }
+
   // ================= ROUTING =================
   function showView(v){
     ['list-view','detail-view','guides-view','article-view','shortlist-view'].forEach(function(id){ $(id).hidden = true; });
@@ -3361,6 +3557,16 @@
       el.disabled = true; el.textContent = 'Sent to ' + ia.first;
       toast(ia.first + ' knows you plan to offer. You will get the offer date and instructions by text.');
       return;
+    }
+    if ((el = e.target.closest('[data-ofopt]'))){ var ol = state.listing, ox = offerCtx(ol), op = offerPlan(ol); op.opt = +el.getAttribute('data-ofopt'); op.price = ox.opts[op.opt]; saveOffers(); renderOffer(ol); return; }
+    if ((el = e.target.closest('[data-ofterm]'))){ var tl = state.listing, tp = offerPlan(tl), kv = el.getAttribute('data-ofterm').split(':'); tp[kv[0]] = kv[1] === 'true' ? true : kv[1] === 'false' ? false : +kv[1]; saveOffers(); renderOffer(tl); return; }
+    if ((el = e.target.closest('[data-oftip]'))){ var pl = state.listing, q = JSON.parse(el.getAttribute('data-oftip')); state.offerPlan[pl.id] = q; saveOffers(); renderOffer(pl); return; }
+    if ((el = e.target.closest('[data-ofreset]'))){ var rl = state.listing; state.offerPlan[rl.id] = offerRec(rl, offerCtx(rl)); saveOffers(); renderOffer(rl); toast('Back to the AI pick'); return; }
+    if ((el = e.target.closest('[data-ofsave]'))){
+      var sl = state.listing, sp2 = offerPlan(sl); sp2.saved = true; saveOffers();
+      if (state.swiped[sl.id] !== 'like'){ state.swiped[sl.id] = 'like'; saveSwipes(); }
+      if (slStageOf(sl.id) !== 'offer'){ state.stage[sl.id] = 'offer'; saveShortlist(); }
+      updateShortN(); toast('Offer plan saved to your shortlist'); return;
     }
     if ((el = e.target.closest('[data-chap]'))){ goChapter(+el.getAttribute('data-chap')); return; }
     if ((el = e.target.closest('[data-m3d]'))){ m3dAction(el.getAttribute('data-m3d')); return; }
