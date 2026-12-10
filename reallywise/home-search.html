@@ -362,7 +362,7 @@
     .d-guides span { font-size:12.5px; color:var(--muted); }
 
     /* ===== List view ===== */
-    .list-view { display:grid; grid-template-columns:400px minmax(0,1fr); gap:24px; max-width:1480px; margin:0 auto; padding:24px; }
+    .list-view { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; max-width:1480px; margin:0 auto; padding:24px; }
     .assistant { position:sticky; top:calc(var(--top) + 24px); height:calc(100vh - var(--top) - 48px); min-height:520px; display:flex; flex-direction:column; background:#fff; border:1px solid var(--border-light); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); }
     .as-head { display:flex; align-items:center; gap:12px; padding:16px 18px; border-bottom:1px solid var(--border-light); }
     .ai-mark { width:40px; height:40px; border-radius:12px; background:var(--green-100); color:var(--green-700); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
@@ -448,6 +448,37 @@
     .card-agent span { color:var(--muted); }
     .card-agent .ask { margin-left:auto; font-size:12.5px; font-weight:700; color:var(--green-700); display:inline-flex; gap:5px; align-items:center; white-space:nowrap; }
 
+
+    /* ---------- Split layout: Realisa left, homes right ---------- */
+    .assistant { position:sticky; }
+    .as-brief { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:12px 18px; border-bottom:1px solid var(--border-light); background:#FBFCFE; }
+    .as-brief .bl { font-size:12px; font-weight:700; color:var(--green-700); display:inline-flex; gap:6px; align-items:center; margin-right:2px; }
+    .as-brief .bchip { font-size:12.5px; padding:5px 10px; }
+    .as-brief .brief-note { font-size:11.5px; margin-top:2px; }
+    .as-hello { font-family:var(--font-head); font-size:22px; font-weight:800; color:var(--fg); line-height:1.2; letter-spacing:-.01em; margin-bottom:6px; }
+    .as-sugs { display:flex; flex-direction:column; gap:8px; padding:0 18px 10px; }
+    .as-sugs:empty { display:none; }
+    .as-sugs .sug { padding:10px 30px 10px 12px; font-size:13px; border-radius:12px; }
+    .as-sugs .sug .k { font-size:10.5px; margin-bottom:2px; }
+    .as-sugs .sug .acts { margin-top:7px; }
+    .as-sugs .sug .acts button { font-size:12.5px; padding:5px 10px; }
+    .homes-col .hero { border-radius:20px; margin-top:18px; padding:20px; }
+    .homes-col .hero-head { margin-bottom:14px; align-items:center; }
+    .homes-col .hero h1 { font-size:22px; margin-top:4px; }
+    .homes-col .hero-all { padding:8px 12px; font-size:13px; }
+    @media (min-width:521px) {
+      .homes-col .hero-grid { grid-template-columns:1fr; gap:12px; }
+      .homes-col .feat-big { min-height:360px; }
+      .homes-col .feat-big .fb-body { padding:18px 20px; }
+      .homes-col .feat-side { grid-template-rows:none; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+      .homes-col .feat-row { flex-direction:column; padding:0; overflow:hidden; gap:0; }
+      .homes-col .feat-row .fr-photo { width:100%; height:118px; border-radius:0; }
+      .homes-col .feat-row .fr-body { padding:10px 12px 12px; }
+      .homes-col .fr-price { font-size:17px; }
+      .homes-col .fr-addr { font-size:13.5px; }
+      .homes-col .fr-meta { font-size:12px; }
+      .homes-col .fr-play { width:32px; height:32px; }
+    }
     /* ---------- AI-native: buyer brief ---------- */
     .brief { background:#fff; border-bottom:1px solid var(--border-light); padding:28px 24px 22px; }
     .brief-inner { max-width:1432px; margin:0 auto; position:relative; }
@@ -639,13 +670,13 @@
 
     /* ===== Responsive ===== */
     @media (max-width:1180px) {
-      .list-view { grid-template-columns:340px minmax(0,1fr); }
+      .list-view { gap:18px; }
       .detail { grid-template-columns:minmax(0,1fr) 400px; }
     }
     @media (max-width:900px) {
       .top-link { display:none; }
       .topbar-inner { padding:0 14px; gap:10px; }
-      .list-view { grid-template-columns:1fr; padding:14px; }
+      .list-view { grid-template-columns:minmax(0,1fr); padding:14px; }
       .tabs { margin-left:0; }
       .tabs a { padding:8px 8px; font-size:13.5px; }
       .area-btn { padding:8px 10px; }
@@ -680,7 +711,9 @@
       .feat-row { flex-direction:column; padding:0; overflow:hidden; }
       .feat-row .fr-photo { width:100%; height:240px; border-radius:0; }
       .feat-row .fr-body { padding:14px 16px 16px; }
-      .assistant { position:relative; top:0; height:440px; min-height:0; }
+      .assistant { position:relative; top:0; height:auto; min-height:0; }
+      .assistant .thread { max-height:340px; min-height:150px; }
+      .homes-col .hero { padding:18px 14px 20px; margin-top:16px; }
       .detail { display:block; height:auto; }
       .d-info { overflow:visible; }
       .d-inner { padding:14px 14px 110px; }
@@ -698,6 +731,10 @@
     }
     @media (max-width:520px) {
       .brief { padding:18px 14px 16px; }
+      .topbar-inner { gap:6px; }
+      .tabs { gap:0; }
+      .tabs a { padding:8px 6px; font-size:13px; }
+      .area-btn { padding:8px 8px; gap:6px; }
       .feat-big .no-vid { display:none; }
       .brief-top .ai-mark { display:none; }
       .brief-form { padding:6px 6px 6px 14px; }
@@ -751,45 +788,9 @@
   </div>
 </header>
 
-<!-- ===================== BUYER BRIEF (AI-native entry) ===================== -->
-<section class="brief" id="brief" aria-labelledby="brief-title">
-  <div class="brief-inner" id="brief-inner">
-    <div class="brief-top">
-      <div class="ai-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path d="M17 3l.6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z" fill="currentColor"/></svg></div>
-      <div>
-        <h1 id="brief-title">Tell Realisa about the home, and the life, you want</h1>
-        <p id="brief-sub">Say it in your own words. Realisa keeps a brief of what you need, checks every home against it and tells you why each one fits.</p>
-      </div>
-    </div>
-    <form class="brief-form" id="brief-form" autocomplete="off">
-      <input id="brief-input" placeholder="e.g. We have a dog, need 3 bedrooms under $1.6M, a yard and good schools" aria-label="Describe the home you want">
-      <button class="btn btn-primary" type="submit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span class="bt-long">Find my homes</span></button>
-    </form>
-    <div class="brief-card" id="brief-card"></div>
-    <div class="brief-pop" id="brief-pop" hidden></div>
-  </div>
-</section>
-
-<!-- ===================== HERO: NEW LISTINGS ===================== -->
-<section class="hero" id="hero" aria-labelledby="hero-title">
-  <div class="hero-inner">
-    <div class="hero-head">
-      <div>
-        <span class="hero-kicker"><span class="dot"></span><span id="hero-kicker">Just listed this week</span></span>
-        <h1 id="hero-title">New homes near San Francisco</h1>
-        <p id="hero-sub">Fresh on the market, closest to you first. Ask each home's AI anything, then tour it directly with the listing agent.</p>
-      </div>
-      <button class="hero-all" id="hero-all">See all new listings
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-    </div>
-    <div class="hero-grid" id="hero-grid"></div>
-  </div>
-</section>
-
 <!-- ===================== LIST VIEW ===================== -->
 <main class="list-view" id="list-view">
-  <aside class="assistant" aria-label="AI home search assistant">
+  <aside class="assistant" id="assistant" aria-label="AI home search assistant">
     <div class="as-head">
       <div class="ai-mark">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path d="M17 3l.6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z" fill="currentColor"/></svg>
@@ -800,16 +801,19 @@
       </div>
       <button class="as-reset" id="reset-btn" title="Clear criteria and start over">Start over</button>
     </div>
+    <div class="as-brief" id="brief-card"></div>
+    <div class="brief-pop" id="brief-pop" hidden></div>
     <div class="thread" id="search-thread" aria-live="polite"></div>
+    <div class="as-sugs" id="suggest" aria-label="Suggestions from Realisa"></div>
     <div class="chips" id="search-chips"></div>
     <form class="composer" id="search-form" autocomplete="off">
-      <input id="search-input" placeholder="Reply to Realisa or ask about these homes" aria-label="Message Realisa">
+      <input id="search-input" placeholder="Describe the home, and the life, you want" aria-label="Message Realisa">
       <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
     </form>
     <p class="ai-note">AI matches use listing data. Always confirm details with the listing agent.</p>
   </aside>
 
-  <section aria-label="Homes for sale">
+  <section class="homes-col" aria-label="Homes for sale">
     <div class="results-head">
       <div>
         <h2 id="results-title">Homes for sale near San Francisco</h2>
@@ -817,8 +821,23 @@
       </div>
       <div class="order" id="order" aria-label="Order homes"></div>
     </div>
-    <div class="suggest" id="suggest" aria-label="Suggestions from Realisa"></div>
-    <div id="bands"></div>
+<!-- ===================== HERO: NEW LISTINGS ===================== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-head">
+          <div>
+            <span class="hero-kicker"><span class="dot"></span><span id="hero-kicker">Just listed this week</span></span>
+            <h1 id="hero-title">New homes near San Francisco</h1>
+            <p id="hero-sub" hidden>Fresh on the market, closest to you first. Ask each home's AI anything, then tour it directly with the listing agent.</p>
+          </div>
+          <button class="hero-all" id="hero-all">See all new listings
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div class="hero-grid" id="hero-grid"></div>
+      </div>
+    </section>
+        <div id="bands"></div>
   </section>
 </main>
 
@@ -1386,11 +1405,8 @@
   }
   function renderBrief(){
     var c = state.crit, has = hasCrit();
-    $('brief').classList.toggle('has-brief', has);
-    $('brief-title').textContent = has ? 'Your brief' : 'Tell Realisa about the home, and the life, you want';
-    $('brief-sub').textContent = has ? 'Every home below is checked against this. Change anything by typing, or tap a part of the brief.' : 'Say it in your own words. Realisa keeps a brief of what you need, checks every home against it and tells you why each one fits.';
-    $('brief-input').placeholder = has ? 'Add or change anything, e.g. must have a garage, or my budget is $1.8M' : 'e.g. We have a dog, need 3 bedrooms under $1.6M, a yard and good schools';
-    var html = '<span class="bl">' + ICON.check + 'Realisa understood</span>' +
+    $('search-input').placeholder = has ? 'Add or change anything, e.g. must have a garage' : 'Describe the home, and the life, you want';
+    var html = '<span class="bl">' + ICON.check + (has ? 'Your brief' : 'Your brief, built as you talk') + '</span>' +
       bchip('area', 'Near', state.area.name) +
       bchip('budget', 'Budget', c.maxPrice ? 'Under ' + short(c.maxPrice) : '', 'maxPrice') +
       bchip('beds', 'Bedrooms', c.beds ? c.beds + '+' : '', 'beds') +
@@ -1401,7 +1417,7 @@
       bchip('tags', 'Must-have', c.tags.length || c.noHoa ? '' : '') +
       bchip('goal', 'Buying', profile.goal ? GOALS[profile.goal] : '') +
       bchip('pay', 'Paying with', profile.pay ? PAYS[profile.pay] : '');
-    html += '<p class="brief-note">Shared with the Buyer\'s guide and every home\'s AI, saved in this browser.' + (has ? ' <button data-breset="1">Start a new brief</button>' : '') + '</p>';
+    html += '<p class="brief-note">Tap any part to change it. Shared with the Buyer\'s guide and every home\'s AI.</p>';
     $('brief-card').innerHTML = html;
   }
   function openBriefPop(kind, anchor){
@@ -1414,7 +1430,7 @@
     if (kind === 'goal') h = '<h4>Why you are buying</h4><div class="opts">' + Object.keys(GOALS).map(function(k){ return opt('goal:' + k, GOALS[k], profile.goal === k); }).join('') + '</div>';
     if (kind === 'pay') h = '<h4>Paying with</h4><div class="opts">' + Object.keys(PAYS).map(function(k){ return opt('pay:' + k, PAYS[k], profile.pay === k); }).join('') + '</div>';
     pop.innerHTML = h; pop.hidden = false;
-    var box = $('brief-inner').getBoundingClientRect(), r = anchor.getBoundingClientRect();
+    var box = pop.offsetParent.getBoundingClientRect(), r = anchor.getBoundingClientRect();
     pop.style.top = (r.bottom - box.top + 8) + 'px';
     pop.style.left = Math.max(0, Math.min(r.left - box.left, box.width - pop.offsetWidth)) + 'px';
   }
@@ -1435,7 +1451,8 @@
   // ---------- proactive suggestions, generated from the homes on screen ----------
   function suggestions(rows){
     var c = state.crit, out = [], n = rows.length;
-    if (!hasCrit()){
+    if (!hasCrit()) return out;
+    if (false){
       out.push({ key:'q-budget', kind:'One question first', text:'<b>What is your budget?</b> It changes the order of these homes more than anything else.', acts:[['Under $1.4M','budget:1400000'],['Under $1.8M','budget:1800000'],['Up to $2.5M','budget:2500000']] });
       out.push({ key:'q-beds', kind:'Then', text:'<b>How many bedrooms do you need?</b> ' + rows.filter(function(r){ return r.l.beds >= 4; }).length + ' of ' + n + ' homes here have 4 or more.', acts:[['3+ beds','beds:3'],['4+ beds','beds:4']] });
       return out;
@@ -1464,7 +1481,7 @@
     if (best) out.push({ key:'q-' + best.t, kind:'One question that changes the order most', text:'<b>Do you need ' + esc(TAGQ[best.t]) + '?</b> ' + best.k + ' of ' + n + ' homes have it, so your answer reorders the list.', acts:[['Yes, must have','tag:' + best.t],['Not needed','dismiss']] });
     var fresh = rows.filter(function(r){ return r.l.dom <= 5 && fitInfo(r.l).fit; });
     if (fresh.length && state.sort !== 'new') out.push({ key:'fresh', kind:'Act fast', text:esc(fresh.map(function(r){ return r.l.addr; }).join(' and ')) + (fresh.length === 1 ? ' fits you and was' : ' fit you and were') + ' listed in the last 5 days. New homes here often draw several offers.', acts:[['Show newest first','order:new'],['Book a tour','tour:' + fresh[0].l.id]] });
-    return out.filter(function(x){ return !state.dismissed[x.key]; }).slice(0, 3);
+    return out.filter(function(x){ return !state.dismissed[x.key]; }).slice(0, 2);
   }
   function renderSuggest(rows){
     var list = suggestions(rows);
@@ -1538,7 +1555,7 @@
   function renderHero(){
     var rows = newHomes(), withCrit = hasCrit();
     if (withCrit) rows.sort(function(a, b){ return (fitInfo(b.l).fit ? 1 : 0) - (fitInfo(a.l).fit ? 1 : 0); });
-    $('hero-title').textContent = withCrit ? 'New listings, checked against your brief' : 'New homes near ' + state.area.name;
+    $('hero-title').textContent = withCrit ? 'Just listed, checked against your brief' : 'Just listed near ' + state.area.name;
     $('hero-kicker').textContent = withCrit ? rows.filter(function(r){ return fitInfo(r.l).fit; }).length + ' of ' + rows.length + ' new listings fit you' : rows.length + ' just listed in the last 2 weeks';
     $('hero-sub').textContent = withCrit ? 'Homes that fit you come first. Watch the video, ask each home\'s AI anything, then tour it with the listing agent.' : 'Fresh on the market, closest to you first. Ask each home\'s AI anything, then tour it directly with the listing agent.';
     if (!rows.length){ $('hero').hidden = true; return; }
@@ -2073,7 +2090,7 @@
   }
 
   function greetSearch(){
-    addMsg('search-thread', '<p>Hi, I am Realisa. Tell me what you are looking for in your own words, like you would tell a friend. I keep your brief at the top of the page, check every home against it and show you why each one fits, and what it trades off.</p><p>You are browsing near <b>' + esc(state.area.name) + '</b>, so homes there come first.</p>');
+    addMsg('search-thread', '<h3 class="as-hello">Tell me about the home, and the life, you want</h3><p>Say it like you would tell a friend. I keep your brief above, check every home against it and show you why each one fits, and what it trades off.</p><p>You are browsing near <b>' + esc(state.area.name) + '</b>, so homes there come first.</p>');
     setSearchChips(['3 beds under $1.6M with a yard','Good schools, quiet street','Homes near 94618','Water view, budget $2.5M']);
   }
 
@@ -2293,7 +2310,7 @@
 
   // ================= ROUTING =================
   function showView(v){
-    ['list-view','brief','hero','detail-view','guides-view','article-view'].forEach(function(id){ $(id).hidden = true; });
+    ['list-view','detail-view','guides-view','article-view'].forEach(function(id){ $(id).hidden = true; });
     var guides = v === 'guides' || v === 'article';
     $('tab-homes').classList.toggle('is-active', !guides); $('tab-guides').classList.toggle('is-active', guides);
     if (v !== 'list'){ var hv = $('hero-video'); if (hv) hv.pause(); }
@@ -2317,7 +2334,7 @@
       document.title = 'ReallyWise: ' + l.addr + ', ' + l.hood;
     } else {
       state.listing = null; closeChatSheet(); closeTour();
-      showView('list'); $('list-view').hidden = false; $('brief').hidden = false;
+      showView('list'); $('list-view').hidden = false;
       renderList();
       document.title = 'ReallyWise: find your home with AI, tour it with the listing agent';
     }
@@ -2441,7 +2458,6 @@
     state.sort = 'new'; renderList();
     document.querySelector('.results-head').scrollIntoView({ behavior:'smooth', block:'start' });
   });
-  $('brief-form').addEventListener('submit', function(e){ e.preventDefault(); var v = $('brief-input').value; $('brief-input').value = ''; if (!v.trim()) return; handleSearch(v); setTimeout(function(){ document.querySelector('.results-head').scrollIntoView({ behavior:'smooth', block:'start' }); }, 900); });
   $('dc-tour-btn').addEventListener('click', function(){ openTour(); });
   $('m-tour').addEventListener('click', function(){ openTour(); });
   $('m-ask').addEventListener('click', openChatSheet);
