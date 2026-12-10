@@ -961,6 +961,139 @@
       .cma-bars div { grid-template-columns:110px 1fr 56px; }
     }
     @media (max-width:520px){ .m3d-legend { grid-template-columns:1fr; } .vt-ch button { flex-basis:170px; } }
+
+    /* ===== Shortlist: like, tour, offer ===== */
+    .tabs a .tab-n { display:inline-flex; min-width:18px; height:18px; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:#fff; background:var(--green-700); border-radius:999px; padding:0 5px; margin-left:4px; vertical-align:1px; }
+    .tabs a .t-ic { display:none; }
+    .tabs .t-short { display:none; }
+    .shortlist { min-height:calc(100vh - var(--top)); }
+    .sl-wrap { max-width:1120px; margin:0 auto; padding:20px 28px 110px; }
+    .sl-head h1 { font-size:28px; font-weight:800; letter-spacing:-.01em; }
+    .sl-head p { color:var(--fg-secondary); }
+    .sl-ai { display:flex; gap:12px; margin-top:16px; background:#fff; border:1px solid var(--green-500); border-radius:16px; padding:16px 18px; }
+    .sl-ai > svg { color:var(--green-700); flex-shrink:0; margin-top:3px; }
+    .sl-ai .k, .slc-next .k, .cmp-pick .k { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--green-700); }
+    .sl-ai p { font-size:15px; margin-top:2px; }
+    .sl-wrap .acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .sl-wrap .acts .btn { padding:8px 13px; font-size:13px; }
+    .sl-pipe { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-top:16px; }
+    .sl-pipe div { background:#fff; border:1px solid var(--border-light); border-radius:12px; padding:10px 12px; position:relative; }
+    .sl-pipe div.has { border-color:var(--navy-300, #9FB3C8); }
+    .sl-pipe b { font-family:var(--font-accent); font-size:20px; display:block; color:var(--muted); }
+    .sl-pipe .has b { color:var(--fg); }
+    .sl-pipe span { font-size:12px; font-weight:600; color:var(--muted); }
+    .sl-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:20px; margin-top:18px; align-items:start; }
+    .sl-cards { display:flex; flex-direction:column; gap:12px; }
+    .sl-side { position:sticky; top:calc(var(--top) + 16px); }
+    .slc { position:relative; display:grid; grid-template-columns:180px minmax(0,1fr); gap:16px; background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:12px; transition:border-color .2s, box-shadow .2s; }
+    .slc.is-sel { border-color:var(--accent); box-shadow:0 0 0 3px var(--navy-100); }
+    .slc-pick { position:absolute; left:20px; top:20px; z-index:2; display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.95); border-radius:8px; padding:4px 8px; font-size:12px; font-weight:700; cursor:pointer; box-shadow:var(--shadow); }
+    .slc-pick input { width:16px; height:16px; accent-color:var(--accent); }
+    .slc-img { border-radius:12px; overflow:hidden; height:100%; min-height:150px; }
+    .slc-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .slc-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+    .slc-top b { font-family:var(--font-accent); font-size:20px; display:block; }
+    .slc-top span { display:block; font-weight:600; font-size:14.5px; }
+    .slc-top small { font-size:12.5px; color:var(--muted); }
+    .slc-top .fit-badge { position:static; flex-shrink:0; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid var(--green-500); }
+    .slc-steps { display:flex; list-style:none; margin-top:10px; }
+    .slc-steps li { flex:1; position:relative; font-size:10.5px; font-weight:700; color:var(--muted); text-align:center; line-height:1.25; padding:0 2px; }
+    .slc-steps li i { display:block; width:12px; height:12px; border-radius:50%; background:#fff; border:2px solid var(--border); margin:0 auto 4px; position:relative; z-index:1; }
+    .slc-steps li::before { content:''; position:absolute; top:5px; right:50%; width:100%; height:2px; background:var(--border); }
+    .slc-steps li:first-child::before { display:none; }
+    .slc-steps li.is-done i { background:var(--green-700); border-color:var(--green-700); }
+    .slc-steps li.is-done::before, .slc-steps li.is-now::before { background:var(--green-700); }
+    .slc-steps li.is-now i { border-color:var(--green-700); box-shadow:0 0 0 4px var(--green-100); }
+    .slc-steps li.is-now { color:var(--green-700); }
+    .slc-next { margin-top:10px; background:var(--surface); border-radius:12px; padding:10px 12px; }
+    .slc-next p { font-size:13.5px; color:var(--fg-secondary); margin-top:2px; }
+    .slc-next .acts { margin-top:8px; }
+    .sl-bar { position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:40; display:flex; align-items:center; gap:10px; background:var(--navy-900, #011437); color:#fff; padding:8px 8px 8px 18px; border-radius:16px; box-shadow:0 14px 40px rgba(1,20,60,.35); transition:transform .25s, opacity .25s; }
+    .sl-bar.is-off { opacity:0; pointer-events:none; transform:translate(-50%, 20px); }
+    .sl-bar span { font-size:13.5px; margin-right:4px; white-space:nowrap; }
+    .sl-bar .btn-ghost { background:transparent; color:#fff; border-color:rgba(255,255,255,.35); }
+    .sl-bar .btn[disabled] { opacity:.45; }
+    .sl-empty { text-align:center; padding:80px 20px; }
+    .sl-empty svg { color:var(--green-700); width:28px; height:28px; }
+    .sl-empty h1 { font-size:24px; margin-top:8px; }
+    .sl-empty p { color:var(--fg-secondary); margin:6px auto 18px; max-width:420px; }
+
+    .rd { background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:16px 18px; }
+    .rd.is-flash, .sl-side.is-flash .rd { border-color:var(--green-500); box-shadow:0 0 0 4px var(--green-100); }
+    .rd-h { display:flex; justify-content:space-between; align-items:baseline; }
+    .rd-h b { font-size:16px; }
+    .rd-h span { font-size:13px; font-weight:700; color:var(--green-700); }
+    .rd-bar { height:8px; border-radius:999px; background:var(--border-light); margin-top:8px; overflow:hidden; }
+    .rd-bar i { display:block; height:100%; background:var(--green-700); border-radius:999px; transition:width .4s; }
+    .rd-why { font-size:12.5px; color:var(--muted); margin-top:8px; }
+    .rd-i { display:flex; gap:10px; padding:12px 0 0; margin-top:12px; border-top:1px solid var(--border-light); }
+    .rd-i > i { width:22px; height:22px; border-radius:50%; flex-shrink:0; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:12px; font-weight:800; color:#fff; }
+    .rd-i.is-done > i { background:var(--green-700); border-color:var(--green-700); }
+    .rd-i b { font-size:14px; display:block; }
+    .rd-i p { font-size:12.5px; color:var(--fg-secondary); }
+    .rd-i .btn { margin-top:8px; padding:7px 12px; font-size:12.5px; }
+    .bready { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--green-700); background:var(--green-100); border-radius:999px; padding:5px 10px; }
+    .ml-go { margin-left:auto; font-size:13px; font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+
+    .cmp { background:#fff; border:1px solid var(--green-500); border-radius:16px; padding:18px 20px; margin-top:4px; scroll-margin-top:calc(var(--top) + 12px); }
+    .cmp-h { display:flex; justify-content:space-between; align-items:center; }
+    .cmp-h h2 { font-size:18px; display:flex; align-items:center; gap:8px; }
+    .cmp-h h2 svg { color:var(--green-700); }
+    .cmp-h .m-x { width:32px; height:32px; border-radius:8px; font-size:20px; }
+    .cmp-pick { background:var(--green-100); border-radius:12px; padding:10px 14px; margin-top:10px; }
+    .cmp-pick p { font-size:14.5px; }
+    .cmp-lines { margin:10px 0 0 18px; font-size:14px; color:var(--fg-secondary); display:flex; flex-direction:column; gap:4px; }
+    .cmp-table { overflow-x:auto; margin-top:14px; border:1px solid var(--border-light); border-radius:12px; }
+    .cmp-table table { width:100%; border-collapse:collapse; font-size:13px; min-width:520px; }
+    .cmp-table th, .cmp-table td { padding:9px 10px; text-align:left; vertical-align:top; border-top:1px solid var(--border-light); }
+    .cmp-table thead th { border-top:0; background:var(--surface); position:relative; }
+    .cmp-table thead button { display:flex; flex-direction:column; gap:4px; text-align:left; }
+    .cmp-table thead img { width:100%; max-width:150px; height:70px; object-fit:cover; border-radius:8px; }
+    .cmp-table thead em { position:absolute; top:12px; right:12px; font-style:normal; font-size:10.5px; font-weight:800; color:#fff; background:var(--green-700); border-radius:999px; padding:2px 7px; }
+    .cmp-table tbody th { font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); white-space:nowrap; }
+    .cmp-table td.is-best { background:#F3FAF6; color:var(--green-700); font-weight:700; }
+    .cmp-empty { padding:16px; text-align:center; color:var(--muted); border:1px dashed var(--border); border-radius:12px; }
+
+    #shortlist-view:not([hidden]) ~ .toast { bottom:92px; }
+    .seg.seg-3 { grid-template-columns:repeat(3,1fr); }
+    .td-ic { width:44px; height:44px; border-radius:50%; background:var(--green-100); color:var(--green-700); display:flex; align-items:center; justify-content:center; }
+    .td-map { width:100%; height:120px; background:var(--surface); border-radius:12px; margin-top:4px; }
+    .td-map polyline { fill:none; stroke:var(--green-700); stroke-width:2.5; stroke-dasharray:6 5; }
+    .td-map .start { fill:var(--navy-700, #102A43); stroke:#fff; stroke-width:2; }
+    .td-map .stop { fill:var(--green-700); stroke:#fff; stroke-width:2; }
+    .td-map text { fill:#fff; font-size:11px; font-weight:800; text-anchor:middle; }
+    .td-stops { list-style:none; margin-top:10px; }
+    .td-stop { display:flex; align-items:center; gap:10px; padding:8px 10px; border:1px solid var(--border-light); border-radius:12px; }
+    .td-stop div { flex:1; min-width:0; }
+    .td-stop b { display:block; font-size:14px; }
+    .td-stop small { font-size:12px; color:var(--muted); }
+    .td-stop img { width:30px; height:30px; border-radius:50%; object-fit:cover; }
+    .n { width:24px; height:24px; border-radius:50%; background:var(--green-700); color:#fff; font-size:12px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .td-drive { font-size:12px; font-weight:600; color:var(--muted); padding:4px 0 4px 22px; border-left:2px dashed var(--border); margin-left:22px; }
+    .td-done { display:flex; flex-direction:column; gap:6px; margin:14px auto; max-width:320px; text-align:left; }
+    .td-done div { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:600; }
+
+    @media (max-width:900px){
+      .sl-wrap { padding:14px 14px 110px; }
+      .sl-grid { grid-template-columns:minmax(0,1fr); }
+      .sl-side { position:static; order:-1; }
+      .sl-pipe { grid-template-columns:repeat(5, minmax(86px,1fr)); overflow-x:auto; }
+      .slc { grid-template-columns:1fr; }
+      .slc-img { height:170px; min-height:0; }
+      .sl-bar { left:12px; right:12px; transform:none; justify-content:flex-end; }
+      .sl-bar.is-off { transform:translateY(20px); }
+      .sl-bar span { margin-right:auto; }
+    }
+    @media (max-width:520px){
+      .tabs a .t-txt { display:none; }
+      .tabs .t-full { display:none; }
+      .tabs .t-short { display:inline; }
+      .tabs a .t-ic { display:inline-block; vertical-align:-3px; }
+      .slc-steps li span { display:none; }
+      .slc-steps li.is-now span { display:block; position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; }
+      .slc-steps { padding-bottom:14px; }
+      .sl-bar .btn { padding:9px 11px; font-size:13px; }
+    }
   </style>
 </head>
 <body>
@@ -989,7 +1122,8 @@
     </div>
     <nav class="tabs" aria-label="Sections">
       <a href="#" id="tab-homes" class="is-active">Homes</a>
-      <a href="#guides" id="tab-guides">Buyer's guide</a>
+      <a href="#guides" id="tab-guides"><span class="t-full">Buyer's guide</span><span class="t-short">Guide</span></a>
+      <a href="#shortlist" id="tab-short" aria-label="Shortlist"><svg class="t-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="t-txt">Shortlist</span><span class="tab-n" id="short-n" hidden></span></a>
     </nav>
     <div class="topbar-spacer"></div>
     <a class="top-link" href="reallywise.html">For listing agents</a>
@@ -1087,6 +1221,8 @@
 
 <!-- ===================== ARTICLE ===================== -->
 <main class="article" id="article-view" hidden></main>
+
+<main class="shortlist" id="shortlist-view" hidden></main>
 
 <main class="detail" id="detail-view" hidden>
   <div class="d-info" id="d-info"><div class="d-inner" id="d-inner"></div></div>
@@ -1638,6 +1774,7 @@
     return Object.keys(count).sort(function(x, y){ return count[y] - count[x]; }).slice(0, 2);
   }
   function renderMatch(){
+    updateShortN(); renderBrief(); renderSuggest(ranked());
     var rows = ranked().filter(function(r){ return !state.swiped[r.l.id]; }), total = LISTINGS.length;
     var stack = rows.slice(0, 3), html = '<div class="mstack" id="mstack">';
     if (!stack.length) html += '<div class="mempty"><h3>You have seen every home near ' + esc(state.area.name) + '</h3><p>New listings show up here first. Change your brief or the area to see more, or look at them all as a list.</p><button class="btn btn-primary" data-view="list">See them as a list</button>' + (state.swipeHist.length ? '<button class="btn btn-ghost" data-undo="1">Undo last swipe</button>' : '') + '</div>';
@@ -1659,7 +1796,7 @@
       html += '<div class="mlearn"><span class="k">' + ICON.spark + 'Realisa is learning</span><p>Saved <b>' + esc(ml2.addr) + '</b>.' + (lt.length ? (likedIds().length > 1 ? ' Your likes have ' : ' It has ') + esc(lt.map(function(t){ return TAGQ[t]; }).join(' and ')) + (likedIds().length > 1 ? ' in common.' : '.') + ' Add to your brief?' : ' Swipe a few more and I will spot what you like.') + '</p>' + (lt.length ? '<div class="acts">' + lt.map(function(t){ return '<button data-bset="tag:' + t + '">Must have ' + esc(TAGS[t].label.toLowerCase()) + '</button>'; }).join('') + '<button class="is-quiet" data-mlearnx="1">Not now</button></div>' : '') + '</div>';
     }
     var likes = likedIds();
-    if (likes.length) html += '<div class="mlikes"><h3>Your likes <span>' + likes.length + '</span></h3><div class="mini-list">' + likes.map(function(id){ var l = BY_ID[id]; return miniHTML({ l:l, d:dist(l), score:hasCrit() ? 1 : null }); }).join('') + '</div></div>';
+    if (likes.length) html += '<div class="mlikes"><h3>Your likes <span>' + likes.length + '</span>' + (likes.length >= 2 ? '<a class="ml-go" href="#shortlist">Compare and plan tours</a>' : '<a class="ml-go" href="#shortlist">Shortlist</a>') + '</h3><div class="mini-list">' + likes.map(function(id){ var l = BY_ID[id]; return miniHTML({ l:l, d:dist(l), score:hasCrit() ? 1 : null }); }).join('') + '</div></div>';
     $('matchbox').innerHTML = html;
     wireSwipe();
   }
@@ -1735,6 +1872,7 @@
       bchip('tags', 'Must-have', c.tags.length || c.noHoa ? '' : '') +
       bchip('goal', 'Buying', profile.goal ? GOALS[profile.goal] : '') +
       bchip('pay', 'Paying with', profile.pay ? PAYS[profile.pay] : '');
+    if (likedIds().length){ var rc = readyCount(); html += '<a class="bready" href="#shortlist">' + ICON.check + 'Offer-ready ' + rc[0] + ' of ' + rc[1] + '</a>'; }
     html += '<p class="brief-note">Tap any part to change it. Shared with the Buyer\'s guide and every home\'s AI.</p>';
     $('brief-card').innerHTML = html;
   }
@@ -1770,8 +1908,9 @@
 
   // ---------- proactive suggestions, generated from the homes on screen ----------
   function suggestions(rows){
-    var c = state.crit, out = [], n = rows.length;
-    if (!hasCrit()) return out;
+    var c = state.crit, out = [], n = rows.length, lk = likedIds();
+    if (lk.length >= 2) out.push({ key:'sl-' + lk.length, kind:'Next step', text:'You liked <b>' + lk.length + ' homes</b>. Want me to compare them on what matters to you, or plan one trip to see them all?', acts:[['Compare','go:compare'],['Plan a tour day','go:tourday']] });
+    if (!hasCrit()) return out.filter(function(x){ return !state.dismissed[x.key]; });
     if (false){
       out.push({ key:'q-budget', kind:'One question first', text:'<b>What is your budget?</b> It changes the order of these homes more than anything else.', acts:[['Under $1.4M','budget:1400000'],['Under $1.8M','budget:1800000'],['Up to $2.5M','budget:2500000']] });
       out.push({ key:'q-beds', kind:'Then', text:'<b>How many bedrooms do you need?</b> ' + rows.filter(function(r){ return r.l.beds >= 4; }).length + ' of ' + n + ' homes here have 4 or more.', acts:[['3+ beds','beds:3'],['4+ beds','beds:4']] });
@@ -1806,7 +1945,7 @@
   function renderSuggest(rows){
     var list = suggestions(rows);
     $('suggest').innerHTML = list.map(function(x){
-      return '<div class="sug"><span class="k">' + ICON.spark + esc(x.kind) + '</span><p>' + x.text + '</p><div class="acts">' + x.acts.map(function(a){ return '<button ' + (a[1] === 'dismiss' ? 'data-sugx="' + x.key + '"' : /^tour:/.test(a[1]) ? 'data-open-tour="' + a[1].slice(5) + '"' : 'data-bset="' + a[1] + '"') + '>' + esc(a[0]) + '</button>'; }).join('') + '</div><button class="sx" data-sugx="' + x.key + '" aria-label="Dismiss">×</button></div>';
+      return '<div class="sug"><span class="k">' + ICON.spark + esc(x.kind) + '</span><p>' + x.text + '</p><div class="acts">' + x.acts.map(function(a){ return '<button ' + (a[1] === 'dismiss' ? 'data-sugx="' + x.key + '"' : /^go:/.test(a[1]) ? 'data-slgo="' + a[1].slice(3) + '"' : /^tour:/.test(a[1]) ? 'data-open-tour="' + a[1].slice(5) + '"' : 'data-bset="' + a[1] + '"') + '>' + esc(a[0]) + '</button>'; }).join('') + '</div><button class="sx" data-sugx="' + x.key + '" aria-label="Dismiss">×</button></div>';
     }).join('');
     var o = state.sort;
     $('order').innerHTML = '<span>Order:</span>' + [['match', hasCrit() ? 'Best fit' : 'Nearest'], ['price-asc', 'Price'], ['new', 'Newest']].map(function(x){ return '<button data-bset="order:' + x[0] + '" class="' + (o === x[0] || (x[0] === 'match' && o === 'distance') ? 'is-on' : '') + '">' + x[1] + '</button>'; }).join('');
@@ -1832,6 +1971,7 @@
   }
 
   function renderList(){
+    updateShortN();
     renderHero(); renderBrief();
     var matchMode = state.view === 'match';
     document.querySelectorAll('[data-view]').forEach(function(b){ if (b.closest('.view-tog')){ b.classList.toggle('is-on', b.getAttribute('data-view') === state.view); b.setAttribute('aria-selected', String(b.getAttribute('data-view') === state.view)); } });
@@ -2897,7 +3037,7 @@
     var name = $('t-name').value.trim(), ph = $('t-phone').value.trim();
     if (!name || !ph){ toast('Add your name and a phone or email so ' + a.first + ' can confirm'); (name ? $('t-phone') : $('t-name')).focus(); return; }
     var when = dayLabel(dayList()[tour.day]) + ', ' + TIMES[tour.time];
-    state.tours[l.id] = when;
+    state.tours[l.id] = when; saveShortlist();
     $('tour-modal').innerHTML = '<div class="confirm"><div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
       '<h3>You are booked, ' + esc(name.split(' ')[0]) + '</h3><p>' + (tour.mode === 'video' ? 'Video tour' : 'In-person tour') + ' of ' + esc(l.addr) + ' with ' + esc(a.name) + '.</p>' +
       '<div class="when">' + esc(when) + '</div><p>' + esc(a.first) + ' will confirm by text or email. Your chat with the AI is shared with ' + esc(a.first) + ' so you do not have to repeat yourself.</p>' +
@@ -2906,17 +3046,220 @@
     state.chats[l.id] = $('home-thread').innerHTML;
   }
 
+  // ================= SHORTLIST: AFTER YOU LIKE A FEW HOMES =================
+  var SL_STAGES = [['liked','Liked'],['asked','Questions asked'],['tour','Tour booked'],['toured','Toured'],['offer','Ready to offer']];
+  state.stage = {}; state.ready = {}; state.slSel = null; state.slCompare = false;
+  var td = { day:null, start:0 };
+  try { var sv = JSON.parse(localStorage.getItem('rw-shortlist') || 'null'); if (sv){ state.stage = sv.stage || {}; state.ready = sv.ready || {}; state.tours = sv.tours || {}; } } catch (e) {}
+  function saveShortlist(){ try { localStorage.setItem('rw-shortlist', JSON.stringify({ stage:state.stage, ready:state.ready, tours:state.tours })); } catch (e) {} }
+  function slStageOf(id){
+    var s = state.stage[id];
+    if (s === 'offer' || s === 'toured') return s;
+    if (state.tours[id]) return 'tour';
+    if ((state.chats[id + ':asked'] || []).length || s === 'asked') return 'asked';
+    return 'liked';
+  }
+  function stageIdx(id){ var s = slStageOf(id); for (var i = 0; i < SL_STAGES.length; i++) if (SL_STAGES[i][0] === s) return i; return 0; }
+  function slIds(){ return likedIds().sort(function(a, b){ return stageIdx(b) - stageIdx(a) || BY_ID[b].dom - BY_ID[a].dom; }); }
+  function selIds(){
+    var ids = slIds();
+    if (!state.slSel){ state.slSel = {}; ids.slice(0, 3).forEach(function(id){ state.slSel[id] = 1; }); }
+    return ids.filter(function(id){ return state.slSel[id]; });
+  }
+  function updateShortN(){ var n = likedIds().length, el = $('short-n'); if (el){ el.textContent = n || ''; el.hidden = !n; } }
+
+  // ---- offer readiness ----
+  function readyItems(){
+    var ids = slIds(), top = ids.length ? BY_ID[ids[0]] : null, cash = profile.pay === 'cash';
+    var maxP = state.crit.maxPrice || (ids.length ? Math.max.apply(null, ids.map(function(id){ return BY_ID[id].price; })) : 0);
+    var cap = Math.ceil(maxP * 1.08 / 50000) * 50000;
+    var items = [];
+    if (cash) items.push({ k:'pre', t:'Pre-approval', done:true, doneText:'Not needed, you are paying cash', act:'' });
+    else items.push({ k:'pre', t:'Get pre-approved', done:!!state.ready.pre, doneText:'Pre-approved up to ' + money(cap) + ' (mock letter on file)', todo:'Sellers in the Bay Area expect a pre-approval letter with every offer.', act:'Add my letter' });
+    items.push({ k:'funds', t:'Show proof of funds', done:!!state.ready.funds, doneText:(cash ? 'Funds for the full price' : 'Deposit and down payment covered, about ' + money(maxP * 0.23)) + ' (bank verified)', todo:cash ? 'A recent statement showing funds for the full price.' : 'A statement showing the 3% deposit plus your down payment.', act:'Connect my bank' });
+    var c = top ? cmaOf(top) : null;
+    items.push({ k:'price', t:'Know your walk-away price', done:!!state.ready.price && !!top, doneText:top ? 'For ' + top.addr + ': up to ' + money(c.hi) + ', the top of recent comps' : '', todo:'Decide the most you would pay before the offer date, so you do not overbid in the moment.', act:top ? 'Set it with AI' : '' });
+    return items;
+  }
+  function readyCount(){ var it = readyItems(); return [it.filter(function(x){ return x.done; }).length, it.length]; }
+  function readyHTML(){
+    var it = readyItems(), n = readyCount();
+    return '<div class="rd"><div class="rd-h"><b>Offer readiness</b><span>' + n[0] + ' of ' + n[1] + '</span></div><div class="rd-bar"><i style="width:' + (n[0] / n[1] * 100) + '%"></i></div>' +
+      '<p class="rd-why">Good homes here get offers within 7–10 days, often on a set offer date. Get these done before you fall in love.</p>' +
+      it.map(function(x){
+        return '<div class="rd-i' + (x.done ? ' is-done' : '') + '"><i>' + (x.done ? '✓' : '') + '</i><div><b>' + esc(x.t) + '</b><p>' + esc(x.done ? x.doneText : x.todo) + '</p>' + (!x.done && x.act ? '<button class="btn btn-ghost" data-ready="' + x.k + '">' + esc(x.act) + '</button>' : '') + '</div></div>';
+      }).join('') + '</div>';
+  }
+
+  // ---- next step per home ----
+  function nextStep(id){
+    var l = BY_ID[id], a = AGENTS[l.agent], s = slStageOf(id), c = cmaOf(l), gap = (c.est - l.price) / l.price;
+    var warns = l.disclosures.filter(function(x){ return x[0] === 'warn'; });
+    if (s === 'liked') return { t:'Not known yet: ' + l.unknown[0] + '.', acts:'<button class="btn btn-ghost" data-askhome="' + id + '" data-q="' + esc(l.unknown[1]) + '">Ask ' + esc(a.first) + '</button><button class="btn btn-primary" data-open-tour="' + id + '">Book a tour</button>' };
+    if (s === 'asked') return { t:(warns.length ? warns.length + ' thing' + (warns.length === 1 ? '' : 's') + ' to check in person: ' + warns.map(function(x){ return x[1].toLowerCase(); }).join('; ') + '.' : 'Your questions are answered. Seeing it in person is next.'), acts:'<button class="btn btn-primary" data-open-tour="' + id + '">Book a tour</button>' };
+    if (s === 'tour') return { t:'Tour on ' + state.tours[id] + ' with ' + a.name + '.' + (warns.length ? ' Look at: ' + warns.map(function(x){ return x[1].toLowerCase(); }).join('; ') + '.' : ''), acts:'<button class="btn btn-ghost" data-open="' + id + '">Prep with the AI</button><button class="btn btn-primary" data-slstage="' + id + ':toured">I toured it</button>' };
+    if (s === 'toured') return { t:'How did it feel? Could you see yourself living here?', acts:'<button class="btn btn-primary" data-slstage="' + id + ':offer">Yes, I want to offer</button><button class="btn btn-ghost" data-slstage="' + id + ':drop">No, remove it</button>' };
+    var rc = readyCount();
+    return { t:'Comps say ' + money(c.lo) + '–' + money(c.hi) + '. ' + (gap > 0.03 ? 'Listed under the comps, so expect an offer date and competition.' : 'Priced in line with the comps.') + ' Offer readiness: ' + rc[0] + ' of ' + rc[1] + '.', acts:'<button class="btn btn-ghost" data-opensec="' + id + ':cma">See comps</button><button class="btn btn-primary" data-intent="' + id + '">Tell ' + esc(a.first) + ' I plan to offer</button>' };
+  }
+  function slCard(id){
+    var l = BY_ID[id], a = AGENTS[l.agent], si = stageIdx(id), ns = nextStep(id), f = hasCrit() ? fitInfo(l) : null, on = !!(state.slSel || {})[id];
+    return '<article class="slc' + (on ? ' is-sel' : '') + '"><label class="slc-pick"><input type="checkbox" data-slsel="' + id + '"' + (on ? ' checked' : '') + '><span>Select</span></label>' +
+      '<button class="slc-img" data-open="' + id + '"><img src="' + l.photos[0] + '" alt="' + esc(l.addr) + '"></button>' +
+      '<div class="slc-body"><div class="slc-top"><div><b>' + money(l.price) + '</b><span>' + esc(l.addr) + ', ' + esc(l.hood) + '</span><small>' + l.beds + ' bd · ' + l.baths + ' ba · ' + l.sqft.toLocaleString('en-US') + ' sq ft · ' + esc(a.name) + '</small></div>' + (f ? '<span class="fit-badge ' + f.cls + '">' + esc(f.short) + '</span>' : '') + '</div>' +
+      '<ol class="slc-steps">' + SL_STAGES.map(function(s, i){ return '<li class="' + (i < si ? 'is-done' : i === si ? 'is-now' : '') + '"><i></i><span>' + s[1] + '</span></li>'; }).join('') + '</ol>' +
+      '<div class="slc-next"><span class="k">' + ICON.spark + 'Next step</span><p>' + esc(ns.t) + '</p><div class="acts">' + ns.acts + '</div></div></div></article>';
+  }
+  function slBanner(ids){
+    var noTour = ids.filter(function(id){ return stageIdx(id) < 2; }), fresh = ids.filter(function(id){ return BY_ID[id].dom <= 7; }), rc = readyCount();
+    var offer = ids.filter(function(id){ return slStageOf(id) === 'offer'; });
+    if (offer.length && rc[0] < rc[1]) return { t:'You want to offer on <b>' + esc(BY_ID[offer[0]].addr) + '</b>, but your offer readiness is ' + rc[0] + ' of ' + rc[1] + '. Finish it first so you can move the day the offer date is set.', acts:'<button class="btn btn-primary" data-slgo="ready">Finish offer readiness</button>' };
+    if (noTour.length >= 2) return { t:'<b>' + noTour.length + ' of your homes</b> have no tour yet' + (fresh.length ? ', and ' + esc(fresh.map(function(id){ return BY_ID[id].addr; }).slice(0, 2).join(' and ')) + (fresh.length === 1 ? ' was' : ' were') + ' listed this week' : '') + '. See them all in one trip?', acts:'<button class="btn btn-primary" data-slgo="tourday">Plan a tour day</button><button class="btn btn-ghost" data-slgo="compare">Compare first</button>' };
+    if (ids.length >= 2) return { t:'Not sure which one leads? I will compare them on what matters to you.', acts:'<button class="btn btn-primary" data-slgo="compare">Compare</button>' };
+    return { t:'Like a few more homes and I will help you compare them and plan one trip to see them.', acts:'<a class="btn btn-ghost" href="#">Keep swiping</a>' };
+  }
+  function renderShortlist(){
+    var ids = slIds(), sel = selIds(), v = $('shortlist-view');
+    updateShortN();
+    if (!ids.length){
+      v.innerHTML = '<div class="sl-wrap"><div class="sl-empty">' + ICON.spark + '<h1>Your shortlist is empty</h1><p>Swipe right on homes you like. Realisa keeps them here and takes you from like to tour to offer.</p><a class="btn btn-primary" href="#">Find homes</a></div></div>';
+      return;
+    }
+    var counts = SL_STAGES.map(function(s){ return ids.filter(function(id){ return slStageOf(id) === s[0]; }).length; });
+    var b = slBanner(ids);
+    v.innerHTML = '<div class="sl-wrap"><a class="back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Back to homes</a>' +
+      '<div class="sl-head"><div><h1>Your shortlist</h1><p>' + ids.length + ' home' + (ids.length === 1 ? '' : 's') + ' you liked. Realisa tracks each one from like to offer.</p></div></div>' +
+      '<div class="sl-ai">' + ICON.spark + '<div><span class="k">Realisa</span><p>' + b.t + '</p><div class="acts">' + b.acts + '</div></div></div>' +
+      '<div class="sl-pipe">' + SL_STAGES.map(function(s, i){ return '<div class="' + (counts[i] ? 'has' : '') + '"><b>' + counts[i] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>' +
+      '<div class="sl-grid"><div class="sl-cards">' + ids.map(slCard).join('') + '<div id="sl-compare"></div></div><aside class="sl-side" id="sl-ready">' + readyHTML() + '</aside></div>' +
+      '<div class="sl-bar' + (sel.length ? '' : ' is-off') + '"><span><b>' + sel.length + '</b> selected</span><button class="btn btn-ghost" data-slgo="compare"' + (sel.length < 2 ? ' disabled' : '') + '>Compare</button><button class="btn btn-primary" data-slgo="tourday">Plan a tour day</button></div></div>';
+    if (state.slCompare) renderCompare();
+  }
+
+  // ---- AI compare ----
+  function slGo(go){
+    if (go === 'compare'){ if (selIds().length < 2){ likedIds().slice(0, 3).forEach(function(id){ state.slSel[id] = 1; }); } state.slCompare = true; renderShortlist(); var c = $('sl-compare'); if (c) c.scrollIntoView({ behavior:'smooth', block:'start' }); }
+    else if (go === 'closecmp'){ state.slCompare = false; renderShortlist(); }
+    else if (go === 'tourday') openTourDay();
+    else if (go === 'ready'){ var r = $('sl-ready'); if (r){ r.scrollIntoView({ behavior:'smooth', block:'center' }); r.classList.add('is-flash'); setTimeout(function(){ r.classList.remove('is-flash'); }, 1600); } }
+  }
+  function renderCompare(){
+    var ids = selIds(), box = $('sl-compare'); if (!box) return;
+    if (ids.length < 2){ box.innerHTML = '<div class="cmp-empty">Select 2 or 3 homes to compare.</div>'; return; }
+    ids = ids.slice(0, 3);
+    var L = ids.map(function(id){ return BY_ID[id]; });
+    var mo = L.map(function(l){ return monthly(l).total; }), gaps = L.map(function(l){ var c = cmaOf(l); return (c.est - l.price) / l.price; });
+    var warns = L.map(function(l){ return l.disclosures.filter(function(x){ return x[0] === 'warn'; }); });
+    function best(arr, hi){ var v = hi ? Math.max.apply(null, arr) : Math.min.apply(null, arr), same = arr.every(function(x){ return x === arr[0]; }); return arr.map(function(x){ return !same && x === v; }); }
+    var lines = [];
+    var cheap = mo.indexOf(Math.min.apply(null, mo)), dear = mo.indexOf(Math.max.apply(null, mo));
+    if (cheap !== dear) lines.push('<b>' + esc(L[cheap].addr) + '</b> costs about <b>' + money(mo[dear] - mo[cheap]) + '/month less</b> than ' + esc(L[dear].addr) + '.');
+    var bv = gaps.indexOf(Math.max.apply(null, gaps));
+    if (gaps[bv] > 0.02) lines.push('<b>' + esc(L[bv].addr) + '</b> is the best value: listed about ' + Math.round(gaps[bv] * 100) + '% under recent comps. Expect competition.');
+    var wn = warns.map(function(w){ return w.length; }), mw = wn.indexOf(Math.max.apply(null, wn));
+    if (wn[mw] && wn.some(function(x){ return x !== wn[mw]; })) lines.push('<b>' + esc(L[mw].addr) + '</b> has the most to check (' + wn[mw] + '): ' + esc(warns[mw].map(function(x){ return x[1].toLowerCase(); }).join('; ')) + '.');
+    if (hasCrit()) L.forEach(function(l){ var ev = evaluate(l); if (ev.miss.length) lines.push('<b>' + esc(l.addr) + '</b> misses your brief on: ' + esc(ev.miss.join('; ').toLowerCase()) + '.'); });
+    var score = L.map(function(l, i){ return (hasCrit() ? evaluate(l).score : 0) + gaps[i] * 3 - wn[i] * 0.15 - (mo[i] - Math.min.apply(null, mo)) / 4000; });
+    var pk = score.indexOf(Math.max.apply(null, score)), why = [];
+    if (hasCrit() && !evaluate(L[pk]).miss.length) why.push('it checks every box in your brief');
+    if (pk === bv && gaps[bv] > 0.02) why.push('it is the best value against the comps');
+    if (pk === cheap) why.push('it is the cheapest each month');
+    if (wn[pk] === Math.min.apply(null, wn) && wn.some(function(x){ return x !== wn[pk]; })) why.push('it has the fewest issues in the disclosures');
+    if (!why.length) why.push('it balances price, condition and fit best');
+    var rows = [
+      ['Price', L.map(function(l){ return money(l.price); }), best(L.map(function(l){ return l.price; }))],
+      ['Per month', mo.map(function(m){ return money(m); }), best(mo)],
+      ['Vs recent sales', gaps.map(function(g){ return Math.abs(g) <= 0.03 ? 'In line' : g > 0 ? Math.round(g * 100) + '% under' : Math.round(-g * 100) + '% over'; }), best(gaps, true)],
+      ['Beds / baths', L.map(function(l){ return l.beds + ' / ' + l.baths; }), best(L.map(function(l){ return l.beds + l.baths / 10; }), true)],
+      ['Size', L.map(function(l){ return l.sqft.toLocaleString('en-US') + ' sq ft'; }), best(L.map(function(l){ return l.sqft; }), true)],
+      ['To check', warns.map(function(w){ return w.length ? w.length + ': ' + w.map(function(x){ return x[1]; }).join(', ') : 'Nothing'; }), best(wn)],
+      ['Commute', L.map(function(l){ return l.commute.split('. ')[0]; }), L.map(function(){ return false; })],
+      ['Days listed', L.map(function(l){ return l.dom + ' days'; }), L.map(function(){ return false; })]
+    ];
+    if (hasCrit()) rows.unshift(['Your brief', L.map(function(l){ return fitInfo(l).label; }), L.map(function(l){ return fitInfo(l).fit; })]);
+    box.innerHTML = '<section class="cmp"><div class="cmp-h"><h2>' + ICON.spark + 'AI comparison</h2><button class="m-x" data-slgo="closecmp" aria-label="Close comparison">×</button></div>' +
+      '<div class="cmp-pick"><span class="k">Realisa\'s pick</span><p><b>' + esc(L[pk].addr) + '</b>, because ' + (why.length > 1 ? why.slice(0, -1).join(', ') + ' and ' + why[why.length - 1] : why[0]) + '.</p></div>' +
+      '<ul class="cmp-lines">' + lines.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<div class="cmp-table"><table><thead><tr><th></th>' + L.map(function(l, i){ return '<th><button data-open="' + l.id + '"><img src="' + l.photos[0] + '" alt=""><b>' + esc(l.addr) + '</b></button>' + (i === pk ? '<em>Pick</em>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function(r){ return '<tr><th>' + r[0] + '</th>' + r[1].map(function(v, i){ return '<td class="' + (r[2][i] && L.length > 1 ? 'is-best' : '') + '">' + esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table></div>' +
+      '<div class="acts"><button class="btn btn-primary" data-slgo="tourday">Plan a tour day for these</button></div>' +
+      '<p class="disclaimer">Value and monthly cost come from each home\'s CMA and cost estimate. Highlighted cells are the best in each row.</p></section>';
+  }
+
+  // ---- tour day ----
+  function fmtClock(m){ var h = Math.floor(m / 60), mm = m % 60; return ((h + 11) % 12 + 1) + ':' + ('0' + mm).slice(-2) + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  function tourPlan(ids, startMin){
+    var pos = { x:state.area.x, y:state.area.y }, left = ids.slice(), out = [], t = startMin;
+    while (left.length){
+      left.sort(function(a, b){ return Math.hypot(BY_ID[a].x - pos.x, BY_ID[a].y - pos.y) - Math.hypot(BY_ID[b].x - pos.x, BY_ID[b].y - pos.y); });
+      var l = BY_ID[left.shift()], d = Math.hypot(l.x - pos.x, l.y - pos.y), drive = Math.max(6, Math.round(d * 2.4 + 4));
+      if (out.length) t += drive;
+      out.push({ l:l, at:t, drive:out.length ? drive : null, d:d });
+      t += 30; pos = l;
+    }
+    return { stops:out, end:t };
+  }
+  var TD_STARTS = [[600,'10:00 AM'],[780,'1:00 PM'],[900,'3:00 PM']];
+  function openTourDay(){
+    var ids = selIds(); if (!ids.length){ toast('Select at least one home'); return; }
+    if (td.day === null){ var ds = dayList(); td.day = 0; for (var i = 0; i < ds.length; i++) if (ds[i].getDay() === 6){ td.day = i; break; } }
+    renderTourDay(); $('tour-overlay').hidden = false; document.body.style.overflow = 'hidden';
+  }
+  function routeSVG(stops){
+    var pts = [{ x:state.area.x, y:state.area.y }].concat(stops.map(function(s){ return s.l; }));
+    var xs = pts.map(function(p){ return p.x; }), ys = pts.map(function(p){ return p.y; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var W = 440, H = 120, sx = function(x){ return 24 + (x1 === x0 ? 0.5 : (x - x0) / (x1 - x0)) * (W - 48); }, sy = function(y){ return 18 + (y1 === y0 ? 0.5 : (y - y0) / (y1 - y0)) * (H - 36); };
+    return '<svg class="td-map" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polyline points="' + pts.map(function(p){ return sx(p.x).toFixed(0) + ',' + sy(p.y).toFixed(0); }).join(' ') + '"/>' +
+      pts.map(function(p, i){ return '<g transform="translate(' + sx(p.x).toFixed(0) + ',' + sy(p.y).toFixed(0) + ')"><circle r="' + (i ? 11 : 7) + '" class="' + (i ? 'stop' : 'start') + '"/>' + (i ? '<text y="4">' + i + '</text>' : '') + '</g>'; }).join('') + '</svg>';
+  }
+  function renderTourDay(){
+    var ids = selIds(), days = dayList(), day = days[td.day], plan = tourPlan(ids, TD_STARTS[td.start][0]);
+    var agents = {}; plan.stops.forEach(function(s){ agents[s.l.agent] = 1; });
+    var nA = Object.keys(agents).length, hrs = (plan.end - TD_STARTS[td.start][0]) / 60;
+    $('tour-modal').innerHTML =
+      '<div class="m-head"><div class="td-ic">' + ICON.pin + '</div><div><b id="tour-title">Plan a tour day</b><span>' + ids.length + ' home' + (ids.length === 1 ? '' : 's') + ', ' + nA + ' listing agent' + (nA === 1 ? '' : 's') + ', about ' + (Math.round(hrs * 2) / 2) + ' hours</span></div><button class="m-x" data-close="1" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
+      '<div class="m-body">' +
+        '<div><span class="m-label">Pick a day</span><div class="dates">' + days.map(function(d, i){ return '<button class="date' + (i === td.day ? ' is-active' : '') + '" data-tdday="' + i + '"><small>' + DAYS[d.getDay()] + '</small><b>' + d.getDate() + '</b></button>'; }).join('') + '</div></div>' +
+        '<div><span class="m-label">Start at</span><div class="seg seg-3">' + TD_STARTS.map(function(s, i){ return '<button data-tdstart="' + i + '" class="' + (i === td.start ? 'is-active' : '') + '">' + s[1] + '</button>'; }).join('') + '</div></div>' +
+        '<div><span class="m-label">Route from ' + esc(state.area.name) + ', ordered by AI to cut driving</span>' + routeSVG(plan.stops) +
+        '<ol class="td-stops">' + plan.stops.map(function(s, i){ var a = AGENTS[s.l.agent]; return (s.drive ? '<li class="td-drive">' + s.drive + ' min drive</li>' : '') + '<li class="td-stop"><span class="n">' + (i + 1) + '</span><div><b>' + fmtClock(s.at) + ' · ' + esc(s.l.addr) + '</b><small>' + esc(s.l.hood) + ' · 30 min with ' + esc(a.name) + '</small></div><img src="' + a.photo + '" alt=""></li>'; }).join('') + '</ol></div>' +
+        '<div class="ai-line">' + ICON.spark + '<span>Your questions and notes from each home\'s AI chat go to its agent before the tour, so every visit starts where you left off.</span></div>' +
+        '<button class="btn btn-primary" data-tdbook="1" style="width:100%;padding:13px">Request all ' + plan.stops.length + ' tours for ' + esc(dayLabel(day)) + '</button>' +
+        '<p class="m-foot">Each request goes straight to that agent\'s calendar. If a time is taken, Realisa reshuffles the route and tells you.</p>' +
+      '</div>';
+  }
+  function bookTourDay(){
+    var ids = selIds(), day = dayList()[td.day], plan = tourPlan(ids, TD_STARTS[td.start][0]);
+    plan.stops.forEach(function(s){ state.tours[s.l.id] = dayLabel(day) + ', ' + fmtClock(s.at); });
+    saveShortlist();
+    $('tour-modal').innerHTML = '<div class="confirm"><div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+      '<h3>Your tour day is set</h3><p>' + esc(dayLabel(day)) + ', ' + fmtClock(plan.stops[0].at) + ' to ' + fmtClock(plan.end) + '</p>' +
+      '<div class="td-done">' + plan.stops.map(function(s, i){ return '<div><span class="n">' + (i + 1) + '</span>' + fmtClock(s.at) + ' · ' + esc(s.l.addr) + '</div>'; }).join('') + '</div>' +
+      '<p>Each agent confirms by text. Realisa added a checklist for every home, built from its disclosures.</p>' +
+      '<button class="btn btn-primary" data-close="1" style="margin-top:18px">Done</button></div>';
+    renderShortlist();
+  }
+
   // ================= ROUTING =================
   function showView(v){
-    ['list-view','detail-view','guides-view','article-view'].forEach(function(id){ $(id).hidden = true; });
+    ['list-view','detail-view','guides-view','article-view','shortlist-view'].forEach(function(id){ $(id).hidden = true; });
     var guides = v === 'guides' || v === 'article';
-    $('tab-homes').classList.toggle('is-active', !guides); $('tab-guides').classList.toggle('is-active', guides);
+    $('tab-homes').classList.toggle('is-active', !guides && v !== 'shortlist'); $('tab-guides').classList.toggle('is-active', guides); $('tab-short').classList.toggle('is-active', v === 'shortlist');
+    updateShortN();
     if (v !== 'list'){ var hv = $('hero-video'); if (hv) hv.pause(); }
   }
   function route(){
     var m = location.hash.match(/^#home-(.+)$/);
     var l = m && BY_ID[decodeURIComponent(m[1])];
     var g = location.hash.match(/^#guide-(.+)$/), art = g && ART_BY[decodeURIComponent(g[1])];
+    if (location.hash === '#shortlist'){
+      state.listing = null; closeChatSheet(); closeTour();
+      showView('shortlist'); $('shortlist-view').hidden = false; renderShortlist();
+      document.title = 'ReallyWise: your shortlist'; window.scrollTo(0, 0);
+      return;
+    }
     if (location.hash === '#guides' || art){
       state.listing = null; closeChatSheet(); closeTour();
       showView(art ? 'article' : 'guides');
@@ -2992,6 +3335,33 @@
     if ((el = e.target.closest('[data-ask]'))){ handleHome(el.getAttribute('data-ask')); return; }
     if ((el = e.target.closest('[data-area]'))){ setArea(el.getAttribute('data-area')); return; }
     if ((el = e.target.closest('[data-zip]'))){ setArea('zip-' + el.getAttribute('data-zip')); return; }
+    if ((el = e.target.closest('[data-slsel]'))){ if (!state.slSel) selIds(); state.slSel[el.getAttribute('data-slsel')] = el.checked ? 1 : 0; renderShortlist(); return; }
+    if ((el = e.target.closest('[data-slgo]'))){
+      var go = el.getAttribute('data-slgo');
+      if (location.hash !== '#shortlist'){ location.hash = 'shortlist'; setTimeout(function(){ slGo(go); }, 80); } else slGo(go);
+      return;
+    }
+    if ((el = e.target.closest('[data-slstage]'))){
+      var sp = el.getAttribute('data-slstage').split(':');
+      if (sp[1] === 'drop'){ state.swiped[sp[0]] = 'pass'; saveSwipes(); if (state.slSel) delete state.slSel[sp[0]]; toast('Removed from your shortlist'); }
+      else { state.stage[sp[0]] = sp[1]; if (sp[1] === 'offer') toast('Moved to Ready to offer'); }
+      saveShortlist(); renderShortlist(); return;
+    }
+    if ((el = e.target.closest('[data-ready]'))){
+      var rk = el.getAttribute('data-ready'); el.disabled = true; el.textContent = rk === 'funds' ? 'Connecting...' : rk === 'pre' ? 'Reading the letter...' : 'Checking comps...';
+      setTimeout(function(){ state.ready[rk] = 1; saveShortlist(); renderShortlist(); renderBrief(); toast(rk === 'pre' ? 'Pre-approval added' : rk === 'funds' ? 'Proof of funds verified' : 'Walk-away price set'); }, 700);
+      return;
+    }
+    if ((el = e.target.closest('[data-tdday]'))){ td.day = +el.getAttribute('data-tdday'); renderTourDay(); return; }
+    if ((el = e.target.closest('[data-tdstart]'))){ td.start = +el.getAttribute('data-tdstart'); renderTourDay(); return; }
+    if ((el = e.target.closest('[data-tdbook]'))){ bookTourDay(); return; }
+    if ((el = e.target.closest('[data-opensec]'))){ var os = el.getAttribute('data-opensec').split(':'); openListing(os[0]); setTimeout(function(){ var t = $('sec-' + os[1]); if (t) t.scrollIntoView({ block:'start' }); }, 250); return; }
+    if ((el = e.target.closest('[data-intent]'))){
+      var il = BY_ID[el.getAttribute('data-intent')], ia = AGENTS[il.agent];
+      el.disabled = true; el.textContent = 'Sent to ' + ia.first;
+      toast(ia.first + ' knows you plan to offer. You will get the offer date and instructions by text.');
+      return;
+    }
     if ((el = e.target.closest('[data-chap]'))){ goChapter(+el.getAttribute('data-chap')); return; }
     if ((el = e.target.closest('[data-m3d]'))){ m3dAction(el.getAttribute('data-m3d')); return; }
     if ((el = e.target.closest('[data-poi]'))){ m3dFocus(+el.getAttribute('data-poi')); return; }
