@@ -1138,6 +1138,11 @@
     .of-tips > span { font-size:12px; font-weight:700; color:var(--fg-secondary); }
     .of-tips button { font-size:12.5px; font-weight:600; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:5px 10px; background:#fff; }
     .of-tips button b { color:var(--green-700); }
+    .of-net { display:flex; gap:10px; margin-top:12px; background:var(--green-100); border:1px solid var(--green-500); border-radius:14px; padding:12px 14px; }
+    .of-net > svg { color:var(--green-700); flex-shrink:0; margin-top:3px; }
+    .of-net b { font-size:14.5px; }
+    .of-net p { font-size:13.5px !important; margin-top:2px; }
+    .of-net small { display:block; font-size:11.5px; color:var(--muted); margin-top:4px; }
     .of-cash > div { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--border-light); font-size:14px; }
     .of-cash span { color:var(--fg-secondary); }
     .of-cash .is-total { border-bottom:0; font-weight:800; }
@@ -3135,7 +3140,7 @@
       say('<p>Listed at <b>' + money(l.price) + '</b> (' + money(l.price/l.sqft) + '/sqft), ' + l.dom + ' days on the market. History: ' + h.map(function(x){ return esc(x[1].toLowerCase()) + ' ' + money(x[2]) + ' on ' + esc(x[0]); }).join('; ') + '.</p>');
       var cm = cmaOf(l), gp = (cm.est - l.price) / l.price;
       say('<p>Recent comparable sales put the value at about <b>' + money(cm.est) + '</b> (range ' + money(cm.lo) + '–' + money(cm.hi) + '). Comps sold at ' + Math.round(cm.avgOver * 100) + '% of list on average. ' + (gp > 0.03 ? 'The list price is under the comps, so expect competition.' : gp < -0.03 ? 'The list price is above the comps, so there is room to negotiate.' : 'The list price is in line with the comps.') + '</p>');
-      if (/offer|bid|should i (pay|offer)/.test(t)){ var os = offerSummary(l); say('<p>My suggestion: <b>' + esc(os.text) + '</b>. Offer strength: <b>' + scoreLabel(os.sc).toLowerCase() + '</b>. You can change the price and terms in the offer suggestion.</p>'); srcs.push(['offer','Offer suggestion']); }
+      if (/offer|bid|should i (pay|offer)/.test(t)){ var os = offerSummary(l); say('<p>My suggestion: <b>' + esc(os.text) + '</b>. Offer strength: <b>' + scoreLabel(os.sc).toLowerCase() + '</b>. Because you buy direct, it nets the seller about the same as a ' + money(sellerEquiv(os.p.price)) + ' offer from a buyer with an agent. You can change the price and terms in the offer suggestion.</p>'); srcs.push(['offer','Offer suggestion']); }
       srcs.push(['cma','Comparable sales (CMA)']); srcs.push(['history','Price history']);
     }
     if (/commute|downtown|drive|traffic|work|bus|train|bart|caltrain|muni/.test(t) && !/work from home/.test(t)){ say('<p>' + esc(l.commute) + '</p>'); srcs.push(['neighborhood','Neighborhood']); }
@@ -3425,6 +3430,8 @@
   try { var ofs = JSON.parse(localStorage.getItem('rw-offers') || 'null'); if (ofs) state.offerPlan = ofs; } catch (e) {}
   function saveOffers(){ try { localStorage.setItem('rw-offers', JSON.stringify(state.offerPlan)); } catch (e) {} }
   function isCash(){ return profile.pay === 'cash'; }
+  var BUYER_AGENT_PCT = 0.025; // typical buyer-agent compensation a seller would otherwise pay, an assumption for the mockup
+  function sellerEquiv(price){ return round5k(price / (1 - BUYER_AGENT_PCT)); }
   function offerCtx(l){
     var c = cmaOf(l), gap = (c.est - l.price) / l.price;
     var comp = (gap > 0.03 || l.dom <= 7) ? 'high' : (gap < -0.03 && l.dom >= 10) ? 'low' : 'med';
@@ -3449,6 +3456,7 @@
   function offerScore(l, x, p){
     var s = 50 + Math.max(-40, Math.min(30, (p.price - l.price) / l.price * 400));
     if (x.comp === 'low') s += 15; if (x.comp === 'high') s -= 10;
+    s += 6; // direct buyer: the seller pays no buyer-agent fee
     if (p.dep === 5) s += 5;
     s += p.insp === 0 ? 10 : p.insp === 10 ? 5 : 0;
     if (!isCash()) s += p.loan === 0 ? 8 : p.loan === 10 ? 4 : 0; else s += 10;
@@ -3492,6 +3500,7 @@
     out.push('Comps sold at ' + Math.round(x.c.avgOver * 100) + '% of list after about ' + x.c.avgDom + ' days. This home has been on the market ' + l.dom + ' days.');
     if (x.comp === 'high') out.push('Ask ' + esc(a.first) + ' whether there is an offer date and how many disclosure packages went out. That tells you how many buyers you are up against.');
     if (x.comp === 'low') out.push('Asking for a credit on the known issues is reasonable here, and you can start below the list price.');
+    out.push('Because you buy direct, the seller saves the buyer-agent fee, about ' + money(l.price * BUYER_AGENT_PCT) + ' at the list price. Use it as leverage: a lower price, a credit, or a stronger offer at the same price.');
     return out;
   }
   function seg(key, opts, cur, rec){
@@ -3501,6 +3510,7 @@
     var sc = offerScore(l, x, p), cs = offerCash(l, x, p), risks = offerRisks(l, x, p), tips = offerTips(l, x, p);
     return '<div class="of-meter"><div class="of-mh"><span>Offer strength</span><b class="s-' + scoreLabel(sc).toLowerCase().replace(' ', '-') + '">' + scoreLabel(sc) + '</b></div><div class="of-bar"><i style="width:' + sc + '%"></i><em style="left:40%"></em><em style="left:60%"></em><em style="left:80%"></em></div><div class="of-scale"><span>Weak</span><span>Fair</span><span>Strong</span><span>Very strong</span></div>' +
       (tips.length ? '<div class="of-tips"><span>To make it stronger</span>' + tips.map(function(t){ return '<button data-oftip="' + esc(JSON.stringify(t.q)) + '">' + esc(t.t) + ' <b>+' + t.gain + '</b></button>'; }).join('') + '</div>' : '') + '</div>' +
+      '<div class="of-net">' + ICON.check + '<div><b>Seller nets more</b><p>You buy direct, with no buyer agent, so the seller pays no buyer-agent fee. Your ' + money(p.price) + ' offer nets the seller about the same as a <b>' + money(sellerEquiv(p.price)) + '</b> offer from a buyer with an agent. That makes your offer stronger at the same price.</p><small>Assumes ' + (BUYER_AGENT_PCT * 100).toFixed(1) + '% buyer-agent compensation. Ask the listing agent what the seller offered.</small></div></div>' +
       '<div class="of-cash"><h3 class="dp-h">Cash you need</h3>' +
         '<div><span>Deposit into escrow within 3 days (' + p.dep + '%)</span><b>' + money(cs.dep) + '</b></div>' +
         '<div><span>' + (isCash() ? 'Full price at closing' : 'Down payment, 20%, includes the deposit') + '</span><b>' + money(cs.down) + '</b></div>' +
