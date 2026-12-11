@@ -1155,6 +1155,66 @@
       .of-custom label { grid-column:1 / -1; }
       .of-ruler { padding:0; }
     }
+
+    /* ===== Homes: grid, list and map views; like and remove ===== */
+    .card-acts { position:absolute; top:10px; right:10px; display:flex; gap:6px; z-index:2; }
+    .card-acts button { width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.94); color:var(--navy-700, #102A43); display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.15); transition:transform .15s, color .15s; }
+    .card-acts button:hover { transform:scale(1.08); }
+    .card-acts .ca-like.is-on, .card-acts .ca-like:hover { color:#E0475B; }
+    .card-acts .ca-x:hover { color:var(--danger); }
+    .card-photo .badge-r { top:auto; bottom:10px; right:10px; }
+    .band-pin.is-like { background:#FDE8EB; color:#E0475B; }
+    .band-head a { color:var(--accent); font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+    .removed-note { margin-top:18px; text-align:center; font-size:13.5px; color:var(--muted); }
+    .removed-note button { font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:2px; margin-left:6px; }
+    #bands.is-rows .grid { grid-template-columns:1fr; gap:10px; }
+    #bands.is-rows .card { display:grid; grid-template-columns:230px minmax(0,1fr); grid-template-rows:1fr auto; }
+    #bands.is-rows .card:hover { transform:none; }
+    #bands.is-rows .card-photo { grid-row:1 / span 2; aspect-ratio:auto; min-height:170px; }
+    #bands.is-rows .card-body { padding:12px 16px 8px; }
+    #bands.is-rows .card-agent { padding:8px 16px; }
+    #bands.is-rows .card-price { font-size:20px; }
+    .mapbox { margin-top:18px; }
+    .hmap { position:relative; width:min(100%, 470px); aspect-ratio:45/55; margin:0 auto; background:#EEF1EA; border-radius:18px; overflow:hidden; border:1px solid var(--border-light); }
+    .hmap-bg { position:absolute; inset:0; width:100%; height:100%; }
+    .hmap-bg polygon { fill:#CFE3F2; stroke:#B7D3E8; stroke-width:.15; }
+    .mlabel { position:absolute; transform:translate(-50%, -260%); font-size:11px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:rgba(16,42,67,.45); white-space:nowrap; pointer-events:none; }
+    .mhere { position:absolute; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:var(--accent); border:3px solid #fff; box-shadow:0 0 0 6px rgba(1,41,118,.15); }
+    .mpin { position:absolute; transform:translate(-50%, -100%); display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:800; color:var(--accent); background:#fff; border:1.5px solid var(--accent); border-radius:999px; padding:4px 9px; box-shadow:0 3px 10px rgba(1,20,60,.18); white-space:nowrap; z-index:1; }
+    .mpin::after { content:''; position:absolute; left:50%; bottom:-6px; margin-left:-5px; border:5px solid transparent; border-bottom:0; border-top-color:var(--accent); }
+    .mpin:hover, .mpin.is-sel { z-index:3; background:var(--accent); color:#fff; }
+    .mpin.is-fit { border-color:var(--green-700); color:var(--green-700); } .mpin.is-fit::after { border-top-color:var(--green-700); }
+    .mpin.is-fit:hover, .mpin.is-fit.is-sel { background:var(--green-700); color:#fff; }
+    .mpin.is-liked svg { color:#E0475B; width:12px; height:12px; }
+    .mpin.is-sel svg, .mpin:hover svg { color:#fff; }
+    .mpick { position:absolute; left:10px; right:10px; bottom:34px; z-index:4; display:flex; gap:10px; align-items:center; background:#fff; border-radius:14px; padding:8px; box-shadow:0 10px 30px rgba(1,20,60,.25); }
+    .mpick img { width:72px; height:58px; border-radius:10px; object-fit:cover; flex-shrink:0; }
+    .mpick > div:nth-child(2) { flex:1; min-width:0; }
+    .mpick b { display:block; font-family:var(--font-accent); font-size:16px; }
+    .mpick span, .mpick small { display:block; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .mpick span { color:var(--fg); font-weight:600; }
+    .mpick-acts { display:flex; gap:6px; align-items:center; }
+    .mpick-acts .card-acts { position:static; }
+    .mpick-acts .card-acts button { box-shadow:none; border:1px solid var(--border); }
+    .mpick-acts .btn { padding:8px 12px; }
+    .hmap-note { position:absolute; left:0; right:0; bottom:8px; text-align:center; font-size:11px; color:var(--muted); }
+    .dc-avatar .ai-mark { width:40px; height:40px; }
+    .ctx-div { display:flex; align-items:center; gap:10px; margin:14px 0 6px; font-size:11.5px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+    .ctx-div::before, .ctx-div::after { content:''; flex:1; height:1px; background:var(--border-light); }
+    .src-from { font-size:11.5px; color:var(--muted); align-self:center; }
+    .msg .ctx-src { font-size:12.5px; color:var(--muted); }
+    .mlearn-acts { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    @media (max-width:520px){
+      #bands.is-rows .card { grid-template-columns:120px minmax(0,1fr); }
+      #bands.is-rows .card-photo { min-height:130px; }
+      #bands.is-rows .card-agent { display:none; }
+      #bands.is-rows .card-acts { top:6px; right:6px; flex-direction:column; }
+      #bands.is-rows .card-acts button { width:28px; height:28px; }
+      #bands.is-rows .badge { display:none; }
+      .view-tog button { padding:6px 9px; }
+      .mpick { flex-wrap:wrap; }
+      .mpick-acts { width:100%; justify-content:flex-end; }
+    }
   </style>
 </head>
 <body>
@@ -1225,8 +1285,10 @@
       </div>
       <div class="results-tools">
         <div class="view-tog" role="tablist" aria-label="How to browse">
-          <button data-view="match" role="tab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5" transform="rotate(-8 12 12)"/></svg>Match</button>
+          <button data-view="grid" role="tab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Grid</button>
           <button data-view="list" role="tab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>List</button>
+          <button data-view="map" role="tab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</button>
+          <button data-view="match" role="tab" title="Swipe one home at a time"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5" transform="rotate(-8 12 12)"/></svg>Swipe</button>
         </div>
         <div class="order" id="order" aria-label="Order homes"></div>
       </div>
@@ -1238,7 +1300,7 @@
           <div>
             <span class="hero-kicker"><span class="dot"></span><span id="hero-kicker">Just listed this week</span></span>
             <h1 id="hero-title">New homes near San Francisco</h1>
-            <p id="hero-sub" hidden>Fresh on the market, closest to you first. Ask each home's AI anything, then tour it directly with the listing agent.</p>
+            <p id="hero-sub" hidden>Fresh on the market, closest to you first. Ask Realisa anything about a home, then tour it directly with the listing agent.</p>
           </div>
           <button class="hero-all" id="hero-all">See all new listings
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1248,6 +1310,7 @@
       </div>
     </section>
         <div class="match" id="matchbox" aria-label="Swipe through homes"></div>
+    <div class="mapbox" id="mapbox" hidden></div>
     <div id="bands"></div>
   </section>
 </main>
@@ -1287,11 +1350,11 @@
 
 <main class="detail" id="detail-view" hidden>
   <div class="d-info" id="d-info"><div class="d-inner" id="d-inner"></div></div>
-  <aside class="d-chat" id="d-chat" aria-label="Ask AI about this home">
+  <aside class="d-chat" id="d-chat" aria-label="Ask Realisa about this home">
     <div class="dc-head">
-      <div class="dc-avatar"><img id="dc-agent-img" src="" alt=""><span class="ai-dot">AI</span></div>
+      <div class="dc-avatar"><div class="ai-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path d="M17 3l.6 1.4L19 5l-1.4.6L17 7l-.6-1.4L15 5l1.4-.6z" fill="currentColor"/></svg></div></div>
       <div>
-        <b id="dc-title">Property Expert</b>
+        <b id="dc-title">Realisa</b>
         <small><span class="dot"></span><span id="dc-sub">Answers in seconds, 24/7</span></small>
       </div>
       <button class="btn btn-primary" id="dc-tour-btn">
@@ -1306,12 +1369,12 @@
       <input id="home-input" placeholder="Ask anything about this home" aria-label="Ask about this home">
       <button class="send" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
     </form>
-    <p class="ai-note">AI answers come from the listing, disclosures and public records. Confirm anything important with the listing agent.</p>
+    <p class="ai-note" id="dc-note">Realisa works for you. Facts about a home come from its listing agent's documents, and the listing agent represents the seller. Only your questions are shared with them, never your budget or brief.</p>
   </aside>
   <div class="m-bar">
     <button class="btn btn-ghost" id="m-ask">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      Ask AI
+      Ask Realisa
     </button>
     <button class="btn btn-primary" id="m-tour">Book a tour</button>
   </div>
@@ -1754,8 +1817,8 @@
       if (s === 'price-desc') return b.l.price - a.l.price;
       if (s === 'new') return a.l.dom - b.l.dom;
       // Best match in your area: score first (rounded to bands of 8 points), then distance
-      if (withCrit){ var ba = Math.round(a.score/8), bb = Math.round(b.score/8); if (ba !== bb) return bb - ba; }
-      return a.d - b.d;
+      if (withCrit){ var ba = Math.round(a.score/8), bb = Math.round(b.score/8); if (ba !== bb) return bb - ba; return a.d - b.d; }
+      return a.l.dom - b.l.dom || a.d - b.d;
     });
     return rows;
   }
@@ -1806,7 +1869,8 @@
   // ================= MATCH MODE: swipe through homes =================
   function saveSwipes(){ try { localStorage.setItem('rw-swipes', JSON.stringify({ s:state.swiped, h:state.swipeHist })); } catch (e) {} }
   try { var sw = JSON.parse(localStorage.getItem('rw-swipes') || 'null'); if (sw){ state.swiped = sw.s || {}; state.swipeHist = sw.h || []; } } catch (e) {}
-  try { var sv = localStorage.getItem('rw-view'); if (sv === 'list' || sv === 'match') state.view = sv; } catch (e) {}
+  state.view = 'grid';
+  try { var sv = localStorage.getItem('rw-view2'); if (['grid','list','map','match'].indexOf(sv) >= 0) state.view = sv; } catch (e) {}
   function likedIds(){ return Object.keys(state.swiped).filter(function(id){ return state.swiped[id] === 'like' && BY_ID[id]; }); }
   function mcardHTML(r, depth){
     var l = r.l, a = AGENTS[l.agent], f = hasCrit() ? fitInfo(l) : null;
@@ -1903,12 +1967,12 @@
     var badge = withCrit ? '<span class="badge fit-badge ' + f.cls + '" title="' + esc(checkedTitle(f)) + '">' + esc(f.label) + '</span>' : (l.dom <= 7 ? '<span class="badge">New, ' + l.dom + ' days</span>' : '');
     var reason = reasonHTML(l, f);
     return '<article class="card' + (withCrit && !f.fit ? ' is-weak' : '') + '" data-open="' + l.id + '" tabindex="0" aria-label="' + esc(l.addr) + '">' +
-      '<div class="card-photo"><img src="' + l.photos[0] + '" alt="' + esc(l.addr) + ' exterior" loading="lazy">' + badge + '<span class="badge badge-r">' + mi(r.d) + ' away</span></div>' +
+      '<div class="card-photo"><img src="' + l.photos[0] + '" alt="' + esc(l.addr) + ' exterior" loading="lazy">' + badge + '<span class="badge badge-r">' + mi(r.d) + ' away</span>' + cardActs(l) + '</div>' +
       '<div class="card-body"><div class="card-price">' + money(l.price) + '</div>' +
       '<div class="card-specs"><b>' + l.beds + '</b> bd · <b>' + l.baths + '</b> ba · <b>' + l.sqft.toLocaleString('en-US') + '</b> sqft</div>' +
       '<div class="card-addr">' + esc(l.addr) + '</div><div class="card-loc">' + esc(l.hood) + ', ' + esc(l.city) + '</div>' + reason + '</div>' +
-      '<div class="card-agent"><img src="' + a.photo + '" alt=""><div><b>' + esc(a.name) + '</b><span>' + (isLocalAgent(a) ? 'Local agent' : 'Listing agent') + ' · AI answers instantly</span></div>' +
-      '<span class="ask">' + ICON.chat + 'Ask AI</span></div></article>';
+      '<div class="card-agent"><img src="' + a.photo + '" alt=""><div><b>' + esc(a.name) + '</b><span>' + (isLocalAgent(a) ? 'Local listing agent' : 'Listing agent') + '</span></div>' +
+      '<span class="ask">' + ICON.chat + 'Ask Realisa</span></div></article>';
   }
 
   // ---------- the buyer's brief: what Realisa understood, editable in place ----------
@@ -1934,7 +1998,7 @@
       bchip('goal', 'Buying', profile.goal ? GOALS[profile.goal] : '') +
       bchip('pay', 'Paying with', profile.pay ? PAYS[profile.pay] : '');
     if (likedIds().length){ var rc = readyCount(); html += '<a class="bready" href="#shortlist">' + ICON.check + 'Offer-ready ' + rc[0] + ' of ' + rc[1] + '</a>'; }
-    html += '<p class="brief-note">Tap any part to change it. Shared with the Buyer\'s guide and every home\'s AI.</p>';
+    html += '<p class="brief-note">Tap any part to change it. Shared with the Buyer\'s guide and every home you open.</p>';
     $('brief-card').innerHTML = html;
   }
   function openBriefPop(kind, anchor){
@@ -2009,7 +2073,7 @@
       return '<div class="sug"><span class="k">' + ICON.spark + esc(x.kind) + '</span><p>' + x.text + '</p><div class="acts">' + x.acts.map(function(a){ return '<button ' + (a[1] === 'dismiss' ? 'data-sugx="' + x.key + '"' : /^go:/.test(a[1]) ? 'data-slgo="' + a[1].slice(3) + '"' : /^tour:/.test(a[1]) ? 'data-open-tour="' + a[1].slice(5) + '"' : 'data-bset="' + a[1] + '"') + '>' + esc(a[0]) + '</button>'; }).join('') + '</div><button class="sx" data-sugx="' + x.key + '" aria-label="Dismiss">×</button></div>';
     }).join('');
     var o = state.sort;
-    $('order').innerHTML = '<span>Order:</span>' + [['match', hasCrit() ? 'Best fit' : 'Nearest'], ['price-asc', 'Price'], ['new', 'Newest']].map(function(x){ return '<button data-bset="order:' + x[0] + '" class="' + (o === x[0] || (x[0] === 'match' && o === 'distance') ? 'is-on' : '') + '">' + x[1] + '</button>'; }).join('');
+    $('order').innerHTML = '<span>Order:</span>' + (hasCrit() ? [['match', 'Best fit'], ['price-asc', 'Price'], ['new', 'Newest']] : [['match', 'Newest'], ['price-asc', 'Price'], ['distance', 'Nearest']]).map(function(x){ return '<button data-bset="order:' + x[0] + '" class="' + (o === x[0] || (x[0] === 'match' && o === 'distance' && hasCrit()) ? 'is-on' : '') + '">' + x[1] + '</button>'; }).join('');
   }
 
   // ---------- groups by meaning when there is a brief ----------
@@ -2034,40 +2098,71 @@
   function renderList(){
     updateShortN();
     renderHero(); renderBrief();
-    var matchMode = state.view === 'match';
-    document.querySelectorAll('[data-view]').forEach(function(b){ if (b.closest('.view-tog')){ b.classList.toggle('is-on', b.getAttribute('data-view') === state.view); b.setAttribute('aria-selected', String(b.getAttribute('data-view') === state.view)); } });
-    $('matchbox').hidden = !matchMode; $('bands').hidden = matchMode; $('order').hidden = matchMode;
-    if (matchMode){ $('hero').hidden = true; var hv0 = $('hero-video'); if (hv0) hv0.pause(); renderMatch(); }
-    var rows = ranked(), withCrit = hasCrit();
-    $('results-title').textContent = 'Homes for sale near ' + state.area.name;
+    var mode = state.view, matchMode = mode === 'match';
+    document.querySelectorAll('[data-view]').forEach(function(b){ if (b.closest('.view-tog')){ b.classList.toggle('is-on', b.getAttribute('data-view') === mode); b.setAttribute('aria-selected', String(b.getAttribute('data-view') === mode)); } });
+    $('matchbox').hidden = !matchMode; $('bands').hidden = matchMode; $('order').hidden = matchMode; $('mapbox').hidden = mode !== 'map';
+    $('bands').classList.toggle('is-rows', mode === 'list' || mode === 'map');
+    if (matchMode || mode === 'map'){ $('hero').hidden = true; var hv0 = $('hero-video'); if (hv0) hv0.pause(); }
+    if (matchMode) renderMatch();
+    var all = ranked(), withCrit = hasCrit();
+    var rows = all.filter(function(r){ return state.swiped[r.l.id] !== 'pass'; }), removed = all.length - rows.length;
+    var liked = rows.filter(function(r){ return state.swiped[r.l.id] === 'like'; }), rest = rows.filter(function(r){ return state.swiped[r.l.id] !== 'like'; });
+    $('results-title').textContent = withCrit ? 'Homes for sale near ' + state.area.name : 'Hot right now near ' + state.area.name;
     if (withCrit){
       var strong = rows.filter(function(r){ return fitInfo(r.l).fit; }).length;
-      $('results-sub').textContent = matchMode ? 'Best fit for your brief first. Swipe, and Realisa learns from every home you save or pass.' : 'Ranked against your brief: ' + strong + ' of ' + rows.length + ' homes fit. Homes near ' + state.area.name + ' come first when the fit is similar.';
+      $('results-sub').textContent = matchMode ? 'Best fit for your brief first. Swipe, and Realisa learns from every home you save or pass.' : 'Ranked against your brief: ' + strong + ' of ' + rows.length + ' homes fit. Homes you like stay on top.';
     } else {
-      $('results-sub').textContent = matchMode ? 'Closest homes first. Swipe right to save, left to pass. Realisa learns what you like from every swipe.' : 'Closest homes first. Tell Realisa what you need and every home will be checked against it.';
+      $('results-sub').textContent = matchMode ? 'Newest homes first. Swipe right to save, left to pass.' : 'Newest listings first. Tell Realisa what you need and the list re-sorts by fit. Homes you like stay on top.';
     }
-    renderSuggest(rows);
+    renderSuggest(all);
+    if (mode === 'map') renderMap(rows);
+    if (matchMode) return;
+    var o = state.sort, html = '';
+    if (liked.length) html += '<div class="band"><div class="band-head"><span class="band-pin is-like">' + heartSVG(true) + '</span><h2>Your likes</h2><span>Kept on top · ' + liked.length + ' home' + (liked.length === 1 ? '' : 's') + ' · <a href="#shortlist">Open shortlist</a></span></div><div class="grid">' + liked.map(cardHTML).join('') + '</div></div>';
+    function band(title, note, rs, pin, cls){ return rs.length ? '<div class="band' + (cls || '') + '"><div class="band-head"><span class="band-pin ' + (pin || '') + '">' + (pin === 'is-fit' ? ICON.check : pin === 'is-warn' ? ICON.alert : ICON.pin) + '</span><h2>' + esc(title) + '</h2><span>' + esc(note) + ' · ' + rs.length + ' home' + (rs.length === 1 ? '' : 's') + '</span></div><div class="grid">' + rs.map(cardHTML).join('') + '</div></div>' : ''; }
+    if (o === 'price-asc' || o === 'new' || o === 'price-desc') html += band(liked.length ? 'More homes' : 'All homes', o === 'new' ? 'Newest first' : 'Lowest price first', rest);
+    else if (withCrit) html += fitGroups(rest).filter(function(g){ return g.rows.length; }).map(function(g){ return band(g.title, g.note, g.rows, g.pin, g.off ? ' is-off' : ''); }).join('');
+    else if (o === 'distance'){
+      html += band('In ' + state.area.name, 'Within 8 mi', rest.filter(function(r){ return r.d <= 8; }));
+      html += band('Nearby areas', '8 to 16 mi', rest.filter(function(r){ return r.d > 8 && r.d <= 16; }), '', ' is-far');
+      html += band('Farther out', 'More than 16 mi', rest.filter(function(r){ return r.d > 16; }), '', ' is-far');
+    }
+    else html += band(liked.length ? 'More hot homes' : 'Newest listings', 'Newest first, across the Bay Area', rest);
+    if (removed) html += '<p class="removed-note">' + removed + ' home' + (removed === 1 ? '' : 's') + ' removed from your list.<button data-restore="1">Bring ' + (removed === 1 ? 'it' : 'them') + ' back</button></p>';
+    $('bands').innerHTML = html || '<div class="empty">No homes yet in this area.</div>';
+  }
 
-    // bands by area: in your area first, then nearby, then farther
-    var bands = [
-      { title:'In ' + state.area.name, note:'Within 8 mi', test:function(r){ return r.d <= 8; }, far:false },
-      { title:'Nearby areas', note:'8 to 16 mi', test:function(r){ return r.d > 8 && r.d <= 16; }, far:true },
-      { title:'Farther out', note:'More than 16 mi', test:function(r){ return r.d > 16; }, far:true }
-    ];
-    if (state.sort !== 'match' && state.sort !== 'distance') bands = [{ title:'All homes', note:rows.length + ' listings, ' + (state.sort === 'new' ? 'newest first' : 'lowest price first'), test:function(){ return true; }, far:false }];
-    else if (withCrit){
-      $('bands').innerHTML = fitGroups(rows).filter(function(g){ return g.rows.length; }).map(function(g){
-        return '<div class="band' + (g.off ? ' is-off' : '') + '"><div class="band-head"><span class="band-pin ' + g.pin + '">' + (g.pin === 'is-fit' ? ICON.check : g.pin === 'is-warn' ? ICON.alert : ICON.pin) + '</span><h2>' + esc(g.title) + '</h2><span>' + esc(g.note) + ' · ' + g.rows.length + ' home' + (g.rows.length === 1 ? '' : 's') + '</span></div>' +
-          '<div class="grid">' + g.rows.map(cardHTML).join('') + '</div></div>';
-      }).join('');
-      return;
+  // ================= HOMES: GRID, LIST AND MAP VIEWS =================
+  var MAP_X0 = -10, MAP_X1 = 35, MAP_Y0 = -46, MAP_Y1 = 9;
+  function mapPos(x, y){ return [((x - MAP_X0) / (MAP_X1 - MAP_X0) * 100).toFixed(2), ((MAP_Y1 - y) / (MAP_Y1 - MAP_Y0) * 100).toFixed(2)]; }
+  function mapPoly(pts){ return pts.map(function(p){ return p[0] + ',' + (-p[1]); }).join(' '); }
+  var WATER = [
+    [[-20,20],[3,20],[3.5,9],[6,6],[7.5,2],[8,-3],[10,-8],[14,-15],[17,-22],[21,-28],[24.5,-32],[22,-33.5],[16,-28.5],[11.5,-23.5],[9,-20],[6.5,-15],[4,-10],[1.5,-5],[1.2,-3],[1,1.8],[-6.6,1.8],[-6.6,-3],[-6.2,-10],[-4.5,-20],[-0.5,-32],[3.5,-50],[-20,-50]]
+  ];
+  function heartSVG(on){ return '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (on ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>'; }
+  function cardActs(l){
+    var on = state.swiped[l.id] === 'like';
+    return '<div class="card-acts"><button class="ca-like' + (on ? ' is-on' : '') + '" data-like="' + l.id + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Remove ' : 'Save ') + esc(l.addr) + (on ? ' from your likes' : '') + '">' + heartSVG(on) + '</button>' +
+      '<button class="ca-x" data-remove="' + l.id + '" aria-label="Remove ' + esc(l.addr) + ' from the list"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>';
+  }
+  function renderMap(rows){
+    var box = $('mapbox'); if (!box) return;
+    var a = state.area, ap = mapPos(a.x, a.y);
+    if (state.mapSel && !rows.some(function(r){ return r.l.id === state.mapSel; })) state.mapSel = null;
+    var pins = rows.map(function(r){
+      var l = r.l, p = mapPos(l.x, l.y), f = hasCrit() ? fitInfo(l) : null, liked = state.swiped[l.id] === 'like';
+      return '<button class="mpin' + (liked ? ' is-liked' : '') + (f ? ' ' + f.cls : '') + (state.mapSel === l.id ? ' is-sel' : '') + '" data-mpin="' + l.id + '" style="left:' + p[0] + '%;top:' + p[1] + '%" aria-label="' + esc(l.addr) + ', ' + money(l.price) + '">' + (liked ? heartSVG(true) : '') + short(l.price) + '</button>';
+    }).join('');
+    var labels = AREAS.map(function(x){ var p = mapPos(x.x, x.y); return '<span class="mlabel" style="left:' + p[0] + '%;top:' + p[1] + '%">' + esc(x.name) + '</span>'; }).join('');
+    var sel = state.mapSel ? BY_ID[state.mapSel] : null, pick = '';
+    if (sel){
+      var sf = hasCrit() ? fitInfo(sel) : null;
+      pick = '<div class="mpick"><img src="' + sel.photos[0] + '" alt=""><div><b>' + money(sel.price) + '</b><span>' + esc(sel.addr) + ', ' + esc(sel.hood) + '</span><small>' + sel.beds + ' bd · ' + sel.baths + ' ba · ' + sel.sqft.toLocaleString('en-US') + ' sqft' + (sf ? ' · ' + esc(sf.label) : ' · ' + ago(sel.dom)) + '</small></div><div class="mpick-acts">' + cardActs(sel) + '<button class="btn btn-primary" data-open="' + sel.id + '">View</button></div></div>';
     }
-    $('bands').innerHTML = bands.map(function(b){
-      var rs = rows.filter(b.test);
-      if (!rs.length) return '';
-      return '<div class="band' + (b.far ? ' is-far' : '') + '"><div class="band-head"><span class="band-pin">' + ICON.pin + '</span><h2>' + esc(b.title) + '</h2><span>' + esc(b.note) + ' · ' + rs.length + ' home' + (rs.length === 1 ? '' : 's') + '</span></div>' +
-        '<div class="grid">' + rs.map(cardHTML).join('') + '</div></div>';
-    }).join('') || '<div class="empty">No homes yet in this area.</div>';
+    box.innerHTML = '<div class="hmap"><svg class="hmap-bg" viewBox="' + MAP_X0 + ' ' + (-MAP_Y1) + ' ' + (MAP_X1 - MAP_X0) + ' ' + (MAP_Y1 - MAP_Y0) + '" preserveAspectRatio="none" aria-hidden="true">' +
+      WATER.map(function(w){ return '<polygon points="' + mapPoly(w) + '"/>'; }).join('') + '</svg>' +
+      labels + '<span class="mhere" style="left:' + ap[0] + '%;top:' + ap[1] + '%" title="' + esc(a.name) + '"></span>' + pins + pick +
+      '<p class="hmap-note">Illustrated map of the Bay Area, not to scale. Tap a price to preview.</p></div>';
   }
 
   // ================= HERO: NEW LISTINGS =================
@@ -2650,7 +2745,7 @@
       '<div class="vt-ch" id="vt-ch">' + ch.map(function(c, i){
         return '<button class="' + (i ? '' : 'is-active') + '" data-chap="' + i + '"><img src="' + c.photo + '" alt=""><span><b>' + esc(c.name) + '</b><small><em data-chapt="' + i + '">' + fmtT(c.t) + '</em>' + (c.note ? ' · ' + esc(c.note) : '') + '</small></span></button>';
       }).join('') + '</div>' +
-      '<div class="ai-line">' + ICON.spark + '<span>Chapters are tagged by AI. See something in the video? Ask the AI expert about it, for example <button class="ask-agent" data-askai="What is included in the kitchen?">what is included in the kitchen</button>.</span></div>';
+      '<div class="ai-line">' + ICON.spark + '<span>Chapters are tagged by AI. See something in the video? Ask Realisa about it, for example <button class="ask-agent" data-askai="What is included in the kitchen?">what is included in the kitchen</button>.</span></div>';
   }
   function wireVideo(l){
     var v = $('vt-video'), box = $('vt'); if (!v) return;
@@ -2931,20 +3026,23 @@
     wireVideo(l); wireMap(); renderOffer(l);
     $('d-info').scrollTop = 0; window.scrollTo(0, 0);
 
-    // chat header
-    $('dc-agent-img').src = a.photo; $('dc-agent-img').alt = a.name;
-    $('dc-title').textContent = a.first + '\'s AI Property Expert';
-    $('dc-sub').textContent = 'Knows every detail of ' + l.addr;
-    // chat thread per listing
+    // one Realisa: the same conversation as on the Homes page, with this home as context
+    $('dc-title').textContent = 'Realisa';
+    $('dc-sub').textContent = 'Looking at ' + l.addr + ' with you';
     var th = $('home-thread');
-    if (state.chats[l.id]) th.innerHTML = state.chats[l.id];
-    else {
-      th.innerHTML = '';
-      var greet = '<p>Hi! I am the AI Property Expert for <b>' + esc(l.addr) + '</b>, working for ' + esc(a.name) + '. I have read the listing, disclosures, inspection and public records, so you do not have to.</p>';
-      if (hasCrit()) greet += '<p>Based on what you told Realisa, this home: <b>' + esc(fitInfo(l).label.toLowerCase()) + '</b>' + (ev.miss.length ? '. One thing to know: ' + esc(ev.miss[0].toLowerCase()) + '.' : ', it checks every box.') + '</p>';
-      greet += '<p>Ask me anything. When you want to see it, I can book a tour with ' + esc(a.first) + ' right here.</p>';
+    th.innerHTML = $('search-thread').innerHTML;
+    if (state.ctxHome !== l.id){
+      state.ctxHome = l.id;
+      var dv = document.createElement('div'); dv.className = 'ctx-div'; dv.innerHTML = '<span>Now looking at ' + esc(l.addr) + '</span>'; th.appendChild(dv);
+      var others = likedIds().filter(function(id){ return id !== l.id; });
+      var greet = '<p><b>' + esc(l.addr) + '</b> in ' + esc(l.hood) + ', ' + money(l.price) + '. ';
+      if (hasCrit()) greet += 'Against your brief: <b>' + esc(fitInfo(l).label.toLowerCase()) + '</b>' + (ev.miss.length ? '. One trade-off: ' + esc(ev.miss[0].toLowerCase()) + '.' : ', it checks every box.');
+      else greet += 'Tell me your budget and must-haves and I will check this home against them.';
+      greet += '</p>' + (others.length ? '<p>You liked ' + others.length + ' other home' + (others.length === 1 ? '' : 's') + '. Ask me to compare this one with ' + (others.length === 1 ? 'it' : 'them') + '.</p>' : '') +
+        '<p class="ctx-src">Facts about this home come from ' + esc(a.name) + '\'s listing documents. ' + esc(a.first) + ' represents the seller; I work for you.</p>';
       addMsg('home-thread', greet);
     }
+    th.scrollTop = th.scrollHeight;
     setHomeChips(l);
   }
 
@@ -2957,7 +3055,7 @@
 
   function setHomeChips(l){
     var asked = state.chats[l.id + ':asked'] || [];
-    var all = ['Any known issues?','What should I offer?','How are the schools?','What would I pay per month?','Is it a good fit for me?','How is the commute?','Is it quiet?','Can I see it this week?'];
+    var all = (likedIds().filter(function(id){ return id !== l.id; }).length ? ['Compare with my likes'] : []).concat(['Any known issues?','What should I offer?','How are the schools?','What would I pay per month?','Is it a good fit for me?','How is the commute?','Is it quiet?','Can I see it this week?']);
     if (!hasCrit()) all.splice(3, 1);
     var left = all.filter(function(q){ return asked.indexOf(q) < 0; }).slice(0, 4);
     $('home-chips').innerHTML = left.map(function(c){ return '<button class="chip" data-ask="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
@@ -2974,6 +3072,20 @@
     }
     if (/\bmap\b|\b3d\b|what is around|walkab/.test(t)){
       return { html:'<p>' + esc(m3dSummary(l, poisOf(l))) + '</p><div class="src-row">' + srcBtn('map','3D neighborhood map') + '</div>' };
+    }
+    if (/compar|\bvs\.?\b|versus|my likes|other homes|the ones i|better than/.test(t)){
+      var oth = likedIds().filter(function(id){ return id !== l.id; }).map(function(id){ return BY_ID[id]; });
+      if (!oth.length) return { html:'<p>Like a few more homes and I will compare them with this one on what matters to you.</p>' };
+      var me = monthly(l).total, mc = cmaOf(l), mg = (mc.est - l.price) / l.price, mw = l.disclosures.filter(function(x){ return x[0] === 'warn'; }).length;
+      var rowsC = oth.slice(0, 3).map(function(o){
+        var om = monthly(o).total, oc = cmaOf(o), og = (oc.est - o.price) / o.price, ow = o.disclosures.filter(function(x){ return x[0] === 'warn'; }).length, bits = [];
+        bits.push(Math.abs(om - me) < 150 ? 'about the same monthly cost' : (om > me ? money(om - me) + '/month more' : money(me - om) + '/month less'));
+        if (Math.abs(og - mg) > 0.02) bits.push(og > mg ? 'better value against its comps' : 'weaker value against its comps');
+        if (ow !== mw) bits.push(ow > mw ? 'more issues in its disclosures (' + ow + ')' : 'fewer issues in its disclosures (' + ow + ')');
+        if (hasCrit()){ var fo = fitInfo(o), fm = fitInfo(l); if (fo.label !== fm.label) bits.push('fit: ' + fo.label.toLowerCase()); }
+        return '<li><b>' + esc(o.addr) + '</b>: ' + esc(bits.join(', ')) + '.</li>';
+      }).join('');
+      return { html:'<p>Compared with this home (' + money(me) + '/month, ' + (Math.abs(mg) <= 0.03 ? 'priced in line with its comps' : mg > 0 ? Math.round(mg * 100) + '% under its comps' : Math.round(-mg * 100) + '% over its comps') + ', ' + mw + ' item' + (mw === 1 ? '' : 's') + ' to check):</p><ul>' + rowsC + '</ul><div class="inline-act"><a class="btn btn-ghost" href="#shortlist">Full comparison in your shortlist</a></div>' };
     }
     // Tour intent
     if (/tour|visit|see it|see the (home|house)|showing|view(ing)? (it|the)|come by|xem nhà|đi xem/.test(t)){
@@ -3012,6 +3124,7 @@
       say('<p>Assigned schools: ' + l.schools.map(function(s){ return '<b>' + esc(s[0]) + '</b> (' + s[1] + ', ' + s[2] + '/10)'; }).join(', ') + '.</p>'); srcs.push(['schools','Schools']);
     }
     if (/month|mortgage|payment|afford|cost|pay/.test(t) && !/hoa/.test(t)){
+      if (state.crit.maxPrice && l.price > state.crit.maxPrice) say('<p>Heads up: the list price is <b>' + money(l.price - state.crit.maxPrice) + ' over your budget</b> of ' + money(state.crit.maxPrice) + '.</p>');
       say('<p>Roughly <b>' + money(est.total) + '/month</b> with 20% down at 6.5%: ' + money(est.pi) + ' principal and interest, ' + money(est.tax) + ' tax, ' + money(est.ins) + ' insurance' + (l.hoa ? ', ' + money(l.hoa) + ' HOA' : '') + '. Utilities: ' + esc(l.utilities) + '</p>'); srcs.push(['costs','Monthly cost estimate']);
     }
     if (/hoa/.test(t)){ say('<p>' + (l.hoa ? 'HOA is <b>' + money(l.hoa) + '/month</b>. ' + esc(l.utilities.split('. ').slice(1).join('. ')) : 'There is <b>no HOA</b> on this home.') + '</p>'); srcs.push(['facts','Facts']); }
@@ -3041,7 +3154,7 @@
       return { html:'<p>I do not see that in the listing documents, and I would rather not guess. I can send your question to ' + esc(a.name) + ', the listing agent.</p><div class="inline-act"><button class="btn btn-ghost" data-forward="1" data-q="' + esc(text) + '">Send to ' + esc(a.first) + '</button></div>' };
     }
     var seen = {}, uniq = srcs.filter(function(s){ if (seen[s[0]]) return false; seen[s[0]] = 1; return true; });
-    return { html: out.join('') + '<div class="src-row">' + uniq.map(function(s){ return srcBtn(s[0], s[1]); }).join('') + '</div>' };
+    return { html: out.join('') + '<div class="src-row"><span class="src-from">From ' + esc(a.first) + '\'s listing documents:</span>' + uniq.map(function(s){ return srcBtn(s[0], s[1]); }).join('') + '</div>' };
   }
 
   function handleHome(text){
@@ -3290,7 +3403,7 @@
         '<div><span class="m-label">Start at</span><div class="seg seg-3">' + TD_STARTS.map(function(s, i){ return '<button data-tdstart="' + i + '" class="' + (i === td.start ? 'is-active' : '') + '">' + s[1] + '</button>'; }).join('') + '</div></div>' +
         '<div><span class="m-label">Route from ' + esc(state.area.name) + ', ordered by AI to cut driving</span>' + routeSVG(plan.stops) +
         '<ol class="td-stops">' + plan.stops.map(function(s, i){ var a = AGENTS[s.l.agent]; return (s.drive ? '<li class="td-drive">' + s.drive + ' min drive</li>' : '') + '<li class="td-stop"><span class="n">' + (i + 1) + '</span><div><b>' + fmtClock(s.at) + ' · ' + esc(s.l.addr) + '</b><small>' + esc(s.l.hood) + ' · 30 min with ' + esc(a.name) + '</small></div><img src="' + a.photo + '" alt=""></li>'; }).join('') + '</ol></div>' +
-        '<div class="ai-line">' + ICON.spark + '<span>Your questions and notes from each home\'s AI chat go to its agent before the tour, so every visit starts where you left off.</span></div>' +
+        '<div class="ai-line">' + ICON.spark + '<span>Your questions about each home go to its agent before the tour, so every visit starts where you left off. Your budget and brief stay private.</span></div>' +
         '<button class="btn btn-primary" data-tdbook="1" style="width:100%;padding:13px">Request all ' + plan.stops.length + ' tours for ' + esc(dayLabel(day)) + '</button>' +
         '<p class="m-foot">Each request goes straight to that agent\'s calendar. If a time is taken, Realisa reshuffles the route and tells you.</p>' +
       '</div>';
@@ -3447,6 +3560,7 @@
     if (v !== 'list'){ var hv = $('hero-video'); if (hv) hv.pause(); }
   }
   function route(){
+    if (state.listing) $('search-thread').innerHTML = $('home-thread').innerHTML;
     var m = location.hash.match(/^#home-(.+)$/);
     var l = m && BY_ID[decodeURIComponent(m[1])];
     var g = location.hash.match(/^#guide-(.+)$/), art = g && ART_BY[decodeURIComponent(g[1])];
@@ -3485,7 +3599,7 @@
       if (window.matchMedia && matchMedia('(max-width:900px)').matches) openChatSheet();
       addMsg('home-thread', q, 'user');
       typing('home-thread', function(){
-        addMsg('home-thread', '<p>That is not in the listing documents yet, so I would rather not guess. I sent your question to <b>' + esc(a.name) + '</b>, the listing agent. You will get the answer here and by text.</p>');
+        addMsg('home-thread', '<p>That is not in the listing documents yet, so I would rather not guess. I sent your question, and only your question, to <b>' + esc(a.name) + '</b>, the listing agent. You will get the answer here and by text.</p>');
         state.chats[id] = $('home-thread').innerHTML;
       }, 700);
     }, 350);
@@ -3509,7 +3623,7 @@
       return;
     }
     if ((el = e.target.closest('[data-swipe]'))){ swipe(el.getAttribute('data-swipe')); return; }
-    if ((el = e.target.closest('[data-view]'))){ state.view = el.getAttribute('data-view'); try { localStorage.setItem('rw-view', state.view); } catch (er) {} renderList(); return; }
+    if ((el = e.target.closest('[data-view]'))){ state.view = el.getAttribute('data-view'); try { localStorage.setItem('rw-view2', state.view); } catch (er) {} renderList(); return; }
     if ((el = e.target.closest('[data-undo]'))){ var last = state.swipeHist.pop(); if (last) delete state.swiped[last]; state.mlearn = null; state.matchFor = null; saveSwipes(); renderMatch(); return; }
     if ((el = e.target.closest('[data-mclose]'))){ state.matchFor = null; renderMatch(); return; }
     if ((el = e.target.closest('[data-mlearnx]'))){ state.mlearn = null; renderMatch(); return; }
@@ -3526,6 +3640,21 @@
     }
     if ((el = e.target.closest('[data-bedit]'))){ var bp = $('brief-pop'), kind = el.getAttribute('data-bedit'); if (!bp.hidden && bp.getAttribute('data-for') === kind){ bp.hidden = true; return; } bp.setAttribute('data-for', kind); openBriefPop(kind, el); return; }
     if (!e.target.closest('#brief-pop')) $('brief-pop').hidden = true;
+    if ((el = e.target.closest('[data-like]'))){
+      e.preventDefault(); var lid = el.getAttribute('data-like');
+      if (state.swiped[lid] === 'like'){ delete state.swiped[lid]; toast('Removed from your likes'); }
+      else { state.swiped[lid] = 'like'; state.swipeHist.push(lid); toast('Saved. It stays at the top of your list'); }
+      saveSwipes(); if (location.hash === '#shortlist') renderShortlist(); else if (state.listing) updateShortN(); else renderList(); return;
+    }
+    if ((el = e.target.closest('[data-remove]'))){
+      e.preventDefault(); var rid = el.getAttribute('data-remove'), rl = BY_ID[rid];
+      state.swiped[rid] = 'pass'; state.swipeHist.push(rid); saveSwipes(); if (state.mapSel === rid) state.mapSel = null; renderList();
+      var why = passReasons(rl);
+      addMsg('search-thread', '<p>Removed <b>' + esc(rl.addr) + '</b>. What was wrong with it? I will use your answer to sort the rest.</p>' + (why.length ? '<div class="acts mlearn-acts">' + why.map(function(w){ return '<button class="chip" data-bset="' + w[1] + '">' + esc(w[0]) + '</button>'; }).join('') + '</div>' : ''));
+      toast('Removed. Realisa asked why, so it can learn'); return;
+    }
+    if ((el = e.target.closest('[data-restore]'))){ Object.keys(state.swiped).forEach(function(k){ if (state.swiped[k] === 'pass') delete state.swiped[k]; }); saveSwipes(); renderList(); return; }
+    if ((el = e.target.closest('[data-mpin]'))){ var mp = el.getAttribute('data-mpin'); state.mapSel = state.mapSel === mp ? null : mp; renderMap(ranked().filter(function(r){ return state.swiped[r.l.id] !== 'pass'; })); return; }
     if ((el = e.target.closest('[data-open]'))){ e.preventDefault(); openListing(el.getAttribute('data-open')); return; }
     if ((el = e.target.closest('[data-say]'))){ handleSearch(el.getAttribute('data-say')); return; }
     if ((el = e.target.closest('[data-ask]'))){ handleHome(el.getAttribute('data-ask')); return; }
@@ -3591,7 +3720,7 @@
     if ((el = e.target.closest('[data-forward]'))){
       var a = AGENTS[state.listing.agent];
       el.disabled = true; el.textContent = 'Sent to ' + a.first;
-      addMsg('home-thread', '<p>Sent to ' + esc(a.first) + '. You will get the answer here and by text.</p>');
+      addMsg('home-thread', '<p>Sent to ' + esc(a.first) + '. Only your question goes to ' + esc(a.first) + ', not your budget or brief. You will get the answer here and by text.</p>');
       state.chats[state.listing.id] = $('home-thread').innerHTML; return;
     }
     if ((el = e.target.closest('[data-g]'))){ showPhoto(state.photo + (+el.getAttribute('data-g'))); return; }
