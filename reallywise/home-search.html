@@ -1220,6 +1220,24 @@
       .mpick { flex-wrap:wrap; }
       .mpick-acts { width:100%; justify-content:flex-end; }
     }
+
+    /* ===== Second look and passed homes ===== */
+    .band-pin.is-back { background:#E8F0FE; color:var(--accent); font-weight:800; }
+    .card-back { font-size:12.5px; font-weight:600; color:var(--accent); background:#E8F0FE; border-radius:8px; padding:6px 9px; margin-top:4px; }
+    .mc-back { display:block; font-style:normal; font-size:12.5px; font-weight:600; color:#fff; background:rgba(1,41,118,.82); border-radius:8px; padding:6px 9px; margin-top:6px; max-width:92%; }
+    .mlearn-note { font-size:12px !important; color:var(--muted) !important; margin-top:6px; }
+    .pass-ack { font-size:12.5px; color:var(--muted); }
+    .passed { margin-top:22px; background:#fff; border:1px solid var(--border-light); border-radius:14px; padding:10px 14px; }
+    .passed summary { cursor:pointer; font-size:14px; font-weight:700; color:var(--fg-secondary); padding:4px 0; }
+    .passed-list { display:flex; flex-direction:column; margin-top:6px; }
+    .pr { display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--border-light); }
+    .pr img { width:54px; height:40px; border-radius:8px; object-fit:cover; flex-shrink:0; }
+    .pr div { flex:1; min-width:0; }
+    .pr b { display:block; font-size:13.5px; }
+    .pr span { font-size:12px; color:var(--muted); }
+    .pr span.is-removed { color:var(--danger); }
+    .pr .btn { padding:6px 10px; font-size:12.5px; }
+    .passed-all { margin-top:8px; font-size:12.5px; font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
   </style>
 </head>
 <body>
@@ -1293,7 +1311,7 @@
           <button data-view="grid" role="tab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Grid</button>
           <button data-view="list" role="tab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>List</button>
           <button data-view="map" role="tab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map</button>
-          <button data-view="match" role="tab" title="Swipe one home at a time"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5" transform="rotate(-8 12 12)"/></svg>Swipe</button>
+          <button data-view="match" role="tab" title="Focus mode: one home at a time"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5" transform="rotate(-8 12 12)"/></svg>Focus</button>
         </div>
         <div class="order" id="order" aria-label="Order homes"></div>
       </div>
@@ -1883,9 +1901,9 @@
       '<div class="mc-photo"><img src="' + l.photos[0] + '" alt="' + esc(l.addr) + ' exterior" draggable="false">' +
       '<div class="mc-top"><div class="mc-tags">' + (f ? '<span class="mtag fit-badge ' + f.cls + '" title="' + esc(checkedTitle(f)) + '">' + esc(f.label) + '</span>' : '') + (l.dom <= 14 ? '<span class="mtag is-new">New · ' + esc(ago(l.dom).replace('Listed ', '')) + '</span>' : '') + '</div><span class="mtag is-dark">' + mi(r.d) + ' away</span></div>' +
       '<span class="stamp s-like">SAVE</span><span class="stamp s-pass">PASS</span>' +
-      '<div class="mc-name"><b>' + money(l.price) + '</b><span>' + esc(l.addr) + '</span></div></div>' +
+      '<div class="mc-name"><b>' + money(l.price) + '</b><span>' + esc(l.addr) + '</span>' + (passState(l.id) === 'back' ? '<em class="mc-back">↺ Second look. ' + esc(backWhy(l.id)) + ' Pass again and it is gone for good.</em>' : '') + '</div></div>' +
       '<div class="mc-body"><div class="mc-specs"><b>' + l.beds + '</b> bd · <b>' + l.baths + '</b> ba · <b>' + l.sqft.toLocaleString('en-US') + '</b> sqft</div><div class="mc-loc">' + esc(l.hood) + ', ' + esc(l.city) + '</div>' + reasonHTML(l, f) + '</div>' +
-      '<div class="mc-foot"><img src="' + a.photo + '" alt=""><span><b>' + esc(a.name) + '</b> · listing agent</span><span class="ask">' + ICON.chat + 'Ask AI</span></div></article>';
+      '<div class="mc-foot"><img src="' + a.photo + '" alt=""><span><b>' + esc(a.name) + '</b> · listing agent</span><span class="ask">' + ICON.chat + 'Ask Realisa</span></div></article>';
   }
   function passReasons(l){
     var c = state.crit, out = [], d = dist(l);
@@ -1905,7 +1923,8 @@
   }
   function renderMatch(){
     updateShortN(); renderBrief(); renderSuggest(ranked());
-    var rows = ranked().filter(function(r){ return !state.swiped[r.l.id]; }), total = LISTINGS.length;
+    var rows = ranked().filter(function(r){ return !state.swiped[r.l.id] || passState(r.l.id) === 'back'; }), total = LISTINGS.length;
+    announceBacks(rows.filter(function(r){ return passState(r.l.id) === 'back'; }).map(function(r){ return r.l.id; }));
     var stack = rows.slice(0, 3), html = '<div class="mstack" id="mstack">';
     if (!stack.length) html += '<div class="mempty"><h3>You have seen every home near ' + esc(state.area.name) + '</h3><p>New listings show up here first. Change your brief or the area to see more, or look at them all as a list.</p><button class="btn btn-primary" data-view="list">See them as a list</button>' + (state.swipeHist.length ? '<button class="btn btn-ghost" data-undo="1">Undo last swipe</button>' : '') + '</div>';
     html += stack.map(function(r, i){ return { r:r, i:i }; }).reverse().map(function(x){ return mcardHTML(x.r, x.i); }).join('');
@@ -1920,7 +1939,7 @@
       '<p class="mhint">Swipe right to save, left to pass, or use the arrow keys · ' + rows.length + ' of ' + total + ' left' + (state.swipeHist.length ? ' · <button data-undo="1">Undo</button>' : '') + '</p>';
     var ml2 = state.mlearn && BY_ID[state.mlearn.id];
     if (ml2 && state.mlearn.type === 'pass'){
-      html += '<div class="mlearn"><span class="k">' + ICON.spark + 'Realisa is learning</span><p>Why pass on <b>' + esc(ml2.addr) + '</b>? I will use it to rank the rest.</p><div class="acts">' + passReasons(ml2).map(function(x){ return '<button data-bset="' + x[1] + '">' + esc(x[0]) + '</button>'; }).join('') + '<button class="is-quiet" data-mlearnx="1">Just not for me</button></div></div>';
+      html += '<div class="mlearn"><span class="k">' + ICON.spark + 'Realisa is learning</span><p>Why pass on <b>' + esc(ml2.addr) + '</b>? I will use it to rank the rest.</p><div class="acts">' + passReasons(ml2).map(function(x){ return '<button data-passfor="' + ml2.id + '" data-bset="' + x[1] + '">' + esc(x[0]) + '</button>'; }).join('') + '<button class="is-quiet" data-mlearnx="1">Just not for me</button></div><p class="mlearn-note">' + (state.passes[ml2.id] && state.passes[ml2.id].n >= 2 ? 'You passed on it twice, so I will stop showing it.' : 'A reason lets it come back once if your brief changes. Just not for me: it only comes back if the price drops 5%.') + '</p></div>';
     } else if (ml2 && state.mlearn.type === 'like'){
       var lt = likeLearn();
       html += '<div class="mlearn"><span class="k">' + ICON.spark + 'Realisa is learning</span><p>Saved <b>' + esc(ml2.addr) + '</b>.' + (lt.length ? (likedIds().length > 1 ? ' Your likes have ' : ' It has ') + esc(lt.map(function(t){ return TAGQ[t]; }).join(' and ')) + (likedIds().length > 1 ? ' in common.' : '.') + ' Add to your brief?' : ' Swipe a few more and I will spot what you like.') + '</p>' + (lt.length ? '<div class="acts">' + lt.map(function(t){ return '<button data-bset="tag:' + t + '">Must have ' + esc(TAGS[t].label.toLowerCase()) + '</button>'; }).join('') + '<button class="is-quiet" data-mlearnx="1">Not now</button></div>' : '') + '</div>';
@@ -1953,13 +1972,14 @@
   function swipe(dir){
     var card = document.querySelector('#mstack .mcard.is-top'); if (!card || swiping) return;
     var id = card.getAttribute('data-mid'), l = BY_ID[id];
-    if (dir === 'tour'){ state.swiped[id] = 'like'; state.swipeHist.push(id); saveSwipes(); openListing(id); setTimeout(function(){ openTour(); }, 60); return; }
+    if (dir === 'tour'){ delete state.passes[id]; savePasses(); state.swiped[id] = 'like'; state.swipeHist.push(id); saveSwipes(); openListing(id); setTimeout(function(){ openTour(); }, 60); return; }
     swiping = true;
     card.querySelector(dir === 'like' ? '.s-like' : '.s-pass').style.opacity = 1;
     card.style.transform = ''; card.classList.add(dir === 'like' ? 'mfly-right' : 'mfly-left');
     setTimeout(function(){
       swiping = false;
       state.swiped[id] = dir; state.swipeHist.push(id); saveSwipes();
+      if (dir === 'pass') recordPass(id); else { delete state.passes[id]; savePasses(); }
       state.mlearn = { type:dir, id:id };
       var f = hasCrit() ? fitInfo(l) : null;
       state.matchFor = dir === 'like' && f && f.cls === 'is-fit' && !f.soft ? id : null;
@@ -1975,7 +1995,7 @@
       '<div class="card-photo"><img src="' + l.photos[0] + '" alt="' + esc(l.addr) + ' exterior" loading="lazy">' + badge + '<span class="badge badge-r">' + mi(r.d) + ' away</span>' + cardActs(l) + '</div>' +
       '<div class="card-body"><div class="card-price">' + money(l.price) + '</div>' +
       '<div class="card-specs"><b>' + l.beds + '</b> bd · <b>' + l.baths + '</b> ba · <b>' + l.sqft.toLocaleString('en-US') + '</b> sqft</div>' +
-      '<div class="card-addr">' + esc(l.addr) + '</div><div class="card-loc">' + esc(l.hood) + ', ' + esc(l.city) + '</div>' + reason + '</div>' +
+      '<div class="card-addr">' + esc(l.addr) + '</div><div class="card-loc">' + esc(l.hood) + ', ' + esc(l.city) + '</div>' + (passState(l.id) === 'back' ? '<div class="card-back">↺ Second look. ' + esc(backWhy(l.id)) + '</div>' : '') + reason + '</div>' +
       '<div class="card-agent"><img src="' + a.photo + '" alt=""><div><b>' + esc(a.name) + '</b><span>' + (isLocalAgent(a) ? 'Local listing agent' : 'Listing agent') + '</span></div>' +
       '<span class="ask">' + ICON.chat + 'Ask Realisa</span></div></article>';
   }
@@ -2040,6 +2060,11 @@
   function suggestions(rows){
     var c = state.crit, out = [], n = rows.length, lk = likedIds();
     if (lk.length >= 2) out.push({ key:'sl-' + lk.length, kind:'Next step', text:'You liked <b>' + lk.length + ' homes</b>. Want me to compare them on what matters to you, or plan one trip to see them all?', acts:[['Compare','go:compare'],['Plan a tour day','go:tourday']] });
+    if (state.view !== 'match'){
+      var und = rows.filter(function(r){ return !state.swiped[r.l.id] || passState(r.l.id) === 'back'; }), nb = und.filter(function(r){ return passState(r.l.id) === 'back'; }).length;
+      var tgt = hasCrit() ? und.filter(function(r){ return fitInfo(r.l).fit; }) : und.filter(function(r){ return r.l.dom <= 7; });
+      if (tgt.length >= 2 || nb) out.push({ key:'focus-' + tgt.length + '-' + nb, kind:'Focus mode', text:'<b>' + (tgt.length || und.length) + ' homes</b> ' + (hasCrit() ? 'fit your brief' : 'are new this week') + ' and you have not decided on them yet' + (nb ? ', including ' + nb + ' worth a second look' : '') + '. Look at them one at a time?', acts:[['Start focus mode','focus'],['Not now','dismiss']] });
+    }
     if (!hasCrit()) return out.filter(function(x){ return !state.dismissed[x.key]; });
     if (false){
       out.push({ key:'q-budget', kind:'One question first', text:'<b>What is your budget?</b> It changes the order of these homes more than anything else.', acts:[['Under $1.4M','budget:1400000'],['Under $1.8M','budget:1800000'],['Up to $2.5M','budget:2500000']] });
@@ -2075,7 +2100,7 @@
   function renderSuggest(rows){
     var list = suggestions(rows);
     $('suggest').innerHTML = list.map(function(x){
-      return '<div class="sug"><span class="k">' + ICON.spark + esc(x.kind) + '</span><p>' + x.text + '</p><div class="acts">' + x.acts.map(function(a){ return '<button ' + (a[1] === 'dismiss' ? 'data-sugx="' + x.key + '"' : /^go:/.test(a[1]) ? 'data-slgo="' + a[1].slice(3) + '"' : /^tour:/.test(a[1]) ? 'data-open-tour="' + a[1].slice(5) + '"' : 'data-bset="' + a[1] + '"') + '>' + esc(a[0]) + '</button>'; }).join('') + '</div><button class="sx" data-sugx="' + x.key + '" aria-label="Dismiss">×</button></div>';
+      return '<div class="sug"><span class="k">' + ICON.spark + esc(x.kind) + '</span><p>' + x.text + '</p><div class="acts">' + x.acts.map(function(a){ return '<button ' + (a[1] === 'dismiss' ? 'data-sugx="' + x.key + '"' : a[1] === 'focus' ? 'data-focus="1"' : /^go:/.test(a[1]) ? 'data-slgo="' + a[1].slice(3) + '"' : /^tour:/.test(a[1]) ? 'data-open-tour="' + a[1].slice(5) + '"' : 'data-bset="' + a[1] + '"') + '>' + esc(a[0]) + '</button>'; }).join('') + '</div><button class="sx" data-sugx="' + x.key + '" aria-label="Dismiss">×</button></div>';
     }).join('');
     var o = state.sort;
     $('order').innerHTML = '<span>Order:</span>' + (hasCrit() ? [['match', 'Best fit'], ['price-asc', 'Price'], ['new', 'Newest']] : [['match', 'Newest'], ['price-asc', 'Price'], ['distance', 'Nearest']]).map(function(x){ return '<button data-bset="order:' + x[0] + '" class="' + (o === x[0] || (x[0] === 'match' && o === 'distance' && hasCrit()) ? 'is-on' : '') + '">' + x[1] + '</button>'; }).join('');
@@ -2110,20 +2135,23 @@
     if (matchMode || mode === 'map'){ $('hero').hidden = true; var hv0 = $('hero-video'); if (hv0) hv0.pause(); }
     if (matchMode) renderMatch();
     var all = ranked(), withCrit = hasCrit();
-    var rows = all.filter(function(r){ return state.swiped[r.l.id] !== 'pass'; }), removed = all.length - rows.length;
-    var liked = rows.filter(function(r){ return state.swiped[r.l.id] === 'like'; }), rest = rows.filter(function(r){ return state.swiped[r.l.id] !== 'like'; });
+    var rows = all.filter(function(r){ var ps = passState(r.l.id); return ps === 'none' || ps === 'back'; });
+    var liked = rows.filter(function(r){ return state.swiped[r.l.id] === 'like'; }), back = rows.filter(function(r){ return passState(r.l.id) === 'back'; });
+    var rest = rows.filter(function(r){ return !state.swiped[r.l.id]; });
+    announceBacks(back.map(function(r){ return r.l.id; }));
     $('results-title').textContent = withCrit ? 'Homes for sale near ' + state.area.name : 'Hot right now near ' + state.area.name;
     if (withCrit){
       var strong = rows.filter(function(r){ return fitInfo(r.l).fit; }).length;
-      $('results-sub').textContent = matchMode ? 'Best fit for your brief first. Swipe, and Realisa learns from every home you save or pass.' : 'Ranked against your brief: ' + strong + ' of ' + rows.length + ' homes fit. Homes you like stay on top.';
+      $('results-sub').textContent = matchMode ? 'Focus mode: one home at a time, best fit first. Realisa learns from every home you save or pass.' : 'Ranked against your brief: ' + strong + ' of ' + rows.length + ' homes fit. Homes you like stay on top.';
     } else {
-      $('results-sub').textContent = matchMode ? 'Newest homes first. Swipe right to save, left to pass.' : 'Newest listings first. Tell Realisa what you need and the list re-sorts by fit. Homes you like stay on top.';
+      $('results-sub').textContent = matchMode ? 'Focus mode: one home at a time, newest first. Swipe right to save, left to pass.' : 'Newest listings first. Tell Realisa what you need and the list re-sorts by fit. Homes you like stay on top.';
     }
     renderSuggest(all);
     if (mode === 'map') renderMap(rows);
     if (matchMode) return;
     var o = state.sort, html = '';
     if (liked.length) html += '<div class="band"><div class="band-head"><span class="band-pin is-like">' + heartSVG(true) + '</span><h2>Your likes</h2><span>Kept on top · ' + liked.length + ' home' + (liked.length === 1 ? '' : 's') + ' · <a href="#shortlist">Open shortlist</a></span></div><div class="grid">' + liked.map(cardHTML).join('') + '</div></div>';
+    if (back.length) html += '<div class="band"><div class="band-head"><span class="band-pin is-back">↺</span><h2>Worth a second look</h2><span>Homes you passed, back once because something changed · ' + back.length + ' home' + (back.length === 1 ? '' : 's') + '</span></div><div class="grid">' + back.map(cardHTML).join('') + '</div></div>';
     function band(title, note, rs, pin, cls){ return rs.length ? '<div class="band' + (cls || '') + '"><div class="band-head"><span class="band-pin ' + (pin || '') + '">' + (pin === 'is-fit' ? ICON.check : pin === 'is-warn' ? ICON.alert : ICON.pin) + '</span><h2>' + esc(title) + '</h2><span>' + esc(note) + ' · ' + rs.length + ' home' + (rs.length === 1 ? '' : 's') + '</span></div><div class="grid">' + rs.map(cardHTML).join('') + '</div></div>' : ''; }
     if (o === 'price-asc' || o === 'new' || o === 'price-desc') html += band(liked.length ? 'More homes' : 'All homes', o === 'new' ? 'Newest first' : 'Lowest price first', rest);
     else if (withCrit) html += fitGroups(rest).filter(function(g){ return g.rows.length; }).map(function(g){ return band(g.title, g.note, g.rows, g.pin, g.off ? ' is-off' : ''); }).join('');
@@ -2133,8 +2161,73 @@
       html += band('Farther out', 'More than 16 mi', rest.filter(function(r){ return r.d > 16; }), '', ' is-far');
     }
     else html += band(liked.length ? 'More hot homes' : 'Newest listings', 'Newest first, across the Bay Area', rest);
-    if (removed) html += '<p class="removed-note">' + removed + ' home' + (removed === 1 ? '' : 's') + ' removed from your list.<button data-restore="1">Bring ' + (removed === 1 ? 'it' : 'them') + ' back</button></p>';
+    html += passedHTML(all);
     $('bands').innerHTML = html || '<div class="empty">No homes yet in this area.</div>';
+  }
+
+  // ================= PASSES: SECOND LOOK, THEN REMOVED AFTER TWO =================
+  // A pass for a criterion (too expensive, too small...) comes back once when the brief changes so the reason no longer holds.
+  // Any pass comes back once if the price drops 5% or more. A second pass removes the home from the feed for good.
+  state.passes = {};
+  try { var pv = JSON.parse(localStorage.getItem('rw-passes') || 'null'); if (pv) state.passes = pv; } catch (e) {}
+  function savePasses(){ try { localStorage.setItem('rw-passes', JSON.stringify(state.passes)); } catch (e) {} }
+  function recordPass(id){
+    var p = state.passes[id] || { n:0 };
+    p.n += 1; p.kind = 'home'; p.reason = null; p.price = BY_ID[id].price; p.ann = false;
+    state.passes[id] = p; savePasses();
+  }
+  function setPassReason(id, spec){ var p = state.passes[id]; if (!p) return; p.reason = spec; p.kind = 'crit'; savePasses(); }
+  function passKey(p){ return p && p.reason ? p.reason.split(':') : null; }
+  function reasonText(p){
+    var k = passKey(p); if (!k) return 'it was not for you';
+    return { budget:'it was too expensive', beds:'it was too small', maxdist:'it was too far', nohoa:'it has an HOA', tag:'it has no ' + (TAGS[k[1]] ? TAGS[k[1]].label.toLowerCase() : 'must-have') }[k[0]] || 'it was not for you';
+  }
+  function reasonCleared(p, l){
+    var k = passKey(p), c = state.crit; if (!k) return false;
+    if (k[0] === 'budget') return !c.maxPrice || l.price <= c.maxPrice;
+    if (k[0] === 'beds') return !c.beds || c.beds <= l.beds;
+    if (k[0] === 'maxdist') return !c.maxDist || dist(l) <= c.maxDist;
+    if (k[0] === 'nohoa') return !c.noHoa;
+    if (k[0] === 'tag') return c.tags.indexOf(k[1]) < 0;
+    return false;
+  }
+  function passState(id){
+    if (state.swiped[id] !== 'pass') return 'none';
+    var p = state.passes[id], l = BY_ID[id];
+    if (!p) return 'hidden';
+    if (p.n >= 2) return 'removed';
+    if (l.price <= p.price * 0.95) return 'back';
+    if (p.kind === 'crit' && reasonCleared(p, l)) return 'back';
+    return 'hidden';
+  }
+  function backWhy(id){
+    var p = state.passes[id], l = BY_ID[id], k = passKey(p);
+    if (l.price <= p.price * 0.95) return 'Price dropped ' + money(p.price - l.price) + ' since you passed.';
+    var now = { budget:'It now fits your budget.', beds:'Your bedroom need changed.', maxdist:'It is now within your distance.', nohoa:'You are open to an HOA now.', tag:'That is no longer a must-have.' }[k[0]];
+    return 'You passed because ' + reasonText(p) + '. ' + now;
+  }
+  function hiddenUntil(id){
+    var p = state.passes[id], l = BY_ID[id], k = passKey(p);
+    if (!p) return 'Passed.';
+    if (p.n >= 2) return 'Passed twice, so Realisa stopped showing it.';
+    var drop = 'if the price drops below ' + money(Math.floor(p.price * 0.95 / 1000) * 1000);
+    if (!k) return 'Passed: not for you. Comes back once ' + drop + '.';
+    var cond = { budget:'your budget reaches ' + money(l.price), beds:'you are fine with ' + l.beds + ' bedrooms', maxdist:'you are fine with ' + mi(dist(l)), nohoa:'you are open to an HOA', tag:'it is no longer a must-have' }[k[0]];
+    return 'Passed because ' + reasonText(p) + '. Comes back once if ' + cond + ', or ' + drop + '.';
+  }
+  function announceBacks(ids){
+    var fresh = ids.filter(function(id){ var p = state.passes[id]; return p && !p.ann; });
+    if (!fresh.length) return;
+    fresh.forEach(function(id){ state.passes[id].ann = true; }); savePasses();
+    addMsg('search-thread', '<p>' + (fresh.length === 1 ? 'A home you passed on is' : fresh.length + ' homes you passed on are') + ' worth a second look: ' + fresh.map(function(id){ return '<b>' + esc(BY_ID[id].addr) + '</b> (' + esc(backWhy(id).split('. ').pop().replace(/\.$/, '').toLowerCase()) + ')'; }).join(', ') + '. ' + (fresh.length === 1 ? 'It is' : 'They are') + ' under Worth a second look. Pass again and I will stop showing ' + (fresh.length === 1 ? 'it' : 'them') + '.</p>');
+  }
+  function passedHTML(all){
+    var ids = all.map(function(r){ return r.l.id; }).filter(function(id){ var s = passState(id); return s === 'hidden' || s === 'removed'; });
+    if (!ids.length) return '';
+    return '<details class="passed"><summary>Passed homes (' + ids.length + ')</summary><div class="passed-list">' + ids.map(function(id){
+      var l = BY_ID[id], s = passState(id);
+      return '<div class="pr"><img src="' + l.photos[0] + '" alt=""><div><b>' + money(l.price) + ' · ' + esc(l.addr) + '</b><span class="' + (s === 'removed' ? 'is-removed' : '') + '">' + esc(hiddenUntil(id)) + '</span></div><button class="btn btn-ghost" data-restore="' + id + '">Bring back</button></div>';
+    }).join('') + '</div><button class="passed-all" data-restore="all">Bring them all back</button></details>';
   }
 
   // ================= HOMES: GRID, LIST AND MAP VIEWS =================
@@ -3634,7 +3727,10 @@
     }
     if ((el = e.target.closest('[data-swipe]'))){ swipe(el.getAttribute('data-swipe')); return; }
     if ((el = e.target.closest('[data-view]'))){ state.view = el.getAttribute('data-view'); try { localStorage.setItem('rw-view2', state.view); } catch (er) {} renderList(); return; }
-    if ((el = e.target.closest('[data-undo]'))){ var last = state.swipeHist.pop(); if (last) delete state.swiped[last]; state.mlearn = null; state.matchFor = null; saveSwipes(); renderMatch(); return; }
+    if ((el = e.target.closest('[data-passfor]'))) setPassReason(el.getAttribute('data-passfor'), el.getAttribute('data-bset'));
+    if ((el = e.target.closest('[data-passhome]'))){ toast('Got it. It only comes back if the price drops 5% or more'); el.parentNode.innerHTML = '<span class="pass-ack">Noted: not for you.</span>'; return; }
+    if ((el = e.target.closest('[data-focus]'))){ state.view = 'match'; try { localStorage.setItem('rw-view2', 'match'); } catch (er) {} renderList(); document.querySelector('.results-head').scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+    if ((el = e.target.closest('[data-undo]'))){ var last = state.swipeHist.pop(); if (last && state.swiped[last] === 'pass' && state.passes[last]){ state.passes[last].n -= 1; if (state.passes[last].n <= 0) delete state.passes[last]; savePasses(); } if (last) delete state.swiped[last]; state.mlearn = null; state.matchFor = null; saveSwipes(); renderMatch(); return; }
     if ((el = e.target.closest('[data-mclose]'))){ state.matchFor = null; renderMatch(); return; }
     if ((el = e.target.closest('[data-mlearnx]'))){ state.mlearn = null; renderMatch(); return; }
     if ((el = e.target.closest('.mcard')) && el.dataset.dragged){ el.dataset.dragged = ''; return; }
@@ -3653,18 +3749,20 @@
     if ((el = e.target.closest('[data-like]'))){
       e.preventDefault(); var lid = el.getAttribute('data-like');
       if (state.swiped[lid] === 'like'){ delete state.swiped[lid]; toast('Removed from your likes'); }
-      else { state.swiped[lid] = 'like'; state.swipeHist.push(lid); toast('Saved. It stays at the top of your list'); }
+      else { state.swiped[lid] = 'like'; state.swipeHist.push(lid); delete state.passes[lid]; savePasses(); toast('Saved. It stays at the top of your list'); }
       saveSwipes(); if (location.hash === '#shortlist') renderShortlist(); else if (state.listing) updateShortN(); else renderList(); return;
     }
     if ((el = e.target.closest('[data-remove]'))){
       e.preventDefault(); var rid = el.getAttribute('data-remove'), rl = BY_ID[rid];
-      state.swiped[rid] = 'pass'; state.swipeHist.push(rid); saveSwipes(); if (state.mapSel === rid) state.mapSel = null; renderList();
+      var wasBack = passState(rid) === 'back';
+      state.swiped[rid] = 'pass'; state.swipeHist.push(rid); saveSwipes(); recordPass(rid); if (state.mapSel === rid) state.mapSel = null; renderList();
+      if (wasBack || state.passes[rid].n >= 2){ addMsg('search-thread', '<p>You passed on <b>' + esc(rl.addr) + '</b> twice, so I will stop showing it. It stays under Passed homes if you change your mind.</p>'); toast('Removed for good after two passes'); return; }
       var why = passReasons(rl);
-      addMsg('search-thread', '<p>Removed <b>' + esc(rl.addr) + '</b>. What was wrong with it? I will use your answer to sort the rest.</p>' + (why.length ? '<div class="acts mlearn-acts">' + why.map(function(w){ return '<button class="chip" data-bset="' + w[1] + '">' + esc(w[0]) + '</button>'; }).join('') + '</div>' : ''));
+      addMsg('search-thread', '<p>Removed <b>' + esc(rl.addr) + '</b>. What was wrong with it? I will use your answer to sort the rest.</p>' + (why.length ? '<div class="acts mlearn-acts">' + why.map(function(w){ return '<button class="chip" data-passfor="' + rid + '" data-bset="' + w[1] + '">' + esc(w[0]) + '</button>'; }).join('') + '<button class="chip" data-passhome="' + rid + '">Just not for me</button></div>' : '') + '<p class="mlearn-note">With a reason it can come back once if your brief changes. Pass twice and it is gone for good.</p>');
       toast('Removed. Realisa asked why, so it can learn'); return;
     }
-    if ((el = e.target.closest('[data-restore]'))){ Object.keys(state.swiped).forEach(function(k){ if (state.swiped[k] === 'pass') delete state.swiped[k]; }); saveSwipes(); renderList(); return; }
-    if ((el = e.target.closest('[data-mpin]'))){ var mp = el.getAttribute('data-mpin'); state.mapSel = state.mapSel === mp ? null : mp; renderMap(ranked().filter(function(r){ return state.swiped[r.l.id] !== 'pass'; })); return; }
+    if ((el = e.target.closest('[data-restore]'))){ var rv = el.getAttribute('data-restore'); Object.keys(state.swiped).forEach(function(k){ if (state.swiped[k] === 'pass' && (rv === 'all' || rv === k)){ delete state.swiped[k]; delete state.passes[k]; } }); saveSwipes(); savePasses(); renderList(); return; }
+    if ((el = e.target.closest('[data-mpin]'))){ var mp = el.getAttribute('data-mpin'); state.mapSel = state.mapSel === mp ? null : mp; renderMap(ranked().filter(function(r){ var ps = passState(r.l.id); return ps === 'none' || ps === 'back'; })); return; }
     if ((el = e.target.closest('[data-open]'))){ e.preventDefault(); openListing(el.getAttribute('data-open')); return; }
     if ((el = e.target.closest('[data-say]'))){ handleSearch(el.getAttribute('data-say')); return; }
     if ((el = e.target.closest('[data-ask]'))){ handleHome(el.getAttribute('data-ask')); return; }
