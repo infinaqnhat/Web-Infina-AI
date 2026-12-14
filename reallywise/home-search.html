@@ -1238,6 +1238,67 @@
     .pr span.is-removed { color:var(--danger); }
     .pr .btn { padding:6px 10px; font-size:12.5px; }
     .passed-all { margin-top:8px; font-size:12.5px; font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+
+    /* ===== Referrals ===== */
+    .d-acts { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .d-acts .btn { padding:8px 14px; }
+    .ref-pill { font-size:12.5px; font-weight:700; color:var(--accent); background:#E8F0FE; border-radius:999px; padding:5px 11px; }
+    .ref-msg { display:flex; gap:8px; background:#E8F0FE; border-radius:10px; padding:10px 12px; }
+    .ref-msg svg { color:var(--accent); flex-shrink:0; margin-top:3px; }
+    .ba-card { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-top:14px; background:var(--surface); border-radius:12px; padding:12px 14px; }
+    .ba-card b { display:block; font-size:14.5px; }
+    .ba-card span { font-size:13px; color:var(--fg-secondary); }
+    .ba-card > div { flex:1; min-width:220px; }
+    .sh-link { display:flex; gap:8px; }
+    .sh-link input { flex:1; min-width:0; border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:13.5px; background:var(--surface); }
+    .sh-ch { display:flex; flex-wrap:wrap; gap:6px; }
+    .sh-ch button { font-size:12.5px; font-weight:700; color:var(--fg-secondary); border:1px solid var(--border); border-radius:999px; padding:6px 12px; background:#fff; }
+    .sh-ch button:hover { border-color:var(--accent); color:var(--accent); }
+    .sh-gets ol { margin:4px 0 0 18px; font-size:13.5px; color:var(--fg-secondary); display:flex; flex-direction:column; gap:3px; }
+    .sh-earn { display:flex; gap:10px; border:1px solid var(--border-light); border-radius:12px; padding:12px 14px; background:var(--surface); }
+    .sh-earn.is-on { background:var(--green-100); border-color:var(--green-500); }
+    .sh-earn svg { color:var(--green-700); flex-shrink:0; margin-top:3px; }
+    .sh-earn b { display:block; font-size:14.5px; }
+    .sh-earn span { font-size:13px; color:var(--fg-secondary); }
+    .sh-tracks { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .sh-tracks button { text-align:left; border:1.5px solid var(--border); border-radius:12px; padding:10px 12px; background:#fff; }
+    .sh-tracks button:hover { border-color:var(--accent); }
+    .sh-tracks b { display:block; font-size:13.5px; }
+    .sh-tracks span { font-size:12px; color:var(--muted); }
+    .rf-top { display:grid; grid-template-columns:260px minmax(0,1fr); gap:14px; margin-top:16px; }
+    .rf-code, .rf-track { background:#fff; border:1px solid var(--border-light); border-radius:16px; padding:16px 18px; }
+    .rf-code span { display:block; font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+    .rf-code b { display:block; font-family:var(--font-accent); font-size:30px; letter-spacing:.04em; margin:4px 0 10px; }
+    .rf-track p { font-size:13.5px; color:var(--fg-secondary); margin-top:8px; }
+    .rf-badge { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--accent); background:#E8F0FE; border-radius:999px; padding:5px 11px; }
+    .rf-badge.is-ok { color:var(--green-700); background:var(--green-100); }
+    .rf-badge.is-warn { color:var(--warning); background:#FFF4E5; }
+    .rf-track .sh-tracks { margin-top:10px; }
+    .rf-verify { margin-top:12px; }
+    .rf-verify label { display:block; font-size:12.5px; font-weight:700; color:var(--fg-secondary); margin-bottom:6px; }
+    .rf-sample { font-size:10.5px; color:var(--warning); background:#FFF4E5; border-radius:999px; padding:2px 7px; margin-left:6px; letter-spacing:0; }
+    .rf-funnel { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:12px; }
+    .rf-funnel div { position:relative; background:#fff; border:1px solid var(--border-light); border-radius:12px; padding:10px 12px; }
+    .rf-funnel b { display:block; font-family:var(--font-accent); font-size:22px; }
+    .rf-funnel span { font-size:12px; font-weight:600; color:var(--muted); }
+    .rf-funnel em { position:absolute; top:8px; right:10px; font-style:normal; font-size:11px; font-weight:700; color:var(--muted); }
+    .rf-st { font-size:11.5px; font-weight:700; border-radius:999px; padding:3px 9px; background:var(--surface); color:var(--fg-secondary); white-space:nowrap; }
+    .rf-st.s1, .rf-st.s2 { background:#E8F0FE; color:var(--accent); }
+    .rf-st.s3 { background:#FFF4E5; color:var(--warning); }
+    .rf-st.s4 { background:var(--green-100); color:var(--green-700); }
+    .rf-homes { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .rf-home { display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--border-light); border-radius:12px; padding:8px; }
+    .rf-home img { width:64px; height:46px; border-radius:8px; object-fit:cover; }
+    .rf-home div { flex:1; min-width:0; }
+    .rf-home b { display:block; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .rf-home span { font-size:12px; color:var(--muted); }
+    .rf-home .btn { padding:7px 12px; font-size:13px; }
+    .rf-rules { margin-top:18px; background:#fff; border:1px solid var(--border-light); border-radius:14px; padding:14px 18px; }
+    .rf-rules ul { margin-left:18px; font-size:13.5px; color:var(--fg-secondary); display:flex; flex-direction:column; gap:4px; }
+    .rf-rules .dp-h { margin-top:0; }
+    #refer-view .dp-sum { margin-top:12px; }
+    @media (max-width:900px){ .rf-top { grid-template-columns:1fr; } .rf-homes { grid-template-columns:1fr; } .rf-funnel { grid-template-columns:repeat(5, minmax(90px,1fr)); overflow-x:auto; } }
+    @media (max-width:520px){ .sh-tracks { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -1270,6 +1331,7 @@
       <a href="#shortlist" id="tab-short" aria-label="Shortlist"><svg class="t-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="t-txt">Shortlist</span><span class="tab-n" id="short-n" hidden></span></a>
     </nav>
     <div class="topbar-spacer"></div>
+    <a class="top-link" href="#refer">Refer and earn</a>
     <a class="top-link" href="reallywise.html">For listing agents</a>
     <a class="btn btn-ghost" href="#" onclick="toast('Sign in is not part of this prototype'); return false;">Sign in</a>
   </div>
@@ -1370,6 +1432,7 @@
 <main class="article" id="article-view" hidden></main>
 
 <main class="shortlist" id="shortlist-view" hidden></main>
+<main class="shortlist" id="refer-view" hidden></main>
 
 <main class="detail" id="detail-view" hidden>
   <div class="d-info" id="d-info"><div class="d-inner" id="d-inner"></div></div>
@@ -3086,6 +3149,7 @@
       '</div>' + (l.photos.length > 1 ? '<div class="thumbs">' + l.photos.map(function(p, i){ return '<button data-thumb="' + i + '" class="' + (i ? '' : 'is-active') + '" aria-label="Photo ' + (i+1) + '"><img src="' + p + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' +
       '<div class="d-title"><div><h1>' + esc(l.addr) + '<span class="status">For sale</span></h1><p>' + esc(l.hood) + ', ' + esc(l.city) + ' · ' + mi(d) + ' from ' + esc(state.area.name) + '</p></div>' +
       '<div class="d-price">' + money(l.price) + '<small>Est. ' + money(est.total) + '/mo · ' + money(ppsf) + '/sqft</small></div></div>' +
+      '<div class="d-acts"><button class="btn btn-ghost" data-share="' + l.id + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share and earn</button>' + (state.ref ? '<span class="ref-pill">Referred by ' + esc(refWho()) + ' · ' + esc(state.ref.code) + '</span>' : '') + '</div>' +
       '<div class="specs"><div class="spec"><b>' + l.beds + '</b><span>Bedrooms</span></div><div class="spec"><b>' + l.baths + '</b><span>Bathrooms</span></div><div class="spec"><b>' + l.sqft.toLocaleString('en-US') + '</b><span>Sq ft</span></div><div class="spec"><b>' + l.year + '</b><span>Year built</span></div></div>';
     if (hasCrit()){
       html += '<div class="fit"><h3>Why it fits what you told Realisa <span class="pct">' + esc(fitInfo(l).label) + '</span></h3><ul class="why">' +
@@ -3119,7 +3183,9 @@
     html += sec('history', 'Price history', '<div class="rows">' + l.history.map(function(h){ return '<div class="row"><div class="r-main">' + esc(h[1]) + '<span>' + esc(h[0]) + '</span></div><b class="num">' + money(h[2]) + '</b></div>'; }).join('') + '</div>');
     html += sec('agent', 'Listing agent', '<div class="agent-card"><img src="' + a.photo + '" alt="' + esc(a.name) + '"><div class="a-info"><b>' + esc(a.name) + '</b><span>' + esc(a.brokerage) + ' · ' + a.sold + ' homes sold in ' + esc(areaName(a.areas[0])) + '</span>' +
       (isLocalAgent(a) || a.areas.indexOf(l.areaId) >= 0 ? '<span class="local">' + ICON.pin + 'Works in ' + esc(l.hood) + '</span>' : '') + '</div>' +
-      '<button class="btn btn-primary" data-tour="1">Book a tour with ' + esc(a.first) + '</button></div><p class="disclaimer">Tours are booked straight on ' + esc(a.first) + '\'s calendar. No middleman, no call center.</p>');
+      '<button class="btn btn-primary" data-tour="1">Book a tour with ' + esc(a.first) + '</button></div>' +
+      '<div class="ba-card"><div><b>Want your own agent?</b><span>A ReallyWise buyer agent can represent only you, for a flat fee, with the rest of the buyer-side fee back to you as credit.</span></div><button class="btn btn-ghost" data-buyeragent="1">Talk to a buyer agent</button></div>' +
+      '<p class="disclaimer">Tours are booked straight on ' + esc(a.first) + '\'s calendar. ' + esc(a.first) + ' takes part in the ReallyWise referral program, so anyone can share this home.</p>');
     $('d-inner').innerHTML = html;
     wireVideo(l); wireMap(); renderOffer(l);
     $('d-info').scrollTop = 0; window.scrollTo(0, 0);
@@ -3140,6 +3206,7 @@
         '<p class="ctx-src">Facts about this home come from ' + esc(a.name) + '\'s listing documents. ' + esc(a.first) + ' represents the seller; I work for you.</p>';
       addMsg('home-thread', greet);
     }
+    refNoteForChat(l);
     th.scrollTop = th.scrollHeight;
     setHomeChips(l);
   }
@@ -3302,7 +3369,7 @@
         '<div><span class="m-label">Open times on ' + esc(a.first) + '\'s calendar, ' + esc(dayLabel(day)) + '</span><div class="times">' + TIMES.map(function(t, i){ var tk = taken(l, day, i); return '<button class="time' + (i === tour.time ? ' is-active' : '') + '" data-time="' + i + '"' + (tk ? ' disabled title="Booked"' : '') + '>' + t + '</button>'; }).join('') + '</div></div>' +
         '<div><span class="m-label">Your details</span><div class="fields"><input id="t-name" placeholder="Full name" autocomplete="name"><input id="t-phone" placeholder="Phone or email" autocomplete="tel"><textarea id="t-note" placeholder="Anything ' + esc(a.first) + ' should know? (optional)"></textarea></div></div>' +
         '<button class="btn btn-primary" id="t-submit" style="width:100%;padding:13px">' + (tour.time === null ? 'Pick a time' : 'Book ' + esc(dayLabel(day)) + ', ' + TIMES[tour.time]) + '</button>' +
-        '<p class="m-foot">This goes straight to ' + esc(a.first) + '\'s calendar. Free, no obligation, and you can reschedule any time.</p>' +
+        '<p class="m-foot">This goes straight to ' + esc(a.first) + '\'s calendar. Free, no obligation, and you can reschedule any time.' + (state.ref ? ' Referral code ' + esc(state.ref.code) + ' is attached.' : '') + '</p>' +
       '</div>';
   }
 
@@ -3315,7 +3382,7 @@
     state.tours[l.id] = when; saveShortlist();
     $('tour-modal').innerHTML = '<div class="confirm"><div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
       '<h3>You are booked, ' + esc(name.split(' ')[0]) + '</h3><p>' + (tour.mode === 'video' ? 'Video tour' : 'In-person tour') + ' of ' + esc(l.addr) + ' with ' + esc(a.name) + '.</p>' +
-      '<div class="when">' + esc(when) + '</div><p>' + esc(a.first) + ' will confirm by text or email. Your chat with the AI is shared with ' + esc(a.first) + ' so you do not have to repeat yourself.</p>' +
+      '<div class="when">' + esc(when) + '</div><p>' + esc(a.first) + ' will confirm by text or email. Your questions about this home are shared with ' + esc(a.first) + ', never your budget or brief.' + (state.ref ? ' Referral code ' + esc(state.ref.code) + ' is attached.' : '') + '</p>' +
       '<button class="btn btn-primary" data-close="1" style="margin-top:18px">Done</button></div>';
     addMsg('home-thread', '<p>Your tour is booked for <b>' + esc(when) + '</b> with ' + esc(a.name) + '. I have shared your questions so far with ' + esc(a.first) + '. Keep asking me anything before the tour.</p>');
     state.chats[l.id] = $('home-thread').innerHTML;
@@ -3654,26 +3721,111 @@
     return { x:x, p:p, sc:sc, text:money(p.price) + ' with ' + terms.join(', ') + (p.credit ? ', asking for a credit' : '') };
   }
 
+  // ================= REFERRALS: SHARE WITH A CODE, BOOK THROUGH REALISA =================
+  var MY_CODE = 'YOU-7K2';
+  var REFERRERS = { 'YOU-7K2':{ name:'You', kind:'self' }, 'MIA-4F2':{ name:'Mia Tran', handle:'@miahomes', kind:'creator' }, 'LEO-9Q1':{ name:'Leo Park', kind:'licensed' } };
+  var REF_PCT_LISTING = 0.25, REF_PCT_SHARE = 0.4; // illustrative: listing side pays 25% of the buyer-side fee to ReallyWise; a licensed referrer gets 40% of that
+  state.refProfile = { track:null, license:'', verified:false };
+  state.ref = null;
+  try { var rp = JSON.parse(localStorage.getItem('rw-ref-profile') || 'null'); if (rp) state.refProfile = rp; } catch (e) {}
+  try { var rf = JSON.parse(localStorage.getItem('rw-ref') || 'null'); if (rf && Date.now() - rf.at < 90 * 864e5) state.ref = rf; } catch (e) {}
+  function saveRefProfile(){ try { localStorage.setItem('rw-ref-profile', JSON.stringify(state.refProfile)); } catch (e) {} }
+  function refLink(id, code){ return 'reallywise.com/h/' + id + '?ref=' + (code || MY_CODE); }
+  function refEarn(l){ return Math.round(l.price * BUYER_AGENT_PCT * REF_PCT_LISTING * REF_PCT_SHARE / 50) * 50; }
+  // first touch wins: a code sticks to the buyer for 90 days from the first visit
+  function takeRef(code, id){
+    code = (code || '').toUpperCase();
+    if (!REFERRERS[code]) return;
+    if (state.ref && state.ref.code !== code && Date.now() - state.ref.at < 90 * 864e5) return;
+    if (code === MY_CODE){ state.ref = state.ref || { code:code, home:id, at:Date.now(), told:{}, preview:true }; return; }
+    if (!state.ref) state.ref = { code:code, home:id, at:Date.now(), told:{} };
+    try { localStorage.setItem('rw-ref', JSON.stringify(state.ref)); } catch (e) {}
+  }
+  function refWho(){ var r = state.ref && REFERRERS[state.ref.code]; return r ? (r.kind === 'self' ? 'your own link (preview)' : r.name + (r.handle ? ' (' + r.handle + ')' : '')) : ''; }
+  function refNoteForChat(l){
+    if (!state.ref || (state.ref.told || {})[l.id]) return;
+    state.ref.told = state.ref.told || {}; state.ref.told[l.id] = 1;
+    try { localStorage.setItem('rw-ref', JSON.stringify(state.ref)); } catch (e) {}
+    addMsg('home-thread', '<p class="ref-msg">' + ICON.spark + '<span>You came from <b>' + esc(refWho()) + '</b>, code <b>' + esc(state.ref.code) + '</b>. Book your tour here in the chat and the code stays with you. If you buy through ReallyWise, you get a <b>free Offer Review</b>.</span></p>');
+  }
+  function openShare(id){
+    var l = BY_ID[id], a = AGENTS[l.agent], p = state.refProfile, link = refLink(id);
+    var earn = p.verified ? '<div class="sh-earn is-on">' + ICON.check + '<div><b>You earn about ' + money(refEarn(l)) + '</b><span>Your share of the referral fee if a buyer from your link closes on this home. Paid by ReallyWise at closing.</span></div></div>'
+      : p.track === 'creator' ? '<div class="sh-earn">' + ICON.check + '<div><b>Creator program</b><span>Your followers get a free Offer Review. You are paid flat for content ReallyWise or ' + esc(a.first) + ' orders, never per lead or deal.</span></div></div>'
+      : '<div class="sh-tracks"><button data-reftrack="licensed"><b>I have a real estate license</b><span>Verify it and earn about ' + money(refEarn(l)) + ' if a buyer from your link closes here.</span></button><button data-reftrack="creator"><b>I am not licensed</b><span>Share for your followers. Join the Creator program for flat content fees.</span></button></div>';
+    $('tour-modal').innerHTML =
+      '<div class="m-head"><img src="' + l.photos[0] + '" alt="" style="border-radius:10px"><div><b id="tour-title">Share ' + esc(l.addr) + '</b><span>' + money(l.price) + ' · ' + esc(l.hood) + '</span></div><button class="m-x" data-close="1" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
+      '<div class="m-body">' +
+        '<div><span class="m-label">Your link, with your code ' + MY_CODE + '</span><div class="sh-link"><input readonly value="' + esc(link) + '" aria-label="Your referral link"><button class="btn btn-primary" data-copyref="' + esc(link) + '">Copy</button></div></div>' +
+        '<div class="sh-ch">' + ['Text','Email','Instagram','TikTok','Facebook'].map(function(c){ return '<button data-shch="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
+        '<div class="sh-gets"><span class="m-label">How it works</span><ol><li>Your friend opens the link and chats with Realisa.</li><li>They book a tour with ' + esc(a.name) + ' in the chat. Your code stays with them for 90 days.</li><li>If they buy through ReallyWise, they get a free Offer Review.</li></ol></div>' +
+        earn +
+        '<div class="inline-act"><button class="btn btn-ghost" data-refpreview="' + id + '">See what your friend sees</button><a class="btn btn-ghost" href="#refer" data-close="1">Open your referral hub</a></div>' +
+        '<p class="m-foot">California law lets ReallyWise pay referral fees per deal only to licensed agents. ' + esc(a.name) + ' takes part in the ReallyWise referral program.</p>' +
+      '</div>';
+    $('tour-overlay').hidden = false; document.body.style.overflow = 'hidden';
+  }
+  // sample pipeline for the referral hub (mock data)
+  function refPipeline(){
+    var st = [['Chatting with Realisa', 0], ['Tour booked', 1], ['Toured', 2], ['In escrow', 3], ['Closed', 4]];
+    var rows = [['123-main', 3, 'Nov 18'], ['148-maple', 1, 'Dec 2'], ['27-willow', 0, 'Dec 9'], ['88-lakeview', 2, 'Nov 30'], ['2210-pecan', 0, 'Dec 11']];
+    return rows.map(function(r, i){ return { l:BY_ID[r[0]], stage:st[r[1]][0], si:r[1], date:r[2], buyer:'Buyer ' + 'ABCDE'.charAt(i) }; });
+  }
+  function renderRefer(){
+    var p = state.refProfile, pipe = refPipeline(), lic = p.verified;
+    var esc_ = pipe.filter(function(x){ return x.si === 3; }), expected = esc_.reduce(function(s, x){ return s + refEarn(x.l); }, 0);
+    var funnel = [['Link opens', 46], ['Chats with Realisa', 12], ['Tours booked', 4], ['In escrow', 1], ['Closed', 0]];
+    $('refer-view').innerHTML = '<div class="sl-wrap"><a class="back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Back to homes</a>' +
+      '<div class="sl-head"><div><h1>Referral hub</h1><p>Share any home on ReallyWise. Buyers chat with Realisa and book tours in the chat, so every referral is tracked to your code.</p></div></div>' +
+      '<div class="rf-top"><div class="rf-code"><span>Your code</span><b>' + MY_CODE + '</b><button class="btn btn-ghost" data-copyref="' + MY_CODE + '">Copy</button></div>' +
+        '<div class="rf-track">' + (lic ? '<span class="rf-badge is-ok">' + ICON.check + 'Licensed referrer · ' + esc(p.license) + ' verified</span><p>You earn a share of the referral fee when a buyer from your link closes. Paid by ReallyWise at closing.</p>'
+          : p.track === 'creator' ? '<span class="rf-badge">' + ICON.check + 'Creator program</span><p>Your followers get a free Offer Review. You are paid flat for content, never per lead or deal. Got a license? <button class="ask-agent" data-reftrack="licensed">Verify it</button> to earn per deal.</p>'
+          : '<span class="rf-badge is-warn">Pick how you take part</span><div class="sh-tracks"><button data-reftrack="licensed"><b>I have a real estate license</b><span>Earn a share of the referral fee per closed deal.</span></button><button data-reftrack="creator"><b>I am not licensed</b><span>Creator program: flat content fees, perks for followers.</span></button></div>') +
+        (p.track === 'licensed' && !lic ? '<div class="rf-verify"><label for="rf-lic">License number (California DRE or your state)</label><div class="sh-link"><input id="rf-lic" placeholder="e.g. 02123456" inputmode="numeric"><button class="btn btn-primary" data-refverify="1">Verify</button></div><p class="m-foot">Mock check. A real launch verifies against the state license lookup.</p></div>' : '') +
+      '</div></div>' +
+      '<h3 class="dp-h">Your referrals <span class="rf-sample">Sample data</span></h3>' +
+      '<div class="rf-funnel">' + funnel.map(function(f, i){ return '<div><b>' + f[1] + '</b><span>' + f[0] + '</span>' + (i ? '<em>' + (funnel[i - 1][1] ? Math.round(f[1] / funnel[i - 1][1] * 100) : 0) + '%</em>' : '') + '</div>'; }).join('') + '</div>' +
+      '<div class="cma-table"><table><thead><tr><th>Buyer</th><th>Home</th><th>Stage</th><th>Since</th><th>' + (lic ? 'Your share' : 'Reward') + '</th></tr></thead><tbody>' +
+        pipe.map(function(x){ return '<tr><td><b>' + x.buyer + '</b><small>Name hidden for privacy</small></td><td><b>' + esc(x.l.addr) + '</b><small>' + money(x.l.price) + ' · ' + esc(AGENTS[x.l.agent].name) + '</small></td><td><span class="rf-st s' + x.si + '">' + x.stage + '</span></td><td>' + x.date + '</td><td>' + (lic ? (x.si >= 3 ? '<b>' + money(refEarn(x.l)) + '</b><small>at closing</small>' : '<small>About ' + money(refEarn(x.l)) + ' if it closes</small>') : '<small>Buyer gets a free Offer Review</small>') + '</td></tr>'; }).join('') +
+      '</tbody></table></div>' +
+      (lic ? '<div class="dp-sum">' + ICON.spark + '<div><b>Expected at closing: ' + money(expected) + '</b><p>From ' + esc_.length + ' deal in escrow. Estimates use 2.5% buyer-side compensation, 25% paid to ReallyWise, and your 40% share.</p></div></div>' : '') +
+      '<h3 class="dp-h">Homes you can share</h3><div class="rf-homes">' + LISTINGS.map(function(l){ return '<div class="rf-home"><img src="' + l.photos[0] + '" alt=""><div><b>' + money(l.price) + ' · ' + esc(l.addr) + '</b><span>' + esc(l.hood) + (lic ? ' · you earn about ' + money(refEarn(l)) : '') + '</span></div><button class="btn btn-ghost" data-share="' + l.id + '">Share</button></div>'; }).join('') + '</div>' +
+      '<div class="rf-rules"><h3 class="dp-h">Rules</h3><ul>' +
+        '<li>The first code a buyer uses sticks for 90 days. Buyers must book through Realisa so the code stays attached.</li>' +
+        '<li>Per-deal referral fees go only to licensed agents, paid by ReallyWise at closing. No self-referrals.</li>' +
+        '<li>Creators are paid flat for content, never per lead, tour or deal. Their followers get a buyer perk.</li>' +
+        '<li>Buyers see who referred them and choose whether to go direct or use a ReallyWise buyer agent.</li></ul>' +
+        '<p class="m-foot">Example link from a creator: <a href="#home-148-maple?ref=MIA-4F2">148 Maple Avenue, shared by Mia Tran</a>. Fee shares here are illustrative, to be set with counsel.</p></div></div>';
+  }
+
   // ================= ROUTING =================
   function showView(v){
-    ['list-view','detail-view','guides-view','article-view','shortlist-view'].forEach(function(id){ $(id).hidden = true; });
+    ['list-view','detail-view','guides-view','article-view','shortlist-view','refer-view'].forEach(function(id){ $(id).hidden = true; });
     var guides = v === 'guides' || v === 'article';
-    $('tab-homes').classList.toggle('is-active', !guides && v !== 'shortlist'); $('tab-guides').classList.toggle('is-active', guides); $('tab-short').classList.toggle('is-active', v === 'shortlist');
+    $('tab-homes').classList.toggle('is-active', !guides && v !== 'shortlist' && v !== 'refer'); $('tab-guides').classList.toggle('is-active', guides); $('tab-short').classList.toggle('is-active', v === 'shortlist');
     updateShortN();
     if (v !== 'list'){ var hv = $('hero-video'); if (hv) hv.pause(); }
   }
   function route(){
     if (state.listing) $('search-thread').innerHTML = $('home-thread').innerHTML;
-    var m = location.hash.match(/^#home-(.+)$/);
+    var qi = location.hash.indexOf('?'), H = qi >= 0 ? location.hash.slice(0, qi) : location.hash;
+    var m = H.match(/^#home-(.+)$/);
     var l = m && BY_ID[decodeURIComponent(m[1])];
-    var g = location.hash.match(/^#guide-(.+)$/), art = g && ART_BY[decodeURIComponent(g[1])];
-    if (location.hash === '#shortlist'){
+    if (qi >= 0){ var rq = location.hash.slice(qi).match(/ref=([A-Za-z0-9-]+)/); if (rq) takeRef(rq[1], l ? l.id : null); }
+    var g = H.match(/^#guide-(.+)$/), art = g && ART_BY[decodeURIComponent(g[1])];
+    if (H === '#refer'){
+      state.listing = null; closeChatSheet(); closeTour();
+      showView('refer'); $('refer-view').hidden = false; renderRefer();
+      document.title = 'ReallyWise: referral hub'; window.scrollTo(0, 0);
+      return;
+    }
+    if (H === '#shortlist'){
       state.listing = null; closeChatSheet(); closeTour();
       showView('shortlist'); $('shortlist-view').hidden = false; renderShortlist();
       document.title = 'ReallyWise: your shortlist'; window.scrollTo(0, 0);
       return;
     }
-    if (location.hash === '#guides' || art){
+    if (H === '#guides' || art){
       state.listing = null; closeChatSheet(); closeTour();
       showView(art ? 'article' : 'guides');
       if (art){ $('article-view').hidden = false; renderArticle(art); document.title = 'ReallyWise: ' + art.title; }
@@ -3727,6 +3879,20 @@
     }
     if ((el = e.target.closest('[data-swipe]'))){ swipe(el.getAttribute('data-swipe')); return; }
     if ((el = e.target.closest('[data-view]'))){ state.view = el.getAttribute('data-view'); try { localStorage.setItem('rw-view2', state.view); } catch (er) {} renderList(); return; }
+    if ((el = e.target.closest('[data-share]'))){ e.preventDefault(); state.shareId = el.getAttribute('data-share'); openShare(state.shareId); return; }
+    if ((el = e.target.closest('[data-copyref]'))){ var cv = el.getAttribute('data-copyref'); try { navigator.clipboard.writeText(cv).catch(function(){}); } catch (er) {} el.textContent = 'Copied'; toast('Copied: ' + cv); return; }
+    if ((el = e.target.closest('[data-shch]'))){ toast('Opens ' + el.getAttribute('data-shch') + ' with your link (mock)'); return; }
+    if ((el = e.target.closest('[data-reftrack]'))){
+      var tk = el.getAttribute('data-reftrack'), inModal = !!el.closest('#tour-modal');
+      state.refProfile.track = tk; saveRefProfile();
+      if (tk === 'licensed'){ if (inModal) closeTour(); if (location.hash !== '#refer') location.hash = 'refer'; else renderRefer(); setTimeout(function(){ var i = $('rf-lic'); if (i) i.focus(); }, 120); }
+      else if (inModal) openShare(state.shareId); else renderRefer();
+      return;
+    }
+    if ((el = e.target.closest('[data-refverify]'))){ var lv = ($('rf-lic').value || '').replace(/\D/g, ''); if (lv.length !== 8){ toast('Enter your 8-digit license number'); return; } state.refProfile.license = 'DRE ' + lv; state.refProfile.verified = true; saveRefProfile(); renderRefer(); toast('License verified (mock)'); return; }
+    if ((el = e.target.closest('[data-refpreview]'))){ var pid = el.getAttribute('data-refpreview'); closeTour(); location.hash = 'home-' + pid + '?ref=' + MY_CODE; return; }
+    if ((el = e.target.closest('[data-buyeragent]'))){ if (window.matchMedia && matchMedia('(max-width:900px)').matches) openChatSheet(); addMsg('home-thread', 'I want my own agent', 'user'); typing('home-thread', function(){ addMsg('home-thread', '<p>I can connect you with a <b>ReallyWise buyer agent</b>. They represent only you, for a flat fee, and the rest of the buyer-side fee comes back to you as credit. I will share your brief with them, since they work for you.</p><div class="inline-act"><button class="btn btn-primary" data-agentcall="1">Book a 15-minute call</button></div>'); }, 600); return; }
+    if ((el = e.target.closest('[data-agentcall]'))){ el.disabled = true; el.textContent = 'Call requested'; toast('A ReallyWise buyer agent will text you to set a time (mock)'); return; }
     if ((el = e.target.closest('[data-passfor]'))) setPassReason(el.getAttribute('data-passfor'), el.getAttribute('data-bset'));
     if ((el = e.target.closest('[data-passhome]'))){ toast('Got it. It only comes back if the price drops 5% or more'); el.parentNode.innerHTML = '<span class="pass-ack">Noted: not for you.</span>'; return; }
     if ((el = e.target.closest('[data-focus]'))){ state.view = 'match'; try { localStorage.setItem('rw-view2', 'match'); } catch (er) {} renderList(); document.querySelector('.results-head').scrollIntoView({ behavior:'smooth', block:'start' }); return; }
