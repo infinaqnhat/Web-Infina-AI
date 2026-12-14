@@ -1299,6 +1299,57 @@
     #refer-view .dp-sum { margin-top:12px; }
     @media (max-width:900px){ .rf-top { grid-template-columns:1fr; } .rf-homes { grid-template-columns:1fr; } .rf-funnel { grid-template-columns:repeat(5, minmax(90px,1fr)); overflow-x:auto; } }
     @media (max-width:520px){ .sh-tracks { grid-template-columns:1fr; } }
+
+    /* ===== Homeowners: reverse marketplace ===== */
+    .foot-links { display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:center; margin:26px 0 6px; font-size:13.5px; }
+    .foot-links a { font-weight:700; color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+    .bready.offm { border:1px dashed var(--accent); background:#fff; color:var(--accent); cursor:pointer; }
+    .bready.offm.is-on { border-style:solid; background:#E8F0FE; }
+    .ow-hero { margin-top:8px; }
+    .ow-hero .k { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--green-700); }
+    .ow-hero h1 { font-size:30px; font-weight:800; letter-spacing:-.01em; margin-top:6px; max-width:720px; }
+    .ow-hero p { color:var(--fg-secondary); margin-top:6px; max-width:720px; }
+    .ow-form { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; margin-top:16px; background:#fff; border:1px solid var(--border-light); border-radius:14px; padding:12px 14px; }
+    .ow-form label { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:700; color:var(--muted); }
+    .ow-form select, .ow-form input { border:1px solid var(--border); border-radius:10px; padding:9px 10px; font-size:14px; color:var(--fg); background:#fff; min-width:120px; }
+    .ow-form input { width:120px; }
+    .ow-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; margin-top:16px; align-items:start; }
+    .dmap { width:min(100%, 440px); }
+    .dz { position:absolute; transform:translate(-50%, -50%); border-radius:50%; background:rgba(46,154,91,.35); border:1.5px solid var(--green-700); }
+    .dz:hover { background:var(--green-700); z-index:2; }
+    .dz.is-sel { background:var(--green-700); z-index:3; box-shadow:0 0 0 5px rgba(46,154,91,.25); }
+    .dz span { position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%); white-space:nowrap; font-size:11.5px; font-weight:800; color:#fff; background:var(--green-700); border-radius:999px; padding:3px 9px; box-shadow:0 3px 10px rgba(0,0,0,.18); }
+    .ow-sum { display:flex; flex-direction:column; gap:12px; }
+    .ow-stat { background:#fff; border:1px solid var(--green-500); border-radius:16px; padding:16px 18px; }
+    .ow-stat b { display:block; font-family:var(--font-accent); font-size:44px; line-height:1; color:var(--green-700); }
+    .ow-stat span { font-size:15px; font-weight:600; }
+    .ow-mini { display:grid; grid-template-columns:1fr 1fr 1.6fr; gap:8px; }
+    .ow-mini div { background:#fff; border:1px solid var(--border-light); border-radius:12px; padding:10px 12px; }
+    .ow-mini span { display:block; font-size:11.5px; font-weight:700; color:var(--muted); }
+    .ow-mini b { font-family:var(--font-accent); font-size:17px; }
+    .bsig-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:10px; }
+    .bsig { background:#fff; border:1px solid var(--border-light); border-radius:14px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+    .bsig.is-inv { border-color:var(--green-500); }
+    .bsig.is-pass { opacity:.55; }
+    .bsig-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .bsig-top b { font-size:15px; }
+    .bs-tag { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:700; color:var(--muted); background:var(--surface); border-radius:999px; padding:3px 9px; }
+    .bs-tag.is-ok { color:var(--green-700); background:var(--green-100); }
+    .bsig ul { list-style:none; display:flex; flex-direction:column; gap:3px; font-size:13.5px; color:var(--fg-secondary); }
+    .bsig ul li::before { content:'· '; color:var(--muted); }
+    .bsig small { font-size:11.5px; color:var(--muted); }
+    .bsig-acts { display:flex; gap:6px; margin-top:auto; }
+    .bsig-acts .btn { flex:1; padding:8px 10px; font-size:13px; }
+    .bsig-st { font-size:13px; font-weight:700; color:var(--fg-secondary); background:var(--surface); border-radius:10px; padding:8px 10px; display:flex; align-items:center; gap:6px; justify-content:space-between; }
+    .bsig-st.is-match { color:var(--green-700); background:var(--green-100); justify-content:flex-start; }
+    .bsig-st button { font-weight:700; color:var(--accent); text-decoration:underline; }
+    .ow-ways { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .ow-ways > div { background:#fff; border:1px solid var(--border-light); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
+    .ow-ways b { font-size:15px; }
+    .ow-ways p { font-size:13px; color:var(--fg-secondary); flex:1; }
+    .ow-ways .btn { align-self:flex-start; padding:8px 13px; font-size:13px; }
+    .ow-match-acts { display:flex; flex-direction:column; gap:8px; margin-top:16px; }
+    @media (max-width:900px){ .ow-grid { grid-template-columns:1fr; } .ow-ways { grid-template-columns:1fr; } .ow-hero h1 { font-size:24px; } .ow-mini { grid-template-columns:1fr 1fr; } .ow-mini div:last-child { grid-column:1 / -1; } }
   </style>
 </head>
 <body>
@@ -1331,6 +1382,7 @@
       <a href="#shortlist" id="tab-short" aria-label="Shortlist"><svg class="t-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="t-txt">Shortlist</span><span class="tab-n" id="short-n" hidden></span></a>
     </nav>
     <div class="topbar-spacer"></div>
+    <a class="top-link" href="#owners">For homeowners</a>
     <a class="top-link" href="#refer">Refer and earn</a>
     <a class="top-link" href="reallywise.html">For listing agents</a>
     <a class="btn btn-ghost" href="#" onclick="toast('Sign in is not part of this prototype'); return false;">Sign in</a>
@@ -1397,6 +1449,7 @@
         <div class="match" id="matchbox" aria-label="Swipe through homes"></div>
     <div class="mapbox" id="mapbox" hidden></div>
     <div id="bands"></div>
+    <div class="foot-links"><a href="#owners">Thinking of selling? See who is looking for a home like yours</a><a href="#refer">Refer and earn</a></div>
   </section>
 </main>
 
@@ -1433,6 +1486,7 @@
 
 <main class="shortlist" id="shortlist-view" hidden></main>
 <main class="shortlist" id="refer-view" hidden></main>
+<main class="shortlist" id="owners-view" hidden></main>
 
 <main class="detail" id="detail-view" hidden>
   <div class="d-info" id="d-info"><div class="d-inner" id="d-inner"></div></div>
@@ -2086,6 +2140,7 @@
       bchip('goal', 'Buying', profile.goal ? GOALS[profile.goal] : '') +
       bchip('pay', 'Paying with', profile.pay ? PAYS[profile.pay] : '');
     if (likedIds().length){ var rc = readyCount(); html += '<a class="bready" href="#shortlist">' + ICON.check + 'Offer-ready ' + rc[0] + ' of ' + rc[1] + '</a>'; }
+    html += '<button class="bready offm' + (state.offMarket ? ' is-on' : '') + '" data-offmarket="1" aria-pressed="' + state.offMarket + '">' + (state.offMarket ? ICON.check + 'Off-market homes: on' : '+ Off-market homes') + '</button>';
     html += '<p class="brief-note">Tap any part to change it. Shared with the Buyer\'s guide and every home you open.</p>';
     $('brief-card').innerHTML = html;
   }
@@ -3798,11 +3853,85 @@
         '<p class="m-foot">Example link from a creator: <a href="#home-148-maple?ref=MIA-4F2">148 Maple Avenue, shared by Mia Tran</a>. Fee shares here are illustrative, to be set with counsel.</p></div></div>';
   }
 
+  // ================= HOMEOWNERS: BUYER DEMAND BEFORE YOU LIST (REVERSE MARKETPLACE) =================
+  state.owner = { zip:'94114', beds:3, sqft:1900, invited:{}, passed:{} };
+  state.offMarket = false;
+  try { var ow = JSON.parse(localStorage.getItem('rw-owner') || 'null'); if (ow) state.owner = ow; } catch (e) {}
+  try { state.offMarket = localStorage.getItem('rw-offm') === '1'; } catch (e) {}
+  function saveOwner(){ try { localStorage.setItem('rw-owner', JSON.stringify(state.owner)); } catch (e) {} }
+  function zipRow(z){ for (var i = 0; i < ZIPS.length; i++) if (ZIPS[i][0] === z) return ZIPS[i]; return ZIPS[0]; }
+  function zipDemand(z){ var r = seeded('demand' + z); return 6 + Math.floor(r() * 12); }
+  function ownerValue(){
+    var o = state.owner, z = zipRow(o.zip), best = null;
+    LISTINGS.forEach(function(l){ var d = Math.hypot(l.x - z[2], l.y - z[3]); if (!best || d < best.d) best = { d:d, l:l }; });
+    var ppsf = best.l.price / best.l.sqft * (best.d > 6 ? 0.92 : 1);
+    var v = round5k(o.sqft * ppsf + (o.beds - 3) * 40000);
+    return { v:v, lo:round5k(v * 0.95), hi:round5k(v * 1.05) };
+  }
+  var WANTS = ['a yard', 'a garage', 'a home office', 'a walkable street', 'a quiet street', 'good schools nearby', 'room for parking'];
+  var OW_TIMES = ['in the next 30 days', 'within 60 days', 'within 3 months'];
+  function ownerBuyers(){
+    var o = state.owner, z = zipRow(o.zip), val = ownerValue().v, r = seeded('buyers' + o.zip + o.beds), hood = z[1].split(',')[0], out = [];
+    var n = zipDemand(o.zip);
+    for (var i = 0; i < n; i++){
+      var need = Math.max(2, o.beds - (r() < 0.5 ? 0 : 1) + (r() < 0.15 ? 1 : 0));
+      var budget = val * (0.86 + r() * 0.32), pre = r() < 0.75, w1 = WANTS[Math.floor(r() * WANTS.length)], w2 = WANTS[Math.floor(r() * WANTS.length)];
+      var liked = 1 + Math.floor(r() * 5), days = Math.floor(r() * 9), t = OW_TIMES[Math.floor(r() * 3)];
+      var code = 'B-' + (100 + Math.floor(r() * 900)).toString(36).toUpperCase() + Math.floor(r() * 10);
+      var fits = budget >= val * 0.97 && need <= o.beds;
+      if (!fits) continue;
+      var score = (pre ? 2 : 0) + (liked >= 3 ? 1 : 0) + (days <= 2 ? 1 : 0) + (t === OW_TIMES[0] ? 1 : 0);
+      out.push({ code:code, need:need, pre:pre, wants:w1 === w2 ? [w1] : [w1, w2], liked:liked, days:days, when:t, hood:hood, score:score });
+    }
+    return out.sort(function(a, b){ return b.score - a.score; });
+  }
+  function demandMap(){
+    var sel = state.owner.zip;
+    var dots = ZIPS.map(function(z){ var p = mapPos(z[2], z[3]), n = zipDemand(z[0]), s = 8 + n, on = z[0] === sel; return '<button class="dz' + (on ? ' is-sel' : '') + '" data-ownzip="' + z[0] + '" style="left:' + p[0] + '%;top:' + p[1] + '%;width:' + s + 'px;height:' + s + 'px" title="' + esc(z[1]) + ': ' + n + ' active buyers" aria-label="' + esc(z[1]) + ', ' + n + ' active buyers">' + (on ? '<span>' + esc(z[1].split(',')[0]) + ' · ' + n + ' buyers</span>' : '') + '</button>'; }).join('');
+    var labels = AREAS.map(function(x){ var p = mapPos(x.x, x.y); return '<span class="mlabel" style="left:' + p[0] + '%;top:' + p[1] + '%">' + esc(x.name) + '</span>'; }).join('');
+    return '<div class="hmap dmap"><svg class="hmap-bg" viewBox="' + MAP_X0 + ' ' + (-MAP_Y1) + ' ' + (MAP_X1 - MAP_X0) + ' ' + (MAP_Y1 - MAP_Y0) + '" preserveAspectRatio="none" aria-hidden="true">' + WATER.map(function(w){ return '<polygon points="' + mapPoly(w) + '"/>'; }).join('') + '</svg>' + labels + dots + '<p class="hmap-note">Bigger dot = more active buyers in that ZIP, from Realisa briefs (sample data).</p></div>';
+  }
+  function buyerCard(b){
+    var inv = state.owner.invited[b.code], pas = state.owner.passed[b.code];
+    return '<article class="bsig' + (inv ? ' is-inv' : '') + (pas ? ' is-pass' : '') + '"><div class="bsig-top"><b>Buyer ' + b.code + '</b>' + (b.pre ? '<span class="bs-tag is-ok">' + ICON.check + 'Pre-approved</span>' : '<span class="bs-tag">Getting pre-approved</span>') + '</div>' +
+      '<ul><li>Budget <b>fits your home</b></li><li>Needs ' + b.need + '+ bedrooms' + (b.wants.length ? ', wants ' + esc(b.wants.join(' and ')) : '') + '</li><li>Liked ' + b.liked + ' home' + (b.liked === 1 ? '' : 's') + ' like yours in ' + esc(b.hood) + '</li><li>Wants to move ' + b.when + '</li></ul>' +
+      '<small>Active ' + (b.days ? b.days + ' day' + (b.days === 1 ? '' : 's') + ' ago' : 'today') + ' · name, budget and max price stay private</small>' +
+      (inv === 'match' ? '<div class="bsig-st is-match">' + ICON.check + 'Match: wants to see your home</div>' : inv ? '<div class="bsig-st">Invited, waiting for the buyer</div>' : pas ? '<div class="bsig-st">Not a fit <button data-ownundo="' + b.code + '">Undo</button></div>' :
+        '<div class="bsig-acts"><button class="btn btn-ghost" data-ownpass="' + b.code + '">Not a fit</button><button class="btn btn-primary" data-owninvite="' + b.code + '">Invite to see my home</button></div>') + '</article>';
+  }
+  function renderOwners(){
+    var o = state.owner, z = zipRow(o.zip), v = ownerValue(), bs = ownerBuyers(), pre = bs.filter(function(b){ return b.pre; }).length, matches = bs.filter(function(b){ return o.invited[b.code] === 'match'; }).length;
+    $('owners-view').innerHTML = '<div class="sl-wrap"><a class="back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Back to homes</a>' +
+      '<div class="ow-hero"><span class="k">' + ICON.spark + 'For homeowners, before you list</span><h1>See who is already looking for a home like yours</h1><p>Buyers tell Realisa exactly what they need. If your home fits, invite them to a private showing. When both of you say yes, it is a match, and you can sell without listing first.</p></div>' +
+      '<div class="ow-form"><label>ZIP<select id="ow-zip">' + ZIPS.map(function(x){ return '<option value="' + x[0] + '"' + (x[0] === o.zip ? ' selected' : '') + '>' + x[0] + ' · ' + esc(x[1].split(',')[0]) + '</option>'; }).join('') + '</select></label>' +
+        '<label>Bedrooms<select id="ow-beds">' + [2, 3, 4, 5].map(function(n){ return '<option' + (n === o.beds ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
+        '<label>Square feet<input id="ow-sqft" inputmode="numeric" value="' + o.sqft + '"></label><button class="btn btn-primary" data-ownfind="1">Show buyers</button></div>' +
+      '<div class="ow-grid"><div>' + demandMap() + '</div><div class="ow-sum">' +
+        '<div class="ow-stat"><b>' + bs.length + '</b><span>active buyers want a home like yours in ' + esc(z[1].split(',')[0]) + '</span></div>' +
+        '<div class="ow-mini"><div><span>Pre-approved</span><b>' + pre + '</b></div><div><span>Matches</span><b>' + matches + '</b></div><div><span>Your home, estimated</span><b>' + money(v.lo) + '–' + money(v.hi) + '</b></div></div>' +
+        '<div class="dp-sum">' + ICON.spark + '<div><b>How it works</b><p>1. Look at buyers who fit, anonymous. 2. Invite the ones you like. 3. If they say yes, it is a match: pick a private showing time. Nothing is public and you are not listing yet.</p></div></div>' +
+        '<p class="m-foot">Buyers chose to share an anonymous brief. You see that their budget fits your home, never the amount or their max price.</p></div></div>' +
+      '<h3 class="dp-h">Buyers who fit your home <span class="rf-sample">Sample data</span></h3>' +
+      (bs.length ? '<div class="bsig-grid">' + bs.map(buyerCard).join('') + '</div>' : '<div class="empty">No active buyers fit this home yet. Try another ZIP or bedroom count.</div>') +
+      '<h3 class="dp-h">When you are ready to sell</h3><div class="ow-ways">' +
+        '<div><b>Sell direct with ReallyWise</b><p>ReallyWise is your broker for a fee of about 1% at closing. An AI for sellers prepares disclosures, prices your home from recent sales, and answers buyers.</p><button class="btn btn-primary" data-ownsell="direct">Get started</button></div>' +
+        '<div><b>Prefer a listing agent?</b><p>We connect you with a local listing agent who uses ReallyWise. Matched buyers come with you.</p><button class="btn btn-ghost" data-ownsell="agent">Find a listing agent</button></div>' +
+        '<div><b>Not sure yet?</b><p>Get a free value report from recent sales near you. No calls, no listing.</p><button class="btn btn-ghost" data-ownsell="cma">Get my value report</button></div>' +
+      '</div></div>';
+  }
+  function ownerMatch(code){
+    var o = state.owner, z = zipRow(o.zip);
+    $('tour-modal').innerHTML = '<div class="confirm"><div class="ok">' + ICON.check + '</div><h3>It\'s a match</h3><p><b>Buyer ' + esc(code) + '</b> wants to see your ' + o.beds + '-bedroom home in ' + esc(z[1].split(',')[0]) + '. They stay anonymous until the showing.</p>' +
+      '<div class="ow-match-acts"><button class="btn btn-primary" data-ownsell="showing">Pick a private showing time</button><button class="btn btn-ghost" data-ownsell="cma">See what your home is worth first</button></div>' +
+      '<p class="m-foot">Realisa tells the buyer about your home. Your address is shared only after you confirm a time.</p><button class="btn btn-ghost" data-close="1" style="margin-top:12px">Later</button></div>';
+    $('tour-overlay').hidden = false; document.body.style.overflow = 'hidden';
+  }
+
   // ================= ROUTING =================
   function showView(v){
-    ['list-view','detail-view','guides-view','article-view','shortlist-view','refer-view'].forEach(function(id){ $(id).hidden = true; });
+    ['list-view','detail-view','guides-view','article-view','shortlist-view','refer-view','owners-view'].forEach(function(id){ $(id).hidden = true; });
     var guides = v === 'guides' || v === 'article';
-    $('tab-homes').classList.toggle('is-active', !guides && v !== 'shortlist' && v !== 'refer'); $('tab-guides').classList.toggle('is-active', guides); $('tab-short').classList.toggle('is-active', v === 'shortlist');
+    $('tab-homes').classList.toggle('is-active', !guides && v !== 'shortlist' && v !== 'refer' && v !== 'owners'); $('tab-guides').classList.toggle('is-active', guides); $('tab-short').classList.toggle('is-active', v === 'shortlist');
     updateShortN();
     if (v !== 'list'){ var hv = $('hero-video'); if (hv) hv.pause(); }
   }
@@ -3813,6 +3942,12 @@
     var l = m && BY_ID[decodeURIComponent(m[1])];
     if (qi >= 0){ var rq = location.hash.slice(qi).match(/ref=([A-Za-z0-9-]+)/); if (rq) takeRef(rq[1], l ? l.id : null); }
     var g = H.match(/^#guide-(.+)$/), art = g && ART_BY[decodeURIComponent(g[1])];
+    if (H === '#owners'){
+      state.listing = null; closeChatSheet(); closeTour();
+      showView('owners'); $('owners-view').hidden = false; renderOwners();
+      document.title = 'ReallyWise: buyers looking for a home like yours'; window.scrollTo(0, 0);
+      return;
+    }
     if (H === '#refer'){
       state.listing = null; closeChatSheet(); closeTour();
       showView('refer'); $('refer-view').hidden = false; renderRefer();
@@ -3879,6 +4014,29 @@
     }
     if ((el = e.target.closest('[data-swipe]'))){ swipe(el.getAttribute('data-swipe')); return; }
     if ((el = e.target.closest('[data-view]'))){ state.view = el.getAttribute('data-view'); try { localStorage.setItem('rw-view2', state.view); } catch (er) {} renderList(); return; }
+    if ((el = e.target.closest('[data-ownzip]'))){ state.owner.zip = el.getAttribute('data-ownzip'); saveOwner(); renderOwners(); return; }
+    if ((el = e.target.closest('[data-ownfind]'))){ state.owner.zip = $('ow-zip').value; state.owner.beds = +$('ow-beds').value; var sq = parseInt(($('ow-sqft').value || '').replace(/\D/g, ''), 10); state.owner.sqft = sq >= 500 && sq <= 10000 ? sq : 1900; saveOwner(); renderOwners(); return; }
+    if ((el = e.target.closest('[data-owninvite]'))){
+      var oc = el.getAttribute('data-owninvite'); state.owner.invited[oc] = true; saveOwner(); renderOwners(); toast('Invited. Realisa is telling the buyer about your home');
+      setTimeout(function(){ if (state.owner.invited[oc] !== true) return; state.owner.invited[oc] = 'match'; saveOwner(); if (location.hash === '#owners'){ renderOwners(); ownerMatch(oc); } }, 1400);
+      return;
+    }
+    if ((el = e.target.closest('[data-ownpass]'))){ state.owner.passed[el.getAttribute('data-ownpass')] = 1; saveOwner(); renderOwners(); return; }
+    if ((el = e.target.closest('[data-ownundo]'))){ delete state.owner.passed[el.getAttribute('data-ownundo')]; saveOwner(); renderOwners(); return; }
+    if ((el = e.target.closest('[data-ownsell]'))){
+      var sk = el.getAttribute('data-ownsell');
+      if (sk === 'showing'){ closeTour(); toast('Showing times sent to the buyer through Realisa (mock)'); return; }
+      toast({ direct:'Direct Sell sign-up comes next in the prototype', agent:'We will connect you with a local listing agent (mock)', cma:'Your free value report is on its way (mock)' }[sk] || 'Coming soon'); return;
+    }
+    if ((el = e.target.closest('[data-offmarket]'))){
+      state.offMarket = !state.offMarket; try { localStorage.setItem('rw-offm', state.offMarket ? '1' : '0'); } catch (er) {} renderBrief();
+      if (state.offMarket){
+        addMsg('search-thread', '<p>Done. Homeowners who are <b>not selling yet</b> can now see an anonymous version of your brief: what you need and that your budget fits their home. Never your name, budget or max price.</p>');
+        setTimeout(function(){ if (!state.offMarket) return; addMsg('search-thread', '<p class="ref-msg">' + ICON.spark + '<span><b>It\'s a match.</b> A homeowner near ' + esc(state.area.name) + ' invited you to see a home that is not on the market yet. It fits your brief. Want a private showing?</span></p><div class="inline-act"><button class="btn btn-primary" data-offshow="1">Book a private showing</button></div>'); }, 1800);
+      } else addMsg('search-thread', '<p>Off. Homeowners who are not selling can no longer see your brief.</p>');
+      return;
+    }
+    if ((el = e.target.closest('[data-offshow]'))){ el.disabled = true; el.textContent = 'Request sent'; toast('Realisa will share times once the homeowner confirms (mock)'); return; }
     if ((el = e.target.closest('[data-share]'))){ e.preventDefault(); state.shareId = el.getAttribute('data-share'); openShare(state.shareId); return; }
     if ((el = e.target.closest('[data-copyref]'))){ var cv = el.getAttribute('data-copyref'); try { navigator.clipboard.writeText(cv).catch(function(){}); } catch (er) {} el.textContent = 'Copied'; toast('Copied: ' + cv); return; }
     if ((el = e.target.closest('[data-shch]'))){ toast('Opens ' + el.getAttribute('data-shch') + ' with your link (mock)'); return; }
