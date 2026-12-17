@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReallyWise AI homepage</title>
-<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A white page whose hero sits on a photo of a stone and wood house and promises to save up to half the commission, followed by a section on how your own AI and ReallyWise property data work together, a search launcher that opens a prefilled home search in each assistant, and a savings calculator with price, fee and selling inputs. Real estate landing page.">
+<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A white page whose hero sits on a photo of a stone and wood house and promises to save up to half the commission, followed by a section on how your own AI and ReallyWise property data work together, a copy-link-for-your-AI option, a section on what your AI does and what the ReallyWise team does with a four-step tour request, a search launcher that opens a prefilled home search in each assistant, and a savings calculator with price, fee and selling inputs. Real estate landing page.">
 <meta name="description" content="Buy direct and save up to half the commission. Connect your favorite AI to ReallyWise property information, from search to closing.">
 <link rel="icon" href="brand/reallywise-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,6 +105,39 @@ textarea:focus{outline:none;border-color:var(--navy2);background:var(--bg)}
 .dev{margin-top:20px;border:1px dashed var(--line);border-radius:16px;padding:14px 18px;font-size:14px;color:var(--muted)}
 .dev code{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
 
+.or{display:flex;align-items:center;gap:14px;margin:26px 0 18px;color:var(--muted);font-weight:700;font-size:15px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.link-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center}
+.link-row b{font-size:17px;color:var(--head)}
+.link-row p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.lr-home{background:var(--soft);border-radius:18px;padding:14px 16px;display:grid;gap:10px}
+.lr-home>span{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-weight:600}
+.lr-home>span b{font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;color:var(--ink)}
+.lr-acts{display:flex;gap:8px;flex-wrap:wrap}
+.lr-acts .btn{min-height:44px;padding:9px 16px;font-size:15px}
+.lr-home small{color:var(--muted);font-size:13px}
+
+/* your AI asks, our team acts */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.split article{border-radius:24px;padding:26px}
+.split h3{font-size:22px;letter-spacing:-.02em;margin-bottom:12px}
+.split ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.split li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:16px}
+.split li::before{content:"✓";font-weight:700}
+.sp-ai{background:var(--soft)}
+.sp-ai li::before{color:var(--head)}
+.sp-team{background:var(--navy);color:#DCE5F7}
+.sp-team h3{color:#fff}
+.sp-team li::before{color:var(--green)}
+.flow-h{font-size:22px;letter-spacing:-.02em;margin:40px 0 16px}
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;color:var(--muted);font-size:15px;position:relative}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--btn);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
+.flow li b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:2px}
+.trust{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.trust li{border-left:3px solid var(--green);padding:2px 0 2px 14px;color:var(--muted);font-size:15px}
+.trust li b{display:block;color:var(--ink)}
+
 /* 2. calculator */
 .calc{background:var(--soft)}
 .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
@@ -142,8 +175,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 footer img{height:24px;width:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:900px){.match{grid-template-columns:minmax(0,1fr)}.m-plus{height:28px}.hero .wrap,.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{background-position:62% center}.hero::before{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,.55) 100%)}.floats{justify-items:start}}
-@media(max-width:460px){.f2{display:none}}
+@media(max-width:900px){.match,.split,.link-row{grid-template-columns:minmax(0,1fr)}.flow,.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.m-plus{height:28px}.hero .wrap,.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{background-position:62% center}.hero::before{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,.55) 100%)}.floats{justify-items:start}}
+@media(max-width:460px){.f2{display:none}.flow,.trust{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.toast,.track i,.btn{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
@@ -154,6 +187,7 @@ footer img{height:24px;width:auto}
     <a href="https://reallywise.ai" target="_blank" rel="noopener"><img class="lg-l" src="brand/Really_Wise_Logo.svg" alt="ReallyWise"><img class="lg-d" src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"></a>
     <nav aria-label="Main">
       <a href="#search">Find a home</a>
+      <a href="#team">How it works</a>
       <a href="#savings">Savings calculator</a>
       <a class="btn go" href="#search">Start a search</a>
     </nav>
@@ -200,9 +234,9 @@ footer img{height:24px;width:auto}
         <span class="m-tag">ReallyWise</span>
         <h3>Knows the home, accurately</h3>
         <ul>
-          <li>Verified listing details and price history</li>
-          <li>Disclosures and inspection reports, summarized</li>
-          <li>Answers straight from the listing agent or seller</li>
+          <li>Listing facts and documents, each with its source and date</li>
+          <li>Disclosures, inspection reports and HOA papers</li>
+          <li>Answers from the listing agent, clearly labeled</li>
           <li>Open tour times and recent comparable sales</li>
         </ul>
       </article>
@@ -212,7 +246,7 @@ footer img{height:24px;width:auto}
         <p>Your AI matches homes to you. ReallyWise makes sure every fact about each home is real and up to date.</p>
       </article>
     </div>
-    <p class="m-only">Much of this never shows up on a typical listing site: the seller’s documents, the agent’s answers and the tour calendar come to your AI through ReallyWise.</p>
+    <p class="m-only">Much of this never shows up on a typical listing site: the documents the listing agent shares, their answers to your questions and their tour times come to your AI through ReallyWise.</p>
     <div class="card">
       <h3 class="try">Try it now</h3>
       <div class="step"><b>1</b>Pick or write a search</div>
@@ -225,11 +259,56 @@ footer img{height:24px;width:auto}
         <a class="btn alt" id="go-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener"><strong>Copy for Gemini</strong><span>Copies the prompt and opens Gemini</span></a>
       </div>
       <p class="note">If the prompt does not appear in the chat box, it is already on your clipboard. Paste it and send.</p>
+      <div class="or"><span>Already found a home?</span></div>
+      <div class="link-row">
+        <div><b>Copy its link for your AI</b><p>Every home on ReallyWise has a page your AI can read. Paste the link into any AI and ask away. No install, and it works on free plans too.</p></div>
+        <div class="lr-home"><span><b>$2,195,000</b>123 Main Street, Noe Valley</span><div class="lr-acts"><button class="btn line" type="button" id="copy-link">Copy link for your AI</button><button class="btn go" type="button" data-book="1">Book tour</button></div><small>Sample home</small></div>
+      </div>
     </div>
     <aside class="dev">
       Test build. The buttons only prefill a chat. For the assistant to pull live listings, the ReallyWise connector has to be installed in that account first. Link formats used:
       <code>claude.ai/new?q=</code> and <code>chatgpt.com/?q=</code> (neither documented by the vendor for web), and <code>gemini.google.com/app</code> with copy and paste.
     </aside>
+  </div>
+</section>
+
+<section class="band team" id="team">
+  <div class="wrap">
+    <div class="head">
+      <h2>Your AI asks. Our team acts.</h2>
+      <p>Your AI does the reading for free. The ReallyWise team steps in only where a person is needed, which is why we can cut the commission in half.</p>
+    </div>
+    <div class="split">
+      <article class="sp-ai">
+        <h3>Your AI does the research</h3>
+        <ul>
+          <li>Reads every listing and its documents</li>
+          <li>Answers your questions, any time</li>
+          <li>Helps you compare homes and know what to ask before a tour</li>
+        </ul>
+      </article>
+      <article class="sp-team">
+        <h3>Our team does what AI can’t</h3>
+        <ul>
+          <li>Books your tour with the listing agent</li>
+          <li>Gets your questions answered by the listing agent</li>
+          <li>Licensed people handle offers, price talks and closing</li>
+        </ul>
+      </article>
+    </div>
+    <h3 class="flow-h">How a tour request works</h3>
+    <ol class="flow">
+      <li><b>Ask</b>Tell your AI to book a tour, or tap Book tour.</li>
+      <li><b>Confirm</b>One tap by text or email. You see the fee and agency disclosure first.</li>
+      <li><b>We reach out</b>Our team contacts the listing agent for you.</li>
+      <li><b>You’re booked</b>Times arrive by text or email, then a calendar invite.</li>
+    </ol>
+    <ul class="trust">
+      <li><b>Private until you say so.</b> Nothing about you is shared until you ask to be contacted.</li>
+      <li><b>Sources you can check.</b> Every document shows where it came from and when.</li>
+      <li><b>No mixed voices.</b> Answers from the seller’s agent are labeled as theirs.</li>
+      <li><b>Always know where it stands.</b> Every request gets a number and updates.</li>
+    </ul>
   </div>
 </section>
 
@@ -314,6 +393,12 @@ footer img{height:24px;width:auto}
   box.addEventListener("input", () => { [...chips.children].forEach(c => c.setAttribute("aria-pressed", "false")); links(); });
   [claude, gpt, gem].forEach(a => a.addEventListener("click", copy));
   select(0);
+
+  $("copy-link").addEventListener("click", () => {
+    const t = "Read this home and tell me what to ask before touring: https://reallywise.ai/h/123-main";
+    try { navigator.clipboard.writeText(t).then(() => say("Link and prompt copied. Paste it into your AI"), () => say("Copy failed. The link is reallywise.ai/h/123-main")); } catch (e) { say("The link is reallywise.ai/h/123-main"); }
+  });
+  document.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click", () => say("Sample: tour request sent. You'd get a request number and updates by text or email")));
 
   // 2. savings calculator
   const LIST_TYPICAL = 2.5, LIST_DIRECT = 1, REVIEW = 1500;
