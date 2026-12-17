@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReallyWise AI homepage</title>
-<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A white page whose hero sits on a photo of a stone and wood house and promises to save up to half the commission, followed by a search launcher that opens a prefilled home search in each assistant and a savings calculator with price, fee and selling inputs. Real estate landing page.">
+<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A white page whose hero sits on a photo of a stone and wood house and promises to save up to half the commission, followed by a section on how your own AI and ReallyWise property data work together, a search launcher that opens a prefilled home search in each assistant, and a savings calculator with price, fee and selling inputs. Real estate landing page.">
 <meta name="description" content="Buy direct and save up to half the commission. Connect your favorite AI to ReallyWise property information, from search to closing.">
 <link rel="icon" href="brand/reallywise-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,26 @@ header nav .btn{min-height:42px;padding:9px 18px;font-size:15px;color:#fff}
 .step{font-weight:700;color:var(--head);font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
 .step b{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px}
 
-/* 1. search */
+/* 1. search: your AI + ReallyWise */
+.match{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.15fr) 40px minmax(0,.95fr);gap:12px;align-items:stretch;margin-bottom:14px}
+.match article{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.match h3{font-size:22px;letter-spacing:-.02em}
+.match p{margin:0;color:var(--muted);font-size:16px}
+.m-tag{align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px}
+.m-you{background:var(--soft)}
+.m-you .m-tag{background:#fff;color:var(--head);border:1px solid var(--line)}
+.m-rw{background:var(--navy);color:#fff}
+.m-rw h3{color:#fff}
+.m-rw .m-tag{background:var(--green);color:#fff}
+.m-rw ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.m-rw li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;color:#DCE5F7;font-size:15.5px}
+.m-rw li::before{content:"✓";color:var(--green);font-weight:700}
+.m-out{background:var(--mint);justify-content:center}
+.m-out h3{color:var(--mint-ink)}
+.m-out p{color:#2F5A43}
+.m-plus{display:grid;place-items:center;font:700 28px "Plus Jakarta Sans",sans-serif;color:var(--muted)}
+.m-only{color:var(--muted);font-size:15px;margin:0 0 28px;max-width:760px}
+.try{font-size:22px;margin-bottom:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
 .chip{font:500 15px "DM Sans",sans-serif;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:999px}
 .chip:hover{border-color:var(--head)}
@@ -123,7 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 footer img{height:24px;width:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:900px){.hero .wrap,.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{background-position:62% center}.hero::before{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,.55) 100%)}.floats{justify-items:start}}
+@media(max-width:900px){.match{grid-template-columns:minmax(0,1fr)}.m-plus{height:28px}.hero .wrap,.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{background-position:62% center}.hero::before{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,.55) 100%)}.floats{justify-items:start}}
 @media(max-width:460px){.f2{display:none}}
 @media(prefers-reduced-motion:reduce){.toast,.track i,.btn{transition:none}.btn:hover{transform:none}}
 </style>
@@ -167,14 +186,39 @@ footer img{height:24px;width:auto}
 <section class="band" id="search">
   <div class="wrap">
     <div class="head">
-      <h2>Find your home with your own AI</h2>
-      <p>Pick a search or write your own, then open it in Claude, ChatGPT or Gemini. The prompt is filled in and your AI connects to ReallyWise property information.</p>
+      <h2>Your AI knows you. ReallyWise knows the home.</h2>
+      <p>Keep the AI you already use, in the chat you already know. Connect it to ReallyWise and every answer about a home comes from accurate, verified property data, not guesses from around the web.</p>
     </div>
+    <div class="match">
+      <article class="m-you">
+        <span class="m-tag">Your AI</span>
+        <h3>Knows what you need</h3>
+        <p>Your budget, your must-haves, the way you like to search. Claude, ChatGPT or Gemini, the same chat you use every day. Nothing new to learn.</p>
+      </article>
+      <div class="m-plus" aria-hidden="true">+</div>
+      <article class="m-rw">
+        <span class="m-tag">ReallyWise</span>
+        <h3>Knows the home, accurately</h3>
+        <ul>
+          <li>Verified listing details and price history</li>
+          <li>Disclosures and inspection reports, summarized</li>
+          <li>Answers straight from the listing agent or seller</li>
+          <li>Open tour times and recent comparable sales</li>
+        </ul>
+      </article>
+      <div class="m-plus" aria-hidden="true">=</div>
+      <article class="m-out">
+        <h3>The right home, with answers you can trust</h3>
+        <p>Your AI matches homes to you. ReallyWise makes sure every fact about each home is real and up to date.</p>
+      </article>
+    </div>
+    <p class="m-only">Much of this never shows up on a typical listing site: the seller’s documents, the agent’s answers and the tour calendar come to your AI through ReallyWise.</p>
     <div class="card">
+      <h3 class="try">Try it now</h3>
       <div class="step"><b>1</b>Pick or write a search</div>
       <div class="chips" id="chips" role="group" aria-label="Example searches"></div>
       <textarea id="prompt" aria-label="Your search prompt"></textarea>
-      <div class="step" style="margin-top:24px"><b>2</b>Open it in your AI</div>
+      <div class="step" style="margin-top:24px"><b>2</b>Open it in your AI. It asks ReallyWise for the facts.</div>
       <div class="launch">
         <a class="btn" id="go-claude" href="#" target="_blank" rel="noopener"><strong>Open in Claude</strong><span>Opens a new chat with your search</span></a>
         <a class="btn" id="go-chatgpt" href="#" target="_blank" rel="noopener"><strong>Open in ChatGPT</strong><span>Opens a new chat with your search</span></a>
