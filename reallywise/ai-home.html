@@ -4,126 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReallyWise AI homepage</title>
-<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A hero over a photo of a stone and wood house promises to save up to half the commission, followed by a search launcher that opens a prefilled home search in each assistant and a savings calculator with price, fee and selling inputs. Real estate landing page.">
+<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A white hero with a rounded photo of a stone and wood house promises to save up to half the commission, followed by a search launcher that opens a prefilled home search in each assistant and a savings calculator with price, fee and selling inputs. Real estate landing page.">
 <meta name="description" content="Buy direct and save up to half the commission. Connect your favorite AI to ReallyWise property information, from search to closing.">
 <link rel="icon" href="brand/reallywise-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#012976;--navy2:#013A9E;--green:#0BB563;--green-d:#08924F;--bg:light-dark(#F7F9FD,#081430);--card:light-dark(#fff,#0F1F45);--ink:light-dark(#0B1B3F,#E9EEF9);--muted:light-dark(#55648A,#A8B4D3);--line:light-dark(#E4E9F3,#22335E);--soft:light-dark(#EEF2FA,#132650);--head:light-dark(#012976,#fff)}
+:root{color-scheme:light dark;--navy:#012976;--navy2:#0A3BA8;--green:#0BB563;--green-d:#079150;--bg:light-dark(#FFFFFF,#0A1328);--soft:light-dark(#F4F7FC,#101C38);--card:light-dark(#FFFFFF,#13213F);--ink:light-dark(#0B1B3F,#E9EEF9);--muted:light-dark(#5B6787,#A8B4D3);--line:light-dark(#E6EBF4,#24345C);--head:light-dark(#012976,#FFFFFF);--mint:light-dark(#E8F8EF,#0E3A2A);--mint-ink:light-dark(#067A41,#8CE3B6);--btn:light-dark(#012976,#2F66E0);--btn-h:light-dark(#0A3BA8,#4A7BEB);--shadow:0 1px 2px rgba(11,27,63,.04),0 12px 32px rgba(11,27,63,.08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Inter,system-ui,sans-serif;margin:0;letter-spacing:-.015em;line-height:1.08}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;margin:0;letter-spacing:-.03em;line-height:1.04;color:var(--head)}
 img{max-width:100%;display:block}
 a{color:inherit}
-.band{padding-block:clamp(40px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-button,.btn{font:600 16px "DM Sans",sans-serif;border:0;cursor:pointer;border-radius:12px;min-height:48px;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+button,.btn{font:600 16px "DM Sans",sans-serif;border:0;cursor:pointer;border-radius:999px;min-height:48px;padding:12px 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .15s,transform .15s}
+.btn:hover{transform:translateY(-1px)}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
-.go{background:var(--green);color:#fff}.go:hover{background:var(--green-d)}
+.go{background:var(--btn);color:#fff}.go:hover{background:var(--btn-h)}
+.line{background:transparent;color:var(--head);border:1.5px solid var(--line)}.line:hover{border-color:var(--head)}
 
-/* hero over a photo */
-.hero{position:relative;color:#fff;padding-top:0;background:#0b1f4a url(uploads/ai-home-hero.jpg) 72% center/cover no-repeat;min-height:min(92vh,780px);display:flex;flex-direction:column}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,24,70,.94) 0%,rgba(1,24,70,.86) 38%,rgba(1,24,70,.35) 68%,rgba(1,24,70,.05) 100%)}
-.hero>*{position:relative}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px 0;flex-wrap:wrap;width:100%;max-width:1180px;margin:0 auto}
-.top img{height:30px;width:auto}
-.top nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.top nav a{text-decoration:none;font-weight:600;font-size:15px}
-.top nav a:not(.btn){opacity:.85}.top nav a:not(.btn):hover{opacity:1}
-.top .btn{min-height:42px;padding:9px 16px;font-size:15px;background:#fff;color:var(--navy)}
-.hero-in{flex:1;display:flex;align-items:center;width:100%;max-width:1180px;margin:0 auto;padding-block:clamp(36px,6vw,80px) 8px}
-.hero-txt{max-width:600px}
-.hero h1{font-size:clamp(38px,5.4vw,62px);color:#fff}
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header img{height:28px;width:auto}
+.lg-d{display:none}
+:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:block}}
+header nav{display:flex;gap:26px;align-items:center}
+header nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+header nav a:hover{color:var(--head)}
+header nav .btn{min-height:42px;padding:9px 18px;font-size:15px;color:#fff}
+
+/* hero */
+.hero{padding-top:clamp(36px,5vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mint-ink);background:var(--mint);border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:22px}
+.pill i{width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
+.hero h1{font-size:clamp(40px,5.4vw,68px)}
 .hero h1 span{display:block}
-.lead{font-size:clamp(17px,1.6vw,19px);color:#DCE5F7;margin:20px 0 26px}
-.points{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:14px}
-.points li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;color:#DCE5F7;font-size:16px}
-.points i{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;margin-top:1px}
-.points b{color:#fff}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);margin:22px 0 28px;max-width:560px}
+.points{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:16px;max-width:560px}
+.points li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;color:var(--muted);font-size:16px}
+.points i{width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--mint-ink);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;margin-top:1px}
+.points b{color:var(--ink);font-weight:700}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.5)}.ghost:hover{border-color:#fff}
+.pic{position:relative;padding:0 0 28px 28px}
+.pic img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:58% center;border-radius:28px;box-shadow:var(--shadow)}
+.float{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px}
+.f1{left:0;bottom:0;max-width:260px}
+.f1 small{display:block;color:var(--muted);font-size:13px}
+.f1 b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:28px;letter-spacing:-.02em;color:var(--green-d);line-height:1.1}
+.f2{right:16px;top:16px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;max-width:260px}
+.f2 i{flex:none;width:30px;height:30px;border-radius:10px;background:var(--btn);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
 
-/* shared section heads */
-.head h2{font-size:clamp(28px,3.4vw,42px);color:var(--head)}
-.head p{color:var(--muted);max-width:660px;margin:10px 0 28px;font-size:17px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
-.step{font-weight:700;color:var(--muted);font-size:14px;margin-bottom:8px}
+/* section heads */
+.head{max-width:700px;margin-bottom:32px}
+.head h2{font-size:clamp(30px,3.6vw,46px)}
+.head p{color:var(--muted);margin:14px 0 0;font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:var(--shadow)}
+.step{font-weight:700;color:var(--head);font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.step b{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px}
 
-/* 1. search in your AI */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+/* 1. search */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
 .chip{font:500 15px "DM Sans",sans-serif;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:999px}
-.chip:hover{border-color:var(--navy2)}
-.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
-textarea{width:100%;min-height:120px;resize:vertical;font:400 16px "DM Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.chip:hover{border-color:var(--head)}
+.chip[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:#fff}
+textarea{width:100%;min-height:120px;resize:vertical;font:400 16px/1.55 "DM Sans",sans-serif;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:16px;padding:16px 18px}
+textarea:focus{outline:none;border-color:var(--navy2);background:var(--bg)}
 .launch{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.launch a{flex-direction:column;align-items:flex-start;gap:2px;background:var(--navy);color:#fff;padding:16px 18px;text-align:left}
-.launch a:hover{background:var(--navy2)}
+.launch a{flex-direction:column;align-items:flex-start;gap:2px;background:var(--btn);color:#fff;padding:16px 20px;text-align:left;border-radius:18px}
+.launch a:hover{background:var(--btn-h)}
 .launch strong{font-size:17px}
 .launch span{font-size:13.5px;opacity:.8;font-weight:500}
-.launch a.alt{background:var(--card);color:var(--head);border:1.5px solid light-dark(var(--navy),#8FA0C8)}
+.launch a.alt{background:var(--card);color:var(--head);border:1.5px solid var(--line)}
+.launch a.alt:hover{border-color:var(--head)}
 .note{margin:16px 0 0;font-size:14px;color:var(--muted)}
-.dev{margin-top:20px;border:1px dashed var(--muted);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--muted)}
+.dev{margin-top:20px;border:1px dashed var(--line);border-radius:16px;padding:14px 18px;font-size:14px;color:var(--muted)}
 .dev code{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
 
-/* 2. savings calculator */
+/* 2. calculator */
 .calc{background:var(--soft)}
-.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
-.field{margin-bottom:22px}
-.field label,.field .lbl{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;margin-bottom:8px}
-.field label output{font-family:Inter,sans-serif;font-size:18px;color:var(--head)}
-input[type=range]{width:100%;accent-color:var(--navy2);height:28px}
-.money{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px;margin-bottom:8px}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+.field{margin-bottom:24px}
+.field>label,.field .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:15px;margin-bottom:10px}
+.field label output{font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;color:var(--head);letter-spacing:-.02em}
+input[type=range]{width:100%;accent-color:var(--navy);height:28px}
+.money{display:flex;align-items:center;border:1px solid transparent;border-radius:14px;background:var(--soft);padding:0 16px;margin-bottom:8px}
 .money span{color:var(--muted);font-weight:600}
-.money input{border:0;background:transparent;font:600 18px "DM Sans",sans-serif;color:var(--ink);padding:12px 8px;width:100%}
-.money input:focus{outline:none}.money:focus-within{outline:3px solid var(--green);outline-offset:2px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg);border:1px solid var(--line);padding:4px;border-radius:12px}
-.seg button{min-height:44px;background:transparent;color:var(--muted);border-radius:9px;padding:8px}
-.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.money input{border:0;background:transparent;font:600 18px "DM Sans",sans-serif;color:var(--ink);padding:13px 8px;width:100%}
+.money input:focus{outline:none}.money:focus-within{border-color:var(--navy2);background:var(--bg)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);padding:4px;border-radius:999px}
+.seg button{min-height:42px;background:transparent;color:var(--muted);padding:8px}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--head);box-shadow:0 1px 3px rgba(11,27,63,.12)}
 .field label.tog{display:flex;justify-content:flex-start;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600;margin-bottom:4px}
 .tog input{width:22px;height:22px;accent-color:var(--green)}
-.hint{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+.hint{font-size:14px;color:var(--muted);margin:4px 0 0}
 #sell-box[hidden]{display:none}
-.res .big{font-family:Inter,sans-serif;font-size:clamp(40px,5vw,60px);font-weight:800;color:var(--green-d);line-height:1}
-.res .cap{color:var(--muted);margin:6px 0 20px}
-.lines{display:grid;gap:0;margin-bottom:20px}
-.lines div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.lines div b{font-family:Inter,sans-serif}
+.res .big{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(44px,5.4vw,68px);font-weight:800;letter-spacing:-.04em;color:var(--green-d);line-height:1}
+.res .cap{color:var(--muted);margin:8px 0 22px}
+.lines{display:grid;margin-bottom:22px}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .lines .neg b{color:var(--muted)}
 .lines .tot{border-bottom:0;font-weight:700;font-size:17px}
-.cmp{display:grid;gap:12px;margin-bottom:18px}
+.cmp{display:grid;gap:14px;margin-bottom:20px}
 .cmp p{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:600}
-.track{height:16px;border-radius:999px;background:var(--line);overflow:hidden}
+.track{height:12px;border-radius:999px;background:var(--soft);overflow:hidden}
 .track i{display:block;height:100%;border-radius:999px;transition:width .3s}
-.t1 i{background:#8FA0C8}.t2 i{background:var(--green)}
-.mo{background:light-dark(#E7F8EF,#0E3A2A);color:light-dark(#076B3B,#8CE3B6);border-radius:12px;padding:12px 14px;font-weight:600}
+.t1 i{background:#9AAACB}.t2 i{background:var(--green)}
+.mo{background:var(--mint);color:var(--mint-ink);border-radius:16px;padding:14px 16px;font-weight:600}
 .fine{font-size:13px;color:var(--muted);margin:14px 0 0}
 
-footer{background:var(--navy);color:#C9D5F0;font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:28px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 footer img{height:24px;width:auto}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:900px){.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}.top nav a:not(.btn){display:none}.hero::before{background:linear-gradient(180deg,rgba(1,24,70,.9) 0%,rgba(1,24,70,.82) 60%,rgba(1,24,70,.6) 100%)}}
-@media(prefers-reduced-motion:reduce){.toast,.track i{transition:none}}
+@media(max-width:900px){.hero .wrap,.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.pic{padding:0 0 24px 12px}}
+@media(max-width:460px){.f2{display:none}.f1{max-width:220px}.f1 b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.toast,.track i,.btn{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
 
-<section class="band hero">
-  <div class="top">
-    <a href="https://reallywise.ai" target="_blank" rel="noopener"><img src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"></a>
+<header>
+  <div class="wrap">
+    <a href="https://reallywise.ai" target="_blank" rel="noopener"><img class="lg-l" src="brand/Really_Wise_Logo.svg" alt="ReallyWise"><img class="lg-d" src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"></a>
     <nav aria-label="Main">
       <a href="#search">Find a home</a>
       <a href="#savings">Savings calculator</a>
-      <a class="btn" href="#search">Start a search</a>
+      <a class="btn go" href="#search">Start a search</a>
     </nav>
   </div>
-  <div class="hero-in">
-    <div class="hero-txt">
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><i aria-hidden="true">✓</i>Works with Claude, ChatGPT and Gemini</span>
       <h1><span>Buy direct.</span><span>Save up to half the commission.</span></h1>
       <p class="lead">Buy directly from the seller or listing agent, without a separate buyer’s agent. Connect your favorite AI to ReallyWise’s property information and buy with greater confidence, from search to closing.</p>
       <ul class="points">
@@ -133,8 +155,13 @@ footer img{height:24px;width:auto}
       </ul>
       <div class="cta">
         <a class="btn go" href="#search">Find your home</a>
-        <a class="btn ghost" href="#savings">Calculate your savings</a>
+        <a class="btn line" href="#savings">Calculate your savings</a>
       </div>
+    </div>
+    <div class="pic">
+      <img src="uploads/ai-home-hero.jpg" alt="A two-story stone and wood house with a green front lawn at sunset">
+      <div class="float f2"><i aria-hidden="true">AI</i>“Any known issues with this home?”</div>
+      <div class="float f1"><small>On a $1.5M home, you keep about</small><b>$37,500</b><small>by skipping a separate buyer-agent fee</small></div>
     </div>
   </div>
 </section>
@@ -146,10 +173,10 @@ footer img{height:24px;width:auto}
       <p>Pick a search or write your own, then open it in Claude, ChatGPT or Gemini. The prompt is filled in and your AI connects to ReallyWise property information.</p>
     </div>
     <div class="card">
-      <div class="step">1. Pick or write a search</div>
+      <div class="step"><b>1</b>Pick or write a search</div>
       <div class="chips" id="chips" role="group" aria-label="Example searches"></div>
       <textarea id="prompt" aria-label="Your search prompt"></textarea>
-      <div class="step" style="margin-top:22px">2. Open it in your AI</div>
+      <div class="step" style="margin-top:24px"><b>2</b>Open it in your AI</div>
       <div class="launch">
         <a class="btn" id="go-claude" href="#" target="_blank" rel="noopener"><strong>Open in Claude</strong><span>Opens a new chat with your search</span></a>
         <a class="btn" id="go-chatgpt" href="#" target="_blank" rel="noopener"><strong>Open in ChatGPT</strong><span>Opens a new chat with your search</span></a>
@@ -215,7 +242,7 @@ footer img{height:24px;width:auto}
 </section>
 
 <footer class="band">
-  <div class="wrap"><img src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"><span>Buy direct. Save up to half the commission.</span></div>
+  <div class="wrap"><img class="lg-l" src="brand/Really_Wise_Logo.svg" alt="ReallyWise"><img class="lg-d" src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"><span>Buy direct. Save up to half the commission.</span></div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite">Prompt copied</div>
