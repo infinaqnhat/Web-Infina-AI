@@ -45,10 +45,11 @@ header .pill{justify-self:end;min-height:40px;padding:8px 16px;font-size:14px}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(246,242,234,.97) 0%,rgba(246,242,234,.94) 52%,rgba(246,242,234,.8) 64%,rgba(246,242,234,0) 82%)}
 @media(max-width:600px){.hero::before{background:linear-gradient(180deg,rgba(246,242,234,.97) 0%,rgba(246,242,234,.94) 60%,rgba(246,242,234,.8) 70%,rgba(246,242,234,0) 86%)}}
 .hero-in{position:relative;z-index:2;text-align:center;padding-top:clamp(120px,16vh,170px)}
-.hero h1{font-size:clamp(44px,7.4vw,108px);font-weight:700;max-width:1100px;margin:0 auto}
-.hero p{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--muted);margin:20px auto 22px;max-width:760px}
+.hero h1{font-size:clamp(42px,6.4vw,92px);font-weight:700;max-width:1000px;margin:0 auto;text-wrap:balance}
+.hero p{font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:var(--muted);margin:24px auto 22px;max-width:760px}
+.hero .pair span{display:block}
 .hero p b{color:var(--ink)}
-.ticks{list-style:none;padding:0;margin:0 auto 28px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-weight:600;font-size:clamp(15px,1.2vw,17px);color:var(--ink)}
+.ticks{list-style:none;padding:0;margin:0 auto 28px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font-weight:600;font-size:clamp(14.5px,1.1vw,16px);color:var(--ink)}
 .ticks li{display:flex;align-items:center;gap:8px}
 .ticks li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
 @media(max-width:600px){.ticks{flex-direction:column;align-items:center;gap:8px}}
@@ -205,7 +206,7 @@ footer img{height:24px;width:auto}
   <div class="hero-bg" role="img" aria-label="A two-story stone and wood house at sunset"></div>
   <div class="hero-in wrap">
     <h1>Buy direct. Save up to half the commission.</h1>
-    <p><b>Your AI knows you:</b> your budget, your must-haves and the life you want. <b>ReallyWise knows the home:</b> the documents, the listing agent’s answers, the tour times and what nearby homes sold for. Put them together and you find the right home. We take care of the rest.</p>
+    <p class="pair"><span><b>Your AI knows you:</b> your budget, must-haves and lifestyle.</span><span><b>ReallyWise knows the home:</b> documents, agent answers, tours and recent sales.</span></p>
     <ul class="ticks"><li>Save tens of thousands when you buy direct</li><li>Deal with the seller or listing agent</li><li>Ask your own AI anything, 24/7</li></ul>
     <a class="btn pill" href="#try">Find your home <span aria-hidden="true">→</span></a>
   </div>
