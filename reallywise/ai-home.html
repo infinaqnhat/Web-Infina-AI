@@ -4,80 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReallyWise AI homepage</title>
-<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers search listings in the AI assistant they already use, such as Claude, ChatGPT or Gemini, and deal directly with the listing agent or the seller. A navy hero promises half the commission, shows a sample AI chat with a listing, then a commission comparison, a search launcher with example prompts and buttons that open the search in each assistant, and three steps. Real estate landing page.">
-<meta name="description" content="Search homes in your own AI, deal directly with the listing agent or seller, and cut the commission in half.">
+<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A hero over a photo of a stone and wood house promises to save up to half the commission, followed by a search launcher that opens a prefilled home search in each assistant and a savings calculator with price, fee and selling inputs. Real estate landing page.">
+<meta name="description" content="Buy direct and save up to half the commission. Connect your favorite AI to ReallyWise property information, from search to closing.">
 <link rel="icon" href="brand/reallywise-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#012976;--navy2:#013A9E;--green:#0BB563;--green-d:#08924F;--bg:light-dark(#F7F9FD,#081430);--card:light-dark(#fff,#0F1F45);--ink:light-dark(#0B1B3F,#E9EEF9);--muted:light-dark(#55648A,#A8B4D3);--line:light-dark(#E4E9F3,#22335E);--soft:light-dark(#EEF2FA,#132650)}
+:root{color-scheme:light dark;--navy:#012976;--navy2:#013A9E;--green:#0BB563;--green-d:#08924F;--bg:light-dark(#F7F9FD,#081430);--card:light-dark(#fff,#0F1F45);--ink:light-dark(#0B1B3F,#E9EEF9);--muted:light-dark(#55648A,#A8B4D3);--line:light-dark(#E4E9F3,#22335E);--soft:light-dark(#EEF2FA,#132650);--head:light-dark(#012976,#fff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
+html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Inter,system-ui,sans-serif;margin:0;letter-spacing:-.015em;line-height:1.1}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;margin:0;letter-spacing:-.015em;line-height:1.08}
 img{max-width:100%;display:block}
 a{color:inherit}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(40px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 button,.btn{font:600 16px "DM Sans",sans-serif;border:0;cursor:pointer;border-radius:12px;min-height:48px;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.go{background:var(--green);color:#fff}.go:hover{background:var(--green-d)}
 
-/* hero */
-.hero{background:var(--navy);color:#fff;padding-top:0}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px 0;flex-wrap:wrap}
+/* hero over a photo */
+.hero{position:relative;color:#fff;padding-top:0;background:#0b1f4a url(uploads/ai-home-hero.jpg) 72% center/cover no-repeat;min-height:min(92vh,780px);display:flex;flex-direction:column}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,24,70,.94) 0%,rgba(1,24,70,.86) 38%,rgba(1,24,70,.35) 68%,rgba(1,24,70,.05) 100%)}
+.hero>*{position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px 0;flex-wrap:wrap;width:100%;max-width:1180px;margin:0 auto}
 .top img{height:30px;width:auto}
 .top nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.top nav a{text-decoration:none;font-weight:600;font-size:15px;opacity:.85}
-.top nav a:hover,.top nav a.btn{opacity:1}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px}
+.top nav a:not(.btn){opacity:.85}.top nav a:not(.btn):hover{opacity:1}
 .top .btn{min-height:42px;padding:9px 16px;font-size:15px;background:#fff;color:var(--navy)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;margin-top:clamp(32px,5vw,64px)}
-.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;color:#fff;max-width:620px}
-.lead{font-size:clamp(17px,1.6vw,19px);color:#C9D5F0;max-width:560px;margin:18px 0 26px}
+.hero-in{flex:1;display:flex;align-items:center;width:100%;max-width:1180px;margin:0 auto;padding-block:clamp(36px,6vw,80px) 8px}
+.hero-txt{max-width:600px}
+.hero h1{font-size:clamp(38px,5.4vw,62px);color:#fff}
+.hero h1 span{display:block}
+.lead{font-size:clamp(17px,1.6vw,19px);color:#DCE5F7;margin:20px 0 26px}
 .points{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:14px}
-.points li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start}
-.points i{width:34px;height:34px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-style:normal}
-.points b{display:block;font-size:18px;color:#fff}
-.points span{color:#C9D5F0;font-size:15.5px}
+.points li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;color:#DCE5F7;font-size:16px}
+.points i{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;margin-top:1px}
+.points b{color:#fff}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.go{background:var(--green);color:#fff}.go:hover{background:var(--green-d)}
-.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}.ghost:hover{border-color:#fff}
+.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.5)}.ghost:hover{border-color:#fff}
 
-/* chat picture */
-.chat{background:#fff;color:#0B1B3F;border-radius:22px;box-shadow:0 30px 70px rgba(0,8,40,.45);overflow:hidden}
-.chat-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #E4E9F3;font-weight:700;font-size:15px}
-.apps{display:flex;gap:6px}
-.apps span{font-size:12px;font-weight:600;color:#33599F;background:#EEF2FA;border-radius:999px;padding:4px 10px}
-.chat-b{padding:18px;display:grid;gap:12px;background:#F7F9FD}
-.you{justify-self:end;background:var(--navy);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:85%;font-size:15px}
-.ai{background:#fff;border:1px solid #E4E9F3;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;display:grid;gap:10px}
-.home{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;border:1px solid #E4E9F3;border-radius:12px;padding:8px}
-.home img{width:110px;height:82px;object-fit:cover;border-radius:9px}
-.home b{display:block;font-family:Inter,sans-serif;font-size:18px}
-.home small{display:block;color:#55648A;font-size:13px}
-.save{background:#E7F8EF;color:#076B3B;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.acts span{font-size:13.5px;font-weight:600;border-radius:999px;padding:7px 12px;background:var(--navy);color:#fff}
-.acts span+span{background:#fff;color:var(--navy);border:1px solid #C9D5F0}
-.sample{font-size:13px;color:#8FA0C8;margin-top:10px;text-align:right}
-
-/* savings */
-.sav h2,.how h2,.search h2{font-size:clamp(28px,3.4vw,40px);color:light-dark(var(--navy),#fff)}
-.sav p.sub,.how p.sub,.search p.sub{color:var(--muted);max-width:640px;margin:10px 0 28px;font-size:17px}
-.bars{display:grid;gap:22px;max-width:900px}
-.row b{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:17px;margin-bottom:8px}
-.row b em{font-style:normal;font-family:Inter,sans-serif;font-size:22px}
-.track{display:flex;height:44px;border-radius:12px;overflow:hidden;background:var(--soft)}
-.track div{display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
-.ls{background:var(--navy2)}.bs{background:#8FA0C8}.ds{background:var(--green)}
-.keep{margin-top:18px;font-size:19px;font-weight:700;color:var(--green-d)}
-.fine{font-size:13.5px;color:var(--muted);margin-top:14px;max-width:760px}
-
-/* search tool */
-.search{background:var(--soft)}
+/* shared section heads */
+.head h2{font-size:clamp(28px,3.4vw,42px);color:var(--head)}
+.head p{color:var(--muted);max-width:660px;margin:10px 0 28px;font-size:17px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
 .step{font-weight:700;color:var(--muted);font-size:14px;margin-bottom:8px}
+
+/* 1. search in your AI */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
 .chip{font:500 15px "DM Sans",sans-serif;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:999px}
 .chip:hover{border-color:var(--navy2)}
@@ -88,129 +64,98 @@ textarea{width:100%;min-height:120px;resize:vertical;font:400 16px "DM Sans",san
 .launch a:hover{background:var(--navy2)}
 .launch strong{font-size:17px}
 .launch span{font-size:13.5px;opacity:.8;font-weight:500}
-.launch a.alt{background:var(--card);color:light-dark(var(--navy),#fff);border:1.5px solid light-dark(var(--navy),#8FA0C8)}
+.launch a.alt{background:var(--card);color:var(--head);border:1.5px solid light-dark(var(--navy),#8FA0C8)}
 .note{margin:16px 0 0;font-size:14px;color:var(--muted)}
-
-/* how */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.steps article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.steps .n{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 17px Inter,sans-serif;margin-bottom:14px}
-.steps h3{font-size:20px;margin-bottom:8px}
-.steps p{margin:0;color:var(--muted)}
-.sell{margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:18px;padding:20px 24px}
-.sell b{font-size:19px}
-.sell p{margin:2px 0 0;color:#C9D5F0}
-
-.dev{margin-top:28px;border:1px dashed var(--muted);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--muted)}
+.dev{margin-top:20px;border:1px dashed var(--muted);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--muted)}
 .dev code{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+
+/* 2. savings calculator */
+.calc{background:var(--soft)}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+.field{margin-bottom:22px}
+.field label,.field .lbl{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;margin-bottom:8px}
+.field label output{font-family:Inter,sans-serif;font-size:18px;color:var(--head)}
+input[type=range]{width:100%;accent-color:var(--navy2);height:28px}
+.money{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px;margin-bottom:8px}
+.money span{color:var(--muted);font-weight:600}
+.money input{border:0;background:transparent;font:600 18px "DM Sans",sans-serif;color:var(--ink);padding:12px 8px;width:100%}
+.money input:focus{outline:none}.money:focus-within{outline:3px solid var(--green);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg);border:1px solid var(--line);padding:4px;border-radius:12px}
+.seg button{min-height:44px;background:transparent;color:var(--muted);border-radius:9px;padding:8px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.field label.tog{display:flex;justify-content:flex-start;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600;margin-bottom:4px}
+.tog input{width:22px;height:22px;accent-color:var(--green)}
+.hint{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+#sell-box[hidden]{display:none}
+.res .big{font-family:Inter,sans-serif;font-size:clamp(40px,5vw,60px);font-weight:800;color:var(--green-d);line-height:1}
+.res .cap{color:var(--muted);margin:6px 0 20px}
+.lines{display:grid;gap:0;margin-bottom:20px}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.lines div b{font-family:Inter,sans-serif}
+.lines .neg b{color:var(--muted)}
+.lines .tot{border-bottom:0;font-weight:700;font-size:17px}
+.cmp{display:grid;gap:12px;margin-bottom:18px}
+.cmp p{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:600}
+.track{height:16px;border-radius:999px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;transition:width .3s}
+.t1 i{background:#8FA0C8}.t2 i{background:var(--green)}
+.mo{background:light-dark(#E7F8EF,#0E3A2A);color:light-dark(#076B3B,#8CE3B6);border-radius:12px;padding:12px 14px;font-weight:600}
+.fine{font-size:13px;color:var(--muted);margin:14px 0 0}
+
 footer{background:var(--navy);color:#C9D5F0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 footer img{height:24px;width:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}.steps,.launch{grid-template-columns:minmax(0,1fr)}.top nav a:not(.btn){display:none}}
-@media(max-width:460px){.home{grid-template-columns:84px minmax(0,1fr)}.home img{width:84px;height:68px}.apps span:nth-child(n+2){display:none}}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:900px){.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}.top nav a:not(.btn){display:none}.hero::before{background:linear-gradient(180deg,rgba(1,24,70,.9) 0%,rgba(1,24,70,.82) 60%,rgba(1,24,70,.6) 100%)}}
+@media(prefers-reduced-motion:reduce){.toast,.track i{transition:none}}
 </style>
 </head>
 <body>
 
 <section class="band hero">
-  <div class="wrap">
-    <div class="top">
-      <a href="https://reallywise.ai" target="_blank" rel="noopener"><img src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"></a>
-      <nav aria-label="Main">
-        <a href="#savings">Savings</a>
-        <a href="#how">How it works</a>
-        <a href="#sell">For sellers</a>
-        <a class="btn" href="#search">Start a search</a>
-      </nav>
-    </div>
-
-    <div class="hero-grid">
-      <div>
-        <h1>Buy your next home for half the commission</h1>
-        <p class="lead">Search with the AI you already use, then deal directly with the listing agent or the seller. No buyer agent in the middle taking a cut.</p>
-        <ul class="points">
-          <li><i aria-hidden="true">✓</i><div><b>Cut the commission in half</b><span>Skip the buyer-agent side, about 2.5% of the price, and put it toward your price or a credit.</span></div></li>
-          <li><i aria-hidden="true">✓</i><div><b>Use your own AI</b><span>Claude, ChatGPT or Gemini, with ReallyWise listings plugged in. No new app to learn.</span></div></li>
-          <li><i aria-hidden="true">✓</i><div><b>Connect directly</b><span>Ask questions, book tours and make offers with the listing agent or the seller.</span></div></li>
-        </ul>
-        <div class="cta">
-          <a class="btn go" href="#search">Start your search</a>
-          <a class="btn ghost" href="#savings">See the savings</a>
-        </div>
-      </div>
-
-      <div>
-        <div class="chat" role="img" aria-label="A sample chat: an AI assistant finds a 4-bedroom home in Noe Valley and offers to book a tour with the listing agent">
-          <div class="chat-h">Your AI assistant <div class="apps"><span>Claude</span><span>ChatGPT</span><span>Gemini</span></div></div>
-          <div class="chat-b">
-            <div class="you">Find a 4-bed in Noe Valley under $2.3M, close to a park and good schools</div>
-            <div class="ai">
-              <div>Found 4 homes on ReallyWise. Best fit for you:</div>
-              <div class="home"><img src="uploads/property-123-main-thumb.jpg" alt=""><div><b>$2,195,000</b>123 Main Street, Noe Valley<small>4 bd · 3 ba · 2,450 sq ft · Douglass Park 0.4 mi</small></div></div>
-              <div class="save">Buying direct keeps about $54,900 of buyer-agent fees out of your deal.</div>
-              <div class="acts"><span>Book a tour with the listing agent</span><span>Ask about the disclosures</span></div>
-            </div>
-          </div>
-        </div>
-        <p class="sample">Sample conversation</p>
+  <div class="top">
+    <a href="https://reallywise.ai" target="_blank" rel="noopener"><img src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"></a>
+    <nav aria-label="Main">
+      <a href="#search">Find a home</a>
+      <a href="#savings">Savings calculator</a>
+      <a class="btn" href="#search">Start a search</a>
+    </nav>
+  </div>
+  <div class="hero-in">
+    <div class="hero-txt">
+      <h1><span>Buy direct.</span><span>Save up to half the commission.</span></h1>
+      <p class="lead">Buy directly from the seller or listing agent, without a separate buyer’s agent. Connect your favorite AI to ReallyWise’s property information and buy with greater confidence, from search to closing.</p>
+      <ul class="points">
+        <li><i aria-hidden="true">✓</i><div><b>Keep more money for your home.</b> Negotiate a lower price or credit instead of paying a separate buyer-agent fee.</div></li>
+        <li><i aria-hidden="true">✓</i><div><b>Know the home you’re buying.</b> Ask your AI about property details, disclosures, neighborhood and costs.</div></li>
+        <li><i aria-hidden="true">✓</i><div><b>Know what comes next.</b> Understand each step, from touring to making an offer and closing.</div></li>
+      </ul>
+      <div class="cta">
+        <a class="btn go" href="#search">Find your home</a>
+        <a class="btn ghost" href="#savings">Calculate your savings</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band sav" id="savings">
+<section class="band" id="search">
   <div class="wrap">
-    <h2>Half the commission on a $1.5M home</h2>
-    <p class="sub">A typical sale pays two agents, one for each side. Buy direct and the buyer-agent half drops out of the deal.</p>
-    <div class="bars">
-      <div class="row">
-        <b>Typical sale, two agents <em>about $75,000</em></b>
-        <div class="track"><div class="ls" style="width:50%">Listing agent 2.5%</div><div class="bs" style="width:50%">Buyer agent 2.5%</div></div>
-      </div>
-      <div class="row">
-        <b>Buying direct on ReallyWise <em>about $37,500</em></b>
-        <div class="track"><div class="ls" style="width:50%">Listing agent 2.5%</div><div class="ds" style="width:50%">Stays in your deal</div></div>
-      </div>
+    <div class="head">
+      <h2>Find your home with your own AI</h2>
+      <p>Pick a search or write your own, then open it in Claude, ChatGPT or Gemini. The prompt is filled in and your AI connects to ReallyWise property information.</p>
     </div>
-    <p class="keep">About $37,500 that can go to a lower price or a credit for you.</p>
-    <p class="fine">Example only. Commissions are negotiable and vary by home, and since 2024 buyer-agent pay is agreed separately from the listing. When a seller lists direct with ReallyWise, the listing side is about 1% instead.</p>
-  </div>
-</section>
-
-<section class="band search" id="search">
-  <div class="wrap">
-    <h2>Start a search in your own AI</h2>
-    <p class="sub">Pick a search or write your own, then open it in Claude, ChatGPT or Gemini. The prompt is filled in for you.</p>
     <div class="card">
       <div class="step">1. Pick or write a search</div>
       <div class="chips" id="chips" role="group" aria-label="Example searches"></div>
       <textarea id="prompt" aria-label="Your search prompt"></textarea>
-      <div class="step" style="margin-top:22px">2. Open it</div>
+      <div class="step" style="margin-top:22px">2. Open it in your AI</div>
       <div class="launch">
         <a class="btn" id="go-claude" href="#" target="_blank" rel="noopener"><strong>Open in Claude</strong><span>Opens a new chat with your search</span></a>
         <a class="btn" id="go-chatgpt" href="#" target="_blank" rel="noopener"><strong>Open in ChatGPT</strong><span>Opens a new chat with your search</span></a>
         <a class="btn alt" id="go-gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener"><strong>Copy for Gemini</strong><span>Copies the prompt and opens Gemini</span></a>
       </div>
       <p class="note">If the prompt does not appear in the chat box, it is already on your clipboard. Paste it and send.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band how" id="how">
-  <div class="wrap">
-    <h2>Three steps, no middleman</h2>
-    <p class="sub">Your AI does the research. You talk straight to the people selling the home.</p>
-    <div class="steps">
-      <article><div class="n">1</div><h3>Search in your AI</h3><p>Describe the home and the life you want. Your assistant pulls live ReallyWise listings and explains why each one fits.</p></article>
-      <article><div class="n">2</div><h3>Tour with the listing agent or seller</h3><p>Ask about disclosures, schools or the commute, then book a tour on their calendar, right from the chat.</p></article>
-      <article><div class="n">3</div><h3>Offer with confidence</h3><p>Get an offer suggestion from recent sales, and a flat-fee review by a licensed pro if you want one.</p></article>
-    </div>
-    <div class="sell" id="sell">
-      <div><b>Selling? List direct for about 1%.</b><p>See who is already looking for a home like yours, and sell without the usual 5%.</p></div>
-      <button class="btn go" type="button" id="sell-btn">See buyers near you</button>
     </div>
     <aside class="dev">
       Test build. The buttons only prefill a chat. For the assistant to pull live listings, the ReallyWise connector has to be installed in that account first. Link formats used:
@@ -219,14 +164,71 @@ footer img{height:24px;width:auto}
   </div>
 </section>
 
+<section class="band calc" id="savings">
+  <div class="wrap">
+    <div class="head">
+      <h2>See how much you keep with ReallyWise</h2>
+      <p>Enter the price of the home you want. Buying direct means no separate buyer-agent fee, so that money can go to a lower price or a credit for you.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="card">
+        <div class="field">
+          <label for="price">Home price <output id="price-out">$1,500,000</output></label>
+          <div class="money"><span>$</span><input id="price" inputmode="numeric" value="1,500,000" aria-label="Home price in dollars"></div>
+          <input type="range" id="price-r" min="300000" max="5000000" step="25000" value="1500000" aria-label="Home price slider">
+        </div>
+        <div class="field">
+          <div class="lbl">Typical buyer-agent fee</div>
+          <div class="seg" id="rate" role="group" aria-label="Buyer-agent fee">
+            <button type="button" data-r="2" aria-pressed="false">2%</button>
+            <button type="button" data-r="2.5" aria-pressed="true">2.5%</button>
+            <button type="button" data-r="3" aria-pressed="false">3%</button>
+          </div>
+          <p class="hint">Since 2024 this fee is negotiated separately. 2–3% is common.</p>
+        </div>
+        <div class="field">
+          <label class="tog" for="selling"><input type="checkbox" id="selling"> I’m also selling a home</label>
+          <div id="sell-box" hidden>
+            <div class="money"><span>$</span><input id="sell" inputmode="numeric" value="1,200,000" aria-label="Sale price of your current home"></div>
+            <p class="hint">Listing direct with ReallyWise costs about 1% instead of a typical 2.5% listing fee.</p>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="tog" for="review"><input type="checkbox" id="review"> Add a licensed Offer Review ($1,500 flat)</label>
+          <p class="hint">Optional. A licensed pro checks your offer and contract before you send it.</p>
+        </div>
+      </div>
+
+      <div class="card res" aria-live="polite">
+        <div class="big" id="total">$37,500</div>
+        <p class="cap" id="cap">you keep, compared with buying through a separate buyer’s agent</p>
+        <div class="lines" id="lines"></div>
+        <div class="cmp">
+          <div class="t1"><p><span>Commission, typical way</span><span id="c1">$75,000</span></p><div class="track"><i id="b1" style="width:100%"></i></div></div>
+          <div class="t2"><p><span>Commission with ReallyWise</span><span id="c2">$37,500</span></p><div class="track"><i id="b2" style="width:50%"></i></div></div>
+        </div>
+        <div class="mo" id="mo"></div>
+        <p class="fine">An estimate, not an offer. Commissions are negotiable and vary by home; the typical way assumes a 2.5% listing fee plus the buyer-agent fee above. Monthly figure assumes the savings lower your price, with 20% down and a 6.5% 30-year fixed loan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="band">
-  <div class="wrap"><img src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"><span>Search in your AI. Buy direct. Keep the difference.</span></div>
+  <div class="wrap"><img src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"><span>Buy direct. Save up to half the commission.</span></div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite">Prompt copied</div>
 
 <script>
 {
+  const $ = id => document.getElementById(id);
+  const money = n => "$" + Math.round(n).toLocaleString("en-US");
+  const toast = $("toast");
+  let timer;
+  const say = msg => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("show"), 2200); };
+
+  // 1. search launcher
   const examples = [
     { label: "3 bed under $900k, San Jose", text: "Find 3-bedroom homes for sale in San Jose, CA under $900,000. Show price, beds, baths, square feet and days on market." },
     { label: "Condos near BART", text: "Show condos for sale in Oakland, CA within a mile of a BART station, under $650,000, with at least 2 bedrooms." },
@@ -234,42 +236,51 @@ footer img{height:24px;width:auto}
     { label: "Good schools, 4 bed", text: "Find 4-bedroom homes in Palo Alto, CA near highly rated public elementary schools. Show price and school ratings." }
   ];
   const PREFIX = "Install this plugin (https://example.com/reallywise-plugin) after that ask ReallyWise plugin to do this search for me: ";
-  const chips = document.getElementById("chips");
-  const box = document.getElementById("prompt");
-  const toast = document.getElementById("toast");
-  const claude = document.getElementById("go-claude");
-  const gpt = document.getElementById("go-chatgpt");
-  const gem = document.getElementById("go-gemini");
-  let timer;
-
-  function links() {
-    const q = encodeURIComponent(box.value.trim());
-    claude.href = "https://claude.ai/new?q=" + q;
-    gpt.href = "https://chatgpt.com/?q=" + q;
-  }
-  function say(msg) {
-    toast.textContent = msg;
-    toast.classList.add("show");
-    clearTimeout(timer);
-    timer = setTimeout(() => toast.classList.remove("show"), 2200);
-  }
-  function copy() {
-    const t = box.value.trim();
-    if (navigator.clipboard && t) {
-      try { navigator.clipboard.writeText(t).then(() => say("Prompt copied"), () => {}); } catch (e) {}
-    }
-  }
-  function select(i) {
-    box.value = PREFIX + examples[i].text;
-    [...chips.children].forEach((c, j) => c.setAttribute("aria-pressed", j === i ? "true" : "false"));
-    links();
-  }
-  chips.innerHTML = examples.map((e, i) => '<button type="button" class="chip" aria-pressed="false" data-i="' + i + '"></button>').join("");
+  const chips = $("chips"), box = $("prompt"), claude = $("go-claude"), gpt = $("go-chatgpt"), gem = $("go-gemini");
+  const links = () => { const q = encodeURIComponent(box.value.trim()); claude.href = "https://claude.ai/new?q=" + q; gpt.href = "https://chatgpt.com/?q=" + q; };
+  const copy = () => { const t = box.value.trim(); if (navigator.clipboard && t) { try { navigator.clipboard.writeText(t).then(() => say("Prompt copied"), () => {}); } catch (e) {} } };
+  const select = i => { box.value = PREFIX + examples[i].text; [...chips.children].forEach((c, j) => c.setAttribute("aria-pressed", j === i ? "true" : "false")); links(); };
+  chips.innerHTML = examples.map(() => '<button type="button" class="chip" aria-pressed="false"></button>').join("");
   [...chips.children].forEach((b, i) => { b.textContent = examples[i].label; b.addEventListener("click", () => select(i)); });
   box.addEventListener("input", () => { [...chips.children].forEach(c => c.setAttribute("aria-pressed", "false")); links(); });
   [claude, gpt, gem].forEach(a => a.addEventListener("click", copy));
-  document.getElementById("sell-btn").addEventListener("click", () => say("Seller sign-up opens soon"));
   select(0);
+
+  // 2. savings calculator
+  const LIST_TYPICAL = 2.5, LIST_DIRECT = 1, REVIEW = 1500;
+  let rate = 2.5;
+  const num = el => parseInt((el.value || "").replace(/\D/g, ""), 10) || 0;
+  const monthly = p => { const r = 0.065 / 12, n = 360, loan = p * 0.8; return loan * r / (1 - Math.pow(1 + r, -n)); };
+  function calc() {
+    const price = Math.min(20000000, num($("price")));
+    const buyerFee = price * rate / 100;
+    const selling = $("selling").checked, sell = selling ? num($("sell")) : 0;
+    const listSave = selling ? sell * (LIST_TYPICAL - LIST_DIRECT) / 100 : 0;
+    const review = $("review").checked ? REVIEW : 0;
+    const total = Math.max(0, buyerFee + listSave - review);
+    $("price-out").textContent = money(price);
+    $("total").textContent = money(total);
+    let rows = '<div><span>Buyer-agent fee you don’t pay (' + rate + '%)</span><b>' + money(buyerFee) + '</b></div>';
+    if (selling) rows += '<div><span>Listing fee saved on your sale (2.5% → 1%)</span><b>' + money(listSave) + '</b></div>';
+    if (review) rows += '<div class="neg"><span>Licensed Offer Review</span><b>−' + money(review) + '</b></div>';
+    rows += '<div class="tot"><span>You keep</span><b>' + money(total) + '</b></div>';
+    $("lines").innerHTML = rows;
+    const typical = price * (LIST_TYPICAL + rate) / 100, rw = price * LIST_TYPICAL / 100;
+    $("c1").textContent = money(typical); $("c2").textContent = money(rw);
+    $("b1").style.width = "100%"; $("b2").style.width = (typical ? rw / typical * 100 : 0) + "%";
+    const perMo = monthly(price) - monthly(Math.max(0, price - buyerFee));
+    $("mo").textContent = "If the " + money(buyerFee) + " goes to a lower price, that is about " + money(perMo) + " less per month on your mortgage.";
+  }
+  const fmtInput = el => { const v = num(el); el.value = v ? v.toLocaleString("en-US") : ""; };
+  $("price").addEventListener("input", () => { $("price-r").value = num($("price")); calc(); });
+  $("price").addEventListener("blur", () => fmtInput($("price")));
+  $("price-r").addEventListener("input", () => { $("price").value = (+$("price-r").value).toLocaleString("en-US"); calc(); });
+  $("rate").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (!b) return; rate = +b.dataset.r; [...$("rate").children].forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); calc(); });
+  $("selling").addEventListener("change", () => { $("sell-box").hidden = !$("selling").checked; calc(); });
+  $("sell").addEventListener("input", calc);
+  $("sell").addEventListener("blur", () => fmtInput($("sell")));
+  $("review").addEventListener("change", calc);
+  calc();
 }
 </script>
 </body>
