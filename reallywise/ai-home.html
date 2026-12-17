@@ -57,7 +57,7 @@ header .pill{justify-self:end;min-height:40px;padding:8px 16px;font-size:14px}
 .intro{background:var(--paper)}
 .reveal{font:400 clamp(20px,2.2vw,28px)/1.5 "Inter Tight",sans-serif;letter-spacing:-.01em;max-width:820px;margin:0 auto;text-align:center;color:var(--muted)}
 .reveal b{font-weight:600;color:var(--ink)}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:clamp(48px,6vw,88px);border-top:1px solid var(--line)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
 .duo article{padding:28px 28px 8px 0}
 .duo article+article{border-left:1px solid var(--line);padding-left:28px}
 .duo small{font-size:13px;font-weight:600;color:var(--muted)}
@@ -175,9 +175,6 @@ footer img{height:24px;width:auto}
 .js .rise{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rise.in{opacity:1;transform:none}
 .js .hero-in:not(.ready){visibility:hidden}
-.strip{margin:0 calc(50% - 50vw);overflow:hidden}
-.strip-in{display:flex;gap:clamp(10px,1.4vw,20px);width:max-content;will-change:transform}
-.strip img{width:clamp(180px,24vw,360px);aspect-ratio:4/3;object-fit:cover;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);margin-right:calc(clamp(180px,24vw,360px) * -.1)}
 .big-row{border-bottom:0}
 .big-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.22);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rows:not(.in) .big-row::after{transform:scaleX(0)}
@@ -215,9 +212,6 @@ footer img{height:24px;width:auto}
 </section>
 
 <section class="sec intro" id="how">
-  <div class="strip" aria-hidden="true"><div class="strip-in" id="strip">
-    <img src="uploads/rw-maple.jpg" alt="" loading="lazy"><img src="uploads/rw-kitchen.jpg" alt="" loading="lazy"><img src="uploads/rw-living.jpg" alt="" loading="lazy"><img src="uploads/ai-home-hero.jpg" alt="" loading="lazy"><img src="uploads/rw-bedroom.jpg" alt="" loading="lazy"><img src="uploads/rw-backyard.jpg" alt="" loading="lazy"><img src="uploads/rw-kitchen.jpg" alt="" loading="lazy"><img src="uploads/rw-maple.jpg" alt="" loading="lazy">
-  </div></div>
   <div class="wrap">
     <div class="duo">
       <article><small>Your AI</small><h3>Knows you</h3><ul><li>Your budget, must-haves and timeline</li><li>The life you want around the home, like your commute or a quiet street</li><li>In the chat you already use, with nothing new to learn</li></ul></article>
@@ -409,18 +403,11 @@ footer img{height:24px;width:auto}
   document.querySelectorAll(".split:not(.hero h1), .rise:not(.hero .rise), .rows").forEach(el => io.observe(el));
 
   const heroImg = document.querySelector(".hero-bg"), heroIn = document.querySelector(".hero-in");
-  const strip = $("strip"), stripSec = strip && strip.parentElement;
   function onScroll() {
     if (still) return;
     const vh = innerHeight, y = Math.min(scrollY, vh);
     if (heroImg) heroImg.style.transform = "scale(" + (1 + y / vh * 0.12).toFixed(3) + ")";
     if (heroIn) { heroIn.style.transform = "translateY(" + (y * 0.28).toFixed(1) + "px)"; heroIn.style.opacity = Math.max(0, 1 - y / (vh * 0.75)).toFixed(3); }
-    if (strip) {
-      const r = stripSec.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-      const max = Math.max(0, strip.scrollWidth - innerWidth);
-      strip.style.transform = "translateX(" + (-(0.1 + p * 0.8) * max).toFixed(1) + "px)";
-    }
   }
   addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
   addEventListener("resize", onScroll);
