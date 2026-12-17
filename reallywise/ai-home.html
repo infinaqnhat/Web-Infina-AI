@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReallyWise AI homepage</title>
-<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A white page whose hero sits on a photo of a stone and wood house and promises to save up to half the commission, followed by a section on how your own AI and ReallyWise property data work together, a copy-link-for-your-AI option, a section on what your AI does and what the ReallyWise team does with a four-step tour request, a search launcher that opens a prefilled home search in each assistant, and a savings calculator with price, fee and selling inputs. Real estate landing page.">
+<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A white page whose hero sits on a photo of a stone and wood house and promises to save up to half the commission, followed by a section on what your own AI does and what ReallyWise and its team do, with a four-step tour request, then a search launcher with a copy-link option, a search launcher that opens a prefilled home search in each assistant, and a savings calculator with price, fee and selling inputs. Real estate landing page.">
 <meta name="description" content="Buy direct and save up to half the commission. Connect your favorite AI to ReallyWise property information, from search to closing.">
 <link rel="icon" href="brand/reallywise-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,25 +69,6 @@ header nav .btn{min-height:42px;padding:9px 18px;font-size:15px;color:#fff}
 .step b{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px}
 
 /* 1. search: your AI + ReallyWise */
-.match{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.15fr) 40px minmax(0,.95fr);gap:12px;align-items:stretch;margin-bottom:14px}
-.match article{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.match h3{font-size:22px;letter-spacing:-.02em}
-.match p{margin:0;color:var(--muted);font-size:16px}
-.m-tag{align-self:flex-start;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px}
-.m-you{background:var(--soft)}
-.m-you .m-tag{background:#fff;color:var(--head);border:1px solid var(--line)}
-.m-rw{background:var(--navy);color:#fff}
-.m-rw h3{color:#fff}
-.m-rw .m-tag{background:var(--green);color:#fff}
-.m-rw ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.m-rw li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;color:#DCE5F7;font-size:15.5px}
-.m-rw li::before{content:"✓";color:var(--green);font-weight:700}
-.m-out{background:var(--mint);justify-content:center}
-.m-out h3{color:var(--mint-ink)}
-.m-out p{color:#2F5A43}
-.m-plus{display:grid;place-items:center;font:700 28px "Plus Jakarta Sans",sans-serif;color:var(--muted)}
-.m-only{color:var(--muted);font-size:15px;margin:0 0 28px;max-width:760px}
-.try{font-size:22px;margin-bottom:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
 .chip{font:500 15px "DM Sans",sans-serif;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:999px}
 .chip:hover{border-color:var(--head)}
@@ -124,7 +105,13 @@ textarea:focus{outline:none;border-color:var(--navy2);background:var(--bg)}
 .split ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .split li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:16px}
 .split li::before{content:"✓";font-weight:700}
+.m-tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:10px}
 .sp-ai{background:var(--soft)}
+.sp-ai .m-tag{background:#fff;color:var(--head);border:1px solid var(--line)}
+.sp-team .m-tag{background:var(--green);color:#fff}
+.promise{margin:20px 0 0;color:var(--muted);font-size:15px;border-left:3px solid var(--green);padding-left:14px;max-width:760px}
+.calc-alt{background:var(--soft)}
+.calc-alt .card{background:var(--card)}
 .sp-ai li::before{color:var(--head)}
 .sp-team{background:var(--navy);color:#DCE5F7}
 .sp-team h3{color:#fff}
@@ -134,12 +121,9 @@ textarea:focus{outline:none;border-color:var(--navy2);background:var(--bg)}
 .flow li{counter-increment:f;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;color:var(--muted);font-size:15px;position:relative}
 .flow li::before{content:counter(f);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--btn);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
 .flow li b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:2px}
-.trust{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.trust li{border-left:3px solid var(--green);padding:2px 0 2px 14px;color:var(--muted);font-size:15px}
-.trust li b{display:block;color:var(--ink)}
 
 /* 2. calculator */
-.calc{background:var(--soft)}
+.calc{background:var(--bg)}
 .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
 .field{margin-bottom:24px}
 .field>label,.field .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:15px;margin-bottom:10px}
@@ -175,8 +159,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 footer img{height:24px;width:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:900px){.match,.split,.link-row{grid-template-columns:minmax(0,1fr)}.flow,.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.m-plus{height:28px}.hero .wrap,.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{background-position:62% center}.hero::before{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,.55) 100%)}.floats{justify-items:start}}
-@media(max-width:460px){.f2{display:none}.flow,.trust{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.split,.link-row{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{background-position:62% center}.hero::before{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,.55) 100%)}.floats{justify-items:start}}
+@media(max-width:460px){.f2{display:none}.flow{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.toast,.track i,.btn{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
@@ -186,8 +170,8 @@ footer img{height:24px;width:auto}
   <div class="wrap">
     <a href="https://reallywise.ai" target="_blank" rel="noopener"><img class="lg-l" src="brand/Really_Wise_Logo.svg" alt="ReallyWise"><img class="lg-d" src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"></a>
     <nav aria-label="Main">
-      <a href="#search">Find a home</a>
-      <a href="#team">How it works</a>
+      <a href="#how">How it works</a>
+      <a href="#search">Try it</a>
       <a href="#savings">Savings calculator</a>
       <a class="btn go" href="#search">Start a search</a>
     </nav>
@@ -217,42 +201,54 @@ footer img{height:24px;width:auto}
   </div>
 </section>
 
-<section class="band" id="search">
+<section class="band" id="how">
   <div class="wrap">
     <div class="head">
       <h2>Your AI knows you. ReallyWise knows the home.</h2>
-      <p>Keep the AI you already use, in the chat you already know. Connect it to ReallyWise and every answer about a home comes from accurate, verified property data, not guesses from around the web.</p>
+      <p>Keep the AI you already use. Connect it to ReallyWise for accurate answers about every home, and a real team for the parts AI can’t do.</p>
     </div>
-    <div class="match">
-      <article class="m-you">
+    <div class="split">
+      <article class="sp-ai">
         <span class="m-tag">Your AI</span>
-        <h3>Knows what you need</h3>
-        <p>Your budget, your must-haves, the way you like to search. Claude, ChatGPT or Gemini, the same chat you use every day. Nothing new to learn.</p>
-      </article>
-      <div class="m-plus" aria-hidden="true">+</div>
-      <article class="m-rw">
-        <span class="m-tag">ReallyWise</span>
-        <h3>Knows the home, accurately</h3>
+        <h3>Does the research</h3>
         <ul>
-          <li>Listing facts and documents, each with its source and date</li>
-          <li>Disclosures, inspection reports and HOA papers</li>
-          <li>Answers from the listing agent, clearly labeled</li>
-          <li>Open tour times and recent comparable sales</li>
+          <li>Reads every listing and its documents</li>
+          <li>Answers your questions, any time</li>
+          <li>Helps you compare homes and know what to ask</li>
         </ul>
       </article>
-      <div class="m-plus" aria-hidden="true">=</div>
-      <article class="m-out">
-        <h3>The right home, with answers you can trust</h3>
-        <p>Your AI matches homes to you. ReallyWise makes sure every fact about each home is real and up to date.</p>
+      <article class="sp-team">
+        <span class="m-tag">ReallyWise</span>
+        <h3>Knows the home and does the legwork</h3>
+        <ul>
+          <li>Listing facts and documents, each with its source and date</li>
+          <li>Answers from the listing agent, clearly labeled</li>
+          <li>A team that books your tours and handles offers and closing</li>
+        </ul>
       </article>
     </div>
-    <p class="m-only">Much of this never shows up on a typical listing site: the documents the listing agent shares, their answers to your questions and their tour times come to your AI through ReallyWise.</p>
+    <h3 class="flow-h">When you want to see a home</h3>
+    <ol class="flow">
+      <li><b>Ask</b>Tell your AI to book a tour, or tap Book tour.</li>
+      <li><b>Confirm</b>One tap by text or email. You see the fee and agency disclosure first.</li>
+      <li><b>We reach out</b>Our team contacts the listing agent for you.</li>
+      <li><b>You’re booked</b>Times arrive by text or email, then a calendar invite.</li>
+    </ol>
+    <p class="promise">Nothing about you is shared until you ask to be contacted, and every request gets a number and updates.</p>
+  </div>
+</section>
+
+<section class="band calc-alt" id="search">
+  <div class="wrap">
+    <div class="head">
+      <h2>Try it with your AI</h2>
+      <p>Pick a search and open it in Claude, ChatGPT or Gemini. Already found a home? Copy its link instead.</p>
+    </div>
     <div class="card">
-      <h3 class="try">Try it now</h3>
       <div class="step"><b>1</b>Pick or write a search</div>
       <div class="chips" id="chips" role="group" aria-label="Example searches"></div>
       <textarea id="prompt" aria-label="Your search prompt"></textarea>
-      <div class="step" style="margin-top:24px"><b>2</b>Open it in your AI. It asks ReallyWise for the facts.</div>
+      <div class="step" style="margin-top:24px"><b>2</b>Open it in your AI</div>
       <div class="launch">
         <a class="btn" id="go-claude" href="#" target="_blank" rel="noopener"><strong>Open in Claude</strong><span>Opens a new chat with your search</span></a>
         <a class="btn" id="go-chatgpt" href="#" target="_blank" rel="noopener"><strong>Open in ChatGPT</strong><span>Opens a new chat with your search</span></a>
@@ -269,46 +265,6 @@ footer img{height:24px;width:auto}
       Test build. The buttons only prefill a chat. For the assistant to pull live listings, the ReallyWise connector has to be installed in that account first. Link formats used:
       <code>claude.ai/new?q=</code> and <code>chatgpt.com/?q=</code> (neither documented by the vendor for web), and <code>gemini.google.com/app</code> with copy and paste.
     </aside>
-  </div>
-</section>
-
-<section class="band team" id="team">
-  <div class="wrap">
-    <div class="head">
-      <h2>Your AI asks. Our team acts.</h2>
-      <p>Your AI does the reading for free. The ReallyWise team steps in only where a person is needed, which is why we can cut the commission in half.</p>
-    </div>
-    <div class="split">
-      <article class="sp-ai">
-        <h3>Your AI does the research</h3>
-        <ul>
-          <li>Reads every listing and its documents</li>
-          <li>Answers your questions, any time</li>
-          <li>Helps you compare homes and know what to ask before a tour</li>
-        </ul>
-      </article>
-      <article class="sp-team">
-        <h3>Our team does what AI can’t</h3>
-        <ul>
-          <li>Books your tour with the listing agent</li>
-          <li>Gets your questions answered by the listing agent</li>
-          <li>Licensed people handle offers, price talks and closing</li>
-        </ul>
-      </article>
-    </div>
-    <h3 class="flow-h">How a tour request works</h3>
-    <ol class="flow">
-      <li><b>Ask</b>Tell your AI to book a tour, or tap Book tour.</li>
-      <li><b>Confirm</b>One tap by text or email. You see the fee and agency disclosure first.</li>
-      <li><b>We reach out</b>Our team contacts the listing agent for you.</li>
-      <li><b>You’re booked</b>Times arrive by text or email, then a calendar invite.</li>
-    </ol>
-    <ul class="trust">
-      <li><b>Private until you say so.</b> Nothing about you is shared until you ask to be contacted.</li>
-      <li><b>Sources you can check.</b> Every document shows where it came from and when.</li>
-      <li><b>No mixed voices.</b> Answers from the seller’s agent are labeled as theirs.</li>
-      <li><b>Always know where it stands.</b> Every request gets a number and updates.</li>
-    </ul>
   </div>
 </section>
 
@@ -340,10 +296,6 @@ footer img{height:24px;width:auto}
             <div class="money"><span>$</span><input id="sell" inputmode="numeric" value="1,200,000" aria-label="Sale price of your current home"></div>
             <p class="hint">Listing direct with ReallyWise costs about 1% instead of a typical 2.5% listing fee.</p>
           </div>
-        </div>
-        <div class="field" style="margin-bottom:0">
-          <label class="tog" for="review"><input type="checkbox" id="review"> Add a licensed Offer Review ($1,500 flat)</label>
-          <p class="hint">Optional. A licensed pro checks your offer and contract before you send it.</p>
         </div>
       </div>
 
@@ -410,7 +362,7 @@ footer img{height:24px;width:auto}
     const buyerFee = price * rate / 100;
     const selling = $("selling").checked, sell = selling ? num($("sell")) : 0;
     const listSave = selling ? sell * (LIST_TYPICAL - LIST_DIRECT) / 100 : 0;
-    const review = $("review").checked ? REVIEW : 0;
+    const review = 0;
     const total = Math.max(0, buyerFee + listSave - review);
     $("price-out").textContent = money(price);
     $("total").textContent = money(total);
@@ -418,7 +370,8 @@ footer img{height:24px;width:auto}
     if (selling) rows += '<div><span>Listing fee saved on your sale (2.5% → 1%)</span><b>' + money(listSave) + '</b></div>';
     if (review) rows += '<div class="neg"><span>Licensed Offer Review</span><b>−' + money(review) + '</b></div>';
     rows += '<div class="tot"><span>You keep</span><b>' + money(total) + '</b></div>';
-    $("lines").innerHTML = rows;
+    $("lines").innerHTML = selling ? rows : "";
+    $("lines").hidden = !selling;
     const typical = price * (LIST_TYPICAL + rate) / 100, rw = price * LIST_TYPICAL / 100;
     $("c1").textContent = money(typical); $("c2").textContent = money(rw);
     $("b1").style.width = "100%"; $("b2").style.width = (typical ? rw / typical * 100 : 0) + "%";
@@ -433,7 +386,6 @@ footer img{height:24px;width:auto}
   $("selling").addEventListener("change", () => { $("sell-box").hidden = !$("selling").checked; calc(); });
   $("sell").addEventListener("input", calc);
   $("sell").addEventListener("blur", () => fmtInput($("sell")));
-  $("review").addEventListener("change", calc);
   calc();
 }
 </script>
