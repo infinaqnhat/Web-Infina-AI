@@ -4,262 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReallyWise AI homepage</title>
-<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A white page whose hero sits on a photo of a stone and wood house and promises to save up to half the commission, followed by a section pairing your AI, which knows you, with ReallyWise, which knows the home, then what ReallyWise does: find, ask, tour, offer and close, plus the commission saved, with a four-step tour request, then a search launcher with a copy-link option, a search launcher that opens a prefilled home search in each assistant, and a savings calculator with price, fee and selling inputs. Real estate landing page.">
-<meta name="description" content="Buy direct and save up to half the commission. Connect your favorite AI to ReallyWise property information, from search to closing.">
+<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and plug their own AI, such as Claude, ChatGPT or Gemini, into ReallyWise property information. An editorial real estate landing page on off-white and deep navy: a huge headline over a house photo, a giant word filled with the photo, a paragraph that darkens word by word, chevron photo cutouts, big expanding rows for find, ask, tour, offer and close, a search launcher and a savings calculator.">
+<meta name="description" content="Buy direct and save up to half the commission. Your AI knows you. ReallyWise knows the home.">
 <link rel="icon" href="brand/reallywise-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--navy:#012976;--navy2:#0A3BA8;--green:#0BB563;--green-d:#079150;--bg:#FFFFFF;--soft:#F4F7FC;--card:#FFFFFF;--ink:#0B1B3F;--muted:#5B6787;--line:#E6EBF4;--head:#012976;--mint:#E8F8EF;--mint-ink:#067A41;--btn:#012976;--btn-h:#0A3BA8;--shadow:0 1px 2px rgba(11,27,63,.04),0 12px 32px rgba(11,27,63,.08)}
+:root{color-scheme:light;--paper:#F4F2EE;--white:#fff;--ink:#121826;--grey:#9A9FAB;--muted:#5E6472;--line:#E2DED6;--navy:#0B1A3A;--navy2:#13244B;--brand:#012976;--green:#0BB563;--green-d:#079150;--mint:#E8F8EF;--mint-ink:#067A41}
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;margin:0;letter-spacing:-.03em;line-height:1.04;color:var(--head)}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0;letter-spacing:-.035em;line-height:1}
 img{max-width:100%;display:block}
 a{color:inherit}
-.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1200px;margin:0 auto}
-button,.btn{font:600 16px "DM Sans",sans-serif;border:0;cursor:pointer;border-radius:999px;min-height:48px;padding:12px 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .15s,transform .15s}
-.btn:hover{transform:translateY(-1px)}
-:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-.go{background:var(--btn);color:#fff}.go:hover{background:var(--btn-h)}
-.line{background:transparent;color:var(--head);border:1.5px solid var(--line)}.line:hover{border-color:var(--head)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.sec{padding-block:clamp(64px,9vw,140px)}
+.g{color:var(--grey)}
+button,.btn{font:600 15px Inter,sans-serif;border:0;cursor:pointer;border-radius:999px;min-height:46px;padding:11px 20px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.pill{background:var(--ink);color:#fff}.pill:hover{background:#2A3142}
+.pill.light{background:#fff;color:var(--ink)}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 
 /* header */
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header img{height:28px;width:auto}
-.lg-d{display:none}
-header nav{display:flex;gap:26px;align-items:center}
-header nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
-header nav a:hover{color:var(--head)}
-header nav .btn{min-height:42px;padding:9px 18px;font-size:15px;color:#fff}
+header{position:fixed;inset:0 0 auto;z-index:20;padding-block:14px;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(244,242,238,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+header img{height:26px;width:auto}
+header nav{display:flex;gap:28px}
+header nav a{text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink);opacity:.8}
+header nav a:hover{opacity:1}
+header .pill{justify-self:end;min-height:40px;padding:8px 16px;font-size:14px}
 
-/* hero: property photo background, white fade behind the text */
-.hero{position:relative;padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(56px,7vw,110px);background:#EAF0F7 url(uploads/ai-home-hero.jpg) 70% center/cover no-repeat;min-height:min(88vh,760px);display:flex;align-items:center}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.93) 36%,rgba(255,255,255,.55) 58%,rgba(255,255,255,0) 78%)}
-.hero .wrap{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mint-ink);background:var(--mint);border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:22px}
-.pill i{width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
-.hero h1{font-size:clamp(40px,5.4vw,68px)}
-.hero h1 span{display:block}
-.lead{font-size:clamp(17px,1.5vw,19px);color:#3E4A68;margin:22px 0 28px;max-width:560px}
-.points{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:16px;max-width:560px}
-.points li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;color:#3E4A68;font-size:16px}
-.points i{width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--mint-ink);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;margin-top:1px}
-.points b{color:var(--ink);font-weight:700}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.line{background:#fff}
-.floats{display:grid;gap:14px;justify-items:end;align-self:end}
-.float{background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.7);border-radius:18px;box-shadow:0 18px 40px rgba(11,27,63,.18);padding:14px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.f1{max-width:270px}
-.f1 small{display:block;color:var(--muted);font-size:13px}
-.f1 b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:30px;letter-spacing:-.02em;color:var(--green-d);line-height:1.1}
-.f2{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;max-width:270px}
-.f2 i{flex:none;width:30px;height:30px;border-radius:10px;background:var(--btn);color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+/* hero */
+.hero{position:relative;height:min(100svh,940px);min-height:640px;overflow:hidden;background:#cfe0ef}
+.hero-bg{position:absolute;inset:0;background:url(uploads/ai-home-hero.jpg) center bottom/cover no-repeat;transform-origin:50% 90%;will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(244,242,238,.97) 0%,rgba(244,242,238,.92) 40%,rgba(244,242,238,.6) 54%,rgba(244,242,238,0) 70%)}
+.hero-in{position:relative;z-index:2;text-align:center;padding-top:clamp(120px,16vh,170px)}
+.hero h1{font-size:clamp(44px,7.4vw,108px);font-weight:700;max-width:1100px;margin:0 auto}
+.hero p{font-size:clamp(16px,1.4vw,19px);color:#2E3442;margin:18px auto 26px;max-width:560px}
+.hero p b{color:var(--ink)}
 
-/* section heads */
-.head{max-width:700px;margin-bottom:32px}
-.head h2{font-size:clamp(30px,3.6vw,46px)}
-.head p{color:var(--muted);margin:14px 0 0;font-size:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,34px);box-shadow:var(--shadow)}
-.step{font-weight:700;color:var(--head);font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
-.step b{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px}
+/* giant masked word */
+.mask-sec{background:var(--paper);overflow:hidden;padding-block:clamp(40px,6vw,90px);text-align:center}
+.mask-word{font:800 clamp(96px,26vw,380px)/.85 "Inter Tight",sans-serif;letter-spacing:-.06em;background:url(uploads/ai-home-hero.jpg) center 60%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;transform-origin:center;will-change:transform;margin:0}
+.mask-cap{font:600 clamp(22px,3.2vw,44px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:#6A5A48;margin-top:6px}
 
-/* 1. search: your AI + ReallyWise */
+/* reveal + chevrons */
+.intro{background:var(--paper)}
+.intro h2{font-size:clamp(34px,5vw,68px);text-align:center;font-weight:600}
+.chev{display:flex;justify-content:center;margin:clamp(32px,5vw,56px) auto;max-width:900px}
+.chev div{flex:1;aspect-ratio:3/4;background:var(--img) center/cover;clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%,30% 50%);margin-left:-5%}
+.chev div:first-child{margin-left:0}
+.reveal{font:500 clamp(24px,3vw,40px)/1.28 "Inter Tight",sans-serif;letter-spacing:-.02em;max-width:980px;margin:0 auto;text-align:center}
+.reveal .w{color:#A9ADB6;transition:color .25s}
+.reveal .w.on{color:var(--ink)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:clamp(48px,6vw,88px);border-top:1px solid var(--line)}
+.duo article{padding:28px 28px 8px 0}
+.duo article+article{border-left:1px solid var(--line);padding-left:28px}
+.duo small{font-size:13px;font-weight:600;color:var(--muted)}
+.duo h3{font-size:clamp(28px,3vw,40px);margin:8px 0 14px}
+.duo ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;color:var(--muted)}
+.duo li{padding-left:18px;position:relative}
+.duo li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+/* dark: big rows */
+.dark{background:var(--navy);color:#fff}
+.dark h2{font-size:clamp(34px,5vw,68px);font-weight:600}
+.dark h2 .g{color:#7F8AA6}
+.dark .lead{color:#AEB7CC;max-width:560px;margin:16px 0 40px}
+.rows{border-top:1px solid rgba(255,255,255,.14)}
+.big-row{position:relative;border-bottom:1px solid rgba(255,255,255,.14);overflow:hidden}
+.big-row::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,26,58,.92),rgba(11,26,58,.55)),var(--img) center/cover;opacity:0;transition:opacity .4s}
+.big-row.is-open::before{opacity:1}
+.row-h{position:relative;width:100%;background:none;color:#fff;border-radius:0;padding:clamp(14px,2vw,22px) 0;display:grid;grid-template-columns:60px minmax(0,1fr) auto;align-items:center;text-align:left;min-height:auto}
+.rn{font:500 14px Inter,sans-serif;color:#7F8AA6}
+.rw{font:600 clamp(48px,8vw,112px)/1 "Inter Tight",sans-serif;letter-spacing:-.045em}
+.ra{font-size:clamp(32px,4vw,56px);font-weight:300;transition:transform .3s}
+.row-h:hover .ra,.is-open .ra{transform:translateX(8px)}
+.row-b{position:relative;display:none;padding:0 0 26px 60px}
+.is-open .row-b{display:block}
+.row-b p{margin:0;max-width:520px;color:#DCE3F2;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px}
+.row-b i{font:italic 600 13px Georgia,serif;width:22px;height:22px;border:1px solid #AEB7CC;border-radius:50%;display:grid;place-items:center;margin-top:3px}
+.save-strip{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.save-strip b{font:600 clamp(22px,2.4vw,30px) "Inter Tight",sans-serif;letter-spacing:-.02em}
+.save-strip span{color:#AEB7CC}
+.promise{margin:22px 0 0;color:#AEB7CC;font-size:14.5px;max-width:720px}
+
+/* try */
+.try{background:var(--paper)}
+.try h2,.calc h2{font-size:clamp(34px,5vw,68px);font-weight:600}
+.try .lead,.calc .lead{color:var(--muted);max-width:560px;margin:16px 0 34px}
+.card{background:var(--white);border-radius:28px;padding:clamp(20px,3vw,36px)}
+.step{font-weight:600;font-size:14.5px;margin-bottom:12px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+.step b{width:26px;height:26px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-size:12.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}
-.chip{font:500 15px "DM Sans",sans-serif;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;border-radius:999px}
-.chip:hover{border-color:var(--head)}
-.chip[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:#fff}
-textarea{width:100%;min-height:120px;resize:vertical;font:400 16px/1.55 "DM Sans",sans-serif;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:16px;padding:16px 18px}
-textarea:focus{outline:none;border-color:var(--navy2);background:var(--bg)}
-.launch{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.launch a{flex-direction:column;align-items:flex-start;gap:2px;background:var(--btn);color:#fff;padding:16px 20px;text-align:left;border-radius:18px}
-.launch a:hover{background:var(--btn-h)}
-.launch strong{font-size:17px}
-.launch span{font-size:13.5px;opacity:.8;font-weight:500}
-.launch a.alt{background:var(--card);color:var(--head);border:1.5px solid var(--line)}
-.launch a.alt:hover{border-color:var(--head)}
-.note{margin:16px 0 0;font-size:14px;color:var(--muted)}
-.dev{margin-top:20px;border:1px dashed var(--line);border-radius:16px;padding:14px 18px;font-size:14px;color:var(--muted)}
-.dev code{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
-
-.or{display:flex;align-items:center;gap:14px;margin:26px 0 18px;color:var(--muted);font-weight:700;font-size:15px}
+.chip{font:500 15px Inter,sans-serif;min-height:44px;border:1px solid var(--line);background:var(--white);color:var(--ink);padding:8px 16px;border-radius:999px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+textarea{width:100%;min-height:110px;resize:vertical;font:400 16px/1.55 Inter,sans-serif;color:var(--ink);background:var(--paper);border:1px solid transparent;border-radius:18px;padding:16px 18px}
+textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.launch{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.launch a{flex-direction:column;align-items:flex-start;gap:2px;background:var(--ink);color:#fff;padding:16px 22px;text-align:left;border-radius:20px}
+.launch a:hover{background:#2A3142}
+.launch strong{font-size:16.5px}
+.launch span{font-size:13.5px;opacity:.75;font-weight:500}
+.launch a.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.note{margin:14px 0 0;font-size:14px;color:var(--muted)}
+.or{display:flex;align-items:center;gap:14px;margin:28px 0 18px;color:var(--muted);font-weight:600;font-size:14.5px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .link-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center}
-.link-row b{font-size:17px;color:var(--head)}
+.link-row b{font-size:17px}
 .link-row p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.lr-home{background:var(--soft);border-radius:18px;padding:14px 16px;display:grid;gap:10px}
+.lr-home{background:var(--paper);border-radius:20px;padding:14px 16px;display:grid;gap:10px}
 .lr-home>span{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-weight:600}
-.lr-home>span b{font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;color:var(--ink)}
+.lr-home>span b{font:700 20px "Inter Tight",sans-serif}
 .lr-acts{display:flex;gap:8px;flex-wrap:wrap}
-.lr-acts .btn{min-height:44px;padding:9px 16px;font-size:15px}
+.lr-acts .btn{min-height:44px;padding:9px 16px;font-size:14.5px}
+.lr-acts .line{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.lr-acts .go{background:var(--ink);color:#fff}
 .lr-home small{color:var(--muted);font-size:13px}
+.dev{margin-top:18px;border:1px dashed #CFC9BE;border-radius:18px;padding:14px 18px;font-size:14px;color:var(--muted)}
+.dev code{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
 
-/* your AI asks, our team acts */
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.split article{border-radius:24px;padding:26px}
-.split h3{font-size:22px;letter-spacing:-.02em;margin-bottom:12px}
-.split ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.split li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:16px}
-.split li::before{content:"✓";font-weight:700}
-.m-tag{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;margin-bottom:10px}
-.sp-ai{background:var(--soft)}
-.sp-ai .m-tag{background:#fff;color:var(--head);border:1px solid var(--line)}
-.sp-team .m-tag{background:var(--green);color:#fff}
-.promise{margin:20px 0 0;color:var(--muted);font-size:15px;border-left:3px solid var(--green);padding-left:14px;max-width:760px}
-.calc-alt{background:var(--soft)}
-.jr{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:j}
-.jr li{counter-increment:j;background:var(--navy);color:#DCE5F7;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px}
-.jr li::before{content:counter(j);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:14px;margin-bottom:6px}
-.jr b{color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-size:21px;letter-spacing:-.02em}
-.jr p{margin:0;font-size:15px;line-height:1.5}
-.jr-save{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--mint);border-radius:22px;padding:18px 22px}
-.jr-save b{display:block;color:var(--mint-ink);font-size:19px}
-.jr-save span{color:#2F5A43}
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.vs div{border-radius:20px;padding:18px 22px;border:1px dashed var(--line);color:var(--muted);font-size:15.5px}
-.vs b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:4px}
-.vs .is-rw{border:1.5px solid var(--green);background:var(--mint);color:#2F5A43}
-.vs .is-rw b{color:var(--mint-ink)}
-.calc-alt .card{background:var(--card)}
-.sp-ai li::before{color:var(--head)}
-.sp-team{background:var(--navy);color:#DCE5F7}
-.sp-team h3{color:#fff}
-.sp-team li::before{color:var(--green)}
-.flow-h{font-size:22px;letter-spacing:-.02em;margin:40px 0 16px}
-.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:f}
-.flow li{counter-increment:f;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;color:var(--muted);font-size:15px;position:relative}
-.flow li::before{content:counter(f);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--btn);color:#fff;font-weight:700;font-size:14px;margin-bottom:10px}
-.flow li b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:2px}
-
-/* 2. calculator */
-.calc{background:var(--bg)}
-.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+/* calculator */
+.calc{background:var(--white)}
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+.calc .card{background:var(--paper)}
+.calc .res{background:var(--navy);color:#fff}
 .field{margin-bottom:24px}
-.field>label,.field .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:15px;margin-bottom:10px}
-.field label output{font-family:"Plus Jakarta Sans",sans-serif;font-size:20px;color:var(--head);letter-spacing:-.02em}
-input[type=range]{width:100%;accent-color:var(--navy);height:28px}
-.money{display:flex;align-items:center;border:1px solid transparent;border-radius:14px;background:var(--soft);padding:0 16px;margin-bottom:8px}
+.field>label,.field .lbl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;font-size:15px;margin-bottom:10px}
+.field label output{font:700 22px "Inter Tight",sans-serif;letter-spacing:-.02em}
+input[type=range]{width:100%;accent-color:var(--ink);height:28px}
+.money{display:flex;align-items:center;border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 16px;margin-bottom:8px}
 .money span{color:var(--muted);font-weight:600}
-.money input{border:0;background:transparent;font:600 18px "DM Sans",sans-serif;color:var(--ink);padding:13px 8px;width:100%}
-.money input:focus{outline:none}.money:focus-within{border-color:var(--navy2);background:var(--bg)}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--soft);padding:4px;border-radius:999px}
+.money input{border:0;background:transparent;font:600 18px Inter,sans-serif;color:var(--ink);padding:13px 8px;width:100%}
+.money input:focus{outline:none}.money:focus-within{border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#fff;border:1px solid var(--line);padding:4px;border-radius:999px}
 .seg button{min-height:42px;background:transparent;color:var(--muted);padding:8px}
-.seg button[aria-pressed="true"]{background:var(--card);color:var(--head);box-shadow:0 1px 3px rgba(11,27,63,.12)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .field label.tog{display:flex;justify-content:flex-start;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600;margin-bottom:4px}
-.tog input{width:22px;height:22px;accent-color:var(--green)}
+.tog input{width:22px;height:22px;accent-color:var(--ink)}
 .hint{font-size:14px;color:var(--muted);margin:4px 0 0}
 #sell-box[hidden]{display:none}
-.res .big{font-family:"Plus Jakarta Sans",sans-serif;font-size:clamp(44px,5.4vw,68px);font-weight:800;letter-spacing:-.04em;color:var(--green-d);line-height:1}
-.res .cap{color:var(--muted);margin:8px 0 22px}
+.res .big{font:800 clamp(52px,6vw,84px)/1 "Inter Tight",sans-serif;letter-spacing:-.05em;color:#3FDB8D}
+.res .cap{color:#AEB7CC;margin:10px 0 22px}
 .lines{display:grid;margin-bottom:22px}
-.lines div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.lines .neg b{color:var(--muted)}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15.5px}
 .lines .tot{border-bottom:0;font-weight:700;font-size:17px}
 .cmp{display:grid;gap:14px;margin-bottom:20px}
 .cmp p{margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:600}
-.track{height:12px;border-radius:999px;background:var(--soft);overflow:hidden}
+.track{height:10px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
 .track i{display:block;height:100%;border-radius:999px;transition:width .3s}
-.t1 i{background:#9AAACB}.t2 i{background:var(--green)}
-.mo{background:var(--mint);color:var(--mint-ink);border-radius:16px;padding:14px 16px;font-weight:600}
-.fine{font-size:13px;color:var(--muted);margin:14px 0 0}
+.t1 i{background:#7F8AA6}.t2 i{background:#3FDB8D}
+.mo{background:rgba(63,219,141,.14);color:#BFF3D8;border-radius:16px;padding:14px 16px;font-weight:600}
+.fine{font-size:13px;color:#8F99B3;margin:14px 0 0}
 
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:28px}
+footer{background:var(--navy);color:#AEB7CC;font-size:14px;padding-block:36px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 footer img{height:24px;width:auto}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:900px){.jr{grid-template-columns:repeat(2,minmax(0,1fr))}.vs,.split,.link-row{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{background-position:62% center}.hero::before{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,.55) 100%)}.floats{justify-items:start}}
-@media(max-width:460px){.jr{grid-template-columns:minmax(0,1fr)}.f2{display:none}.flow{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.toast,.track i,.btn{transition:none}.btn:hover{transform:none}}
+@media(max-width:900px){header nav{display:none}header .wrap{grid-template-columns:1fr auto}.duo,.calc-grid,.launch,.link-row{grid-template-columns:minmax(0,1fr)}.duo article+article{border-left:0;border-top:1px solid var(--line);padding-left:0}.row-h{grid-template-columns:40px minmax(0,1fr) auto}.row-b{padding-left:40px}}
+@media(prefers-reduced-motion:reduce){.reveal .w,.big-row::before,.ra,.toast,.track i{transition:none}}
 </style>
 </head>
 <body>
 
-<header>
+<header id="top">
   <div class="wrap">
-    <a href="https://reallywise.ai" target="_blank" rel="noopener"><img class="lg-l" src="brand/Really_Wise_Logo.svg" alt="ReallyWise"><img class="lg-d" src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"></a>
-    <nav aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#search">Try it</a>
-      <a href="#savings">Savings calculator</a>
-      <a class="btn go" href="#search">Start a search</a>
-    </nav>
+    <a href="https://reallywise.ai" target="_blank" rel="noopener"><img src="brand/Really_Wise_Logo.svg" alt="ReallyWise"></a>
+    <nav aria-label="Main"><a href="#how">How it works</a><a href="#try">Try it</a><a href="#savings">Savings</a></nav>
+    <a class="btn pill" href="#try">Start a search</a>
   </div>
 </header>
 
-<section class="band hero">
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="A two-story stone and wood house at sunset"></div>
+  <div class="hero-in wrap">
+    <h1>Buy direct. Save up to half the commission.</h1>
+    <p>Buy from the seller or listing agent, without a separate buyer’s agent. <b>Your AI knows you. ReallyWise knows the home.</b></p>
+    <a class="btn pill" href="#try">Find your home <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="mask-sec" aria-label="Buy direct">
+  <p class="mask-word" aria-hidden="true">DIRECT</p>
+  <p class="mask-cap">No buyer’s agent in the middle</p>
+</section>
+
+<section class="sec intro" id="how">
   <div class="wrap">
-    <div>
-      <span class="pill"><i aria-hidden="true">✓</i>Works with Claude, ChatGPT and Gemini</span>
-      <h1><span>Buy direct.</span><span>Save up to half the commission.</span></h1>
-      <p class="lead">Buy directly from the seller or listing agent, without a separate buyer’s agent. Connect your favorite AI to ReallyWise’s property information and buy with greater confidence, from search to closing.</p>
-      <ul class="points">
-        <li><i aria-hidden="true">✓</i><div><b>Keep more money for your home.</b> Negotiate a lower price or credit instead of paying a separate buyer-agent fee.</div></li>
-        <li><i aria-hidden="true">✓</i><div><b>Know the home you’re buying.</b> Ask your AI anything, 24/7: property details, disclosures, neighborhood and costs.</div></li>
-        <li><i aria-hidden="true">✓</i><div><b>Know what comes next.</b> Understand each step, from touring to making an offer and closing.</div></li>
-      </ul>
-      <div class="cta">
-        <a class="btn go" href="#search">Find your home</a>
-        <a class="btn line" href="#savings">Calculate your savings</a>
-      </div>
-    </div>
-    <div class="floats">
-      <div class="float f2"><i aria-hidden="true">AI</i>“Any known issues with this home?”</div>
-      <div class="float f1"><small>On a $1.5M home, you keep about</small><b>$37,500</b><small>by skipping a separate buyer-agent fee</small></div>
+    <h2>This isn’t just a search. <span class="g">It’s the whole way home.</span></h2>
+    <div class="chev" aria-hidden="true"><div style="--img:url(uploads/rw-maple.jpg)"></div><div style="--img:url(uploads/rw-kitchen.jpg)"></div><div style="--img:url(uploads/rw-living.jpg)"></div><div style="--img:url(uploads/rw-backyard.jpg)"></div></div>
+    <p class="reveal"><span class="w">Your</span> <span class="w">AI</span> <span class="w">knows</span> <span class="w">you:</span> <span class="w">your</span> <span class="w">budget,</span> <span class="w">your</span> <span class="w">must-haves,</span> <span class="w">the</span> <span class="w">life</span> <span class="w">you</span> <span class="w">want</span> <span class="w">around</span> <span class="w">the</span> <span class="w">home.</span> <span class="w">ReallyWise</span> <span class="w">knows</span> <span class="w">the</span> <span class="w">home:</span> <span class="w">the</span> <span class="w">documents,</span> <span class="w">the</span> <span class="w">disclosures,</span> <span class="w">the</span> <span class="w">listing</span> <span class="w">agent’s</span> <span class="w">answers,</span> <span class="w">the</span> <span class="w">open</span> <span class="w">tour</span> <span class="w">times</span> <span class="w">and</span> <span class="w">what</span> <span class="w">homes</span> <span class="w">nearby</span> <span class="w">really</span> <span class="w">sold</span> <span class="w">for.</span> <span class="w">Plug</span> <span class="w">one</span> <span class="w">into</span> <span class="w">the</span> <span class="w">other</span> <span class="w">and</span> <span class="w">you</span> <span class="w">stop</span> <span class="w">searching</span> <span class="w">the</span> <span class="w">whole</span> <span class="w">web.</span> <span class="w">You</span> <span class="w">find</span> <span class="w">the</span> <span class="w">right</span> <span class="w">home,</span> <span class="w">and</span> <span class="w">we</span> <span class="w">do</span> <span class="w">everything</span> <span class="w">else.</span></p>
+    <div class="duo">
+      <article><small>Your AI</small><h3>Knows you</h3><ul><li>Your budget, must-haves and timeline</li><li>The life you want around the home, like your commute or a quiet street</li><li>In the chat you already use, with nothing new to learn</li></ul></article>
+      <article><small>ReallyWise</small><h3>Knows the home</h3><ul><li>The documents, disclosures and inspection reports</li><li>Answers from the listing agent, and open tour times</li><li>Recent sales nearby, so you know a fair price</li><li>Every fact with its source and date</li></ul></article>
     </div>
   </div>
 </section>
 
-<section class="band" id="how">
+<section class="sec dark">
   <div class="wrap">
-    <div class="head">
-      <h2>Your AI knows you. ReallyWise knows the home.</h2>
-      <p>Plug your AI into ReallyWise and it stops guessing from the web. Your AI brings what you want. We bring the home, and do everything else to get you into it.</p>
+    <h2>Then ReallyWise <span class="g">does everything else.</span></h2>
+    <p class="lead">From the first search to the keys. Open a step to see what we do.</p>
+    <div class="rows">
+      <div class="big-row is-open" style="--img:url(uploads/rw-maple.jpg)">
+        <button class="row-h" type="button" aria-expanded="true" aria-controls="r-find"><span class="rn">01</span><span class="rw">Find</span><span class="ra" aria-hidden="true">→</span></button>
+        <div class="row-b" id="r-find"><p><i aria-hidden="true">i</i>We match what your AI knows about you to the homes that fit, from homes we know inside out.</p></div>
+      </div>
+      <div class="big-row" style="--img:url(uploads/rw-kitchen.jpg)">
+        <button class="row-h" type="button" aria-expanded="false" aria-controls="r-ask"><span class="rn">02</span><span class="rw">Ask</span><span class="ra" aria-hidden="true">→</span></button>
+        <div class="row-b" id="r-ask"><p><i aria-hidden="true">i</i>Disclosures and inspection reports, summarized with source and date. Your questions go to the listing agent and come back clearly labeled.</p></div>
+      </div>
+      <div class="big-row" style="--img:url(uploads/rw-living.jpg)">
+        <button class="row-h" type="button" aria-expanded="false" aria-controls="r-tour"><span class="rn">03</span><span class="rw">Tour</span><span class="ra" aria-hidden="true">→</span></button>
+        <div class="row-b" id="r-tour"><p><i aria-hidden="true">i</i>Say “book a tour” in your chat. We set it up with the listing agent and send you the time. One tap to confirm.</p></div>
+      </div>
+      <div class="big-row" style="--img:url(uploads/rw-bedroom.jpg)">
+        <button class="row-h" type="button" aria-expanded="false" aria-controls="r-offer"><span class="rn">04</span><span class="rw">Offer</span><span class="ra" aria-hidden="true">→</span></button>
+        <div class="row-b" id="r-offer"><p><i aria-hidden="true">i</i>See a fair price from recent sales. Our licensed team writes your offer and handles the price talks.</p></div>
+      </div>
+      <div class="big-row" style="--img:url(uploads/rw-backyard.jpg)">
+        <button class="row-h" type="button" aria-expanded="false" aria-controls="r-close"><span class="rn">05</span><span class="rw">Close</span><span class="ra" aria-hidden="true">→</span></button>
+        <div class="row-b" id="r-close"><p><i aria-hidden="true">i</i>We keep inspections, deadlines and escrow on track until you get the keys.</p></div>
+      </div>
     </div>
-    <div class="split">
-      <article class="sp-ai">
-        <span class="m-tag">Your AI</span>
-        <h3>Knows you</h3>
-        <ul>
-          <li>Your budget, must-haves and timeline</li>
-          <li>The life you want around the home, like your commute or a quiet street</li>
-          <li>In the chat you already use, with nothing new to learn</li>
-        </ul>
-      </article>
-      <article class="sp-team">
-        <span class="m-tag">ReallyWise</span>
-        <h3>Knows the home</h3>
-        <ul>
-          <li>The documents, disclosures and inspection reports</li>
-          <li>Answers from the listing agent, and open tour times</li>
-          <li>Recent sales nearby, so you know a fair price</li>
-          <li>Every fact with its source and date</li>
-        </ul>
-      </article>
-    </div>
-    <h3 class="flow-h">Then ReallyWise does everything else</h3>
-    <ol class="jr">
-      <li><b>Find</b><p>We match what your AI knows about you to the homes that fit.</p></li>
-      <li><b>Ask</b><p>Your questions go to the listing agent, and the answers come back clearly labeled.</p></li>
-      <li><b>Tour</b><p>Say “book a tour” in your chat. We set it up with the listing agent and send you the time. One tap to confirm.</p></li>
-      <li><b>Offer</b><p>See a fair price from recent sales. Our licensed team writes your offer and handles the price talks.</p></li>
-      <li><b>Close</b><p>We keep inspections, deadlines and escrow on track until you get the keys.</p></li>
-    </ol>
-    <div class="jr-save"><div><b>And you keep up to half the commission.</b><span>No separate buyer-agent fee, so that money can go to your price or a credit.</span></div><a class="btn go" href="#savings">See how much you keep</a></div>
+    <div class="save-strip"><div><b>And you keep up to half the commission.</b><br><span>No separate buyer-agent fee, so that money can go to your price or a credit.</span></div><a class="btn pill light" href="#savings">See how much you keep <span aria-hidden="true">→</span></a></div>
     <p class="promise">Nothing about you is shared until you ask to be contacted. Before any tour you see the fee and agency disclosure, and every request gets a number and updates.</p>
   </div>
 </section>
 
-<section class="band calc-alt" id="search">
+<section class="sec try" id="try">
   <div class="wrap">
-    <div class="head">
-      <h2>Try it with your AI</h2>
-      <p>Pick a search and open it in Claude, ChatGPT or Gemini. Already found a home? Copy its link instead.</p>
-    </div>
+    <h2>Try it <span class="g">with your AI.</span></h2>
+    <p class="lead">Pick a search and open it in Claude, ChatGPT or Gemini. Already found a home? Copy its link instead.</p>
     <div class="card">
       <div class="step"><b>1</b>Pick or write a search</div>
       <div class="chips" id="chips" role="group" aria-label="Example searches"></div>
@@ -284,12 +266,10 @@ footer img{height:24px;width:auto}
   </div>
 </section>
 
-<section class="band calc" id="savings">
+<section class="sec calc" id="savings">
   <div class="wrap">
-    <div class="head">
-      <h2>See how much you keep with ReallyWise</h2>
-      <p>Enter the price of the home you want. Buying direct means no separate buyer-agent fee, so that money can go to a lower price or a credit for you.</p>
-    </div>
+    <h2>Keep <span class="g">the difference.</span></h2>
+    <p class="lead">Enter the price of the home you want. Buying direct means no separate buyer-agent fee, so that money can go to a lower price or a credit for you.</p>
     <div class="calc-grid">
       <div class="card">
         <div class="field">
@@ -327,11 +307,11 @@ footer img{height:24px;width:auto}
         <p class="fine">An estimate, not an offer. Commissions are negotiable and vary by home; the typical way assumes a 2.5% listing fee plus the buyer-agent fee above. Monthly figure assumes the savings lower your price, with 20% down and a 6.5% 30-year fixed loan.</p>
       </div>
     </div>
-  </div>
+    </div>
 </section>
 
-<footer class="band">
-  <div class="wrap"><img class="lg-l" src="brand/Really_Wise_Logo.svg" alt="ReallyWise"><img class="lg-d" src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"><span>Buy direct. Save up to half the commission.</span></div>
+<footer>
+  <div class="wrap"><img src="brand/Really_Wise_Logo_white.svg" alt="ReallyWise"><span>Buy direct. Save up to half the commission.</span></div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite">Prompt copied</div>
@@ -343,6 +323,11 @@ footer img{height:24px;width:auto}
   const toast = $("toast");
   let timer;
   const say = msg => { toast.textContent = msg; toast.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("show"), 2200); };
+
+  // header turns solid after the hero
+  const hdr = document.getElementById("top");
+  const solid = () => hdr.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", solid, { passive: true }); solid();
 
   // 1. search launcher
   const examples = [
@@ -367,6 +352,35 @@ footer img{height:24px;width:auto}
     try { navigator.clipboard.writeText(t).then(() => say("Link and prompt copied. Paste it into your AI"), () => say("Copy failed. The link is reallywise.ai/h/123-main")); } catch (e) { say("The link is reallywise.ai/h/123-main"); }
   });
   document.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click", () => say("Sample: tour request sent. You'd get a request number and updates by text or email")));
+
+  // scroll effects (off when reduced motion is preferred)
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const words = document.querySelectorAll(".reveal .w");
+  const rv = document.querySelector(".reveal");
+  const mask = document.querySelector(".mask-word");
+  const heroImg = document.querySelector(".hero-bg");
+  function onScroll() {
+    const vh = innerHeight;
+    if (rv && words.length) {
+      const r = rv.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
+      const n = still ? words.length : Math.round(p * words.length);
+      words.forEach((w, i) => w.classList.toggle("on", i < n));
+    }
+    if (still) return;
+    if (mask) { const r = mask.getBoundingClientRect(); const p = Math.min(1, Math.max(0, 1 - r.top / vh)); mask.style.transform = "scale(" + (0.86 + p * 0.18).toFixed(3) + ")"; }
+    if (heroImg) { const y = Math.min(scrollY, vh); heroImg.style.transform = "scale(" + (1 + y / vh * 0.12).toFixed(3) + ")"; }
+  }
+  addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  // big rows: one open at a time
+  document.querySelectorAll(".row-h").forEach(btn => btn.addEventListener("click", () => {
+    const row = btn.closest(".big-row"), open = row.classList.contains("is-open");
+    document.querySelectorAll(".big-row").forEach(r => { r.classList.remove("is-open"); r.querySelector(".row-h").setAttribute("aria-expanded", "false"); });
+    if (!open) { row.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); }
+  }));
 
   // 2. savings calculator
   const LIST_TYPICAL = 2.5, LIST_DIRECT = 1, REVIEW = 1500;
