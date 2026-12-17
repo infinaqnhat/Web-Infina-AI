@@ -6,6 +6,7 @@
 <title>ReallyWise AI homepage</title>
 <meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and plug their own AI, such as Claude, ChatGPT or Gemini, into ReallyWise property information. An editorial real estate landing page on off-white and deep navy: a huge headline over a house photo, a short paragraph, big expanding rows for find, ask, tour, offer and close, a search launcher and a savings calculator.">
 <meta name="description" content="Buy direct and save up to half the commission. Your AI knows you. ReallyWise knows the home.">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" href="brand/reallywise-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,7 +163,34 @@ footer img{height:24px;width:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
 .toast.show{opacity:1;transform:translateX(-50%)}
 @media(max-width:900px){header nav{display:none}header .wrap{grid-template-columns:1fr auto}.duo,.calc-grid,.launch,.link-row{grid-template-columns:minmax(0,1fr)}.duo article+article{border-left:0;border-top:1px solid var(--line);padding-left:0}.row-h{grid-template-columns:40px minmax(0,1fr) auto}.row-b{padding-left:40px}}
-@media(prefers-reduced-motion:reduce){.big-row::before,.ra,.toast,.track i{transition:none}}
+
+/* motion, in the style of the reference video */
+.hero-bg{animation:heroIn 2.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroIn{from{scale:1.18}to{scale:1}}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.wd>span{display:inline-block}
+.js .split .wd>span{transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i) * 55ms + var(--d,0s))}
+.js .split.in .wd>span{transform:none}
+.js .rise{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rise.in{opacity:1;transform:none}
+.js .hero-in:not(.ready){visibility:hidden}
+.strip{margin:clamp(48px,6vw,84px) calc(50% - 50vw) 0;overflow:hidden}
+.strip-in{display:flex;gap:clamp(10px,1.4vw,20px);width:max-content;will-change:transform}
+.strip img{width:clamp(180px,24vw,360px);aspect-ratio:4/3;object-fit:cover;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);margin-right:calc(clamp(180px,24vw,360px) * -.1)}
+.big-row{border-bottom:0}
+.big-row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.22);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rows:not(.in) .big-row::after{transform:scaleX(0)}
+.js .rows .row-h{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rows.in .row-h{opacity:1;transform:none}
+.rw{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.row-h:hover .rw{transform:translateX(14px)}
+.big-row::before{transform:scale(1.08);transition:opacity .5s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.big-row.is-open::before{transform:none}
+.is-open .row-b p{animation:fadeUp .6s .1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{transition:background .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.big-row::before,.ra,.toast,.track i,.rw,.btn,.big-row::after{transition:none}.hero-bg,.is-open .row-b p{animation:none}.js .split .wd>span,.js .rise,.js .rows .row-h{transform:none;opacity:1;transition:none}.js .rows:not(.in) .big-row::after{transform:none}}
 </style>
 </head>
 <body>
@@ -188,6 +216,11 @@ footer img{height:24px;width:auto}
 <section class="sec intro" id="how">
   <div class="wrap">
     <p class="reveal"><b>Your AI knows you:</b> your budget, your must-haves and the life you want. <b>ReallyWise knows the home:</b> the documents, the listing agent’s answers, the tour times and what nearby homes sold for. Put them together and you find the right home. We take care of the rest.</p>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="strip-in" id="strip">
+    <img src="uploads/rw-maple.jpg" alt="" loading="lazy"><img src="uploads/rw-kitchen.jpg" alt="" loading="lazy"><img src="uploads/rw-living.jpg" alt="" loading="lazy"><img src="uploads/ai-home-hero.jpg" alt="" loading="lazy"><img src="uploads/rw-bedroom.jpg" alt="" loading="lazy"><img src="uploads/rw-backyard.jpg" alt="" loading="lazy"><img src="uploads/rw-kitchen.jpg" alt="" loading="lazy"><img src="uploads/rw-maple.jpg" alt="" loading="lazy">
+  </div></div>
+  <div class="wrap">
     <div class="duo">
       <article><small>Your AI</small><h3>Knows you</h3><ul><li>Your budget, must-haves and timeline</li><li>The life you want around the home, like your commute or a quiet street</li><li>In the chat you already use, with nothing new to learn</li></ul></article>
       <article><small>ReallyWise</small><h3>Knows the home</h3><ul><li>The documents, disclosures and inspection reports</li><li>Answers from the listing agent, and open tour times</li><li>Recent sales nearby, so you know a fair price</li><li>Every fact with its source and date</li></ul></article>
@@ -341,21 +374,55 @@ footer img{height:24px;width:auto}
   });
   document.querySelectorAll("[data-book]").forEach(b => b.addEventListener("click", () => say("Sample: tour request sent. You'd get a request number and updates by text or email")));
 
-  // scroll effects (off when reduced motion is preferred)
+  // motion (off when reduced motion is preferred)
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const words = document.querySelectorAll(".reveal .w");
-  const rv = document.querySelector(".reveal");
-  const heroImg = document.querySelector(".hero-bg");
+  // split headings into words that slide up out of a mask
+  function split(el, d) {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(" ")); return; }
+          const w = document.createElement("span"); w.className = "wd";
+          const inner = document.createElement("span"); inner.textContent = t; inner.style.setProperty("--i", i++);
+          w.appendChild(inner); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    el.setAttribute("aria-label", el.textContent.trim());
+    walk(el); el.classList.add("split");
+    if (d) el.style.setProperty("--d", d);
+  }
+  const hero = document.querySelector(".hero h1");
+  split(hero, ".15s");
+  document.querySelector(".hero-in").classList.add("ready");
+  document.querySelectorAll(".sec h2, .duo h3").forEach(h => split(h));
+  // hero parts rise in order after the headline
+  [".hero p", ".ticks", ".hero-in > .btn"].forEach((q, k) => { const el = document.querySelector(q); el.classList.add("rise"); el.style.setProperty("--d", (0.7 + k * 0.15) + "s"); });
+  // other blocks rise as they enter
+  const rise = (q, step) => document.querySelectorAll(q).forEach((el, k) => { el.classList.add("rise"); if (step) el.style.setProperty("--d", (k * step) + "s"); });
+  rise(".reveal"); rise(".duo article", 0.15); rise(".sec .lead"); rise(".try .card"); rise(".dev"); rise(".calc-grid .card", 0.15); rise(".save-strip"); rise(".promise");
+  document.querySelectorAll(".big-row").forEach((r, k) => r.style.setProperty("--d", (k * 0.1) + "s"));
+  requestAnimationFrame(() => setTimeout(() => { hero.classList.add("in"); document.querySelectorAll(".hero .rise").forEach(e => e.classList.add("in")); }, 60));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+  document.querySelectorAll(".split:not(.hero h1), .rise:not(.hero .rise), .rows").forEach(el => io.observe(el));
+
+  const heroImg = document.querySelector(".hero-bg"), heroIn = document.querySelector(".hero-in");
+  const strip = $("strip"), stripSec = strip && strip.parentElement;
   function onScroll() {
-    const vh = innerHeight;
-    if (rv && words.length) {
-      const r = rv.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-      const n = still ? words.length : Math.round(p * words.length);
-      words.forEach((w, i) => w.classList.toggle("on", i < n));
-    }
     if (still) return;
-    if (heroImg) { const y = Math.min(scrollY, vh); heroImg.style.transform = "scale(" + (1 + y / vh * 0.12).toFixed(3) + ")"; }
+    const vh = innerHeight, y = Math.min(scrollY, vh);
+    if (heroImg) heroImg.style.transform = "scale(" + (1 + y / vh * 0.12).toFixed(3) + ")";
+    if (heroIn) { heroIn.style.transform = "translateY(" + (y * 0.28).toFixed(1) + "px)"; heroIn.style.opacity = Math.max(0, 1 - y / (vh * 0.75)).toFixed(3); }
+    if (strip) {
+      const r = stripSec.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      const max = Math.max(0, strip.scrollWidth - innerWidth);
+      strip.style.transform = "translateX(" + (-(0.1 + p * 0.8) * max).toFixed(1) + "px)";
+    }
   }
   addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
   addEventListener("resize", onScroll);
@@ -369,6 +436,17 @@ footer img{height:24px;width:auto}
   }));
 
   // 2. savings calculator
+  let shown = 0, seen = still, tw;
+  const totalEl = $("total");
+  function countTo(v) {
+    totalEl.dataset.v = v;
+    if (!seen) return;
+    cancelAnimationFrame(tw);
+    const from = shown, t0 = performance.now(), dur = still ? 0 : 700;
+    const step = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3); shown = from + (v - from) * e; totalEl.textContent = money(shown); if (k < 1) tw = requestAnimationFrame(step); };
+    tw = requestAnimationFrame(step);
+  }
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { seen = true; countTo(+totalEl.dataset.v || 0); o.disconnect(); } }), { threshold: 0.4 }).observe(totalEl);
   const LIST_TYPICAL = 2.5, LIST_DIRECT = 1, REVIEW = 1500;
   let rate = 2.5;
   const num = el => parseInt((el.value || "").replace(/\D/g, ""), 10) || 0;
@@ -381,7 +459,7 @@ footer img{height:24px;width:auto}
     const review = 0;
     const total = Math.max(0, buyerFee + listSave - review);
     $("price-out").textContent = money(price);
-    $("total").textContent = money(total);
+    countTo(total);
     let rows = '<div><span>Buyer-agent fee you don’t pay (' + rate + '%)</span><b>' + money(buyerFee) + '</b></div>';
     if (selling) rows += '<div><span>Listing fee saved on your sale (2.5% → 1%)</span><b>' + money(listSave) + '</b></div>';
     if (review) rows += '<div class="neg"><span>Licensed Offer Review</span><b>−' + money(review) + '</b></div>';
