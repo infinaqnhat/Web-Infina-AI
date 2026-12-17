@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReallyWise AI homepage</title>
-<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and plug their own AI, such as Claude, ChatGPT or Gemini, into ReallyWise property information. An editorial real estate landing page on off-white and deep navy: a huge headline over a house photo, a giant word filled with the photo, a paragraph that darkens word by word, chevron photo cutouts, big expanding rows for find, ask, tour, offer and close, a search launcher and a savings calculator.">
+<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and plug their own AI, such as Claude, ChatGPT or Gemini, into ReallyWise property information. An editorial real estate landing page on off-white and deep navy: a huge headline over a house photo, a paragraph that darkens word by word, big expanding rows for find, ask, tour, offer and close, a search launcher and a savings calculator.">
 <meta name="description" content="Buy direct and save up to half the commission. Your AI knows you. ReallyWise knows the home.">
 <link rel="icon" href="brand/reallywise-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,17 +47,8 @@ header .pill{justify-self:end;min-height:40px;padding:8px 16px;font-size:14px}
 .hero p{font-size:clamp(16px,1.4vw,19px);color:#2E3442;margin:18px auto 26px;max-width:560px}
 .hero p b{color:var(--ink)}
 
-/* giant masked word */
-.mask-sec{background:var(--paper);overflow:hidden;padding-block:clamp(40px,6vw,90px);text-align:center}
-.mask-word{font:800 clamp(96px,26vw,380px)/.85 "Inter Tight",sans-serif;letter-spacing:-.06em;background:url(uploads/ai-home-hero.jpg) center 60%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;transform-origin:center;will-change:transform;margin:0}
-.mask-cap{font:600 clamp(22px,3.2vw,44px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:#6A5A48;margin-top:6px}
-
-/* reveal + chevrons */
+/* reveal */
 .intro{background:var(--paper)}
-.intro h2{font-size:clamp(34px,5vw,68px);text-align:center;font-weight:600}
-.chev{display:flex;justify-content:center;margin:clamp(32px,5vw,56px) auto;max-width:900px}
-.chev div{flex:1;aspect-ratio:3/4;background:var(--img) center/cover;clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%,30% 50%);margin-left:-5%}
-.chev div:first-child{margin-left:0}
 .reveal{font:500 clamp(24px,3vw,40px)/1.28 "Inter Tight",sans-serif;letter-spacing:-.02em;max-width:980px;margin:0 auto;text-align:center}
 .reveal .w{color:#A9ADB6;transition:color .25s}
 .reveal .w.on{color:var(--ink)}
@@ -190,15 +181,8 @@ footer img{height:24px;width:auto}
   </div>
 </section>
 
-<section class="mask-sec" aria-label="Buy direct">
-  <p class="mask-word" aria-hidden="true">DIRECT</p>
-  <p class="mask-cap">No buyer’s agent in the middle</p>
-</section>
-
 <section class="sec intro" id="how">
   <div class="wrap">
-    <h2>This isn’t just a search. <span class="g">It’s the whole way home.</span></h2>
-    <div class="chev" aria-hidden="true"><div style="--img:url(uploads/rw-maple.jpg)"></div><div style="--img:url(uploads/rw-kitchen.jpg)"></div><div style="--img:url(uploads/rw-living.jpg)"></div><div style="--img:url(uploads/rw-backyard.jpg)"></div></div>
     <p class="reveal"><span class="w">Your</span> <span class="w">AI</span> <span class="w">knows</span> <span class="w">you:</span> <span class="w">your</span> <span class="w">budget,</span> <span class="w">your</span> <span class="w">must-haves,</span> <span class="w">the</span> <span class="w">life</span> <span class="w">you</span> <span class="w">want</span> <span class="w">around</span> <span class="w">the</span> <span class="w">home.</span> <span class="w">ReallyWise</span> <span class="w">knows</span> <span class="w">the</span> <span class="w">home:</span> <span class="w">the</span> <span class="w">documents,</span> <span class="w">the</span> <span class="w">disclosures,</span> <span class="w">the</span> <span class="w">listing</span> <span class="w">agent’s</span> <span class="w">answers,</span> <span class="w">the</span> <span class="w">open</span> <span class="w">tour</span> <span class="w">times</span> <span class="w">and</span> <span class="w">what</span> <span class="w">homes</span> <span class="w">nearby</span> <span class="w">really</span> <span class="w">sold</span> <span class="w">for.</span> <span class="w">Plug</span> <span class="w">one</span> <span class="w">into</span> <span class="w">the</span> <span class="w">other</span> <span class="w">and</span> <span class="w">you</span> <span class="w">stop</span> <span class="w">searching</span> <span class="w">the</span> <span class="w">whole</span> <span class="w">web.</span> <span class="w">You</span> <span class="w">find</span> <span class="w">the</span> <span class="w">right</span> <span class="w">home,</span> <span class="w">and</span> <span class="w">we</span> <span class="w">do</span> <span class="w">everything</span> <span class="w">else.</span></p>
     <div class="duo">
       <article><small>Your AI</small><h3>Knows you</h3><ul><li>Your budget, must-haves and timeline</li><li>The life you want around the home, like your commute or a quiet street</li><li>In the chat you already use, with nothing new to learn</li></ul></article>
@@ -357,7 +341,6 @@ footer img{height:24px;width:auto}
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const words = document.querySelectorAll(".reveal .w");
   const rv = document.querySelector(".reveal");
-  const mask = document.querySelector(".mask-word");
   const heroImg = document.querySelector(".hero-bg");
   function onScroll() {
     const vh = innerHeight;
@@ -368,7 +351,6 @@ footer img{height:24px;width:auto}
       words.forEach((w, i) => w.classList.toggle("on", i < n));
     }
     if (still) return;
-    if (mask) { const r = mask.getBoundingClientRect(); const p = Math.min(1, Math.max(0, 1 - r.top / vh)); mask.style.transform = "scale(" + (0.86 + p * 0.18).toFixed(3) + ")"; }
     if (heroImg) { const y = Math.min(scrollY, vh); heroImg.style.transform = "scale(" + (1 + y / vh * 0.12).toFixed(3) + ")"; }
   }
   addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
