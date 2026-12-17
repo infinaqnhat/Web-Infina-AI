@@ -42,10 +42,11 @@ header .pill{justify-self:end;min-height:40px;padding:8px 16px;font-size:14px}
 /* hero */
 .hero{position:relative;height:min(100svh,940px);min-height:640px;overflow:hidden;background:#cfe0ef}
 .hero-bg{position:absolute;inset:0;background:url(uploads/ai-home-hero.jpg) center bottom/cover no-repeat;transform-origin:50% 90%;will-change:transform}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(246,242,234,.97) 0%,rgba(246,242,234,.92) 40%,rgba(246,242,234,.6) 54%,rgba(246,242,234,0) 70%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(246,242,234,.97) 0%,rgba(246,242,234,.94) 52%,rgba(246,242,234,.8) 64%,rgba(246,242,234,0) 82%)}
+@media(max-width:600px){.hero::before{background:linear-gradient(180deg,rgba(246,242,234,.97) 0%,rgba(246,242,234,.94) 60%,rgba(246,242,234,.8) 70%,rgba(246,242,234,0) 86%)}}
 .hero-in{position:relative;z-index:2;text-align:center;padding-top:clamp(120px,16vh,170px)}
 .hero h1{font-size:clamp(44px,7.4vw,108px);font-weight:700;max-width:1100px;margin:0 auto}
-.hero p{font-size:clamp(16px,1.4vw,19px);color:var(--muted);margin:18px auto 20px;max-width:560px}
+.hero p{font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:var(--muted);margin:20px auto 22px;max-width:760px}
 .hero p b{color:var(--ink)}
 .ticks{list-style:none;padding:0;margin:0 auto 28px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;font-weight:600;font-size:clamp(15px,1.2vw,17px);color:var(--ink)}
 .ticks li{display:flex;align-items:center;gap:8px}
@@ -174,7 +175,7 @@ footer img{height:24px;width:auto}
 .js .rise{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rise.in{opacity:1;transform:none}
 .js .hero-in:not(.ready){visibility:hidden}
-.strip{margin:clamp(48px,6vw,84px) calc(50% - 50vw) 0;overflow:hidden}
+.strip{margin:0 calc(50% - 50vw);overflow:hidden}
 .strip-in{display:flex;gap:clamp(10px,1.4vw,20px);width:max-content;will-change:transform}
 .strip img{width:clamp(180px,24vw,360px);aspect-ratio:4/3;object-fit:cover;clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);margin-right:calc(clamp(180px,24vw,360px) * -.1)}
 .big-row{border-bottom:0}
@@ -207,16 +208,13 @@ footer img{height:24px;width:auto}
   <div class="hero-bg" role="img" aria-label="A two-story stone and wood house at sunset"></div>
   <div class="hero-in wrap">
     <h1>Buy direct. Save up to half the commission.</h1>
-    <p><b>Your AI knows you. ReallyWise knows the home.</b></p>
+    <p><b>Your AI knows you:</b> your budget, your must-haves and the life you want. <b>ReallyWise knows the home:</b> the documents, the listing agent’s answers, the tour times and what nearby homes sold for. Put them together and you find the right home. We take care of the rest.</p>
     <ul class="ticks"><li>Save tens of thousands when you buy direct</li><li>Deal with the seller or listing agent</li><li>Ask your own AI anything, 24/7</li></ul>
     <a class="btn pill" href="#try">Find your home <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
 <section class="sec intro" id="how">
-  <div class="wrap">
-    <p class="reveal"><b>Your AI knows you:</b> your budget, your must-haves and the life you want. <b>ReallyWise knows the home:</b> the documents, the listing agent’s answers, the tour times and what nearby homes sold for. Put them together and you find the right home. We take care of the rest.</p>
-  </div>
   <div class="strip" aria-hidden="true"><div class="strip-in" id="strip">
     <img src="uploads/rw-maple.jpg" alt="" loading="lazy"><img src="uploads/rw-kitchen.jpg" alt="" loading="lazy"><img src="uploads/rw-living.jpg" alt="" loading="lazy"><img src="uploads/ai-home-hero.jpg" alt="" loading="lazy"><img src="uploads/rw-bedroom.jpg" alt="" loading="lazy"><img src="uploads/rw-backyard.jpg" alt="" loading="lazy"><img src="uploads/rw-kitchen.jpg" alt="" loading="lazy"><img src="uploads/rw-maple.jpg" alt="" loading="lazy">
   </div></div>
@@ -404,7 +402,7 @@ footer img{height:24px;width:auto}
   [".hero p", ".ticks", ".hero-in > .btn"].forEach((q, k) => { const el = document.querySelector(q); el.classList.add("rise"); el.style.setProperty("--d", (0.7 + k * 0.15) + "s"); });
   // other blocks rise as they enter
   const rise = (q, step) => document.querySelectorAll(q).forEach((el, k) => { el.classList.add("rise"); if (step) el.style.setProperty("--d", (k * step) + "s"); });
-  rise(".reveal"); rise(".duo article", 0.15); rise(".sec .lead"); rise(".try .card"); rise(".dev"); rise(".calc-grid .card", 0.15); rise(".save-strip"); rise(".promise");
+  rise(".duo article", 0.15); rise(".sec .lead"); rise(".try .card"); rise(".dev"); rise(".calc-grid .card", 0.15); rise(".save-strip"); rise(".promise");
   document.querySelectorAll(".big-row").forEach((r, k) => r.style.setProperty("--d", (k * 0.1) + "s"));
   requestAnimationFrame(() => setTimeout(() => { hero.classList.add("in"); document.querySelectorAll(".hero .rise").forEach(e => e.classList.add("in")); }, 60));
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
