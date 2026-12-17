@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReallyWise AI homepage</title>
-<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A white page whose hero sits on a photo of a stone and wood house and promises to save up to half the commission, followed by a section explaining that your AI knows what you want while ReallyWise knows the homes and brings the right one, with a before and after comparison, with a four-step tour request, then a search launcher with a copy-link option, a search launcher that opens a prefilled home search in each assistant, and a savings calculator with price, fee and selling inputs. Real estate landing page.">
+<meta name="claude:search" content="Homepage for ReallyWise, a home-buying service where buyers buy directly from the seller or listing agent and use their own AI, such as Claude, ChatGPT or Gemini, with ReallyWise property information. A white page whose hero sits on a photo of a stone and wood house and promises to save up to half the commission, followed by a section on what ReallyWise does once your AI knows what you want: find, ask, tour, offer and close, plus the commission saved, with a four-step tour request, then a search launcher with a copy-link option, a search launcher that opens a prefilled home search in each assistant, and a savings calculator with price, fee and selling inputs. Real estate landing page.">
 <meta name="description" content="Buy direct and save up to half the commission. Connect your favorite AI to ReallyWise property information, from search to closing.">
 <link rel="icon" href="brand/reallywise-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,7 +111,15 @@ textarea:focus{outline:none;border-color:var(--navy2);background:var(--bg)}
 .sp-team .m-tag{background:var(--green);color:#fff}
 .promise{margin:20px 0 0;color:var(--muted);font-size:15px;border-left:3px solid var(--green);padding-left:14px;max-width:760px}
 .calc-alt{background:var(--soft)}
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.jr{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:j}
+.jr li{counter-increment:j;background:var(--navy);color:#DCE5F7;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.jr li::before{content:counter(j);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:14px;margin-bottom:6px}
+.jr b{color:#fff;font-family:"Plus Jakarta Sans",sans-serif;font-size:21px;letter-spacing:-.02em}
+.jr p{margin:0;font-size:15px;line-height:1.5}
+.jr-save{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--mint);border-radius:22px;padding:18px 22px}
+.jr-save b{display:block;color:var(--mint-ink);font-size:19px}
+.jr-save span{color:#2F5A43}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .vs div{border-radius:20px;padding:18px 22px;border:1px dashed var(--line);color:var(--muted);font-size:15.5px}
 .vs b{display:block;color:var(--ink);font-size:16.5px;margin-bottom:4px}
 .vs .is-rw{border:1.5px solid var(--green);background:var(--mint);color:#2F5A43}
@@ -164,8 +172,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 footer img{height:24px;width:auto}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:900px){.vs,.split,.link-row{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{background-position:62% center}.hero::before{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,.55) 100%)}.floats{justify-items:start}}
-@media(max-width:460px){.f2{display:none}.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.jr{grid-template-columns:repeat(2,minmax(0,1fr))}.vs,.split,.link-row{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .wrap,.calc-grid,.launch{grid-template-columns:minmax(0,1fr)}header nav a:not(.btn){display:none}.hero{background-position:62% center}.hero::before{background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.9) 62%,rgba(255,255,255,.55) 100%)}.floats{justify-items:start}}
+@media(max-width:460px){.jr{grid-template-columns:minmax(0,1fr)}.f2{display:none}.flow{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.toast,.track i,.btn{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
@@ -209,42 +217,23 @@ footer img{height:24px;width:auto}
 <section class="band" id="how">
   <div class="wrap">
     <div class="head">
-      <h2>Your AI knows what you want. ReallyWise brings you the home.</h2>
-      <p>On its own, your AI searches the whole web and guesses. Plug it into ReallyWise and it searches homes we know inside out, so it finds the right one. Then our team does the rest.</p>
-    </div>
-    <div class="split">
-      <article class="sp-ai">
-        <span class="m-tag">Your AI</span>
-        <h3>Knows what you want</h3>
-        <ul>
-          <li>Your budget, must-haves and timeline</li>
-          <li>The life you want around the home, like your commute or a quiet street</li>
-          <li>All in the chat you already use, with nothing new to learn</li>
-        </ul>
-      </article>
-      <article class="sp-team">
-        <span class="m-tag">ReallyWise</span>
-        <h3>Knows the home, and brings you the right one</h3>
-        <ul>
-          <li>Matches what your AI knows about you to the homes that fit</li>
-          <li>Knows what listing sites don’t: the documents, the listing agent’s answers, open tour times</li>
-          <li>Every fact with its source and date, so you can trust it</li>
-          <li>Our team books the tour and handles the offer and closing</li>
-        </ul>
-      </article>
+      <h2>Your AI knows what you want. ReallyWise does everything else.</h2>
+      <p>Plug your AI into ReallyWise and it stops guessing from the web. We find the right home, get you inside it and see you through to the keys.</p>
     </div>
     <div class="vs">
-      <div><b>Your AI on its own</b><span>Searches the open web. Listings may be outdated, documents missing, and you chase the agent yourself.</span></div>
-      <div class="is-rw"><b>Your AI plugged into ReallyWise</b><span>Searches homes we know inside out, with the documents and answers, and our team handles the next step.</span></div>
+      <div><b>Your AI on its own</b><span>Searches the open web. Listings may be outdated, documents missing, and you chase the agent, the tour and the paperwork yourself.</span></div>
+      <div class="is-rw"><b>Your AI plugged into ReallyWise</b><span>Works from homes we know inside out, and every next step, from tour to closing, is handled by our team.</span></div>
     </div>
-    <h3 class="flow-h">When you want to see a home</h3>
-    <ol class="flow">
-      <li><b>Ask</b>Tell your AI to book a tour, or tap Book tour.</li>
-      <li><b>Confirm</b>One tap by text or email. You see the fee and agency disclosure first.</li>
-      <li><b>We reach out</b>Our team contacts the listing agent for you.</li>
-      <li><b>You’re booked</b>Times arrive by text or email, then a calendar invite.</li>
+    <h3 class="flow-h">What ReallyWise does for you</h3>
+    <ol class="jr">
+      <li><b>Find</b><p>We match what your AI knows about you to homes we know inside out, including the details listing sites leave out.</p></li>
+      <li><b>Ask</b><p>Disclosures and inspection reports, summarized, each with its source and date. Answers from the listing agent, clearly labeled.</p></li>
+      <li><b>Tour</b><p>Say “book a tour” in your chat. We set it up with the listing agent and send you the time. One tap to confirm.</p></li>
+      <li><b>Offer</b><p>See a fair price from recent sales. Our licensed team writes your offer and handles the price talks.</p></li>
+      <li><b>Close</b><p>We keep inspections, deadlines and escrow on track until you get the keys.</p></li>
     </ol>
-    <p class="promise">Nothing about you is shared until you ask to be contacted, and every request gets a number and updates.</p>
+    <div class="jr-save"><div><b>And you keep up to half the commission.</b><span>No separate buyer-agent fee, so that money can go to your price or a credit.</span></div><a class="btn go" href="#savings">See how much you keep</a></div>
+    <p class="promise">Nothing about you is shared until you ask to be contacted. Before any tour you see the fee and agency disclosure, and every request gets a number and updates.</p>
   </div>
 </section>
 
